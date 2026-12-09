@@ -84,12 +84,13 @@ img{display:block}
 
 /* logo wall */
 .wall{display:grid;grid-template-columns:repeat(10,1fr);border-top:1px solid var(--line);margin-top:0}
-.wall a{height:76px;display:flex;align-items:center;justify-content:center;padding:0 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);opacity:.5;transition:opacity .3s}
+.wall a{height:96px;display:flex;align-items:center;justify-content:center;padding:0 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);opacity:.5;transition:opacity .3s}
 .wall a:nth-child(10n){border-right:0}
 .wall a:hover{opacity:1}
-.wall img{max-height:24px;max-width:100%;width:auto;height:auto}
-.wall img.tall{max-height:34px}
-.wall img.sq{max-height:28px}
+.wall img{max-height:32px;max-width:100%;width:auto;height:auto}
+.wall img.tall{max-height:48px}
+.wall img.sq{max-height:40px}
+.wall img.keep{max-height:24px}
 
 /* ---------- sections ---------- */
 .sec{padding:96px var(--pad) 0}
@@ -100,8 +101,8 @@ img{display:block}
 /* experience entries */
 .entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:0 40px;padding:26px 0 30px}
 .entry:last-child::after{display:none}
-.mark{width:46px;height:46px;border-radius:11px;background:var(--soft);display:flex;align-items:center;justify-content:center;margin-bottom:16px;overflow:hidden}
-.mark img{max-width:28px;max-height:26px}
+.mark{width:60px;height:60px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;margin-bottom:16px;overflow:hidden}
+.mark img{max-width:38px;max-height:36px}
 .mark img.full{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
 .mark .t{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:center;line-height:1.1}
 .co{font-size:20px;font-weight:500;color:var(--ink);letter-spacing:-.01em;line-height:1.2}
@@ -129,7 +130,7 @@ img{display:block}
 .client:last-child::after{display:none}
 .client .top{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
 .client .nm{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500;color:var(--ink)}
-.client .nm img{height:16px;width:auto;max-width:44px;opacity:.75}
+.client .nm img{height:22px;width:auto;max-width:60px;opacity:.8}
 .client .cap{margin-top:3px}
 .client p{margin-top:6px;font-size:14.5px}
 
@@ -203,7 +204,7 @@ img{display:block}
   .stat:nth-child(-n+2){border-top:0}
   .stat b{font-size:26px}
   .wall{grid-template-columns:repeat(3,1fr)}
-  .wall a{height:64px;border-right:1px solid var(--line)!important}
+  .wall a{height:80px;border-right:1px solid var(--line)!important}
   .wall a:nth-child(3n){border-right:0!important}
   .when,.client .top{flex-direction:column;gap:2px}
   .when .date{text-align:left}
@@ -232,14 +233,14 @@ img{display:block}
   .stats{margin-top:7mm}
   .stat{padding:2.4mm 2.4mm 2.8mm 0}.stat+.stat{padding-left:2.4mm}
   .stat b{font-size:15pt}.stat span{margin-top:1mm}
-  .wall a{height:13mm;padding:0 2mm;opacity:.72}
-  .wall img{max-height:5.4mm}.wall img.tall{max-height:7.6mm}.wall img.sq{max-height:6.4mm}
+  .wall a{height:16mm;padding:0 2mm;opacity:.75}
+  .wall img{max-height:7mm}.wall img.tall{max-height:10.5mm}.wall img.sq{max-height:8.6mm}.wall img.keep{max-height:5.4mm}
   .sec{padding-top:10mm}
   .sec-head{padding-bottom:1.8mm;break-after:avoid}
   .entry{gap:0 7mm;padding:4mm 0 4.6mm}
   .entry .side,.pull,.pts li,.client,.item,.q,.rows li{break-inside:avoid}
-  .mark{width:9.5mm;height:9.5mm;border-radius:2.3mm;margin-bottom:2.6mm}
-  .mark img{max-width:5.8mm;max-height:5.4mm}
+  .mark{width:12mm;height:12mm;border-radius:2.8mm;margin-bottom:2.6mm}
+  .mark img{max-width:7.8mm;max-height:7.4mm}
   .mark .t{font-size:5pt}
   .co{font-size:11pt}
   .desc{font-size:8.2pt;margin-top:1mm}
@@ -249,7 +250,7 @@ img{display:block}
   .pts{margin-top:1.4mm}
   .pts li{font-size:8.4pt;margin:1mm 0;padding-left:3.4mm}
   .pull{padding:2.8mm 3.6mm;border-radius:2.4mm;margin-top:2.8mm}.pull p{font-size:9pt}.pull .cap{margin-top:1.6mm}
-  .client{padding:2.4mm 0 2.6mm}.client .nm{font-size:9pt;gap:2mm}.client .nm img{height:3.2mm;max-width:9mm}.client p{font-size:8.2pt;margin-top:1mm}
+  .client{padding:2.4mm 0 2.6mm}.client .nm{font-size:9pt;gap:2mm}.client .nm img{height:4.6mm;max-width:13mm}.client p{font-size:8.2pt;margin-top:1mm}
   .rows li{grid-template-columns:22mm minmax(0,1fr) minmax(0,1.4fr);gap:4mm;padding:1.8mm 0}
   .skills li{grid-template-columns:22mm minmax(0,1fr)}
   .rows .c span{font-size:7.4pt}.rows .d{font-size:8.2pt}
@@ -311,7 +312,8 @@ img{display:block}
   </div>
 
   <nav class="wall" aria-label="Selected brands and clients">
-    <a href="https://whybrilliant.com" title="WhyBrilliant"><img src="assets/logos/cv/whybrilliant.svg" alt="WhyBrilliant"></a>
+    <a href="https://certil.front.style" title="CERTIL"><img src="assets/logos/cv/certil.svg" alt="CERTIL"></a>
+    <a href="https://whybrilliant.com" title="WhyBrilliant"><img class="keep" src="assets/logos/cv/whybrilliant.svg" alt="WhyBrilliant"></a>
     <a href="https://district.berlin" title="District VR"><img class="sq" src="assets/logos/cv/district.svg" alt="District VR"></a>
     <a href="https://aleph-alpha.com" title="Aleph Alpha"><img class="sq" src="assets/logos/cv/alephalpha.svg" alt="Aleph Alpha"></a>
     <a href="https://www.vara.ai" title="VARA"><img src="assets/logos/cv/vara.svg" alt="VARA"></a>
@@ -325,12 +327,11 @@ img{display:block}
     <a href="https://oper.digital" title="Neuköllner Oper · Oper Digital"><img class="tall" src="assets/logos/cv/operdigital.svg" alt="Oper Digital"></a>
     <a href="https://front.style" title="Front.Style"><img class="sq" src="assets/logos/cv/frontstyle.svg" alt="Front.Style"></a>
     <a href="https://www.extraordinary.college" title="The College of Extraordinary Experiences"><img class="tall" src="assets/logos/cv/client-coee.svg" alt="CoEE"></a>
-    <a href="https://simplifium.com" title="Simplifium · Einbürgerungstest"><img class="sq" src="assets/logos/cv/einburgerungstest-icon.svg" alt="Einbürgerungstest"></a>
+    <a href="https://simplifium.com" title="Simplifium · Einbürgerungstest"><img class="sq" src="assets/logos/cv/simplifium-bird.svg" alt="Simplifium · Einbürgerungstest"></a>
     <a title="Hamburg Stream"><img class="sq" src="assets/logos/cv/hamburgstream.svg" alt="Hamburg Stream"></a>
     <a href="https://www.lbb.de" title="LBB"><img src="assets/logos/cv/client-lbb.svg" alt="LBB"></a>
     <a href="https://leica-camera.com" title="Leica"><img class="sq" src="assets/logos/cv/client-leica.svg" alt="Leica"></a>
     <a title="Cartoon Network"><img src="assets/logos/cv/client-cn.svg" alt="Cartoon Network"></a>
-    <a title="TEDx Amsterdam"><img class="sq" src="assets/logos/cv/client-tedx.svg" alt="TEDx Amsterdam"></a>
   </nav>
 </section>
 
@@ -340,10 +341,10 @@ img{display:block}
 
   <article class="entry rule rv">
     <div class="side">
-      <div class="mark"><span class="t">Certil</span></div>
+      <div class="mark"><img src="assets/logos/cv/certil-mark.svg" alt=""></div>
       <div class="co">CERTIL</div>
       <p class="desc">Builds the technology behind a strategic portfolio of projects.</p>
-      <ul class="go cap"><li><a class="ln blue arrow" href="https://www.linkedin.com/company/146344177/">Company page</a></li></ul>
+      <ul class="go cap"><li><a class="ln blue arrow" href="https://certil.front.style">Brand library on Front.Style</a></li><li><a class="ln blue arrow" href="https://www.linkedin.com/company/146344177/">Company page</a></li></ul>
     </div>
     <div>
       <div class="when rule cap"><span class="role">Chief Creative Officer · Full-time</span><span class="date">Aug 2026 — Present · Berlin</span></div>
@@ -382,7 +383,7 @@ img{display:block}
 
   <article class="entry rule rv">
     <div class="side">
-      <div class="mark"><img class="full" src="assets/logos/cv/einburgerungstest-icon.svg" alt="Einbürgerungstest app icon"></div>
+      <div class="mark"><img src="assets/logos/cv/simplifium-bird.svg" alt=""></div>
       <div class="co">Simplifium</div>
       <p class="desc">White-label education apps. First app: Einbürgerungstest, the German citizenship test.</p>
       <div class="stores"><a href="https://apps.apple.com/de/app/einb%C3%BCrgerungstest/id6757317552" title="Einbürgerungstest on the App Store"><img src="assets/logos/cv/appstore-badge.svg" alt="Available on the App Store"></a></div>
