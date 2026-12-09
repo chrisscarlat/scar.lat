@@ -1,821 +1,641 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta content="text/html; charset=utf-8" http-equiv="Content-Type">
-	<title>Chris Scarlat Designer</title>
-	<meta name="robots" content="noindex">
-    <meta name="googlebot" content="noindex">
-	<meta name="googlebot-news" content="nosnippet">
-
-</head>
-    
-<body>
-    
-    
-    
-    
-	<div style="position:relative;">
-		<meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
-		<meta content="initial-scale=1" name="viewport">
-		<link href="http://www.cristianscarlat.com/favicon.ico" rel="shortcut icon" type="image/x-icon">
-		<link href="http://www.cristianscarlat.com/" rel="canonical">
-		<meta content="CHRIS SCARLAT" property="og:site_name">
-		<meta content="Curriculum Vitae" property="og:title">
-		<meta content="http://www.cristianscarlat.com/" property="og:url">
-		<meta content="website" property="og:type">
-		<meta content="I craft physical interactive experiences, strategic conceptions as well as digital services and products." property="og:description">
-		<meta content="Homepage" itemprop="name">
-		<meta content="http://www.cristianscarlat.com/" itemprop="url">
-		<meta content="I craft physical interactive experiences, strategic conceptions as well as digital services and products." itemprop="description">
-		<meta content="Homepage" name="twitter:title">
-		<meta content="http://www.cristianscarlat.com/" name="twitter:url">
-		<meta content="summary" name="twitter:card">
-		<meta content="I craft physical interactive experiences, strategic conceptions as well as digital services and products." name="twitter:description">
-		<meta content="I craft physical interactive experiences, strategic conceptions as well as digital services and products." name="description"><!--[if !IE]> -->
-		<link href="./files-css/site.css" rel="stylesheet" type="text/css"><!-- <![endif]-->
-		 
-        
-        
-        
-        
-		<div id="canvas">
-			<div class="" id="mobileNav">
-				<div class="wrapper">
-					<nav class="main-nav mobileNav">
-						<ul></ul>
-					</nav>
-				</div>
-			</div>
-			<header class="clear" id="header">
-			
-                
-            
-                
-                <div id="upper-logo">
-					
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chris Scarlat — CV</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Chris Alin V. Scarlat — Chief Creative Officer, Brand & AI Product Designer. First designer and brand designer at three German unicorns: Grover, wefox and Aleph Alpha. Berlin.">
+<meta name="author" content="Chris Alin V. Scarlat">
 <style>
-/* Tooltip container */
-.tooltip {
-    position: relative;
-    display: inline-block;
-    border-bottom: 1px dotted black; /* If you want dots under the hoverable text */
+@font-face{font-family:"Roboto";src:url("assets/fonts/Roboto-Light.ttf") format("truetype");font-weight:300}
+@font-face{font-family:"Roboto";src:url("assets/fonts/Roboto-Regular.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"Roboto";src:url("assets/fonts/Roboto-Italic.ttf") format("truetype");font-weight:400;font-style:italic}
+@font-face{font-family:"Roboto";src:url("assets/fonts/Roboto-Medium.ttf") format("truetype");font-weight:500}
+@font-face{font-family:"Roboto";src:url("assets/fonts/Roboto-Bold.ttf") format("truetype");font-weight:700}
+
+:root{
+  --ink:#15171b;
+  --text:#4a4e58;
+  --muted:#9a9ea9;
+  --line:#e4e6eb;
+  --line-strong:#15171b;
+  --soft:#f6f7f9;
+  --accent:#2f55ff;
+  --accent-soft:#eef1ff;
+  --warm:#fbf6ee;
+  --pad:20px;
+  --ease:cubic-bezier(.65,0,.35,1);
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font-family:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+b,strong{font-weight:500;color:var(--ink)}
+svg{display:block}
+img{display:block}
+
+/* ---------- small caps labels (the codrops voice) ---------- */
+.cap{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;line-height:1.3}
+.muted{color:var(--muted)}
+
+/* links with a sweeping underline */
+.ln{position:relative;display:inline-block;color:var(--ink)}
+.ln::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .55s var(--ease)}
+.ln:hover::after,.ln:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.ln.blue{color:var(--accent)}
+.ln.arrow::before{content:"↗";margin-right:4px;font-size:.92em}
+
+/* hairline rows */
+.rule{position:relative}
+.rule::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform-origin:left}
+.rule.strong::after{background:var(--line-strong)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:var(--pad) var(--pad) 0;flex-wrap:wrap}
+.topbar nav{display:flex;gap:22px;flex-wrap:wrap}
+.topbar .pdf{color:var(--accent)}
+
+/* ---------- hero ---------- */
+.hero{padding:0 var(--pad)}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--pad);margin-top:72px}
+.kv{list-style:none;margin:0;padding:0}
+.kv li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0}
+.kv li:first-child::after{background:var(--line-strong)}
+.kv li>*:last-child{text-align:right;color:var(--ink)}
+.kv li:first-child{padding:0 0 0}
+.display{margin:28px 0 0;font-weight:500;color:var(--ink);font-size:calc((100vw - 2 * var(--pad)) * .144);line-height:.82;letter-spacing:-.055em;white-space:nowrap;text-transform:uppercase;overflow:hidden;padding:0 0 .06em}
+.display .w{display:inline-block}
+.display .ch{display:inline-block;transform-origin:50% 100%}
+
+.lead{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:start;margin-top:44px;max-width:1080px}
+.portrait{width:120px;height:120px;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#eef1ff,#fbf6ee)}
+.portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(.95) brightness(1.04)}
+.lead p{font-size:22px;font-weight:300;line-height:1.42;color:var(--ink);letter-spacing:-.005em}
+.lead p b{font-weight:500}
+
+.stats{display:grid;grid-template-columns:repeat(6,1fr);margin-top:52px;border-top:1px solid var(--line-strong)}
+.stat{padding:14px 14px 16px 0;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat+.stat{padding-left:14px}
+.stat b{display:block;font-size:32px;font-weight:400;letter-spacing:-.03em;line-height:1.05}
+.stat span{display:block;margin-top:6px}
+
+/* logo wall */
+.wall{display:grid;grid-template-columns:repeat(10,1fr);border-top:1px solid var(--line);margin-top:0}
+.wall a{height:96px;display:flex;align-items:center;justify-content:center;padding:0 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);opacity:.5;transition:opacity .3s}
+.wall a:nth-child(10n){border-right:0}
+.wall a:hover{opacity:1}
+.wall img{max-height:32px;max-width:100%;width:auto;height:auto}
+.wall img.tall{max-height:48px}
+.wall img.sq{max-height:40px}
+.wall img.keep{max-height:24px}
+
+/* ---------- sections ---------- */
+.sec{padding:96px var(--pad) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:11px;margin-bottom:6px}
+.sec-head::after{background:var(--line-strong)}
+.sec-head .idx{color:var(--muted);margin-right:10px}
+
+/* experience entries */
+.entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:0 40px;padding:26px 0 30px}
+.entry:last-child::after{display:none}
+.mark{width:60px;height:60px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;margin-bottom:16px;overflow:hidden}
+.mark img{max-width:38px;max-height:36px}
+.mark img.full{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.mark .t{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:center;line-height:1.1}
+.co{font-size:20px;font-weight:500;color:var(--ink);letter-spacing:-.01em;line-height:1.2}
+.co .was{color:var(--muted);font-weight:400}
+.desc{margin-top:6px;font-size:14px;color:var(--text);max-width:34ch}
+.go{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.stores{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.stores a{display:block;line-height:0;border-radius:8px;box-shadow:0 0 0 1px var(--line);transition:box-shadow .3s}
+.stores a:hover{box-shadow:0 0 0 1px var(--ink)}
+.stores img{height:40px;width:auto}
+
+.when{display:flex;justify-content:space-between;gap:16px;padding-bottom:9px;margin-bottom:4px}
+.when .role{color:var(--ink)}
+.when .date{color:var(--muted);text-align:right;white-space:nowrap}
+.pts{list-style:none;margin:8px 0 0;padding:0}
+.pts li{position:relative;padding-left:18px;margin:7px 0;font-size:15px;line-height:1.55}
+.pts li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1px;background:var(--muted)}
+
+.pull{margin-top:18px;padding:16px 20px;background:var(--accent-soft);border-radius:12px}
+.pull p{font-size:16px;font-weight:300;line-height:1.5;color:#26387a}
+.pull .cap{margin-top:10px;color:var(--accent)}
+
+/* clients (Cultural Design) */
+.client{padding:14px 0 15px}
+.client:last-child::after{display:none}
+.client .top{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.client .nm{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500;color:var(--ink)}
+.client .nm img{height:22px;width:auto;max-width:60px;opacity:.8}
+.client .cap{margin-top:3px}
+.client p{margin-top:6px;font-size:14.5px}
+
+/* tables */
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:12px 0;align-items:baseline}
+.rows li:last-child::after{display:none}
+.rows .y{color:var(--muted)}
+.rows .c{color:var(--ink);font-weight:500}
+.rows .c span{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.rows .d{font-size:14.5px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.item{padding:14px 0 16px}
+.item .co{font-size:17px}
+.item .cap{margin-top:4px}
+.item p{margin-top:6px;font-size:14.5px}
+.item .go{margin-top:10px}
+
+.skills li{grid-template-columns:120px minmax(0,1fr)}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.q{padding:20px 0 22px}
+.q.wide{grid-column:1/-1}
+.q p{font-size:17px;font-weight:300;line-height:1.5;color:var(--ink)}
+.q.wide p{font-size:clamp(20px,2.4vw,30px);line-height:1.35;letter-spacing:-.01em;max-width:30em}
+.q .cap{margin-top:12px}
+.q .cap .who{color:var(--ink)}
+
+/* footer */
+.foot{padding:110px var(--pad) var(--pad)}
+.foot .display{margin-top:0;color:#e9ebef}
+.foot .bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:14px}
+
+/* ---------- motion (screen only, opt-out respected) ---------- */
+@media screen and (prefers-reduced-motion:no-preference){
+  .js .rule::after{transform:scaleX(0);transition:transform 1.2s var(--ease)}
+  .js .rule.in::after{transform:scaleX(1)}
+  .js .rv{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .js .rv.in{opacity:1;transform:none}
+  .js .display .ch{transform:translateY(100%) rotateX(80deg);opacity:0;transition:transform 1.1s var(--ease),opacity .6s var(--ease)}
+  .js .display.in .ch{transform:none;opacity:1}
 }
 
-/* Tooltip text */
-.tooltip .tooltiptext {
-    visibility: hidden;
-    width: 500px;
-    height: 500px;
-    background-color: transparent;
-    
-    text-align: center;
-    padding: 5px 5px 5px 4px;
-    border-radius: 100px;
- 
-    /* Position the tooltip text - see examples below! */
-    position: absolute;
-    z-index: 1;
+/* ---------- tablet ---------- */
+@media screen and (max-width:900px){
+  .lists{grid-template-columns:1fr;margin-top:56px}
+  .lists .kv+.kv li:first-child{display:none}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .stat:nth-child(3){border-right:0}
+  .stat:nth-child(4){padding-left:0}
+  .stat:nth-child(n+4){border-top:1px solid var(--line)}
+  .wall{grid-template-columns:repeat(5,1fr)}
+  .wall a:nth-child(10n){border-right:1px solid var(--line)}
+  .wall a:nth-child(5n){border-right:0}
+  .entry{grid-template-columns:1fr;gap:18px}
+  .sec{padding-top:72px}
+}
+/* ---------- phone ---------- */
+@media screen and (max-width:600px){
+  :root{--pad:18px}
+  .topbar{flex-direction:column;align-items:flex-start;gap:10px}
+  .topbar nav{gap:14px}
+  .lead{grid-template-columns:1fr;gap:18px;margin-top:32px}
+  .portrait{width:84px;height:84px}
+  .lead p{font-size:18px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat,.stat+.stat{padding:12px 10px 14px 0;border-right:0;border-top:1px solid var(--line)}
+  .stat:nth-child(even){padding-left:12px;border-left:1px solid var(--line)}
+  .stat:nth-child(-n+2){border-top:0}
+  .stat b{font-size:26px}
+  .wall{grid-template-columns:repeat(3,1fr)}
+  .wall a{height:80px;border-right:1px solid var(--line)!important}
+  .wall a:nth-child(3n){border-right:0!important}
+  .when,.client .top{flex-direction:column;gap:2px}
+  .when .date{text-align:left}
+  .rows li,.skills li{grid-template-columns:1fr;gap:3px}
+  .two,.quotes{grid-template-columns:1fr}
+  .co{font-size:18px}
+  .pts li{font-size:14.5px}
 }
 
-/* Show the tooltip text when you mouse over the tooltip container */
-.tooltip:hover .tooltiptext {
-    visibility: visible;
+/* ---------- print / PDF (A4) ---------- */
+@page{size:A4;margin:12mm 13mm}
+@media print{
+  :root{--pad:0px}
+  body{font-size:8.6pt;line-height:1.45}
+  .rv,.display .ch{opacity:1!important;transform:none!important}
+  .rule::after{transform:none!important}
+  .cap{font-size:6.6pt}
+  .topbar .pdf{display:none}
+  .topbar nav{gap:4mm}
+  .lists{margin-top:10mm;gap:0 6mm}
+  .kv li{padding:1.8mm 0}
+  .display{font-size:77pt;margin-top:6mm}
+  .lead{grid-template-columns:24mm 1fr;gap:6mm;margin-top:7mm;max-width:none}
+  .portrait{width:24mm;height:24mm}
+  .lead p{font-size:11.2pt}
+  .stats{margin-top:7mm}
+  .stat{padding:2.4mm 2.4mm 2.8mm 0}.stat+.stat{padding-left:2.4mm}
+  .stat b{font-size:15pt}.stat span{margin-top:1mm}
+  .wall a{height:16mm;padding:0 2mm;opacity:.75}
+  .wall img{max-height:7mm}.wall img.tall{max-height:10.5mm}.wall img.sq{max-height:8.6mm}.wall img.keep{max-height:5.4mm}
+  .sec{padding-top:10mm}
+  .sec-head{padding-bottom:1.8mm;break-after:avoid}
+  .entry{gap:0 7mm;padding:4mm 0 4.6mm}
+  .entry .side,.pull,.pts li,.client,.item,.q,.rows li{break-inside:avoid}
+  .mark{width:12mm;height:12mm;border-radius:2.8mm;margin-bottom:2.6mm}
+  .mark img{max-width:7.8mm;max-height:7.4mm}
+  .mark .t{font-size:5pt}
+  .co{font-size:11pt}
+  .desc{font-size:8.2pt;margin-top:1mm}
+  .go{margin-top:2.4mm;gap:1mm}
+  .stores{margin-top:2.4mm}.stores a{border-radius:1.6mm}.stores img{height:8mm}
+  .when{padding-bottom:1.6mm}
+  .pts{margin-top:1.4mm}
+  .pts li{font-size:8.4pt;margin:1mm 0;padding-left:3.4mm}
+  .pull{padding:2.8mm 3.6mm;border-radius:2.4mm;margin-top:2.8mm}.pull p{font-size:9pt}.pull .cap{margin-top:1.6mm}
+  .client{padding:2.4mm 0 2.6mm}.client .nm{font-size:9pt;gap:2mm}.client .nm img{height:4.6mm;max-width:13mm}.client p{font-size:8.2pt;margin-top:1mm}
+  .rows li{grid-template-columns:22mm minmax(0,1fr) minmax(0,1.4fr);gap:4mm;padding:1.8mm 0}
+  .skills li{grid-template-columns:22mm minmax(0,1fr)}
+  .rows .c span{font-size:7.4pt}.rows .d{font-size:8.2pt}
+  .two,.quotes{gap:0 7mm}
+  .item{padding:2.4mm 0 2.8mm}.item .co{font-size:9.6pt}.item p{font-size:8.2pt}
+  .q{padding:3mm 0 3.4mm}.q p{font-size:8.8pt}.q.wide p{font-size:12pt}.q .cap{margin-top:1.6mm}
+  .foot{padding:9mm 0 0}
+  .foot .display{font-size:150pt}
+  a .ln::after,.ln::after{display:none}
 }
 </style>
-
-<div class="tooltip">	<h1 class="logo" data-content-field="site-title">CHRIS SCARLAT</h1>
-  <span class="tooltiptext"><img src="Chris-Scarlat.png" alt="Chris Scarlat"></span>
-</div>
-                                                    
- <!-- //TOOLTIP -->  
-
-
-				</div>
-                
-                
- 
-                
-                
-			</header><!--<div class="page-divider top-divider"></div>// page image or divider -->
-			<div id="hero">
-				<div class="page-image" data-annotation-alignment="bottom left">
-					<div class="image-wrapper"></div>
-				</div>
-				<div class="scarlat-layout scarlat-grid-12 columns-12" data-type="page" data-updated-on="1504015011961" id="page-57cb375337c5816997f9a996">
-					<div class="row scarlat-row">
-						<div class="col scarlat-col-12 span-12">
-							<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_2_1474901883306_15117">
-								<div class="scarlat-block-content">
-									<h1 style="margin-top:0px;">Creative Director, visual designer, trainer, and consultant based in Berlin.<br></h1>
-									<h3><b><br>
-									I have more than 20 years of experience in design and I am the creator of the extraordinary.college brand. Currently based in Berlin, Germany.<br>
-									<br>
-									Collaborated on services and products for companies like ADAC, AMAZON, ROLAND BERGER, Landesbank Berlin, ADAMOS, VERIMI, CASTROL, METABOLIC, TEDx AMSTERDAM, LEICA, CARTOON NETWORK, and others.</b></h3>
-								</div>
-							</div>
-							<div class="scarlat-block horizontalrule-block scarlat-block-horizontalrule" data-block-type="47" id="block-23d4ea5571a9bbd825c9">
-								<div class="scarlat-block-content">
-									<hr>
-								</div>
-							</div>
-                            
-   
-
-                                                                          
-                                                
-  <!-- TITLE Creative Direction &amp; Strategy -->  
-                                
-					<div class="row scarlat-row">
-						<div class="col scarlat-col-4 span-4">
-							<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_2_1473449864105_75233">
-								<div class="scarlat-block-content">
-									<h2 style="margin-top:0em;">Creative Direction &amp; Strategy</h2>
-								</div>
-							</div>
-						</div>
-                        
- <!-- //// TITLE Creative Direction &amp; Strategy -->  
-                        
-
-    
-    
-						                      
-<div class="col scarlat-col-4 span-4"><div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_6_1473113145416_68916"><div class="scarlat-block-content">
-
-    
-  
-<b>Cultural Design  </b> Cultural Economy Research and Design Studio
-<br>
-<h5><a href="http://cultural.design" target="_blank"><b> Cultural Design▸</b><br>
-
-
-<br> Co-Founder, Chief Creative Officer
-<br>10/2017 - Present<br>
-Berlin</h5>
-    
-    
-    
-
-    
-
- 
- <hr>                 
-
-
-
-<b>GROVER  </b> - Rethinking the consumption model for electronics, Grover is the pioneer of electronics rental in Europe 
-<br>
-<h5><a href="http://cultural.design/c/grover/history/10.pdf" target="_blank"><b>Grover Branding 1.0 (When I took over)▸</b><br>
-<a href="http://cultural.design/c/grover/history/11.pdf" target="_blank"><b>Design Updates 1.1 (After 2 months) ▸</b></a><br>
-<a href="http://cultural.design/c/grover/history/20.pdf" target="_blank"><b>Brand Identity 2.0 (After 6 months) ▸</b></a><br>
-<a href="http://cultural.design/c/grover/history/pe.pdf" target="_blank"><b>Grover Personas ▸</b></a><br>
-<a href="http://cultural.design/c/grover/history/cj.pdf" target="_blank"><b>Grover Customer Journey ▸</b></a><br>
-
-<br> Creative Director, Branding, Product Design, Strategy, Service Design, Managing Creative Team
-<br>08/2016 - 09/2017<br>
-Berlin</h5>
-    
-    
-    
-
-    
-
- 
- <hr>
-   
-    
-    
-    
-    
-<b>WEFOX </b> - We have managed to
-differentiate the brand from its competitors in Switzerland and Germany.
-The project has inside 2 dimensions:
-<sup>A_</sup> tech-savvy, dynamic and one side of <sup>B_</sup> 30 years experienced, Swiss, insurance brokers.<br>
-<h5><a href="http://www.cristianscarlat.com/portfolio/financefox/" target="_blank"><b>Rebranding FinanceFox ▸</b></a><br>
-
-<br>Creative Director, Branding, Product Design, Strategy, Service Design, Research, Systematic Design Models    
-<br>08/2016 - 09/2017<br>
-Berlin, Zürich</h5>
-
-                
-    
-    
-</div>
-</div>
-</div>
-
-
-
-
-<div class="col scarlat-col-4 span-4">
-<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_6_1473113145416_79132">
-<div class="scarlat-block-content">
-
-    
-    
-    
-<b>The College Of Extraordinary Experiences </b>- One of the most engaging Experience Design events in the world. We had in four years of existence with us: Google, Disney, IKEA, MEOW WOLF, Jown Law, Co-founder Burning Man, Mark Ordesky, the exclusive producer of the Lord of the Rings Trilogy, Joe Pine the Author of the Experience Economy, and many others.<br> 
-											<h5> 
-<a href="https://www.youtube.com/watch?v=_iqv3X0mj-o" target="_blank"> Watch 2016 Video Showreel ▸</a><br><a href="https://getgrover.frontify.com/d/At7jIUR3pcLO/the-college-of-extraordinary-experiences-style-guide" target="_blank">CoEE Brand ▸</a>
-<br>
-<br>Co-Organiser, Brand Strategy, Design
-<br>10/2016/TODAY<br>
-Copenhagen, Berlin </h5>
-
-    
-    
-
-   
- 
-
-</div>
-</div>
-</div>
-
-
-                                        </div>
-                                        <div class="row scarlat-row">
-                                            <div class="col scarlat-col-12 span-12">
-                                                <div class="scarlat-block horizontalrule-block scarlat-block-horizontalrule" data-block-type="47" id="block-73898867517ef47c047c">
-                                                    <div class="scarlat-block-content">
-                                                        <hr>
-                                                    </div>
-                                                    
-                                                    
-                                                    
-                                                </div>
-
-<!-- //// Creative Direction &amp; Strategy -->  
-                                              
-                                                
-                                                
-                  
-                                                
-                                
-                                
-                                
-                                
-                           
-<!-- TITLE PERSONAL PROJECTS-->
-                    
-					<div class="row scarlat-row"> 
-						<div class="col scarlat-col-4 span-4">
-							<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_2_1473449864105_50613">
-								<div class="scarlat-block-content">
-									<h2 style="margin-top:0em;">Personal Projects</h2>
-								</div>
-							</div>
-						</div>
-                        
-<!-- ///TITLE PERSONAL PROJECTS-->
-                        
-                        
-                        
-<div class="col scarlat-col-4 span-4"><div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_6_1473113145416_68916"><div class="scarlat-block-content">
-    
-<a href="https://www.facebook.com/friendsession" target="_blank"> <b>FRIENDSESSION </b>-</a> “The Highest Music Society” Began in 2010 as a simple jam session event: Good society to be part of. A program about friendship and music, it has been developed without any sponsors. So far we’ve had 13 events in Europe and one in Asia.
-<br>
-					
-<h5>2010/TODAY<br>
-Seoul, Amsterdam, Berlin </h5>
- 
-
-
-
-    
-</div>
-</div>
-</div>
-					
-                        
-                        
-                        
-<div class="col scarlat-col-4 span-4">
-<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_6_1473113145416_79132">
-<div class="scarlat-block-content">
-    
-    
-    
-   <a href="http://www.cristianscarlat.com/w/24photoshop"  target="_blank"><b>24 Hours Photoshop Course</b></a> Fulfilling project, meant to teach people the most powerful tool for image processing. It was a great way to meet creative people and share with them things I acquired in the last decade of work.
-er 
-<br>
- 
-<h5>2009/TODAY<br>
-Seoul, Amsterdam, Berlin </h5>
- 
-    
-</div>
-</div>
-</div>
-                        
-                        
-					</div>
-					<div class="row scarlat-row">
-						<div class="col scarlat-col-12 span-12">
-							<div class="scarlat-block horizontalrule-block scarlat-block-horizontalrule" data-block-type="47" id="block-73898867517ef47c047c">
-								<div class="scarlat-block-content">
-									<hr>
-								</div>
-							</div>
-                            
-                            
-                            
-<!-- ///TITLE SKILLS -->                      
-							<div class="row scarlat-row">
-								<div class="col scarlat-col-4 span-4">
-									<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_2_1473449864105_104352">
-										<div class="scarlat-block-content">
-											<h2 style="margin-top:0em;">Skills</h2>
-										</div>
-									</div>
-								</div>
-<!-- ///TITLE SKILLS -->                         
-                                
-                                
-                                
-								<div class="col scarlat-col-4 span-4">
-									<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_6_1473113145416_83152">
-										<div class="scarlat-block-content">
-											<p style="letter-spacing: 1px;"><b>Visual -</b> Adobe Illustrator, Adobe Photoshop, Adobe InDesign, Adobe XD, Sketch, InVision</p>
-											<p style="letter-spacing: 1px;"><b>Coding/Prototyping -</b>HTML5, CSS, JavaScript</p>
-											<p style="letter-spacing: 1px;"><b>CAD -</b> SolidWorks, Pro/Engineer, Rhino</p>
-											<p style="letter-spacing: 1px;"><b>Motion -</b> Adobe After Effects, Cinema 4D</p> 
-                                            <p style="letter-spacing: 1px;margin-bottom:0px;"><b>Video -</b> Adobe Premiere</p>
-										</div>
-									</div>
-								</div>
-								<div class="col scarlat-col-4 span-4">
-									<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_6_1473113145416_98707">
-										<div class="scarlat-block-content">
-											<p style="letter-spacing: 1px;"><b>Strategy - Design Sprints:</b> Ideation, Concept Testing, User Testing, User Journeys, Designing Interfaces and Wireframes, UX, Revenue Models, Launch Strategies, Prototyping</p>
-											<p style="letter-spacing: 1px;"><b>Interests -</b> Typography, Drawing, Film Photography, Events Organising, Guitar & Piano, Chess  </p>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="scarlat-block horizontalrule-block scarlat-block-horizontalrule" data-block-type="47" id="block-2b3d4b1153e60fdd8f01">
-								<div class="scarlat-block-content">
-									<hr>
-								</div>
-							</div>
-						</div>
-					</div>
-                                
-                                
-<!-- TITLE CV -->                                 
-                                
-					<div class="row scarlat-row">
-						<div class="col scarlat-col-4 span-4">
-							<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_2_1473449864105_57131">
-								<div class="scarlat-block-content">
-									<h2 style="margin-top:0em;">Curriculum Vitae</h2>
-								</div>
-							</div>
-						</div>
-                        
-<!-- ///TITLE CV -->                      
-                        
-                        
-						<div class="col scarlat-col-8 span-8">
-							<div class="row scarlat-row">
-								<div class="col scarlat-col-4 span-4">
-									<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_6_1473113145416_119585">
-										<div class="scarlat-block-content">
-                                            
-                                      <!--      <p style="letter-spacing:5px;"> -->
-                                            
- <b>GROVER</b> 
-<br><b>08</b>/2016 <sup>to</sup>  <b>09</b>/2017
-<br>Creative Director, Berlin  <br><br>
-                                            
- <b>WEFOX</b>
-<br><b>08</b>/2015 <sup>to</sup> <b>02</b>/2016<br>
-Creative Director, Berlin - Zürich<br><br>
-                                            
- <b>FJORD </b> ACCENTURE INTERACTIVE
-<br><b>04</b>/2015 <sup>to</sup> <b>08</b>/2015<br>
-Senior Service Designer, Berlin <br><br>
-											
- <b>MOLLER-VENTURES</b> 
-<br><b>0</b>/2014 <sup>to</sup> <b>04</b>/2015<br>
-Art Director, Berlin <br><br>
-
- <b>NEOGAMES</b>
-<br><b>10</b>/2013 - <b>08</b>/2013
-<br>Creative Director, Seoul <br><br>
-
-
- <b>A2 INTERACTIVE</b> 
-<br> CLIENTS: Club Octagon Seoul /DJMAG5<sup>th</sup>, Fly to the Sky BAND, Mutated Nation Fashion 
-<br><b>08</b>/2013 - <b>09</b>/2014
-<br>Co-Founder, Seoul <br><br>
-                                            
- <b>AMSTGLTM</b> 
-<br><b>08</b>/2012 <sup>to</sup> <b>08</b>/2013
-<br>Art Director, Amsterdam <br><br>
-
- <b>FAUST DYRBYE</b> 
-<br><b>09</b>/2011 <sup>to</sup> <b>09</b>/2012<br>
-Art Director, Copenhagen <br><br>
-                                            
- <b>TRAFIC-RO</b>  
-<br><b>09</b>/2010 <sup>to</sup> <b>09</b>/2011
-<br>Art Director, Bucharest<br><br>
-
- <b>NEWSPAPER </b> ZIARUL
-<br><b>09</b>/2008 <sup>to</sup> <b>06</b>/2009<br>
-Desktop Publisher, Bucharest<br><br>
-                                            
- <b>DESIGN BOUTIQUE</b> 
-
-<br> <b>CLIENTS:</b> Lalo Orna, Leica, ICR Romanian Cultural Institute, Cartoon Network, Saint Gobain, Mensa, Levis, Castrol Oil, Bitdefender, Dacia, Transylvania Phoenix, MTV, Armonia Center, Real, FC Dinamo, and others.
-<br><b>05</b>/1998 <sup>to</sup> <b>09</b>/2009
-<br>Founder, Bucharest - RO<br><br>
-
-
-										</div>
-									</div>
-								</div>
-							
-                                
-                                
-                                
-                                <div class="col scarlat-col-4 span-4">
-									<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_6_1473113145416_127694">
-										<div class="scarlat-block-content">
-										
-                                            
-                                            <b>Engineering Geodesy</b> <br>
-											 UTCB UNIVERSITY BUCHAREST 2007<br><br>
-                                            
-											<b>MINDEXPRESS 2004 - 2005 </b> <br>Emotional Intelligence & Lateral Thinking  MEX 213-A1 9,121
-											
-                                        
-
-
-
-
-
-                                            
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-                                
-                                
-                                
-					<div class="row scarlat-row">
-						<div class="col scarlat-col-12 span-12">
-							<div class="scarlat-block horizontalrule-block scarlat-block-horizontalrule" data-block-type="47" id="block-d0190c802f2611ac8b56">
-								<div class="scarlat-block-content">
-									<hr>
-								</div>
-							</div>
-						</div>
-					</div>
-                                
-                                
-   <!-- TITLE REPUTATION -->  
-                                
-					<div class="row scarlat-row">
-						<div class="col scarlat-col-4 span-4">
-							<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_2_1473449864105_75233">
-								<div class="scarlat-block-content">
-									<h2 style="margin-top:0em;">Reputation &amp; Events</h2>
-								</div>
-							</div>
-						</div>
-                        
- <!-- TITLE REPUTATION -->  
-                        
-                        
-						                      
-<div class="col scarlat-col-4 span-4"><div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_6_1473113145416_68916"><div class="scarlat-block-content">
-
-    
-    
-<b>DMY Festival </b>-
-
-DMY Berlin is an annual contemporary design festival where both aspiring and established designers present new products, prototypes, and design concepts.
-
-<h5>
-    
-<br>Master of Ceremonies
-<br>07/2016 - Berlin </h5>
-    
-    
-    
-    <hr>
-    
-    
-    
-<b>TEDx AMSTERDAM </b>-
- 
- I have built the concept for 2012 event of TEDx Education Edition. I met many wonderful people and learned many interesting things about new trends in education.
-
-<h5>
-Design & Desktop Publishing
-<br>09/2012 - Amsterdam </h5>
-
-
-       
-  <hr>  
- 
-    
-    
-<b>THE DO SCHOOL </b>-
-
-
-
-
-Mentoring it is a great way to reinforce your own learning. You’ll find that you’ll gain significant benefits including re-learning or mastering your skill by sharing and explaining your craft to others. You’ll develop and expand your leadership skills, hone your communication skills and sharpen your interpersonal skills. Just do it!
-    
-<h5>
-Creative Business Consultant
-<br>2014/TODAY - Berlin</h5>
-
-        
-  <hr>  
-    
-       
-<b>CASTROL OIL  </b>-
-
- I got the Castrol Oil campaign by designing the best invitation for their events. I had the chance to do the design and desktop publishing for the whole campaign in Romania. The most interesting thing was that I got to redesign their Oil Exchange Label who hit the World Wide Market, you might find it even under the hood of your car.
-
-<h5><br> Visual Design / Communication Design 
-    2007 - Campaign Eastern Europe</h5>
-    
-
-
-</div>
-</div>
-</div>
-
-
-
-
-<div class="col scarlat-col-4 span-4">
-<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_6_1473113145416_79132">
-<div class="scarlat-block-content">
-
-    
-    
-    
-<b>1965 TRANSYLVANIA PHOENIX BAND </b> REBRANDING AT THEIR 50<sup>th</sup> ANNIVERSARY -
-
-Phoenix was launched in the cosmopolitan city of Timişoara in 1962 under the
-name of Sfinţii (The Saints) by a pair of schoolboys: Nicu Covaci and Béla Kamocsa. They practically put the Romanian language into Rock Music. I was lucky enough to be asked to design several of their album covers as well as redesigning their logo for their 50<sup>th</sup> anniversary. 
-
-<h5>Art Director
-<br>06/2008 - 09/2013 - Bucharest, Valencia</h5>
-    
-
-   <hr>   
-    
-<b>VERY IMPORTANT CHAIR </b> BRANDING   
-
-
-Architect Alexandru Popovici launched VIC in 2010. This project has already established various exhibitions all over the world and many interesting artists have joined as ambassadors. I was asked by Architect Popovici to brand the project in 2008. 
-veryimportantchair.com
-
-<br>
-<h5>Creative Director - Branding<br>06/2007 - Paris</h5>    
-
-    
- 
-
-</div>
-</div>
-</div>
-
-
-                                        </div>
-                                        <div class="row scarlat-row">
-                                            <div class="col scarlat-col-12 span-12">
-                                                <div class="scarlat-block horizontalrule-block scarlat-block-horizontalrule" data-block-type="47" id="block-73898867517ef47c047c">
-                                                    <div class="scarlat-block-content">
-                                                        <hr>
-                                                    </div>
-                                                    
-                                                    
-                                                    
-                                                </div>
-
-
- 
-                                                
-                                                
-                                                
-                                                
-                                                
-                                                
-                                                
-                                                
-  <!-- TITLE RECOMMENDATIONS -->  
-                                
-					<div class="row scarlat-row">
-						<div class="col scarlat-col-4 span-4">
-							<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_2_1473449864105_75233">
-								<div class="scarlat-block-content">
-									<h2 style="margin-top:0em;">Praises</h2>
-								</div>
-							</div>
-						</div>
-                        
- <!-- TITLE RECOMMENDATIONS -->  
-                        
-                        
-						                      
-<div class="col scarlat-col-4 span-4"><div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_6_1473113145416_68916"><div class="scarlat-block-content">
-
-    
-    
-
-"This guy is a hell of a PR!! I was initially impressed with Christian's enthusiasm, communication skills, and professional attitude when I first met him. During the DMY International Design Festival, he joined our team as a Master of Ceremonies and he did a great job. Always seeking for knowledge, Christian is the perfect host and knows perfectly how to welcome and introduce people on stage.
-    The kind of person you should grab a coffee with if you want to get unexpectedly inspired. I do highly recommend him for any position in the creative field. Thanks, Christian, for your effort and collaboration!"<br><br>
-
-<a href="https://www.linkedin.com/in/miriammillan/" target="_blank"> <b>- Miriam Millán</b> Project & Social Media Manager</a>
-<h5>Miriam managed Chris directly at DMY Festival - 17<sup>th</sup> of June 2016, Berlin </h5>
-
-                <hr>
-   
-"I have never experienced this before. The amount of creativity and especially his ability to involve me and our company in his train of thought that was completely based on our own creative ideas lifted the company to a new level and some great insights. Chris even got us to change the name of the company (very wise decision). If all you are looking for is someone to sketch out your own ideas, I think you are too late. You should have contacted Chris weeks ago because especially the entire creative process he leads you through is something you want to experience at least once in your lifetime!"<br><br>
-
-<a href="https://www.linkedin.com/in/felixlepoutre/" target="_blank"> <b>- Felix Lepoutre
-</b>Operator at The Social Impact Factory</a><h5>
-Felix Contracted Chris for TipTrace  <br>-27 <sup>th</sup>of February 2013, Amsterdam</h5>
-
-                
-    
-    
-</div>
-</div>
-</div>
-
-
-
-
-<div class="col scarlat-col-4 span-4">
-<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_6_1473113145416_79132">
-<div class="scarlat-block-content">
-
-    
-    
-    
-
-"Chris joined us at The Do School to provide one-on-one consultations to our budding entrepreneurs. If you spend even 1 minute with Chris, you can be taken on a journey of creativity and innovative thinking that opens up your mind to new avenues and pathways for thinking. Needless to say, our fellows were subjected to quite the experience and undoubtedly benefited from this rare type of encounter. Innovation personified, thank you, Chris!"<br><br>
-
-<a href="https://www.linkedin.com/in/carolinarobinson/" target="_blank"> <b>- Carolina Robinson
-</b> Global Mobility Technology</a>
-<h5>Carolina managed Chris directly at The Do School - 7<sup>th</sup> of June, Berlin</h5> 
-
-                <hr>
-    
-    
-
-"Chris is an incredible personality with a fantastically creative spirit. He lives this spirit in his work daily. Out of the blue, he analyzed my branding needs, my personality, and created the logo for my company which authentically corresponds me. He also defined together with me the colors of my website. I received tons of compliments for my logo and am extremely satisfied with Chris' contribution to my business. I can highly recommend him, as apart from being a genius creative director he is an extremely pleasant human being who integrates his values into his work."<br><br>
-
-<a href="https://www.linkedin.com/in/claudia-de-pasqualecmgmbh/" target="_blank"> <b>-   Claudia De Pasquale
-</b> Career Transformation Coach, Career Transformation mBIT International </a><h5>
-Claudia contracted Chris for Concrete Motion - 2<sup>nd</sup> of March 2016, Zürich</h5></b>
-   
- 
-
-</div>
-</div>
-</div>
-
-
-                                        </div>
-                                        <div class="row scarlat-row">
-                                            <div class="col scarlat-col-12 span-12">
-                                                <div class="scarlat-block horizontalrule-block scarlat-block-horizontalrule" data-block-type="47" id="block-73898867517ef47c047c">
-                                                    <div class="scarlat-block-content">
-                                                        <hr>
-                                                    </div>
-                                                    
-                                                    
-                                                    
-                                                </div>
-
-
-                                              
-                                                
-                                                
-                                                
-                                                
-                                                
-                                                
-                                                
-                                                
-                                                
-                                                
-                                                
-                                                
-                                                
-                                                
-                                                
-<!-- TITLE Languages -->                        
-                            
-                            
-							<div class="row scarlat-row">
-								<div class="col scarlat-col-4 span-4">
-									<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_2_1474476393834_105814">
-										<div class="scarlat-block-content">
-											<h2 style="margin-top:0em;">Languages</h2>
-										</div>
-									</div>
-								</div>
-                                
-<!-- // TITLE Languages -->  
-					
-                                
-                                
-                                <div class="col scarlat-col-8 span-8">
-									<div class="row scarlat-row">
-										<div class="col scarlat-col-4 span-4">
-											<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_6_1473113145416_183129">
-												<div class="scarlat-block-content">
-                                                    
-<b>Romanian</b> Native  <br>
-<b>English</b> Business fluent <br>
-<b>Italian</b> Business fluent <br>
-<b>French</b> Advanced <br>
-<b>Spanish</b> Advanced<br>
-<b>German</b> Conversational <br>
-<b>Polish</b> Conversational <br>
-<b>Korean</b> Conversational <br>
-
-                                                  
-												</div>
-											</div>
-										</div>
-									
-                                        <div class="col scarlat-col-4 span-4">
-											<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_4_1474496802963_16910">
-												<div class="scarlat-block-content">
-												
-												 <b>DRIVING LICENCE</b>
-                                                
-<br><h6>German B Driver Licence EXP 2032 <br>
-Korean 1종보통  Driver Licence EXP: 2023
-<br><br></h6>
-	 	
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-<!-- TITLE CONTACT -->                        
-                            
-                            
-							<div class="row scarlat-row">
-								<div class="col scarlat-col-4 span-4">
-									<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_2_1474476393834_105814">
-										<div class="scarlat-block-content">
-											<h2 style="margin-top:0em;">Contact</h2>
-										</div>
-									</div>
-								</div>
-                                
-<!-- // TITLE CONTACT -->  
-					
-                                
-                                
-                                <div class="col scarlat-col-8 span-8">
-									<div class="row scarlat-row">
-										<div class="col scarlat-col-4 span-4">
-											<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_6_1473113145416_183129">
-												<div class="scarlat-block-content">
-                                                    
- <a href="https://de.linkedin.com/in/scarlat" target="_blank">LinkedIn</a> — 
-<a href="https://dribbble.com/amsterdam" target="_blank">Dribbble</a> — 
-<a href="http://www.facebook.com/07designer" target="_blank">Facebook</a> — 
-<a href="http://www.instagram.com/chrisscarlat" target="_blank">Instagram</a> — 
-<a href="skype:c4isti?add">Skype</a>
-
-												</div>
-											</div>
-										</div>
-										<div class="col scarlat-col-4 span-4">
-											<div class="scarlat-block code-block scarlat-block-code" data-block-type="23" id="block-yui_3_17_2_4_1474496802963_16910">
-												<div class="scarlat-block-content">
-												
-												 <a href="tel:00491705958989" style="letter-spacing:1px;"><b>+DE</b> 01705958989</a><br>
-												  <a href="mailto:berlin@cristianscarlat.com" style="letter-spacing:1px;">berlin<sup>AT</sup>cristianscarlat.com</a>
-                                                
-                                                 <br><br><h6>I authorize the processing of my personal data pursuant to Legislative Decree 30 June 2003, n. 196 Law related to the protection of personal data.<br><br></h6>
-	 	
-                                            </div>
-                                        </div>
-                                    </div>               
-                        </div>
-                          
-                        					
-
-				
+</head>
+<body>
+
+<header class="topbar cap">
+  <span>Chris Scarlat — CV 2026</span>
+  <nav aria-label="Links">
+    <a class="ln" href="https://scar.lat">scar.lat</a>
+    <a class="ln" href="https://www.linkedin.com/in/scarlat">LinkedIn</a>
+    <a class="ln" href="https://github.com/chrisscarlat">GitHub</a>
+    <a class="ln" href="https://calendar.scar.lat">Book a call</a>
+    <a class="ln pdf" href="Chris-Scarlat-CV.pdf" download>Download PDF</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="lists cap">
+    <ul class="kv">
+      <li class="rule"></li>
+      <li class="rule"><span class="muted">Name</span><span>Chris Alin V. Scarlat</span></li>
+      <li class="rule"><span class="muted">Role</span><span>Chief Creative Officer</span></li>
+      <li class="rule"><span class="muted">Focus</span><span>Brand &amp; AI product design</span></li>
+      <li class="rule"><span class="muted">Based</span><span>Berlin · on-site, hybrid, remote</span></li>
+    </ul>
+    <ul class="kv">
+      <li class="rule"></li>
+      <li class="rule"><span class="muted">Email</span><a class="ln" href="mailto:chris@scar.lat">chris@scar.lat</a></li>
+      <li class="rule"><span class="muted">Phone</span><a class="ln" href="tel:+491705958989">+49 170 595 8989</a></li>
+      <li class="rule"><span class="muted">1:1 call</span><a class="ln" href="https://calendar.scar.lat">Book on Calendly</a></li>
+      <li class="rule"><span class="muted">Group call</span><a class="ln" href="https://poll.front.style">Find a time · poll.front.style</a></li>
+    </ul>
+  </div>
+
+  <h1 class="display" data-split>Chris Scarlat</h1>
+
+  <div class="lead rv">
+    <div class="portrait"><img src="assets/chris.png" alt="Portrait of Chris Scarlat"></div>
+    <p>Systems thinker and <b>first designer &amp; brand designer at three German unicorns</b>: Grover, wefox (FinanceFox) and Aleph Alpha. I bring <b>18+ years of design leadership</b> and start at the <b>Why</b>, then work out to the How and the What, holding a brand as one coherent idea instead of a pile of screens. I design agentic-first: systems live in code and reviews happen in pull requests.</p>
+  </div>
+
+  <div class="stats cap">
+    <div class="stat"><b>3</b><span class="muted">German unicorns, first designer</span></div>
+    <div class="stat"><b>6M+</b><span class="muted">Daily users of apps I designed</span></div>
+    <div class="stat"><b>6 wks</b><span class="muted">WhyBrilliant, name to launch</span></div>
+    <div class="stat"><b>+28%</b><span class="muted">Conversion, Grover UX overhaul</span></div>
+    <div class="stat"><b>€200K</b><span class="muted">Raised for musicians</span></div>
+    <div class="stat"><b>20K+</b><span class="muted">UX/UI community members</span></div>
+  </div>
+
+  <nav class="wall" aria-label="Selected brands and clients">
+    <a href="https://certil.front.style" title="CERTIL"><img src="assets/logos/cv/certil.svg" alt="CERTIL"></a>
+    <a href="https://whybrilliant.com" title="WhyBrilliant"><img class="keep" src="assets/logos/cv/whybrilliant.svg" alt="WhyBrilliant"></a>
+    <a href="https://district.berlin" title="District VR"><img class="sq" src="assets/logos/cv/district.svg" alt="District VR"></a>
+    <a href="https://aleph-alpha.com" title="Aleph Alpha"><img class="sq" src="assets/logos/cv/alephalpha.svg" alt="Aleph Alpha"></a>
+    <a href="https://www.vara.ai" title="VARA"><img src="assets/logos/cv/vara.svg" alt="VARA"></a>
+    <a href="https://www.amazon.de" title="Amazon"><img src="assets/logos/cv/client-amazon.svg" alt="Amazon"></a>
+    <a href="https://www.adac.de" title="ADAC"><img class="sq" src="assets/logos/cv/client-adac.svg" alt="ADAC"></a>
+    <a href="https://www.grover.com" title="Grover"><img src="assets/logos/cv/client-grover.svg" alt="Grover"></a>
+    <a href="https://www.wefox.com" title="FinanceFox / wefox"><img class="sq" src="assets/logos/cv/financefox-mark.svg" alt="FinanceFox"></a>
+    <a href="https://www.knauf.com" title="Knauf"><img src="assets/logos/cv/client-knauf.svg" alt="Knauf"></a>
+    <a href="https://www.rolandberger.com" title="Roland Berger"><img src="assets/logos/cv/client-roland-berger.svg" alt="Roland Berger"></a>
+    <a href="https://www.ashoka.org" title="Ashoka · Changemaker Companies"><img class="sq" src="assets/logos/cv/changemaker.svg" alt="Changemaker Companies"></a>
+    <a href="https://oper.digital" title="Neuköllner Oper · Oper Digital"><img class="tall" src="assets/logos/cv/operdigital.svg" alt="Oper Digital"></a>
+    <a href="https://front.style" title="Front.Style"><img class="sq" src="assets/logos/cv/frontstyle.svg" alt="Front.Style"></a>
+    <a href="https://www.extraordinary.college" title="The College of Extraordinary Experiences"><img class="tall" src="assets/logos/cv/client-coee.svg" alt="CoEE"></a>
+    <a href="https://simplifium.com" title="Simplifium · Einbürgerungstest"><img class="sq" src="assets/logos/cv/simplifium-bird.svg" alt="Simplifium · Einbürgerungstest"></a>
+    <a title="Hamburg Stream"><img class="sq" src="assets/logos/cv/hamburgstream.svg" alt="Hamburg Stream"></a>
+    <a href="https://www.lbb.de" title="LBB"><img src="assets/logos/cv/client-lbb.svg" alt="LBB"></a>
+    <a href="https://leica-camera.com" title="Leica"><img class="sq" src="assets/logos/cv/client-leica.svg" alt="Leica"></a>
+    <a title="Cartoon Network"><img src="assets/logos/cv/client-cn.svg" alt="Cartoon Network"></a>
+  </nav>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="sec">
+  <div class="sec-head rule cap"><span><span class="idx">(01)</span>Experience</span><span class="muted">2015 — today</span></div>
+
+  <article class="entry rule rv">
+    <div class="side">
+      <div class="mark"><img src="assets/logos/cv/certil-mark.svg" alt=""></div>
+      <div class="co">CERTIL</div>
+      <p class="desc">Builds the technology behind a strategic portfolio of projects.</p>
+      <ul class="go cap"><li><a class="ln blue arrow" href="https://certil.front.style">Brand library on Front.Style</a></li><li><a class="ln blue arrow" href="https://www.linkedin.com/company/146344177/">Company page</a></li></ul>
+    </div>
+    <div>
+      <div class="when rule cap"><span class="role">Chief Creative Officer · Full-time</span><span class="date">Aug 2026 — Present · Berlin</span></div>
+      <ul class="pts">
+        <li>Gave the company a name and a face: renamed <b>NeuraPlox → CERTIL</b>, then defined meaning before form (golden circle, archetypes, mission and positioning).</li>
+        <li>Drew the <b>brand architecture</b> and designed every brand under it: identities, imagery, websites, decks and libraries.</li>
+        <li><b>50+ workstreams in three months</b>, all on one shared design foundation under every app, dashboard and site, so a change made once flows everywhere.</li>
+        <li>Agentic, code-first workflow: design reviews happen in pull requests, so there are fewer meetings and more merges.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="entry rule rv">
+    <div class="side">
+      <div class="mark"><img src="assets/logos/cv/whybrilliant-mark.svg" alt=""></div>
+      <div class="co">WhyBrilliant</div>
+      <p class="desc">AI-native recruiting platform.</p>
+      <ul class="go cap">
+        <li><a class="ln blue arrow" href="https://whybrilliant.com">whybrilliant.com</a></li>
+        <li><a class="ln blue arrow" href="https://whybrilliant.front.style">Brand library on Front.Style</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="when rule cap"><span class="role">Brand &amp; AI Product Designer · Contract</span><span class="date">May — Oct 2026 · Berlin</span></div>
+      <ul class="pts">
+        <li>Renamed, rebranded and redesigned the company in <b>six weeks from first conversation to launch</b>: name, positioning, visual identity, design system, marketing site and platform.</li>
+        <li>Designed three dashboards, one each for <b>talent, companies and admin</b>, on one GitHub-hosted design system, so a token or component change reaches all three at once.</li>
+        <li>Ran design agentically alongside agentic engineering: tested and dropped directions the same afternoon, and built states and edge cases properly instead of sampling them.</li>
+      </ul>
+      <div class="pull">
+        <p>“That's what Chris Scarlat did for WhyBrilliant. He helped us figure out what we stood for, then made every surface say it. We wouldn't have gotten off the ground the same way without him.”</p>
+        <div class="cap"><a class="ln" href="https://www.linkedin.com/in/aleksanderheimrath/">Aleksander Heimrath</a> · CTO &amp; Founder, WhyBrilliant</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="entry rule rv">
+    <div class="side">
+      <div class="mark"><img src="assets/logos/cv/simplifium-bird.svg" alt=""></div>
+      <div class="co">Simplifium</div>
+      <p class="desc">White-label education apps. First app: Einbürgerungstest, the German citizenship test.</p>
+      <div class="stores"><a href="https://apps.apple.com/de/app/einb%C3%BCrgerungstest/id6757317552" title="Einbürgerungstest on the App Store"><img src="assets/logos/cv/appstore-badge.svg" alt="Available on the App Store"></a></div>
+      <ul class="go cap"><li><a class="ln blue arrow" href="https://www.simplifium.com/portfolio/einburgerungstest-2025/">Case study</a></li></ul>
+    </div>
+    <div>
+      <div class="when rule cap"><span class="role">Founding Designer · Part-time</span><span class="date">Apr 2025 — Present · Berlin</span></div>
+      <ul class="pts">
+        <li>Designed and shipped a <b>white-label education platform from 0 to 1</b>, taking the first app to the App Store in <b>3 months</b> as the solo designer.</li>
+        <li>Built a scalable design system for fast launches across markets, covering information flows, gamification mechanics and adaptive-learning patterns.</li>
+        <li>Shaped product strategy and UX architecture for the quiz engine, progress tracking and personalised learning.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="entry rule rv">
+    <div class="side">
+      <div class="mark"><img src="assets/logos/cv/district.svg" alt=""></div>
+      <div class="co">DISTRICT VR</div>
+      <p class="desc">Virtual clubbing and music-performance platform built in Unreal Engine.</p>
+      <ul class="go cap">
+        <li><a class="ln blue arrow" href="https://district.berlin">district.berlin</a></li>
+        <li><a class="ln blue arrow" href="https://store.steampowered.com/app/2732650/District_VR/">District VR on Steam</a></li>
+        <li><a class="ln blue arrow" href="https://www.unrealengine.com/megagrants">Epic MegaGrants</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="when rule cap"><span class="role">Chief Creative Officer · Lead UX/UI · CGI Creative Director</span><span class="date">Dec 2023 — Apr 2025</span></div>
+      <ul class="pts">
+        <li>Took District VR from concept to cult brand: a new name, a bold identity and a visual world to match.</li>
+        <li>Rebuilt every touchpoint as the sole designer: logo, brand, AI-powered website, pitch decks and the full in-game UX (spatial navigation, menus, onboarding and interaction logic), managing the external Unreal studio.</li>
+        <li>Ran a parallel strategy: Midjourney-led visual direction became pitch material while the game was redesigned. It <b>cut concept-to-pitch time by 70%</b> and <b>brought the relaunch forward by 8+ months</b>.</li>
+        <li>Co-produced an official <b>IMS Ibiza 2024</b> event at Club Chinois with Mobilee and Armada (1,000+ attendees). Showcased at <b>SXSW 2023</b>.</li>
+        <li>Won the <b>Epic Games MegaGrant (2024)</b> and pioneered spatial-UI frameworks for VR.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="entry rule rv">
+    <div class="side">
+      <div class="mark"><img src="assets/logos/cv/hamburgstream.svg" alt=""></div>
+      <div class="co">Hamburg Stream</div>
+      <p class="desc">Non-profit live-music streaming and donation platform, with the Jazz Hamburg Federation.</p>
+    </div>
+    <div>
+      <div class="when rule cap"><span class="role">Co-founder · Brand Designer · CXO</span><span class="date">Apr 2020 — Aug 2023 · Hamburg</span></div>
+      <ul class="pts">
+        <li>Co-founded the platform during COVID-19 so musicians could perform from Wolf Kerschek's professional studio and receive direct fan donations.</li>
+        <li><b>Raised €200,000+</b> when musicians had no income, with <b>70% (€140K) paid directly to artists</b>.</li>
+        <li>Led creative direction, designed and built the donation platform, hired the production team and managed partners.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="entry rule rv">
+    <div class="side">
+      <div class="mark"><span class="t">Cultural<br>Design</span></div>
+      <div class="co">Cultural Design</div>
+      <p class="desc">Cultural-economy research and design studio, Berlin.</p>
+      <div class="when cap" style="margin-top:16px;display:block;padding:0"><span class="role" style="display:block;color:var(--ink)">CXO · Aug 2018 — Present</span><span class="muted" style="display:block;margin-top:4px">Lead UX/UI Designer · 2017 — 2018</span></div>
+      <ul class="go cap"><li><a class="ln blue arrow" href="https://cultural.design">cultural.design</a></li></ul>
+    </div>
+    <div>
+      <div class="client rule">
+        <div class="top"><span class="nm"><img src="assets/logos/cv/changemaker.svg" alt="">Ashoka × Changemaker Companies</span><span class="cap muted">Jan 2022 — Jul 2023 · Paris</span></div>
+        <div class="cap">Brand &amp; Product Designer</div>
+        <p>Created a new brand identity that matched the initiative's mission and <b>raised its standing to the level of its corporate partners</b>.</p>
+      </div>
+      <div class="client rule">
+        <div class="top"><span class="nm"><img src="assets/logos/cv/vara.svg" alt=""><a class="ln" href="https://www.vara.ai">VARA AI</a></span><span class="cap muted">Oct 2021 — Jun 2022 · Berlin</span></div>
+        <div class="cap">Lead UX/UI · Website 2.0 &amp; brand guidelines</div>
+        <p>Redesigned the website and brand system for an <b>AI breast-cancer screening platform</b>, making medical and AI content clear and trustworthy.</p>
+      </div>
+      <div class="client rule">
+        <div class="top"><span class="nm"><img src="assets/logos/cv/alephalpha.svg" alt=""><a class="ln" href="https://aleph-alpha.com">Aleph Alpha AI</a></span><span class="cap muted">Oct 2021 — Feb 2022 · Berlin</span></div>
+        <div class="cap">First designer · Brand, Web &amp; Interface · Design &amp; Code</div>
+        <p>Designed the <b>logo, brand and product</b> for one of Europe's leading sovereign AI companies, plus the website, developer dashboard and <b>LLM playground</b> UI.</p>
+      </div>
+      <div class="client rule">
+        <div class="top"><span class="nm"><img src="assets/logos/cv/operdigital.svg" alt=""><a class="ln" href="https://oper.digital">Neuköllner Oper · Oper Digital</a></span><span class="cap muted">Mar 2021 — Mar 2022 · Berlin</span></div>
+        <div class="cap">Brand, Web Design &amp; Development</div>
+        <p>Designed and built Oper Digital, the opera house's digital stage.</p>
+      </div>
+      <div class="client rule">
+        <div class="top"><span class="nm"><img src="assets/logos/cv/client-amazon.svg" alt=""><a class="ln" href="https://www.amazon.de">Amazon Germany · Credit Card App</a></span><span class="cap muted">Aug 2022 — Feb 2023 · Berlin</span></div>
+        <div class="cap">Lead UX/UI Designer · with Roland Berger, LBBW, Senacor, Cofinpro</div>
+        <p>Designed onboarding, <b>KYC</b>, transactions, rewards and card management, plus a compliant mobile-first design system.</p>
+      </div>
+      <div class="client rule">
+        <div class="top"><span class="nm"><img src="assets/logos/cv/client-knauf.svg" alt=""><a class="ln" href="https://www.knauf.com">Knauf Digital · Global dealer platform</a></span><span class="cap muted">Oct 2022 — Feb 2023</span></div>
+        <div class="cap">Lead UX/UI &amp; Research · Munich, Paris, Athens, Warsaw</div>
+        <p>Ran on-site distributor research to <b>unify the dealer-ordering platforms</b> from three countries into one global vision.</p>
+      </div>
+      <div class="client rule">
+        <div class="top"><span class="nm"><img src="assets/logos/cv/client-adac.svg" alt=""><a class="ln" href="https://www.adac.de">ADAC · Credit Card App</a></span><span class="cap muted">Jan — Jun 2019 · Berlin</span></div>
+        <div class="cap">Solo UX/UI Designer</div>
+        <p>Sole designer of the card app for <b>Germany's largest mobility club (21M+ members)</b>: every flow, the design system and full handoff.</p>
+      </div>
+      <div class="client rule">
+        <div class="top"><span class="nm"><img src="assets/logos/cv/frontstyle.svg" alt=""><a class="ln" href="https://front.style">Front.Style</a></span><span class="cap muted">Product</span></div>
+        <div class="cap">Digital brand libraries · <a class="ln" href="https://poll.front.style">Poll</a>, a group scheduler</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="entry rule rv">
+    <div class="side">
+      <div class="mark"><img src="assets/logos/cv/grover-mark.svg" alt=""></div>
+      <div class="co">Grover</div>
+      <p class="desc">Europe's pioneer of electronics rental. German unicorn (US$1B+). First designer &amp; brand designer.</p>
+      <ul class="go cap"><li><a class="ln blue arrow" href="https://www.grover.com">grover.com</a></li></ul>
+    </div>
+    <div>
+      <div class="when rule cap"><span class="role">Founding Creative Director</span><span class="date">Aug 2016 — Sep 2018 · Berlin</span></div>
+      <ul class="pts">
+        <li>Built the brand from the ground up, through Branding 1.0, design update 1.1 and Brand Identity 2.0, plus personas and customer journeys.</li>
+        <li>Founded and led a <b>5-person design team</b> (UX, UI, brand, motion). Shipped the dashboard, onboarding, leasing and checkout flows for <b>2M+ subscribers</b>.</li>
+        <li>Led a brand refresh and UX overhaul alongside the Series A/A+ fundraising that <b>lifted conversion by 28%</b>.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="entry rule rv">
+    <div class="side">
+      <div class="mark"><img src="assets/logos/cv/financefox-mark.svg" alt=""></div>
+      <div class="co">FinanceFox <span class="was">→ wefox</span></div>
+      <p class="desc">Insurtech, now a German unicorn. First designer &amp; brand designer.</p>
+      <ul class="go cap"><li><a class="ln blue arrow" href="https://www.cristianscarlat.com/portfolio/financefox/">Rebranding case study</a></li></ul>
+    </div>
+    <div>
+      <div class="when rule cap"><span class="role">Founding Product &amp; Brand Designer</span><span class="date">Aug 2015 — Aug 2016 · Zürich / Berlin</span></div>
+      <ul class="pts">
+        <li><b>Designer #1</b>: led all creative direction and set the brand apart from competitors in Switzerland and Germany.</li>
+        <li>Created the identity, brand voice, mobile app UX/UI, website, investor decks and launch campaigns, plus the <b>“Super Fox”</b> mascot that competitors later echoed.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<!-- ================= EARLIER ================= -->
+<section class="sec">
+  <div class="sec-head rule cap"><span><span class="idx">(02)</span>Earlier career</span><span class="muted">1998 — 2015</span></div>
+  <ul class="rows">
+    <li class="rule rv"><span class="y cap">2015</span><span class="c">Fjord · Accenture Interactive<span>Berlin</span></span><span class="d">Senior Service Designer</span></li>
+    <li class="rule rv"><span class="y cap">2014 — 2015</span><span class="c">Moller-Ventures<span>Berlin</span></span><span class="d">Art Director</span></li>
+    <li class="rule rv"><span class="y cap">2013 — 2014</span><span class="c">A2 Interactive<span>Seoul</span></span><span class="d">Co-founder. Clients: Club Octagon Seoul, Fly to the Sky, Mutated Nation</span></li>
+    <li class="rule rv"><span class="y cap">2013</span><span class="c">Neogames<span>Seoul</span></span><span class="d">Creative Director</span></li>
+    <li class="rule rv"><span class="y cap">2012 — 2013</span><span class="c">AMSTGLTM<span>Amsterdam</span></span><span class="d">Art Director, plus the concept for <b>TEDx Amsterdam</b> Education Edition 2012</span></li>
+    <li class="rule rv"><span class="y cap">2011 — 2012</span><span class="c">Faust Dyrbye<span>Copenhagen</span></span><span class="d">Art Director</span></li>
+    <li class="rule rv"><span class="y cap">2010 — 2011</span><span class="c">Trafic-RO<span>Bucharest</span></span><span class="d">Art Director</span></li>
+    <li class="rule rv"><span class="y cap">1998 — 2009</span><span class="c">Design Boutique<span>Bucharest</span></span><span class="d">Founder. Clients: Leica, Cartoon Network, Castrol, MTV, Levi's, Dacia, Bitdefender, Saint-Gobain, Romanian Cultural Institute, Transylvania Phoenix</span></li>
+  </ul>
+</section>
+
+<!-- ================= EDUCATION / COMMUNITY ================= -->
+<section class="sec">
+  <div class="sec-head rule cap"><span><span class="idx">(03)</span>Education &amp; community</span><span class="muted">Copenhagen · Berlin · Bucharest</span></div>
+  <div class="two">
+    <div>
+      <div class="item rule rv">
+        <div class="co">The College of Extraordinary Experiences</div>
+        <div class="cap muted">Copenhagen · 2016 — 2022</div>
+        <p>Experience Design, Branding Strategy and Creative Direction across five editions, with Joe Pine (<i>The Experience Economy</i>), Mark Ordesky (<i>The Lord of the Rings</i>) and John Law (Burning Man). I also designed the College's logo and brand and co-organised the events.</p>
+        <ul class="go cap"><li><a class="ln blue arrow" href="https://www.extraordinary.college">extraordinary.college</a></li><li><a class="ln blue arrow" href="https://cultural.design/portfolio/the-college-of-extraordinary-experiences/">CoEE brand case study</a></li></ul>
+      </div>
+      <div class="item rule rv">
+        <div class="co">Technical University of Civil Engineering</div>
+        <div class="cap muted">Bucharest · 2002 — 2007</div>
+        <p>Geodesy &amp; Surveying Technology (Engineering).</p>
+      </div>
+    </div>
+    <div>
+      <div class="item rule rv"><div class="co">UX/UI Meetups</div><div class="cap muted">Organiser · Berlin, Barcelona, Copenhagen</div><p>Lead UX/UI communities across the EU with <b>20,000+ members</b>.</p></div>
+      <div class="item rule rv"><div class="co">FRIENDSESSION</div><div class="cap muted">Founder · since 2010 · Seoul, Amsterdam, Berlin</div><p>A sponsor-free music-and-friendship series with 14 events across Europe and Asia.</p></div>
+      <div class="item rule rv"><div class="co">DMY International Design Festival</div><div class="cap muted">Master of Ceremonies · Berlin · 2016</div></div>
+      <div class="item rule rv"><div class="co">The DO School</div><div class="cap muted">Creative business consultant &amp; mentor · Berlin</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="sec">
+  <div class="sec-head rule cap"><span><span class="idx">(04)</span>Skills</span><span class="muted">Strategy → Product → Code</span></div>
+  <ul class="rows skills">
+    <li class="rule rv"><span class="y cap">Strategy</span><span class="d">Brand strategy &amp; architecture · naming &amp; positioning · golden circle &amp; archetypes · design sprints · user journeys · service design · launch strategy</span></li>
+    <li class="rule rv"><span class="y cap">Product</span><span class="d">AI product design · UX/UI · design systems · interaction design · UX research · immersive / spatial UX · prototyping</span></li>
+    <li class="rule rv"><span class="y cap">Code &amp; AI</span><span class="d">Agentic design workflows · GitHub &amp; PR-based reviews · design tokens in code · HTML / CSS / JavaScript · Midjourney &amp; generative AI</span></li>
+    <li class="rule rv"><span class="y cap">Tools</span><span class="d">Figma · Adobe CC · Unreal Engine · Webflow · Framer · Cinema 4D · Autodesk Maya</span></li>
+    <li class="rule rv"><span class="y cap">Languages</span><span class="d">Italian (native) · English, Romanian (C2) · Spanish (C1) · German, French, Polish, Korean (A2)</span></li>
+    <li class="rule rv"><span class="y cap">Interests</span><span class="d">Typography · Kuwayama-style logo design · film photography · synths &amp; analog instruments · woodcraft · stage &amp; sound design · chess</span></li>
+  </ul>
+</section>
+
+<!-- ================= PRAISES ================= -->
+<section class="sec">
+  <div class="sec-head rule cap"><span><span class="idx">(05)</span>Praises</span><a class="ln" href="https://www.linkedin.com/in/scarlat/details/recommendations/">15 recommendations on LinkedIn ↗</a></div>
+  <div class="quotes">
+    <div class="q wide rule rv">
+      <p>“A great designer is worth so much right now. Not someone who pushes pixels, but someone who can run the whole exercise. Start at the Why, work out to the How and the What, and hold the brand as one coherent idea instead of a pile of screens. That's what Chris Scarlat did for WhyBrilliant.”</p>
+      <div class="cap muted"><a class="ln who" href="https://www.linkedin.com/in/aleksanderheimrath/">Aleksander Heimrath</a> · CTO &amp; Founder, WhyBrilliant · 2026</div>
+    </div>
+    <div class="q rule rv">
+      <p>“Chris didn't just redesign District VR, he flipped the whole thing… He's got that rare mix of vision and execution. If you get the chance to work with Chris, take it!”</p>
+      <div class="cap muted"><a class="ln who" href="https://www.linkedin.com/in/dennislisk/">Dennis Lisk (Denyo)</a> · District VR · 2025</div>
+    </div>
+    <div class="q rule rv">
+      <p>“A brilliant and gifted designer who has the unique ability to take our organization's very wild and unclear ambitions and land them in an incredible new branding.”</p>
+      <div class="cap muted"><span class="who">Suzanne Brady</span> · Ashoka · Changemaker Companies · 2023</div>
+    </div>
+    <div class="q rule rv">
+      <p>“One of the few designers I've worked with who has changed how I view design… high level work with only the barest minimum of guidelines.”</p>
+      <div class="cap muted"><span class="who">Claus Raasted</span> · The College of Extraordinary Experiences</div>
+    </div>
+    <div class="q rule rv">
+      <p>“Chris even got us to change the name of the company (very wise decision)… a creative process you want to experience at least once in your lifetime!”</p>
+      <div class="cap muted"><span class="who">Felix Lepoutre</span> · Client · TipTrace · Amsterdam</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="display" aria-hidden="true">Scarlat</div>
+  <div class="bar rule cap">
+    <span class="muted">Chris Alin V. Scarlat · Berlin · 2026</span>
+    <span><a class="ln" href="mailto:chris@scar.lat">chris@scar.lat</a> &nbsp;·&nbsp; <a class="ln" href="https://calendar.scar.lat">Book a call</a> &nbsp;·&nbsp; <a class="ln" href="https://poll.front.style">Group time</a> &nbsp;·&nbsp; <a class="ln" href="https://github.com/chrisscarlat">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+/* split the display title into letters, then reveal lines/blocks as they scroll in */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-split]').forEach(function (el) {
+    var words = el.textContent.trim().split(/\s+/), i = 0;
+    el.innerHTML = words.map(function (w) {
+      return '<span class="w">' + w.split('').map(function (c) {
+        return '<span class="ch" style="transition-delay:' + (0.12 + (i++) * 0.035).toFixed(3) + 's">' + c + '</span>';
+      }).join('') + '</span>';
+    }).join(' ');
+  });
+  if (reduce || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rule, .rv, [data-split]').forEach(function (el) { io.observe(el); });
+  /* printing always shows everything */
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('.rule, .rv, [data-split]').forEach(function (el) { el.classList.add('in'); });
+  });
+})();
+</script>
 </body>
 </html>
