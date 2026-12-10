@@ -51,22 +51,69 @@
       width: 62%; height: 62%; object-fit: contain; filter: brightness(0) invert(1);
       transition: transform .45s cubic-bezier(.2,.8,.2,1);
     }
-    .lg-tile:hover .lg-mark img { transform: scale(1.06); }
+    .lg-item:hover .lg-mark img { transform: scale(1.06); }
     .lg-cap { margin-top: 26px; font-size: 14px; line-height: 1.3; }
     .lg-cap b { display: block; font-weight: 500; }
     .lg-cap span { display: block; font-size: 12.5px; font-weight: 300; opacity: .85; }
     .lg-cap i { display: block; font-style: normal; font-weight: 300; opacity: .85; }
     .lg-cta .lg-mark { padding: 6%; box-sizing: border-box; }
-    .cta-box { width: 100%; height: 100%; box-sizing: border-box; border-radius: 20px; background: #fff; color: #000;
+    .cta-box { width: 100%; height: 100%; box-sizing: border-box; border-radius: 20px; background: #000; color: #fff; border: 1px solid rgba(255,255,255,.55);
       display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 12%; text-align: left;
       transition: transform .45s cubic-bezier(.2,.8,.2,1); }
-    .lg-tile:hover .cta-box { transform: scale(1.04); }
+    .lg-tile:hover .cta-box { transform: scale(1.04); border-color: #fff; }
     .cta-box strong { font-size: clamp(17px, 1.7vw, 24px); font-weight: 700; line-height: 1.1; letter-spacing: -.01em; }
     .cta-box span { font-size: clamp(12px, 1vw, 14px); font-weight: 400; line-height: 1.35; opacity: .75; }
     .cta-box em { font-style: normal; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin-top: 4px; }
     .deck-cta { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; opacity: .85; }
     .deck-cta:hover { opacity: 1; }
-    .lg-dot { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .2s; pointer-events: none; }
+    /* ---- vote pill: like on the right, opens into like + dislike on hover ---- */
+    .lg-cap { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: start; }
+    .lg-vote { position: relative; display: flex; flex-direction: row-reverse; align-items: center; gap: 6px; margin-top: -4px; }
+    .lg-vote button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.32); color: #fff; display: flex; align-items: center; justify-content: center;
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .25s, background .2s, color .2s, border-color .2s, width .3s, margin .3s; }
+    .lg-vote button svg { width: 16px; height: 16px; }
+    .lg-vote button:hover { border-color: #fff; transform: scale(1.08); }
+    .lg-vote .v-no { opacity: 0; transform: translateX(14px) scale(.6); pointer-events: none; width: 0; margin-left: -6px; border-width: 0; overflow: hidden; }
+    .lg-item:hover .lg-vote .v-no, .lg-vote:focus-within .v-no { opacity: 1; transform: none; pointer-events: auto; width: 36px; margin-left: 0; border-width: 1px; }
+    .lg-vote button[aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; }
+    /* voted: only the chosen one shows; hover brings the other back to change the vote */
+    .lg-item[data-vote="dislike"] .lg-vote .v-no { opacity: 1; transform: none; pointer-events: auto; width: 36px; margin-left: 0; border-width: 1px; }
+    .lg-item[data-vote="dislike"] .lg-vote .v-yes { opacity: 0; transform: translateX(-10px) scale(.6); pointer-events: none; width: 0; margin-left: -6px; border-width: 0; overflow: hidden; }
+    .lg-item[data-vote="dislike"]:hover .lg-vote .v-yes, .lg-item[data-vote="dislike"] .lg-vote:focus-within .v-yes { opacity: 1; transform: none; pointer-events: auto; width: 36px; margin-left: 0; border-width: 1px; }
+    .pts-pop { position: absolute; right: 0; bottom: 100%; font-size: 13px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; pointer-events: none; color: #fff;
+      animation: ptsUp 1.1s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes ptsUp { 0% { opacity: 0; transform: translateY(6px) scale(.7); } 18% { opacity: 1; transform: translateY(-6px) scale(1.15); } 100% { opacity: 0; transform: translateY(-34px) scale(1); } }
+    .spark { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff; pointer-events: none; left: 50%; top: 50%;
+      animation: spark .7s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes spark { from { opacity: 1; transform: translate(-50%,-50%); } to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.4); } }
+    .lg-points { display: inline-flex; align-items: baseline; gap: 6px; margin-top: 14px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
+    .lg-points b { font-size: 20px; letter-spacing: 0; font-weight: 800; transition: transform .3s cubic-bezier(.34,1.56,.64,1); display: inline-block; }
+    .lg-points b.bump { transform: scale(1.35); }
+    /* ---- "why?" panel: one quiet line, desktop bottom-left, mobile top; ignoring it is fine ---- */
+    .why { position: fixed; left: 24px; bottom: 24px; z-index: 30; width: min(420px, calc(100vw - 48px)); background: #fff; color: #000; border-radius: 16px;
+      padding: 12px 12px 12px 14px; display: grid; grid-template-columns: 44px 1fr auto; gap: 4px 12px; align-items: center;
+      box-shadow: 0 18px 50px rgba(0,0,0,.45); transform: translateY(24px); opacity: 0; pointer-events: none;
+      transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+    .why.show { transform: none; opacity: 1; pointer-events: auto; }
+    .why .w-logo { grid-row: 1 / span 2; position: relative; width: 44px; height: 44px; border-radius: 10px; background: #000; display: flex; align-items: center; justify-content: center; }
+    .why .w-logo img { width: 70%; height: 70%; object-fit: contain; filter: brightness(0) invert(1); }
+    .why .w-icon { position: absolute; right: -7px; top: -7px; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #000; border: 1px solid #000; display: flex; align-items: center; justify-content: center; }
+    .why .w-icon svg { width: 12px; height: 12px; }
+    .why .w-q { font-size: 13px; font-weight: 600; line-height: 1.25; }
+    .why .w-x { grid-row: 1; grid-column: 3; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: .5; }
+    .why .w-x:hover { opacity: 1; }
+    .why .w-x svg { width: 14px; height: 14px; }
+    .why form { grid-column: 2 / span 2; display: flex; gap: 8px; align-items: center; border-bottom: 1px solid rgba(0,0,0,.25); }
+    .why input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 14px; padding: 6px 0; outline: none; color: #000; }
+    .why input::placeholder { color: rgba(0,0,0,.4); }
+    .why form button { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .why .w-more { grid-column: 2 / span 2; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; opacity: .45; }
+    @media (max-width: 768px) {
+      .why { left: 12px; right: 12px; width: auto; bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 64px); transform: translateY(-24px); }
+    }
+    /* the site menu sits above everything; hide it while a logo is open so the close button works */
+    body.lg-open .sm-frame { display: none !important; }
+    .lg-dot { display: none; position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .2s; pointer-events: none; }
     .lg-dot svg { width: 15px; height: 15px; }
     .lg-item[data-vote="like"] .lg-dot { opacity: 1; color: #22c55e; }
     .lg-item[data-vote="dislike"] .lg-dot { opacity: .9; color: #f43f5e; }
@@ -209,7 +256,7 @@
 
   <section class="lg-head">
     <h1>Logos &amp; <br>Brands</h1>
-    <p>A collection of marks <b>designed by Chris Scarlat</b>, designing brands since 1998.</p>
+    <p>A collection of marks <b>designed by Chris Scarlat</b>, designing brands since 1998.<br><span class="lg-points" aria-live="polite">Your points <b>0</b></span></p>
   </section>
 
   <div class="lg-switch" role="group" aria-label="View">
@@ -248,6 +295,14 @@
       </div>
     </div>
   </div>
+
+  <aside class="why" aria-live="polite" aria-label="Tell us why, optional">
+    <div class="w-logo"><img alt=""><span class="w-icon"></span></div>
+    <div class="w-q"></div>
+    <button type="button" class="w-x" aria-label="Not now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <form><input type="text" maxlength="140" placeholder="One line, or just skip" aria-label="Why? Optional"><button type="submit">Send</button></form>
+    <div class="w-more"></div>
+  </aside>
 
   <script>
   (function () {
@@ -374,13 +429,19 @@
 
     // ---- grid ----
     var HEART = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4h2c.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+    var UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10h4zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>';
+    var DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V3h4v11h-4zM17 14l-4 8a3 3 0 0 1-3-3v-4H4.5a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 5.9 3H17"/></svg>';
     var grid = $('#lg-grid');
     grid.innerHTML = LOGOS.map(function (l, i) {
       return '<li class="lg-item" data-slug="' + l.slug + '" data-vote="' + (voteOf(l) || '') + '">' +
-        '<button type="button" class="lg-tile" data-i="' + i + '" aria-label="' + esc(l.name) + ': details">' +
+        '<div class="lg-tile">' +
         '<div class="lg-mark"><img src="' + src(l) + '" alt="' + esc(l.name) + ' logo" loading="lazy" decoding="async"></div>' +
-        '<div class="lg-cap"><b>' + esc(l.name) + '</b><span>' + esc(l.industry) + '</span><i>—</i><i>' + esc(l.year) + '</i></div>' +
-        '</button><span class="lg-dot" aria-hidden="true">' + HEART + '</span></li>';
+        '<div class="lg-cap"><div><b>' + esc(l.name) + '</b><span>' + esc(l.industry) + '</span><i>—</i><i>' + esc(l.year) + '</i></div>' +
+        '<div class="lg-vote" data-i="' + i + '">' +
+          '<button type="button" class="v-yes" aria-label="Like ' + esc(l.name) + '" aria-pressed="' + (voteOf(l) === 'like') + '">' + UP + '</button>' +
+          '<button type="button" class="v-no" aria-label="Dislike ' + esc(l.name) + '" aria-pressed="' + (voteOf(l) === 'dislike') + '">' + DOWN + '</button>' +
+        '</div>' +
+        '</div></div></li>';
     }).join('');
     // closing tile, same size as a logo: invites a logo project, opens the chat (assets/site-menu.js)
     grid.insertAdjacentHTML('beforeend',
@@ -405,14 +466,80 @@
     }
     function openDetail(i) {
       lastFocus = document.activeElement;
-      fillDetail(i); det.classList.add('open'); document.body.style.overflow = 'hidden';
+      fillDetail(i); det.classList.add('open'); document.body.classList.add('lg-open'); document.body.style.overflow = 'hidden';
       $('.d-close', det).focus({ preventScroll: true });
     }
     function closeDetail() {
-      det.classList.remove('open'); document.body.style.overflow = '';
+      det.classList.remove('open'); document.body.classList.remove('lg-open'); document.body.style.overflow = '';
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     }
-    grid.addEventListener('click', function (e) { var t = e.target.closest('.lg-tile'); if (t && t.dataset.i != null) openDetail(+t.dataset.i); });
+    // points: 10 per logo voted on, 5 more for each answered "why"
+    var RKEY = 'scarlat-vote-reasons';
+    var reasons = (function () { try { return JSON.parse(localStorage.getItem(RKEY) || '{}') || {}; } catch (e) { return {}; } })();
+    var ptsEl = $('.lg-points b');
+    function points() {
+      var n = 0; Object.keys(votes).forEach(function (k) { if (votes[k] && (votes[k].v === 'like' || votes[k].v === 'dislike')) n += 10; });
+      return n + Object.keys(reasons).length * 5;
+    }
+    function showPoints(bump) {
+      ptsEl.textContent = points();
+      if (bump) { ptsEl.classList.remove('bump'); void ptsEl.offsetWidth; ptsEl.classList.add('bump'); setTimeout(function () { ptsEl.classList.remove('bump'); }, 300); }
+    }
+    showPoints(false);
+    function celebrate(btn, text) {
+      var box = btn.parentElement;
+      var pop = document.createElement('span'); pop.className = 'pts-pop'; pop.textContent = text; box.appendChild(pop);
+      setTimeout(function () { pop.remove(); }, 1150);
+      for (var k = 0; k < 10; k++) {
+        var s = document.createElement('span'); s.className = 'spark';
+        var a = Math.PI * 2 * k / 10, r = 22 + Math.random() * 16;
+        s.style.setProperty('--dx', Math.cos(a) * r + 'px'); s.style.setProperty('--dy', Math.sin(a) * r + 'px');
+        btn.appendChild(s); setTimeout(function (el) { return function () { el.remove(); }; }(s), 720);
+      }
+      if (btn.animate) btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+    }
+    grid.addEventListener('click', function (e) {
+      var b = e.target.closest('.lg-vote button'); if (!b) return;
+      var i = +b.parentElement.dataset.i, l = LOGOS[i], li = b.closest('.lg-item');
+      var want = b.classList.contains('v-yes') ? 'like' : 'dislike', before = voteOf(l);
+      if (before === want) return; // already chosen: hover shows the other one to switch
+      castVote(l, want, false);
+      li.querySelector('.v-yes').setAttribute('aria-pressed', want === 'like');
+      li.querySelector('.v-no').setAttribute('aria-pressed', want === 'dislike');
+      showPoints(!before);
+      celebrate(b, before ? 'Changed' : '+10 pts');
+      ask(l, want);
+    });
+    // ---- "why?" panel: asks about the latest vote, then any earlier unanswered ones; never blocks ----
+    var why = $('.why'), wForm = $('form', why), wInp = $('input', why), asked = null, skipped = {}, hideT = 0;
+    function ask(l, v) {
+      if (!l || !v || v === 'none') return;
+      asked = { l: l, v: v };
+      $('.w-logo img', why).src = src(l);
+      $('.w-icon', why).innerHTML = v === 'like' ? UP : DOWN;
+      $('.w-q', why).textContent = v === 'like' ? 'Why do you like ' + l.name + '?' : 'Why don\u2019t you like ' + l.name + '?';
+      var r = reasons[id(l)]; wInp.value = r && r.v === v ? r.r : '';
+      var left = pending().length; $('.w-more', why).textContent = left > 1 ? '+5 pts per answer \u00b7 ' + (left - 1) + ' more to tell' : '+5 pts per answer';
+      why.classList.add('show');
+      clearTimeout(hideT); hideT = setTimeout(function () { if (document.activeElement !== wInp && !wInp.value) why.classList.remove('show'); }, 9000);
+    }
+    function pending() { return LOGOS.filter(function (x) { var v = voteOf(x); return (v === 'like' || v === 'dislike') && !reasons[id(x)] && !skipped[x.slug]; }); }
+    function next() { var p = pending().filter(function (x) { return !asked || x.slug !== asked.l.slug; }); if (p.length) setTimeout(function () { ask(p[p.length - 1], voteOf(p[p.length - 1])); }, 350); else why.classList.remove('show'); }
+    wInp.addEventListener('focus', function () { clearTimeout(hideT); });
+    $('.w-x', why).addEventListener('click', function () { if (asked) skipped[asked.l.slug] = 1; why.classList.remove('show'); });
+    wForm.addEventListener('submit', function (e) {
+      e.preventDefault(); if (!asked) return;
+      var l = asked.l, txt = wInp.value.trim().slice(0, 140);
+      if (!txt) { skipped[l.slug] = 1; why.classList.remove('show'); return; }
+      var k = id(l), first = !reasons[k];
+      reasons[k] = { r: txt, v: asked.v, t: Date.now() };
+      try { localStorage.setItem(RKEY, JSON.stringify(reasons)); } catch (e2) {}
+      sendVote({ image: k, project: 'Logo: ' + l.name, vote: 'none', reason: txt, reason_vote: asked.v, ts: new Date().toISOString(),
+        lang: document.documentElement.lang || 'en', device: MOBILE() ? 'mobile' : 'desktop' });
+      showPoints(first);
+      why.classList.remove('show'); wInp.blur();
+      next();
+    });
     $('.d-close', det).addEventListener('click', closeDetail);
     $('.d-prev', det).addEventListener('click', function () { fillDetail(cur - 1); });
     $('.d-next', det).addEventListener('click', function () { fillDetail(cur + 1); });
@@ -458,7 +585,7 @@
     function topCard() { return cards[cards.length - 1]; }
     function fling(v) {
       var c = topCard(); if (!c || pos >= order.length) return;
-      castVote(LOGOS[order[pos]], v, false);
+      castVote(LOGOS[order[pos]], v, false); showPoints(true); ask(LOGOS[order[pos]], v);
       var dir = v === 'like' ? 1 : -1;
       c.querySelector('.stamp.' + (v === 'like' ? 'like' : 'nope')).style.opacity = 1;
       c.style.transition = 'transform .38s cubic-bezier(.3,.7,.4,1), opacity .38s';
