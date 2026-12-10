@@ -107,6 +107,8 @@ Deno.serve(async (req) => {
       vote: v.vote,
       lang: clip(v.lang, 10),
       device: v.device === "mobile" ? "mobile" : "desktop",
+      reason: clip(v.reason, 140),
+      reason_vote: v.reason_vote === "like" || v.reason_vote === "dislike" ? v.reason_vote : null,
       client_ts: typeof v.ts === "string" && !isNaN(Date.parse(v.ts)) ? v.ts : null,
       ...place,
     }));
