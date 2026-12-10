@@ -108,7 +108,7 @@
     .why .w-later { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; opacity: .55; }
     .why.unlock .w-logo { background: #fff; border: 1px solid #000; }
     .why.unlock .w-logo img { filter: none; }
-    img[src*="berlinblockchainweek"] { filter: none !important; }
+    img[src*="berlinblockchainweek"], img[src*="cavalryvc"] { filter: none !important; }
     .lg-mark img { transition: opacity .22s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
     .lg-mark img.swap { opacity: 0; }
     .lg-vers { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 5px; opacity: 0; transition: opacity .2s; pointer-events: none; }
@@ -380,7 +380,7 @@
         desc: 'The Brandenburg Gate drawn as a week: seven columns for the seven days, the last two in red for Saturday and Sunday. The original 2018 mark, still the base of the 2025 and 2026 editions.' },
       { slug: 'infotop', name: 'Infotop', industry: 'Information · Media', location: '', year: '',
         desc: 'One continuous line runs through the word: it arches over as the f, loops under the n and swings round under t and o into the p.' },
-      { slug: 'cavalryvc', name: 'Cavalry VC', industry: 'Venture capital', location: 'Berlin\nGermany', year: '2024',
+      { slug: 'cavalryvc', alts: ['cavalryvc-2', 'cavalryvc-3'], name: 'Cavalry VC', industry: 'Venture capital', location: 'Berlin\nGermany', year: '2024',
         desc: 'A bold C with two rivets, like a horseshoe: the mark of a Berlin venture fund built for the long ride.' },
       { slug: 'culturaldesign', name: 'Cultural Design', industry: 'Research & design studio', location: 'Berlin\nGermany', year: '2017',
         desc: 'A circle split by one clean cut: culture and economy, two halves of the same idea.' },
@@ -500,8 +500,9 @@
         '</div></div></li>';
     }).join('');
     // logos with several versions: change every second while hovered
+    var CAN_HOVER = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches; // phones: drag only
     LOGOS.forEach(function (l) {
-      if (!l.alts) return;
+      if (!l.alts || !CAN_HOVER) return;
       var li = grid.querySelector('.lg-item[data-slug="' + l.slug + '"]'), img = li.querySelector('.lg-mark img'), dots = li.querySelectorAll('.lg-vers i');
       var all = [l.slug].concat(l.alts), k = 0, timer = null;
       all.forEach(function (a) { var p = new Image(); p.src = './svg/' + a + '.svg'; });
