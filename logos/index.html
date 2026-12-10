@@ -71,12 +71,12 @@
     .lg-vote button svg { width: 16px; height: 16px; }
     .lg-vote button:hover { border-color: #fff; transform: scale(1.08); }
     .lg-vote .v-no { opacity: 0; transform: translateX(14px) scale(.6); pointer-events: none; width: 0; margin-left: -6px; border-width: 0; overflow: hidden; }
-    .lg-item:hover .lg-vote .v-no, .lg-vote:focus-within .v-no { opacity: 1; transform: none; pointer-events: auto; width: 36px; margin-left: 0; border-width: 1px; }
+    .lg-vote:hover .v-no, .lg-vote:focus-within .v-no { opacity: 1; transform: none; pointer-events: auto; width: 36px; margin-left: 0; border-width: 1px; }
     .lg-vote button[aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; }
     /* voted: only the chosen one shows; hover brings the other back to change the vote */
     .lg-item[data-vote="dislike"] .lg-vote .v-no { opacity: 1; transform: none; pointer-events: auto; width: 36px; margin-left: 0; border-width: 1px; }
     .lg-item[data-vote="dislike"] .lg-vote .v-yes { opacity: 0; transform: translateX(-10px) scale(.6); pointer-events: none; width: 0; margin-left: -6px; border-width: 0; overflow: hidden; }
-    .lg-item[data-vote="dislike"]:hover .lg-vote .v-yes, .lg-item[data-vote="dislike"] .lg-vote:focus-within .v-yes { opacity: 1; transform: none; pointer-events: auto; width: 36px; margin-left: 0; border-width: 1px; }
+    .lg-item[data-vote="dislike"] .lg-vote:hover .v-yes, .lg-item[data-vote="dislike"] .lg-vote:focus-within .v-yes { opacity: 1; transform: none; pointer-events: auto; width: 36px; margin-left: 0; border-width: 1px; }
     .pts-pop { position: absolute; right: 0; bottom: 100%; font-size: 13px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; pointer-events: none; color: #fff;
       animation: ptsUp 1.1s cubic-bezier(.2,.8,.2,1) forwards; }
     @keyframes ptsUp { 0% { opacity: 0; transform: translateY(6px) scale(.7); } 18% { opacity: 1; transform: translateY(-6px) scale(1.15); } 100% { opacity: 0; transform: translateY(-34px) scale(1); } }
@@ -108,6 +108,7 @@
     .why .w-later { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; opacity: .55; }
     .why.unlock .w-logo { background: #fff; border: 1px solid #000; }
     .why.unlock .w-logo img { filter: none; }
+    img[src$="berlinblockchainweek.svg"] { filter: none !important; } /* keeps its weekend red */
     .why.unlock .w-icon { display: none; }
     /* ---- "why?" panel: one quiet line, desktop bottom-left, mobile top; ignoring it is fine ---- */
     .why { position: fixed; left: 24px; bottom: 24px; z-index: 30; width: min(420px, calc(100vw - 48px)); background: #fff; color: #000; border-radius: 16px;
@@ -367,6 +368,8 @@
         desc: 'Three crescents growing out of each other: one change setting off the next. The same rhythm runs through a whole set of hand-drawn patterns.' },
       { slug: 'comicoin', name: 'COMICOIN', industry: 'Digital currency', location: '', year: '2024',
         desc: 'A coin with a lightning cut through it, turning the "C" into something fast. It holds up as an app icon and next to the rounded wordmark.' },
+      { slug: 'berlinblockchainweek', name: 'Berlin Blockchain Week', industry: 'Tech · Festival week', location: 'Berlin\nGermany', year: '2018',
+        desc: 'The Brandenburg Gate drawn as a week: seven columns for the seven days, the last two in red for Saturday and Sunday. The original 2018 mark, still the base of the 2025 and 2026 editions.' },
       { slug: 'infotop', name: 'Infotop', industry: 'Information · Media', location: '', year: '',
         desc: 'One continuous line runs through the word: it arches over as the f, loops under the n and swings round under t and o into the p.' },
       { slug: 'cavalryvc', name: 'Cavalry VC', industry: 'Venture capital', location: 'Berlin\nGermany', year: '2024',
@@ -480,7 +483,7 @@
       return '<li class="lg-item" data-slug="' + l.slug + '" data-vote="' + (voteOf(l) || '') + '">' +
         '<div class="lg-tile">' +
         '<div class="lg-mark"><img src="' + src(l) + '" alt="' + esc(l.name) + ' logo" loading="lazy" decoding="async"></div>' +
-        '<div class="lg-cap"><div><b>' + esc(l.name) + '</b><span>' + esc(l.industry) + '</span><i>—</i><i>' + esc(l.year) + '</i></div>' +
+        '<div class="lg-cap"><div><b>' + esc(l.name) + '</b><span>' + esc(l.industry) + '</span><i>' + esc(l.year) + '</i></div>' +
         '<div class="lg-vote" data-i="' + i + '">' +
           '<button type="button" class="v-yes" aria-label="Like ' + esc(l.name) + '" aria-pressed="' + (voteOf(l) === 'like') + '">' + UP + '</button>' +
           '<button type="button" class="v-no" aria-label="Dislike ' + esc(l.name) + '" aria-pressed="' + (voteOf(l) === 'dislike') + '">' + DOWN + '</button>' +
@@ -492,7 +495,7 @@
       '<li class="lg-item lg-cta"><a href="#chat" class="lg-tile" data-open-chat>' +
         '<div class="lg-mark"><div class="cta-box"><strong>Do you like what you see?</strong>' +
         '<span>Would you like your logo designed by me?</span><em>Let\u2019s talk \u2192</em></div></div>' +
-        '<div class="lg-cap"><b>Your logo</b><span>Brand identity</span><i>—</i><i>' + new Date().getFullYear() + '</i></div></a></li>');
+        '<div class="lg-cap"><b>Your logo</b><span>Brand identity</span><i>' + new Date().getFullYear() + '</i></div></a></li>');
 
     // ---- detail view ----
     var det = $('.lg-detail'), cur = 0, lastFocus = null;
