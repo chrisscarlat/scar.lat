@@ -398,7 +398,7 @@
         desc: 'A dragonfly drawn in one fine line: light, precise and always in motion.' },
       { slug: 'mischablanos', name: 'Mischa Blanos', industry: 'Music · Neoclassical / Electronic', location: 'Bucharest\nRomania', year: '2023',
         desc: 'A grand piano seen from above, cut down to a single shape. It belongs to a neoclassical and electronic pianist on Longcut Records.' },
-      { slug: 'operdigital', name: 'Oper Digital', industry: 'Opera · Digital events', location: 'Berlin\nGermany', year: '2020',
+      { slug: 'operdigital', name: 'Oper Digital', industry: 'Opera · Digital events', location: 'Berlin\nGermany', year: '2021',
         desc: 'A digital series of events by the Neuköllner Oper Berlin. A stage opening, or an open mouth singing: one soft frame for bringing opera online.' },
       { slug: 'futurevibrations', name: 'Future Vibrations', industry: 'Brand identity', location: '', year: '2024',
         desc: 'One wave, drawn in a single stroke. Simple enough for a sticker, clear enough for a stage screen.' },
@@ -449,7 +449,7 @@
     var MOBILE = function () { return window.innerWidth <= 768; };
     var $ = function (s, r) { return (r || document).querySelector(s); };
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-    var SV = '?v=20261210e'; // bump when logo files change, so browsers fetch the new ones
+    var SV = '?v=20261210f'; // bump when logo files change, so browsers fetch the new ones
     var src = function (l) { return './svg/' + l.slug + '.svg' + SV; };
     var id = function (l) { return '/logos/svg/' + l.slug + '.svg'; };
 
