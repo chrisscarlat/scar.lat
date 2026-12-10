@@ -449,7 +449,8 @@
     var MOBILE = function () { return window.innerWidth <= 768; };
     var $ = function (s, r) { return (r || document).querySelector(s); };
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-    var src = function (l) { return './svg/' + l.slug + '.svg'; };
+    var SV = '?v=20261210c'; // bump when logo files change, so browsers fetch the new ones
+    var src = function (l) { return './svg/' + l.slug + '.svg' + SV; };
     var id = function (l) { return '/logos/svg/' + l.slug + '.svg'; };
 
     // ---- votes: same store as the main site (this browser + the anonymous vote table) ----
@@ -511,10 +512,10 @@
       if (!l.alts || !CAN_HOVER) return;
       var li = grid.querySelector('.lg-item[data-slug="' + l.slug + '"]'), img = li.querySelector('.lg-mark img'), dots = li.querySelectorAll('.lg-vers i');
       var all = [l.slug].concat(l.alts), k = 0, timer = null;
-      all.forEach(function (a) { var p = new Image(); p.src = './svg/' + a + '.svg'; });
+      all.forEach(function (a) { var p = new Image(); p.src = './svg/' + a + '.svg' + SV; });
       function show(n) {
         k = n; img.classList.add('swap');
-        setTimeout(function () { img.src = './svg/' + all[k] + '.svg'; img.classList.remove('swap'); }, 220);
+        setTimeout(function () { img.src = './svg/' + all[k] + '.svg' + SV; img.classList.remove('swap'); }, 220);
         dots.forEach(function (d, j) { d.classList.toggle('on', j === k); });
       }
       li.addEventListener('mouseenter', function () { if (timer) return; show((k + 1) % all.length); timer = setInterval(function () { show((k + 1) % all.length); }, 1000); });
