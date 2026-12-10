@@ -1555,5 +1555,166 @@ window.CASE_STUDIES = {
       "The founders had a working proof of concept and a rich coaching framework, proven in the counselling room. My first finding: the hard part was not the look, it was turning a complex offline method into something people can use on their own. So before polishing the interface, I pushed to rethink the experience.",
       "To get to market fast and test with real users, we cut the scope to three features. A, Personal Universe: a chat-based self-awareness questionnaire. B, Indicators: the focus areas you want to work on. C, Journey: a library of questions, challenges and practices that adapts to your answers."
     ]
+  },
+  "ALEPH ALPHA": {
+    "title": "ALEPH ALPHA",
+    "client": "ALEPH ALPHA",
+    "city": "Berlin · Heidelberg",
+    "industry": "Artificial intelligence, Sovereign LLMs",
+    "year": "2021–2022",
+    "deliverables": "Brand strategy, Logo design, Visual identity, Iconography, Website, Product UI",
+    "brandColor": "#E8FE53",
+    "brandText": "#111111",
+    "hero": "./case-studies/aleph-alpha/old-vs-new.jpg",
+    "story": [
+      {
+        "title": "An AI lab with a borrowed look",
+        "images": [
+          "./case-studies/aleph-alpha/old-logo.jpg",
+          "./case-studies/aleph-alpha/old-website-1.jpg",
+          "./case-studies/aleph-alpha/old-website-2.jpg",
+          "./case-studies/aleph-alpha/old-website-3.jpg",
+          "./case-studies/aleph-alpha/old-website-4.jpg",
+          "./case-studies/aleph-alpha/old-website-5.jpg",
+          "./case-studies/aleph-alpha/old-website-6.jpg",
+          "./case-studies/aleph-alpha/old-website-7.jpg"
+        ],
+        "text": "When I joined in October 2021 as the first designer, ALEPH ALPHA was already building large language models in Heidelberg, but the brand still looked like a research project: a round mark cut by diagonal stripes, the name in lowercase, and a website of pink and lilac architecture photos that said little about what the company actually made."
+      },
+      {
+        "title": "The logo that wasn't ours",
+        "images": [
+          "./case-studies/aleph-alpha/old-logo-and-aleph-vc.jpg"
+        ],
+        "text": "Looking at the old logo next to the market, I found that Aleph, a venture capital fund, used a mark of the same diagonal stripes, very close to it. For a company about to raise money and stand in front of investors, sharing a look with a VC was a risk. The case for a new identity was made before any sketch."
+      },
+      {
+        "title": "Research and the 2021–2022 landscape",
+        "images": [
+          "./case-studies/aleph-alpha/research.jpg",
+          "./case-studies/aleph-alpha/competition-2021-2022.jpg"
+        ],
+        "text": "I started in Figma with a research board: positioning, values, a competitor map, and the websites of the AI companies of 2021–2022. Most of them looked alike, either dark and technical or soft and abstract. ALEPH ALPHA needed to look European, serious and its own."
+      },
+      {
+        "title": "Starting from the letters",
+        "images": [
+          "./case-studies/aleph-alpha/first-tries.jpg"
+        ],
+        "text": "The name gave me the way in: aleph, א, the first letter of the Hebrew alphabet, and alpha, α, the first of the Greek one. I tried pairing the two letters, playing with light and with the shapes they make when drawn in three dimensions."
+      },
+      {
+        "title": "The blueprint",
+        "images": [
+          "./case-studies/aleph-alpha/blueprint-1.jpg",
+          "./case-studies/aleph-alpha/blueprint-2.jpg"
+        ],
+        "text": "From overlapping circles came a leaf-like shape, and from mirrored leaves an aleph that is also an alpha. This construction became the blueprint for every version that followed."
+      },
+      {
+        "title": "Shaping the logo",
+        "images": [
+          "./case-studies/aleph-alpha/shaping-the-logo-1.jpg",
+          "./case-studies/aleph-alpha/shaping-the-logo-2.jpg",
+          "./case-studies/aleph-alpha/shaping-the-logo-3.jpg",
+          "./case-studies/aleph-alpha/shaping-the-logo-4.jpg",
+          "./case-studies/aleph-alpha/shaping-the-logo-5.jpg",
+          "./case-studies/aleph-alpha/shaping-the-logo-6.jpg",
+          "./case-studies/aleph-alpha/shaping-the-logo-7.jpg",
+          "./case-studies/aleph-alpha/shaping-the-logo-8.jpg",
+          "./case-studies/aleph-alpha/shaping-the-logo-9.jpg",
+          "./case-studies/aleph-alpha/shaping-the-logo-10.jpg"
+        ],
+        "text": "Dozens of rounds followed: the weight of the strokes, the spacing between them, lockups with the wordmark side by side and stacked, on black and on white, and a pattern built from the mark that could cover a surface."
+      },
+      {
+        "title": "Old and new",
+        "images": [
+          "./case-studies/aleph-alpha/old-vs-new.jpg"
+        ],
+        "text": "The result: a mark of rounded strokes that reads as both א and α, with the name set in uppercase next to it. ALEPH ALPHA stays in uppercase wherever it is written."
+      },
+      {
+        "title": "One family of icons",
+        "images": [
+          "./case-studies/aleph-alpha/iconography-1.jpg",
+          "./case-studies/aleph-alpha/iconography-2.jpg",
+          "./case-studies/aleph-alpha/iconography-use-cases.jpg"
+        ],
+        "text": "The strokes of the mark became an icon family for the website navigation and for each use case of the models: generation, classification, translation and conversion, multimodal."
+      },
+      {
+        "title": "Colour",
+        "images": [
+          "./case-studies/aleph-alpha/colour-testing-1.jpg",
+          "./case-studies/aleph-alpha/colour-testing-2.jpg"
+        ],
+        "text": "I tested the palette on real layouts: black and white with a range of greys, and one signal colour, an electric lime, used sparingly to mark what is new and what to click."
+      },
+      {
+        "title": "The brand in use",
+        "images": [
+          "./case-studies/aleph-alpha/keynotes.jpg",
+          "./case-studies/aleph-alpha/brand-mockups.jpg"
+        ],
+        "text": "Keynote templates for talks and investor meetings, and the brand applied to merchandise, stationery and packaging."
+      },
+      {
+        "title": "A new website",
+        "images": [
+          "./case-studies/aleph-alpha/website-information-architecture.jpg",
+          "./case-studies/aleph-alpha/new-website-2021.jpg",
+          "./case-studies/aleph-alpha/website-mobile.jpg",
+          "./case-studies/aleph-alpha/buttons-forms-1.jpg",
+          "./case-studies/aleph-alpha/buttons-forms-2.jpg",
+          "./case-studies/aleph-alpha/footers.jpg"
+        ],
+        "text": "I rebuilt the website from the structure up: a new information architecture, a new flow for the API waitlist, desktop and mobile layouts, and a component set of buttons, forms, menus and footers, so the team could keep building pages without a designer in the loop."
+      }
+    ],
+    "images": [
+      "./case-studies/aleph-alpha/old-logo.jpg",
+      "./case-studies/aleph-alpha/old-website-1.jpg",
+      "./case-studies/aleph-alpha/old-website-2.jpg",
+      "./case-studies/aleph-alpha/old-website-3.jpg",
+      "./case-studies/aleph-alpha/old-website-4.jpg",
+      "./case-studies/aleph-alpha/old-website-5.jpg",
+      "./case-studies/aleph-alpha/old-website-6.jpg",
+      "./case-studies/aleph-alpha/old-website-7.jpg",
+      "./case-studies/aleph-alpha/old-logo-and-aleph-vc.jpg",
+      "./case-studies/aleph-alpha/research.jpg",
+      "./case-studies/aleph-alpha/competition-2021-2022.jpg",
+      "./case-studies/aleph-alpha/first-tries.jpg",
+      "./case-studies/aleph-alpha/blueprint-1.jpg",
+      "./case-studies/aleph-alpha/blueprint-2.jpg",
+      "./case-studies/aleph-alpha/shaping-the-logo-1.jpg",
+      "./case-studies/aleph-alpha/shaping-the-logo-2.jpg",
+      "./case-studies/aleph-alpha/shaping-the-logo-3.jpg",
+      "./case-studies/aleph-alpha/shaping-the-logo-4.jpg",
+      "./case-studies/aleph-alpha/shaping-the-logo-5.jpg",
+      "./case-studies/aleph-alpha/shaping-the-logo-6.jpg",
+      "./case-studies/aleph-alpha/shaping-the-logo-7.jpg",
+      "./case-studies/aleph-alpha/shaping-the-logo-8.jpg",
+      "./case-studies/aleph-alpha/shaping-the-logo-9.jpg",
+      "./case-studies/aleph-alpha/shaping-the-logo-10.jpg",
+      "./case-studies/aleph-alpha/old-vs-new.jpg",
+      "./case-studies/aleph-alpha/iconography-1.jpg",
+      "./case-studies/aleph-alpha/iconography-2.jpg",
+      "./case-studies/aleph-alpha/iconography-use-cases.jpg",
+      "./case-studies/aleph-alpha/colour-testing-1.jpg",
+      "./case-studies/aleph-alpha/colour-testing-2.jpg",
+      "./case-studies/aleph-alpha/keynotes.jpg",
+      "./case-studies/aleph-alpha/brand-mockups.jpg",
+      "./case-studies/aleph-alpha/website-information-architecture.jpg",
+      "./case-studies/aleph-alpha/new-website-2021.jpg",
+      "./case-studies/aleph-alpha/website-mobile.jpg",
+      "./case-studies/aleph-alpha/buttons-forms-1.jpg",
+      "./case-studies/aleph-alpha/buttons-forms-2.jpg",
+      "./case-studies/aleph-alpha/footers.jpg"
+    ],
+    "paras": [
+      "ALEPH ALPHA builds large language models in Europe, for companies and governments that need AI they control. I joined as its first designer from October 2021 to February 2022 and designed the logo, the brand, the website and the product interfaces.",
+      "The work began with a problem I found in the old identity, then moved through research, the letters aleph and alpha, a geometric blueprint and many rounds of shaping, to a full system: mark, icons, colour, keynotes and a new website."
+    ]
   }
 };
