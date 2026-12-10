@@ -69,9 +69,11 @@ img{display:block}
 .display .w{display:inline-block}
 .display .ch{display:inline-block;transform-origin:50% 100%}
 
-.lead{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:start;margin-top:44px;max-width:1080px}
-.portrait{width:120px;height:120px;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#eef1ff,#fbf6ee)}
-.portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(.95) brightness(1.04)}
+.lead{display:block;margin-top:44px;max-width:1080px}
+h1.display{cursor:default}
+.peek{position:fixed;left:0;top:0;width:clamp(180px,22vw,340px);pointer-events:none;z-index:60;opacity:0;transform:translate3d(var(--x,50vw),var(--y,50vh),0) translate(-50%,-62%) scale(.86) rotate(-4deg);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 24px 40px rgba(20,20,30,.18))}
+.peek.on{opacity:1;transform:translate3d(var(--x,50vw),var(--y,50vh),0) translate(-50%,-62%) scale(1) rotate(0)}
+.peek img{display:block;width:100%;height:auto}
 .lead p{font-size:22px;font-weight:300;line-height:1.42;color:var(--ink);letter-spacing:-.005em}
 .lead p b{font-weight:500}
 
@@ -197,8 +199,7 @@ img{display:block}
   :root{--pad:18px}
   .topbar{flex-direction:column;align-items:flex-start;gap:10px}
   .topbar nav{gap:14px}
-  .lead{grid-template-columns:1fr;gap:18px;margin-top:32px}
-  .portrait{width:84px;height:84px}
+  .lead{margin-top:32px}
   .lead p{font-size:18px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stat,.stat+.stat{padding:12px 10px 14px 0;border-right:0;border-top:1px solid var(--line)}
@@ -229,8 +230,8 @@ img{display:block}
   .lists{margin-top:10mm;gap:0 6mm}
   .kv li{padding:1.8mm 0}
   .display{font-size:77pt;margin-top:6mm}
-  .lead{grid-template-columns:24mm 1fr;gap:6mm;margin-top:7mm;max-width:none}
-  .portrait{width:24mm;height:24mm}
+  .lead{margin-top:7mm;max-width:none}
+  .peek{display:none!important}
   .lead p{font-size:11.2pt}
   .stats{margin-top:7mm}
   .stat{padding:2.4mm 2.4mm 2.8mm 0}.stat+.stat{padding-left:2.4mm}
@@ -299,9 +300,9 @@ img{display:block}
   </div>
 
   <h1 class="display" data-split>Chris Scarlat</h1>
+  <div class="peek" aria-hidden="true"><img src="assets/chris-full.webp" alt="" width="600" height="901" decoding="async"></div>
 
   <div class="lead rv">
-    <div class="portrait"><img src="assets/chris.png" alt="Portrait of Chris Scarlat"></div>
     <p>Systems thinker and <b>first designer &amp; brand designer at three German unicorns</b>: Grover, wefox (FinanceFox) and Aleph Alpha. I bring <b>18+ years of design leadership</b> and start at the <b>Why</b>, then work out to the How and the What, holding a brand as one coherent idea instead of a pile of screens. I design agentic-first: systems live in code and reviews happen in pull requests.</p>
   </div>
 
@@ -645,6 +646,18 @@ img{display:block}
   window.addEventListener('beforeprint', function () {
     document.querySelectorAll('.rule, .rv, [data-split]').forEach(function (el) { el.classList.add('in'); });
   });
+})();
+(function(){
+  var h=document.querySelector('h1.display'),pk=document.querySelector('.peek');if(!h||!pk)return;
+  var tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty,raf=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop(){x+=(tx-x)*(still?1:.16);y+=(ty-y)*(still?1:.16);pk.style.setProperty('--x',x+'px');pk.style.setProperty('--y',y+'px');
+    raf=(Math.abs(tx-x)+Math.abs(ty-y)>.5)?requestAnimationFrame(loop):0}
+  function move(e){tx=e.clientX;ty=e.clientY;if(!raf)raf=requestAnimationFrame(loop)}
+  h.addEventListener('pointerenter',function(e){x=tx=e.clientX;y=ty=e.clientY;loop();pk.classList.add('on')});
+  h.addEventListener('pointermove',move);
+  h.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')pk.classList.remove('on')});
+  h.addEventListener('click',function(e){if(pk.classList.contains('on')&&e.pointerType!=='mouse'){pk.classList.remove('on')}else{move(e);pk.classList.add('on')}});
+  addEventListener('scroll',function(){if(pk.classList.contains('on')&&!h.matches(':hover'))pk.classList.remove('on')},{passive:true});
 })();
 </script>
 </body>
