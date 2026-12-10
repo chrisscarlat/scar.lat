@@ -137,7 +137,7 @@ window.CASE_STUDIES = {
     "client": "The College of Extraordinary Experiences",
     "city": "Czocha Castle, Poland",
     "industry": "Education, Events",
-    "year": "2015–Present",
+    "year": "2016 — 10 editions",
     "deliverables": "Creative Direction, Branding, Conference Materials",
     "brandColor": "#CC0A15",
     "brandText": "#FFFFFF",
@@ -151,7 +151,7 @@ window.CASE_STUDIES = {
           "./img/coee/castle.webp",
           "./img/coee/group.webp"
         ],
-        "text": "The College of Extraordinary Experiences is a one-of-a-kind conference held in Czocha, a 13th-century castle in Poland. It teaches experience design through an Immersive Education method. We branded the conference and took part, learning experience design by practice."
+        "text": "The College of Extraordinary Experiences is a one-of-a-kind school of experience design held in Czocha, a 13th-century castle in Poland. Since 2016 it has run ten editions, and a single ticket cost €7,000. Guests and teachers included Mark Ordesky, executive producer of The Lord of the Rings, Joe Pine II, author of The Experience Economy, and John Law, co-founder of Burning Man. I designed the brand and every material guests touched: the logo, the yearly emblems, the castle map, the cards, the badges and the pins."
       },
       {
         "title": "The Owl of Knowledge",
@@ -260,7 +260,7 @@ window.CASE_STUDIES = {
       "./img/coee/masks.webp"
     ],
     "paras": [
-      "The College of Extraordinary Experiences is a one-of-a-kind conference held in Czocha, a 13th-century castle in Poland. It teaches experience design through an Immersive Education method. We branded the conference and took part, learning experience design by practice.",
+      "The College of Extraordinary Experiences is a one-of-a-kind school of experience design held in Czocha, a 13th-century castle in Poland. Since 2016 it has run ten editions, and a single ticket cost €7,000. Guests and teachers included Mark Ordesky, executive producer of The Lord of the Rings, Joe Pine II, author of The Experience Economy, and John Law, co-founder of Burning Man. I designed the brand and every material guests touched: the logo, the yearly emblems, the castle map, the cards, the badges and the pins.",
       "The owl in the logo stands for education, wisdom and magical powers. We drew the bird in the same pose as the eagle in the Polish coat of arms, since the College takes place in Poland.",
       "Every story needs a villain. The anti-logo is a Hydra, a mythical creature with three dragon heads. It stands for all the fears designers have to face and conquer when they stage experiences.",
       "Each year the organisers asked for a special logo to fit the theme: The Attack of the Hydra, The Trials, The Tower of Transformation and The Call of the Wild. Four emblems, drawn in one style, so they read as one family.",
