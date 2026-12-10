@@ -1716,5 +1716,40 @@ window.CASE_STUDIES = {
       "ALEPH ALPHA builds large language models in Europe, for companies and governments that need AI they control. I joined as its first designer from October 2021 to February 2022 and designed the logo, the brand, the website and the product interfaces.",
       "The work began with a problem I found in the old identity, then moved through research, the letters aleph and alpha, a geometric blueprint and many rounds of shaping, to a full system: mark, icons, colour, keynotes and a new website."
     ]
+  },
+  "LiechtensteinLife": {
+    "title": "LiechtensteinLife",
+    "client": "LiechtensteinLife",
+    "city": "Liechtenstein",
+    "industry": "Life insurance, Pensions",
+    "year": "2021",
+    "deliverables": "Rebranding, Logo design, Website redesign, UX/UI",
+    "brandColor": "#C47A4B",
+    "brandText": "#FFFFFF",
+    "hero": "./case-studies/liechtenstein-life/website-2021.jpg",
+    "story": [
+      {
+        "title": "A cocoon for what grows inside",
+        "images": [
+          "./case-studies/liechtenstein-life/logo.svg"
+        ],
+        "text": "In 2021 I rebranded LiechtensteinLife, a life insurer and pension specialist from Liechtenstein. The new mark is a sphere wrapped in a spiral, a cocoon that protects what grows inside, and it carries the whole family of brands: Liechtenstein Life, Prosperity and Partner Life."
+      },
+      {
+        "title": "Der Vorsorgespezialist aus Liechtenstein",
+        "images": [
+          "./case-studies/liechtenstein-life/website-2021.jpg"
+        ],
+        "text": "I also redesigned the website, desktop and mobile: big, warm portraits instead of stock finance imagery, a clear promise (“the pension specialist from Liechtenstein”), copper accents, and one main action on every screen, finding an adviser nearby."
+      }
+    ],
+    "images": [
+      "./case-studies/liechtenstein-life/logo.svg",
+      "./case-studies/liechtenstein-life/website-2021.jpg"
+    ],
+    "paras": [
+      "In 2021 I rebranded LiechtensteinLife, a life insurer and pension specialist from Liechtenstein. The new mark is a sphere wrapped in a spiral, a cocoon that protects what grows inside, and it carries the whole family of brands: Liechtenstein Life, Prosperity and Partner Life.",
+      "I also redesigned the website, desktop and mobile: big, warm portraits instead of stock finance imagery, a clear promise (“the pension specialist from Liechtenstein”), copper accents, and one main action on every screen, finding an adviser nearby."
+    ]
   }
 };
