@@ -65,6 +65,12 @@
     .deck-cta:hover { opacity: 1; }
     /* ---- vote pill: like on the right, opens into like + dislike on hover ---- */
     .lg-cap { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: start; }
+    /* hairline from the name to its like button, so it is clear what is being liked */
+    .lg-item:not(.lg-cta) .lg-cap { column-gap: 0; }
+    .lg-item:not(.lg-cta) .lg-cap b { display: flex; align-items: center; gap: 12px; }
+    .lg-item:not(.lg-cta) .lg-cap b::after { content: ''; flex: 1; min-width: 24px; height: 1px; background: rgba(255,255,255,.22); transition: background .25s; }
+    .lg-item:not(.lg-cta):hover .lg-cap b::after { background: rgba(255,255,255,.6); }
+    .lg-item:not(.lg-cta) .lg-vote { margin-top: -9px; }
     .lg-vote { position: relative; display: flex; flex-direction: row-reverse; align-items: center; gap: 6px; margin-top: -4px; }
     .lg-vote button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.32); color: #fff; display: flex; align-items: center; justify-content: center;
       transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .25s, background .2s, color .2s, border-color .2s, width .3s, margin .3s; }
