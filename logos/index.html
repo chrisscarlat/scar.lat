@@ -422,7 +422,7 @@
         desc: 'A seedling drawn from 水, the character for water: three leaves above, roots below. It sits on black glass bottles above a light, widely spaced wordmark.' },
       { slug: 'montag', name: 'Montag Magazine', industry: 'Media · Magazine', location: 'Berlin\nGermany', year: '2017',
         desc: 'MONTAG set in segment-display letters, like a clock that always shows the same day: Monday.' },
-      { slug: 'hamburgstream', name: 'Hamburg Stream', industry: 'Media · Streaming', location: 'Hamburg\nGermany', year: '2020',
+      { slug: 'hamburgstream', size: .72, name: 'Hamburg Stream', industry: 'Media · Streaming', location: 'Hamburg\nGermany', year: '2020',
         desc: 'A castle gate, as on Hamburg\'s coat of arms, with a play button in the doorway.' },
       { slug: 'goya', name: 'Goya', industry: 'Luxury dining · Food storytelling', location: 'Brașov\nRomania', year: '2018',
         desc: 'Stacked layers that form a gateway, like courses served one after another, for a restaurant that tells stories through food.' },
@@ -497,7 +497,7 @@
     grid.innerHTML = LOGOS.map(function (l, i) {
       return '<li class="lg-item" data-slug="' + l.slug + '" data-vote="' + (voteOf(l) || '') + '">' +
         '<div class="lg-tile">' +
-        '<div class="lg-mark"><img src="' + src(l) + '" alt="' + esc(l.name) + ' logo" loading="lazy" decoding="async">' +
+        '<div class="lg-mark"><img src="' + src(l) + '" alt="' + esc(l.name) + ' logo" loading="lazy" decoding="async"' + (l.size ? ' style="width:' + 62 * l.size + '%;height:' + 62 * l.size + '%"' : '') + '>' +
           (l.alts ? '<span class="lg-vers" aria-hidden="true">' + [l.slug].concat(l.alts).map(function (a, k) { return '<i' + (k ? '' : ' class="on"') + '></i>'; }).join('') + '</span>' : '') + '</div>' +
         '<div class="lg-cap"><div><b>' + esc(l.name) + '</b><span>' + esc(l.industry) + '</span>' + (l.location ? '<span class="lg-loc">' + esc(l.location.replace(/\n/g, ', ')) + '</span>' : '') + '<i>' + esc(l.year) + '</i></div>' +
         '<div class="lg-vote" data-i="' + i + '">' +
@@ -506,21 +506,38 @@
         '</div>' +
         '</div></div></li>';
     }).join('');
-    // logos with several versions: change every second while hovered
     var CAN_HOVER = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches; // phones: drag only
+    // logos with several versions: change every second, but only while the mouse is really moving over them
+    // (not when the page scrolls under a resting cursor); stay on the version reached when the mouse leaves
     LOGOS.forEach(function (l) {
       if (!l.alts || !CAN_HOVER) return;
       var li = grid.querySelector('.lg-item[data-slug="' + l.slug + '"]'), img = li.querySelector('.lg-mark img'), dots = li.querySelectorAll('.lg-vers i');
-      var all = [l.slug].concat(l.alts), k = 0, timer = null;
-      all.forEach(function (a) { var p = new Image(); p.src = './svg/' + a + '.svg' + SV; });
-      function show(n) {
-        k = n; img.classList.add('swap');
-        setTimeout(function () { img.src = './svg/' + all[k] + '.svg' + SV; img.classList.remove('swap'); }, 220);
-        dots.forEach(function (d, j) { d.classList.toggle('on', j === k); });
+      var all = [l.slug].concat(l.alts), k = 0, timer = null, busy = false, urls = all.map(function (a) { return './svg/' + a + '.svg' + SV; });
+      var ready = urls.map(function () { return null; });
+      function load(n) { // resolves once version n is downloaded and decoded, so a swap never shows an empty tile
+        if (!ready[n]) { var p = new Image(); p.src = urls[n]; ready[n] = (p.decode ? p.decode() : Promise.resolve()).catch(function () {}); }
+        return ready[n];
       }
-      li.addEventListener('mouseenter', function () { if (timer) return; show((k + 1) % all.length); timer = setInterval(function () { show((k + 1) % all.length); }, 1000); });
-      li.addEventListener('mouseleave', function () { clearInterval(timer); timer = null; }); // stays on the version it reached
+      function show(n) {
+        if (busy) return; busy = true;
+        load(n).then(function () {
+          img.classList.add('swap');
+          setTimeout(function () {
+            img.src = urls[n]; k = n; img.classList.remove('swap'); busy = false;
+            dots.forEach(function (d, j) { d.classList.toggle('on', j === k); });
+          }, 200);
+          load((n + 1) % all.length);
+        });
+      }
+      li.addEventListener('pointermove', function (e) {
+        if (timer || e.pointerType !== 'mouse' || (!e.movementX && !e.movementY)) return;
+        load((k + 1) % all.length);
+        show((k + 1) % all.length);
+        timer = setInterval(function () { show((k + 1) % all.length); }, 1000);
+      });
+      li.addEventListener('pointerleave', function () { clearInterval(timer); timer = null; });
     });
+
     // closing tile, same size as a logo: invites a logo project, opens the chat (assets/site-menu.js)
     grid.insertAdjacentHTML('beforeend',
       '<li class="lg-item lg-cta"><a href="#chat" class="lg-tile" data-open-chat>' +
