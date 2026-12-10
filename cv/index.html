@@ -76,8 +76,9 @@ h1.display{cursor:default}
 .peek img{height:94vh;width:auto;max-width:96vw;object-fit:contain;transform:translateY(4%) scale(.97);transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 30px 60px rgba(20,20,30,.16))}
 .peek.on img{transform:none}
 
-.lead p{font-size:22px;font-weight:300;line-height:1.42;color:var(--ink);letter-spacing:-.005em}
+.lead p{font-size:22px;font-weight:400;line-height:1.42;color:var(--ink);letter-spacing:-.005em}
 .lead p b{font-weight:500}
+.lead .portrait{display:none}
 
 .stats{display:grid;grid-template-columns:repeat(6,1fr);margin-top:52px;border-top:1px solid var(--line-strong)}
 .stat{padding:14px 14px 16px 0;border-right:1px solid var(--line)}
@@ -232,7 +233,9 @@ h1.display{cursor:default}
   .lists{margin-top:10mm;gap:0 6mm}
   .kv li{padding:1.8mm 0}
   .display{font-size:77pt;margin-top:6mm}
-  .lead{margin-top:7mm;max-width:none}
+  .lead{display:grid;grid-template-columns:24mm 1fr;gap:6mm;align-items:start;margin-top:7mm;max-width:none}
+  .lead .portrait{display:block;width:24mm;height:24mm;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#eef1ff,#fbf6ee)}
+  .lead .portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(.95) brightness(1.04)}
   .peek{display:none!important}
   .lead p{font-size:11.2pt}
   .stats{margin-top:7mm}
@@ -288,7 +291,7 @@ h1.display{cursor:default}
     <ul class="kv">
       <li class="rule"></li>
       <li class="rule"><span class="muted">Name</span><span>Chris Alin V. Scarlat</span></li>
-      <li class="rule"><span class="muted">Role</span><span>Chief Creative Officer</span></li>
+      <li class="rule"><span class="muted">Role</span><span>AI-native Chief Creative Officer</span></li>
       <li class="rule"><span class="muted">Focus</span><span>Brand &amp; AI product design</span></li>
       <li class="rule"><span class="muted">Based</span><span>Berlin · on-site, hybrid, remote</span></li>
     </ul>
@@ -305,7 +308,8 @@ h1.display{cursor:default}
   <div class="peek" aria-hidden="true"><img src="assets/chris-full.webp" alt="" width="600" height="901" decoding="async"></div>
 
   <div class="lead rv">
-    <p>Systems thinker and <b>first designer &amp; brand designer at three German unicorns</b>: Grover, wefox (FinanceFox) and Aleph Alpha. I bring <b>18+ years of design leadership</b> and start at the <b>Why</b>, then work out to the How and the What, holding a brand as one coherent idea instead of a pile of screens. I design agentic-first: systems live in code and reviews happen in pull requests.</p>
+    <div class="portrait"><img src="assets/chris.png" alt="Portrait of Chris Scarlat"></div>
+    <p>Systems thinker and <b>first designer &amp; brand designer at three German unicorns</b>: Grover, wefox (FinanceFox) and Aleph Alpha. I have been <b>designing brands and websites since 1996</b>, 30 years, with <b>18+ in design leadership</b>, now working AI-native. I start at the <b>Why</b>, then work out to the How and the What, holding a brand as one coherent idea instead of a pile of screens. I design agentic-first: systems live in code and reviews happen in pull requests.</p>
   </div>
 
   <div class="stats cap">
@@ -497,7 +501,7 @@ h1.display{cursor:default}
       </div>
       <div class="client rule">
         <div class="top"><span class="nm"><img src="assets/logos/cv/frontstyle.svg" alt=""><a class="ln" href="https://front.style">Front.Style</a></span><span class="cap muted">Product</span></div>
-        <div class="cap">Digital brand libraries · <a class="ln" href="https://poll.front.style">Poll</a>, a group scheduler</div>
+        <div class="cap">Digital brand libraries · <a class="ln" href="https://poll.front.style">Poll</a>, a group scheduler · <a class="ln" href="https://ar.front.style">AR</a>, artworks that come alive</div>
       </div>
     </div>
   </article>
