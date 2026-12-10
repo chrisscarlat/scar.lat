@@ -226,13 +226,13 @@
       position: absolute; top: 42%; z-index: 3; padding: 6px 14px; border: 4px solid currentColor; border-radius: 10px;
       font-size: 34px; font-weight: 800; letter-spacing: .06em; opacity: 0; pointer-events: none;
     }
-    .stamp.like { left: 22px; color: #22c55e; transform: rotate(-14deg); }
-    .stamp.nope { right: 22px; color: #f43f5e; transform: rotate(14deg); }
+    .stamp.like { left: 22px; color: #fff; transform: rotate(-14deg); }
+    .stamp.nope { right: 22px; color: #fff; transform: rotate(14deg); }
     .deck-btns { display: flex; justify-content: center; align-items: center; gap: 26px; margin-top: 14px; flex: none; }
     .deck-btns .round { width: 62px; height: 62px; }
     .deck-btns .round svg { width: 24px; height: 24px; }
-    .deck-btns .round.vote-no { color: #f43f5e; border-color: rgba(244,63,94,.5); }
-    .deck-btns .round.vote-yes { color: #22c55e; border-color: rgba(34,197,94,.5); }
+    .deck-btns .round.vote-no { color: #fff; border-color: rgba(255,255,255,.45); }
+    .deck-btns .round.vote-yes { color: #000; background: #fff; border-color: #fff; }
     .deck-count { font-size: 11px; letter-spacing: .2em; opacity: .5; min-width: 54px; text-align: center; }
     .deck-done { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 24px; }
     .deck-done.show { display: flex; }
@@ -260,7 +260,7 @@
 	<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "url": "https://scar.lat/logos/", "name": "Logo Design", "isPartOf": {"@id": "https://scar.lat/#website"}, "author": {"@id": "https://scar.lat/#person"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Chris Scarlat", "item": "https://scar.lat/"}, {"@type": "ListItem", "position": 2, "name": "Logo Design", "item": "https://scar.lat/logos/"}]}]}</script>
 </head>
 <body class="mode-cards">
-  <script src="/assets/site-menu.js?v=20261127b" defer></script>
+  <script src="/assets/site-menu.js?v=20261210a" defer></script>
 
   <section class="lg-head">
     <h1>Logos &amp; <br>Brands</h1>
@@ -278,9 +278,9 @@
       <div class="deck-done"><strong>That's all of them.</strong><span>Thanks for voting.</span><button type="button" data-mode="all">See all logos</button><a href="#chat" class="deck-cta" data-open-chat>Like what you see? Get your logo designed by me →</a></div>
     </div>
     <div class="deck-btns">
-      <button type="button" class="round vote-no" aria-label="Pass on this logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button type="button" class="round vote-no" aria-label="Dislike this logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V3h4v11h-4zM17 14l-4 8a3 3 0 0 1-3-3v-4H4.5a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 5.9 3H17"/></svg></button>
       <span class="deck-count"></span>
-      <button type="button" class="round vote-yes" aria-label="Like this logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4h2c.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
+      <button type="button" class="round vote-yes" aria-label="Like this logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H3V10h4zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg></button>
     </div>
   </section>
 

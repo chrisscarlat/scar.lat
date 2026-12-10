@@ -38,10 +38,13 @@
       'transform:translateX(calc(100% + 40px));transition:transform .5s cubic-bezier(.33,1,.68,1);font-family:Inter,Helvetica,Arial,sans-serif;text-transform:uppercase}' +
     '.sm-open .sm-panel{transform:translateX(0)}' +
     '.sm-panel a{color:#000;text-decoration:none;white-space:nowrap;line-height:1.2}.sm-panel a:hover{text-decoration:underline}' +
-    '.sm-panel>a{font-size:18px}' +
+    '.sm-panel>a{font-size:clamp(26px,2.6vw,34px);font-weight:700;letter-spacing:-.01em}.sm-panel>a:first-child{margin-top:auto}' +
+    '.sm-theme{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(0,0,0,.25);border-radius:999px;padding:8px 14px;background:none;color:#000;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}' +
+    '.sm-theme:hover{border-color:#000}.sm-theme svg{width:16px;height:16px}' +
     '.sm-foot{margin-top:auto;display:flex;flex-direction:column;align-items:inherit;gap:10px}.sm-foot a{font-size:13px}' +
     '@media (max-width:1024px){' +
       '.sm-frame{padding:20px;align-items:flex-start}.sm-name{font-size:18px}' +
+      '.sm-panel>a{font-size:clamp(30px,9vw,44px)}' +
       '.sm-panel{top:0;right:0;bottom:0;left:0;width:100%;border-radius:0;align-items:center;padding:96px 0 28px;background:rgba(255,255,255,.75);' +
         'backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:none;transform:translateX(100%);transition:transform .3s ease}' +
       '.sm-overlay{display:none}}';
@@ -64,7 +67,16 @@
   panel.className = 'sm-panel notranslate';
   panel.setAttribute('translate', 'no');
   panel.setAttribute('aria-label', 'Menu');
-  panel.innerHTML = LINKS.map(link).join('') + '<div class="sm-foot">' + FOOT.map(link).join('') + '</div>';
+  var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';
+  panel.innerHTML = LINKS.map(link).join('') + '<div class="sm-foot"><button type="button" class="sm-theme"></button>' + FOOT.map(link).join('') + '</div>';
+  // light / dark: the choice is kept for the whole site (pages that support html.dark follow it)
+  var themeBtn = panel.querySelector('.sm-theme');
+  function paintTheme() { var d = document.documentElement.classList.contains('dark'); themeBtn.innerHTML = (d ? SUN : MOON) + (d ? 'Light mode' : 'Dark mode'); themeBtn.setAttribute('aria-pressed', d ? 'true' : 'false'); }
+  try { var savedTheme = localStorage.getItem('scarlat-theme'); if (savedTheme) document.documentElement.classList.toggle('dark', savedTheme === 'dark'); } catch (e) {}
+  paintTheme();
+  themeBtn.addEventListener('click', function () { var d = !document.documentElement.classList.contains('dark'); document.documentElement.classList.toggle('dark', d); try { localStorage.setItem('scarlat-theme', d ? 'dark' : 'light'); } catch (e) {} paintTheme(); });
+  new MutationObserver(paintTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
   document.body.appendChild(overlay);
   document.body.appendChild(panel);

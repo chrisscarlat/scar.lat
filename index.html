@@ -2455,6 +2455,7 @@
       var toggle = document.getElementById('themeToggle');
       if (toggle) toggle.addEventListener('click', function () {
         document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('scarlat-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
       });
 
       // Pressing the orb cycles the glow's colour — the site itself stays light.
