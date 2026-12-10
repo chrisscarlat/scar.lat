@@ -43,7 +43,7 @@
     @media (max-width: 960px)  { .lg-grid { grid-template-columns: repeat(3, 1fr); } }
     .lg-item { position: relative; }
     .lg-tile { display: block; width: 100%; text-align: left; }
-    .lg-mark { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+    .lg-mark { position: relative; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
     .lg-mark img {
       width: 62%; height: 62%; object-fit: contain; filter: brightness(0) invert(1);
       transition: transform .45s cubic-bezier(.2,.8,.2,1);
@@ -108,7 +108,13 @@
     .why .w-later { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; opacity: .55; }
     .why.unlock .w-logo { background: #fff; border: 1px solid #000; }
     .why.unlock .w-logo img { filter: none; }
-    img[src$="berlinblockchainweek.svg"] { filter: none !important; } /* keeps its weekend red */
+    img[src*="berlinblockchainweek"] { filter: none !important; }
+    .lg-mark img { transition: opacity .22s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+    .lg-mark img.swap { opacity: 0; }
+    .lg-vers { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 5px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+    .lg-item:hover .lg-vers { opacity: 1; }
+    .lg-vers i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.35); }
+    .lg-vers i.on { background: #fff; } /* keeps its weekend red */
     .why.unlock .w-icon { display: none; }
     /* ---- "why?" panel: one quiet line, desktop bottom-left, mobile top; ignoring it is fine ---- */
     .why { position: fixed; left: 24px; bottom: 24px; z-index: 30; width: min(420px, calc(100vw - 48px)); background: #fff; color: #000; border-radius: 16px;
@@ -368,6 +374,8 @@
         desc: 'Three crescents growing out of each other: one change setting off the next. The same rhythm runs through a whole set of hand-drawn patterns.' },
       { slug: 'comicoin', name: 'COMICOIN', industry: 'Digital currency', location: '', year: '2024',
         desc: 'A coin with a lightning cut through it, turning the "C" into something fast. It holds up as an app icon and next to the rounded wordmark.' },
+      { slug: 'certil', alts: ['certil-2'], name: 'CERTIL', industry: 'Brand identity', location: '', year: '',
+        desc: 'A C built from a grid of squares that climbs into a step. It works alone as a mark or leads the CERTIL wordmark.' },
       { slug: 'berlinblockchainweek', name: 'Berlin Blockchain Week', industry: 'Tech · Festival week', location: 'Berlin\nGermany', year: '2018',
         desc: 'The Brandenburg Gate drawn as a week: seven columns for the seven days, the last two in red for Saturday and Sunday. The original 2018 mark, still the base of the 2025 and 2026 editions.' },
       { slug: 'infotop', name: 'Infotop', industry: 'Information · Media', location: '', year: '',
@@ -482,7 +490,8 @@
     grid.innerHTML = LOGOS.map(function (l, i) {
       return '<li class="lg-item" data-slug="' + l.slug + '" data-vote="' + (voteOf(l) || '') + '">' +
         '<div class="lg-tile">' +
-        '<div class="lg-mark"><img src="' + src(l) + '" alt="' + esc(l.name) + ' logo" loading="lazy" decoding="async"></div>' +
+        '<div class="lg-mark"><img src="' + src(l) + '" alt="' + esc(l.name) + ' logo" loading="lazy" decoding="async">' +
+          (l.alts ? '<span class="lg-vers" aria-hidden="true">' + [l.slug].concat(l.alts).map(function (a, k) { return '<i' + (k ? '' : ' class="on"') + '></i>'; }).join('') + '</span>' : '') + '</div>' +
         '<div class="lg-cap"><div><b>' + esc(l.name) + '</b><span>' + esc(l.industry) + '</span><i>' + esc(l.year) + '</i></div>' +
         '<div class="lg-vote" data-i="' + i + '">' +
           '<button type="button" class="v-yes" aria-label="Like ' + esc(l.name) + '" aria-pressed="' + (voteOf(l) === 'like') + '">' + UP + '</button>' +
@@ -490,6 +499,20 @@
         '</div>' +
         '</div></div></li>';
     }).join('');
+    // logos with several versions: swap through them while hovered
+    LOGOS.forEach(function (l) {
+      if (!l.alts) return;
+      var li = grid.querySelector('.lg-item[data-slug="' + l.slug + '"]'), img = li.querySelector('.lg-mark img'), dots = li.querySelectorAll('.lg-vers i');
+      var all = [l.slug].concat(l.alts), k = 0, timer = null;
+      all.forEach(function (a) { var p = new Image(); p.src = './svg/' + a + '.svg'; });
+      function show(n) {
+        k = n; img.classList.add('swap');
+        setTimeout(function () { img.src = './svg/' + all[k] + '.svg'; img.classList.remove('swap'); }, 220);
+        dots.forEach(function (d, j) { d.classList.toggle('on', j === k); });
+      }
+      li.addEventListener('mouseenter', function () { if (timer) return; show(1); timer = setInterval(function () { show((k + 1) % all.length); }, 1100); });
+      li.addEventListener('mouseleave', function () { clearInterval(timer); timer = null; if (k) show(0); });
+    });
     // closing tile, same size as a logo: invites a logo project, opens the chat (assets/site-menu.js)
     grid.insertAdjacentHTML('beforeend',
       '<li class="lg-item lg-cta"><a href="#chat" class="lg-tile" data-open-chat>' +

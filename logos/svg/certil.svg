@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="7.0 7.0 47.1 32.9" fill="#fff">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <g>
+    <rect x="37.51" y="9.45" width="9.37" height="9.37"/>
+    <rect x="9.41" y="28.19" width="9.37" height="9.37"/>
+    <rect x="18.78" y="28.19" width="9.37" height="9.37"/>
+    <rect x="28.15" y="28.19" width="9.37" height="9.37"/>
+    <rect x="37.51" y="28.19" width="9.37" height="9.37"/>
+    <polygon points="37.51 18.82 28.15 18.82 37.51 9.45 37.51 18.82"/>
+    <rect x="9.41" y="18.82" width="9.37" height="9.37" transform="translate(28.19 47.01) rotate(-180)"/>
+    <polygon points="18.78 18.82 28.15 18.82 18.78 28.19 18.78 18.82"/>
+    <rect x="46.88" y="9.45" width="4.84" height="9.37"/>
+    <rect x="46.88" y="28.19" width="4.84" height="9.37"/>
+  </g>
+</svg>
