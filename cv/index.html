@@ -71,9 +71,11 @@ img{display:block}
 
 .lead{display:block;margin-top:44px;max-width:1080px}
 h1.display{cursor:default}
-.peek{position:fixed;left:0;top:0;width:clamp(180px,22vw,340px);pointer-events:none;z-index:60;opacity:0;transform:translate3d(var(--x,50vw),var(--y,50vh),0) translate(-50%,-62%) scale(.86) rotate(-4deg);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 24px 40px rgba(20,20,30,.18))}
-.peek.on{opacity:1;transform:translate3d(var(--x,50vw),var(--y,50vh),0) translate(-50%,-62%) scale(1) rotate(0)}
-.peek img{display:block;width:100%;height:auto}
+.peek{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;z-index:60;opacity:0;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .4s ease}
+.peek.on{opacity:1}
+.peek img{height:94vh;width:auto;max-width:96vw;object-fit:contain;transform:translateY(4%) scale(.97);transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 30px 60px rgba(20,20,30,.16))}
+.peek.on img{transform:none}
+
 .lead p{font-size:22px;font-weight:300;line-height:1.42;color:var(--ink);letter-spacing:-.005em}
 .lead p b{font-weight:500}
 
@@ -330,7 +332,7 @@ h1.display{cursor:default}
     <a href="https://aleph-alpha.com" title="Aleph Alpha"><img class="sq" src="assets/logos/cv/alephalpha.svg" alt="Aleph Alpha"></a>
     <a href="https://www.grover.com" title="Grover"><img src="assets/logos/cv/client-grover.svg" alt="Grover"></a>
     <a href="https://www.wefox.com" title="FinanceFox / wefox"><img class="sq" src="assets/logos/cv/financefox-mark.svg" alt="FinanceFox / wefox"></a>
-    <a href="https://www.ashoka.org" title="Ashoka"><img src="assets/logos/cv/ashoka.svg" alt="Ashoka"></a>
+    <a href="https://www.ashoka.org" title="Ashoka"><img class="tall" src="assets/logos/cv/ashoka-square.svg" alt="Ashoka"></a>
     <a href="https://www.lbb.de" title="LBB"><img src="assets/logos/cv/client-lbb.svg" alt="LBB"></a>
     <a href="https://certil.front.style" title="CERTIL"><img src="assets/logos/cv/certil.svg" alt="CERTIL"></a>
     <a href="https://whybrilliant.com" title="WhyBrilliant"><img class="keep" src="assets/logos/cv/whybrilliant.svg" alt="WhyBrilliant"></a>
@@ -454,7 +456,7 @@ h1.display{cursor:default}
     </div>
     <div>
       <div class="client rule">
-        <div class="top"><span class="nm"><img src="assets/logos/cv/ashoka.svg" alt="">Ashoka · Changemaker Companies</span><span class="cap muted">Jan 2022 — Jul 2023 · Paris</span></div>
+        <div class="top"><span class="nm"><img src="assets/logos/cv/ashoka-square.svg" alt="">Ashoka · Changemaker Companies</span><span class="cap muted">Jan 2022 — Jul 2023 · Paris</span></div>
         <div class="cap">Brand &amp; Product Designer</div>
         <p>Created a new brand identity that matched the initiative's mission and <b>raised its standing to the level of its corporate partners</b>.</p>
       </div>
@@ -649,14 +651,9 @@ h1.display{cursor:default}
 })();
 (function(){
   var h=document.querySelector('h1.display'),pk=document.querySelector('.peek');if(!h||!pk)return;
-  var tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty,raf=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function loop(){x+=(tx-x)*(still?1:.16);y+=(ty-y)*(still?1:.16);pk.style.setProperty('--x',x+'px');pk.style.setProperty('--y',y+'px');
-    raf=(Math.abs(tx-x)+Math.abs(ty-y)>.5)?requestAnimationFrame(loop):0}
-  function move(e){tx=e.clientX;ty=e.clientY;if(!raf)raf=requestAnimationFrame(loop)}
-  h.addEventListener('pointerenter',function(e){x=tx=e.clientX;y=ty=e.clientY;loop();pk.classList.add('on')});
-  h.addEventListener('pointermove',move);
+  h.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')pk.classList.add('on')});
   h.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')pk.classList.remove('on')});
-  h.addEventListener('click',function(e){if(pk.classList.contains('on')&&e.pointerType!=='mouse'){pk.classList.remove('on')}else{move(e);pk.classList.add('on')}});
+  h.addEventListener('click',function(e){if(e.pointerType!=='mouse')pk.classList.toggle('on')});
   addEventListener('scroll',function(){if(pk.classList.contains('on')&&!h.matches(':hover'))pk.classList.remove('on')},{passive:true});
 })();
 </script>
