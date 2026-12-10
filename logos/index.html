@@ -499,7 +499,7 @@
         '</div>' +
         '</div></div></li>';
     }).join('');
-    // logos with several versions: swap through them while hovered
+    // logos with several versions: change every second while hovered
     LOGOS.forEach(function (l) {
       if (!l.alts) return;
       var li = grid.querySelector('.lg-item[data-slug="' + l.slug + '"]'), img = li.querySelector('.lg-mark img'), dots = li.querySelectorAll('.lg-vers i');
@@ -510,8 +510,8 @@
         setTimeout(function () { img.src = './svg/' + all[k] + '.svg'; img.classList.remove('swap'); }, 220);
         dots.forEach(function (d, j) { d.classList.toggle('on', j === k); });
       }
-      li.addEventListener('mouseenter', function () { if (timer) return; show(1); timer = setInterval(function () { show((k + 1) % all.length); }, 1100); });
-      li.addEventListener('mouseleave', function () { clearInterval(timer); timer = null; if (k) show(0); });
+      li.addEventListener('mouseenter', function () { if (timer) return; show((k + 1) % all.length); timer = setInterval(function () { show((k + 1) % all.length); }, 1000); });
+      li.addEventListener('mouseleave', function () { clearInterval(timer); timer = null; }); // stays on the version it reached
     });
     // closing tile, same size as a logo: invites a logo project, opens the chat (assets/site-menu.js)
     grid.insertAdjacentHTML('beforeend',
