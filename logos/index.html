@@ -412,7 +412,7 @@
         desc: 'Identity for Fascination Street Partners, a music and experiences company: the F and S drawn as one continuous line.' },
       { slug: 'livingalbumexperience', name: 'The Living Album Experience', industry: 'Music & Experiences', location: 'Los Angeles\nUSA', year: '2021',
         desc: 'Mark for The Living Album Experience by Fascination Street Partners: an eye drawn in rings, for an album you step inside and watch.' },
-      { slug: 'spellbound', name: 'Spellbound', industry: 'Brand identity', location: 'Bucharest\nRomania', year: '2024',
+      { slug: 'spellbound', alts: ['spellbound-2', 'spellbound-3', 'spellbound-4', 'spellbound-5', 'spellbound-6'], name: 'Spellbound', industry: 'Brand identity', location: 'Bucharest\nRomania', year: '2024',
         desc: 'A spell cast in four creatures: phoenix, mermaid, elephant and a figure, set around a single diagonal line.' },
       { slug: 'sacredbyte', name: 'Sacred Byte', industry: 'Brand identity', location: '', year: '2024',
         desc: 'A tilted tablet with a single notch: a byte carved like a monument.' },
@@ -449,7 +449,7 @@
     var MOBILE = function () { return window.innerWidth <= 768; };
     var $ = function (s, r) { return (r || document).querySelector(s); };
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-    var SV = '?v=20261210f'; // bump when logo files change, so browsers fetch the new ones
+    var SV = '?v=20261210g'; // bump when logo files change, so browsers fetch the new ones
     var src = function (l) { return './svg/' + l.slug + '.svg' + SV; };
     var id = function (l) { return '/logos/svg/' + l.slug + '.svg'; };
 
