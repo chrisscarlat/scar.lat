@@ -1451,5 +1451,109 @@ window.CASE_STUDIES = {
       "Sign-in and account creation stay light and simple. The website leads with “Alle Versicherungen, Tarife und Leistungen in einer App”, with the fox in the corner offering help to navigate.",
       "The 2016 TV spot ends on the brand: the fox with a limited-time offer of free phone insurance, then the shield and the line “Mein Versicherungsheld”, my insurance hero."
     ]
+  },
+  "Roa": {
+    "title": "Roa",
+    "client": "Roa",
+    "city": "Bucharest",
+    "industry": "Mental health, Personal development",
+    "year": "2020–2021",
+    "deliverables": "Product discovery, UX research, UX/UI design, Rebranding, Design system",
+    "brandColor": "#FF0000",
+    "brandText": "#FFFFFF",
+    "hero": "./case-studies/roa/hero.jpg",
+    "story": [
+      {
+        "title": "Know yourself, then grow",
+        "images": [
+          "./case-studies/roa/hero.jpg"
+        ],
+        "text": "Roa is a personal development app built on one idea: knowing yourself is the base of your wellbeing, your focus and your growth. In Romania, where mental health still carries a stigma and wellbeing is rarely a priority for people or employers, that idea mattered. I joined as the only UX/UI designer in a team of 12, next to a UX researcher, a UX writer, a product lead, QA, engineers and the co-founder and behavioural expert, coach Gina Calagiu."
+      },
+      {
+        "title": "From a proof of concept to a product",
+        "images": [
+          "./case-studies/roa/chat-flows.jpg"
+        ],
+        "text": "The founders had a working proof of concept and a rich coaching framework, proven in the counselling room. My first finding: the hard part was not the look, it was turning a complex offline method into something people can use on their own. So before polishing the interface, I pushed to rethink the experience."
+      },
+      {
+        "title": "Three features, one MVP",
+        "images": [
+          "./case-studies/roa/personal-universe.jpg",
+          "./case-studies/roa/indicators.jpg",
+          "./case-studies/roa/journey.jpg"
+        ],
+        "text": "To get to market fast and test with real users, we cut the scope to three features. A, Personal Universe: a chat-based self-awareness questionnaire. B, Indicators: the focus areas you want to work on. C, Journey: a library of questions, challenges and practices that adapts to your answers."
+      },
+      {
+        "title": "Research first",
+        "images": [
+          "./case-studies/roa/personal-universe.jpg"
+        ],
+        "text": "With the UX researcher I ran interviews with potential users and turned them into a persona that guided every later decision. We benchmarked international coaching and self-development apps, looking at how they connect what you tell them to what they recommend. Then we tested feature mock-ups with users to see which ideas actually helped."
+      },
+      {
+        "title": "12 weeks, 2-week sprints",
+        "images": [
+          "./case-studies/roa/indicators.jpg"
+        ],
+        "text": "With the product lead I planned the project around the availability of a freelance team: 2-week sprints, 12 weeks from kick-off to design delivery, plus 2 weeks to fine-tune the coded app. We agreed on success measures up front: NPS, app store ratings and reviews, direct feedback, daily and monthly active users, retention and actions per session."
+      },
+      {
+        "title": "A new brand: the R with a profile",
+        "images": [
+          "./case-studies/roa/logo-before-after.jpg",
+          "./case-studies/roa/brand-mark.jpg",
+          "./case-studies/roa/app-icon-splash.jpg"
+        ],
+        "text": "Interviews told us the old brand looked dated. I proposed a new identity: a serif R whose leg turns into a human profile, looking inward. The team adopted it straight away and users responded well. I built the digital brand library at roa.front.style and an atomic design library with the engineers."
+      },
+      {
+        "title": "One product, three moods",
+        "images": [
+          "./case-studies/roa/style-a-companion.jpg",
+          "./case-studies/roa/style-b-heads.jpg",
+          "./case-studies/roa/style-b-abstract.jpg",
+          "./case-studies/roa/style-c-bubblegum.jpg"
+        ],
+        "text": "As a last exercise I took the same content and brand and designed the app in three styles. A, Your personal companion: bold red with sculpted heads. B, Black & white abstract: calm, graphic, editorial. C, Bubblegum: soft gradients and illustration. It gave the founders a clear choice of tone instead of a debate about taste."
+      },
+      {
+        "title": "Engineers in the room early",
+        "images": [
+          "./case-studies/roa/journey.jpg"
+        ],
+        "text": "I involved the engineers as early as their freelance contracts allowed: in interviews, tests and workshops, and with research findings shared openly. In delivery we worked side by side, with full documentation and a structured Figma board for feedback in both directions."
+      },
+      {
+        "title": "What I would do differently",
+        "images": [
+          "./case-studies/roa/four-circles.jpg"
+        ],
+        "text": "Product work usually balances business goals, user needs and technical limits. Roa had a fourth circle: a scientific framework set by experts, and it led most decisions. I argued for users throughout, but I made compromises I should have tested more. Next time I would draw these four circles with the stakeholders on day one, so we agree from the start that we are looking for the overlap together."
+      }
+    ],
+    "url": "https://roa.front.style",
+    "images": [
+      "./case-studies/roa/hero.jpg",
+      "./case-studies/roa/chat-flows.jpg",
+      "./case-studies/roa/personal-universe.jpg",
+      "./case-studies/roa/indicators.jpg",
+      "./case-studies/roa/journey.jpg",
+      "./case-studies/roa/logo-before-after.jpg",
+      "./case-studies/roa/brand-mark.jpg",
+      "./case-studies/roa/app-icon-splash.jpg",
+      "./case-studies/roa/style-a-companion.jpg",
+      "./case-studies/roa/style-b-heads.jpg",
+      "./case-studies/roa/style-b-abstract.jpg",
+      "./case-studies/roa/style-c-bubblegum.jpg",
+      "./case-studies/roa/four-circles.jpg"
+    ],
+    "paras": [
+      "Roa is a personal development app built on one idea: knowing yourself is the base of your wellbeing, your focus and your growth. In Romania, where mental health still carries a stigma and wellbeing is rarely a priority for people or employers, that idea mattered. I joined as the only UX/UI designer in a team of 12, next to a UX researcher, a UX writer, a product lead, QA, engineers and the co-founder and behavioural expert, coach Gina Calagiu.",
+      "The founders had a working proof of concept and a rich coaching framework, proven in the counselling room. My first finding: the hard part was not the look, it was turning a complex offline method into something people can use on their own. So before polishing the interface, I pushed to rethink the experience.",
+      "To get to market fast and test with real users, we cut the scope to three features. A, Personal Universe: a chat-based self-awareness questionnaire. B, Indicators: the focus areas you want to work on. C, Journey: a library of questions, challenges and practices that adapts to your answers."
+    ]
   }
 };
