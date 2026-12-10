@@ -86,6 +86,29 @@
     .lg-points { display: inline-flex; align-items: baseline; gap: 6px; margin-top: 14px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
     .lg-points b { font-size: 20px; letter-spacing: 0; font-weight: 800; transition: transform .3s cubic-bezier(.34,1.56,.64,1); display: inline-block; }
     .lg-points b.bump { transform: scale(1.35); }
+    .lg-points { flex-wrap: wrap; max-width: 340px; }
+    .lg-next { display: block; width: 100%; margin-top: 8px; font-size: 10px; letter-spacing: .14em; opacity: .85; }
+    .lg-bar { display: block; height: 2px; background: rgba(255,255,255,.18); margin-bottom: 7px; overflow: hidden; }
+    .lg-rw-btn { margin-left: 8px; font: inherit; letter-spacing: inherit; text-decoration: underline; text-underline-offset: 3px; opacity: .9; }
+    .lg-tiers { display: block; width: 100%; margin-top: 12px; text-transform: none; letter-spacing: 0; }
+    .lg-tiers[hidden] { display: none; }
+    .lg-tier { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.2); font-size: 13px; }
+    .lg-tier b { font-size: 13px !important; font-weight: 600; }
+    .lg-tier span { grid-column: 1; font-size: 12px; opacity: .65; font-weight: 300; }
+    .lg-tier a { grid-row: 1 / span 2; grid-column: 2; align-self: center; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; padding: 7px 12px; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .lg-tier a:hover { background: #fff; color: #000; }
+    .lg-tier.got a { background: #fff; color: #000; }
+    .lg-bar i { display: block; height: 100%; width: 0; background: #fff; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+    .deck-pts { flex: none; margin-top: 10px; text-align: center; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+    .deck-pts .lg-bar { max-width: 220px; margin: 0 auto 6px; }
+    .why .w-unlock { display: none; grid-column: 2 / span 2; gap: 14px; align-items: center; margin-top: 6px; }
+    .why.unlock form, .why.unlock .w-more { display: none; }
+    .why.unlock .w-unlock { display: flex; }
+    .why .w-claim { background: #000; color: #fff; border-radius: 999px; padding: 9px 16px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .why .w-later { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; opacity: .55; }
+    .why.unlock .w-logo { background: #fff; border: 1px solid #000; }
+    .why.unlock .w-logo img { filter: none; }
+    .why.unlock .w-icon { display: none; }
     /* ---- "why?" panel: one quiet line, desktop bottom-left, mobile top; ignoring it is fine ---- */
     .why { position: fixed; left: 24px; bottom: 24px; z-index: 30; width: min(420px, calc(100vw - 48px)); background: #fff; color: #000; border-radius: 16px;
       padding: 12px 12px 12px 14px; display: grid; grid-template-columns: 44px 1fr auto; gap: 4px 12px; align-items: center;
@@ -263,7 +286,7 @@
 
   <section class="lg-head">
     <h1>Logos &amp; <br>Brands</h1>
-    <p>A collection of marks <b>designed by Chris Scarlat</b>, designing brands since 1998.<br><span class="lg-points" aria-live="polite">Your points <b>0</b></span></p>
+    <p>A collection of marks <b>designed by Chris Scarlat</b>, designing brands since 1998.<br><span class="lg-points" aria-live="polite">Your points <b>0</b><span class="lg-next"><span class="lg-bar"><i></i></span><em></em> <button type="button" class="lg-rw-btn" aria-expanded="false">See rewards</button></span><span class="lg-tiers" hidden></span></span></p>
   </section>
 
   <div class="lg-switch" role="group" aria-label="View">
@@ -276,6 +299,7 @@
     <div class="deck-stack">
       <div class="deck-done"><strong>That's all of them.</strong><span>Thanks for voting.</span><button type="button" data-mode="all">See all logos</button><a href="#chat" class="deck-cta" data-open-chat>Like what you see? Get your logo designed by me →</a></div>
     </div>
+    <div class="deck-pts" aria-live="polite"><span class="lg-bar"><i></i></span><em></em></div>
     <div class="deck-btns">
       <button type="button" class="round vote-no" aria-label="Dislike this logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V3h4v11h-4zM17 14l-4 8a3 3 0 0 1-3-3v-4H4.5a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 5.9 3H17"/></svg></button>
       <span class="deck-count"></span>
@@ -309,6 +333,7 @@
     <button type="button" class="w-x" aria-label="Not now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <form><input type="text" maxlength="140" placeholder="One line, or just skip" aria-label="Why? Optional"><button type="submit">Send</button></form>
     <div class="w-more"></div>
+    <div class="w-unlock"><a class="w-claim" href="#">Claim by email</a><button type="button" class="w-later">Later</button></div>
   </aside>
 
   <script>
@@ -490,10 +515,55 @@
     var ptsEl = $('.lg-points b');
     function points() {
       var n = 0; Object.keys(votes).forEach(function (k) { if (votes[k] && (votes[k].v === 'like' || votes[k].v === 'dislike')) n += 10; });
-      return n + Object.keys(reasons).length * 5;
+      Object.keys(reasons).forEach(function (k) { if (reasons[k] && String(reasons[k].r).trim().split(/\s+/).length >= 3) n += 5; });
+      return n;
+    }
+    // rewards: claimed by email (no visitor data stored on the site); Chris confirms each claim
+    var TIERS = [
+      { p: 100, name: 'Behind the scenes', short: 'behind the scenes', what: 'sketches and process for 3 logos of your choice, by email' },
+      { p: 250, name: 'Free 15-min brand call', short: 'free 15-min call', what: 'a live look at your logo or idea' },
+      { p: 400, name: 'Free logo critique + \u20ac150 off', short: 'logo critique + \u20ac150 off', what: 'a short video review of your logo and \u20ac150 off a logo or brand project' }
+    ];
+    var WKEY = 'scarlat-rewards';
+    var rew = (function () { try { return JSON.parse(localStorage.getItem(WKEY) || '{}') || {}; } catch (e) { return {}; } })();
+    function saveRew() { try { localStorage.setItem(WKEY, JSON.stringify(rew)); } catch (e) {} }
+    function progress(n) {
+      var nx = TIERS.filter(function (t) { return n < t.p; })[0], prev = TIERS.filter(function (t) { return n >= t.p; }).pop();
+      var from = prev ? prev.p : 0;
+      return { pct: nx ? Math.round((n - from) / (nx.p - from) * 100) : 100,
+               label: nx ? n + ' / ' + nx.p + ' \u2192 ' + nx.short : 'All rewards unlocked' };
+    }
+    function tierMail(t, n, paid) {
+      var body = paid ? 'Hi Chris,\n\nI would like to book: ' + t.name + ' (' + t.what + ').\nPlease send me the price and how to pay.\n\n'
+                      : 'Hi Chris,\n\nI collected ' + n + ' points on scar.lat/logos and would like to claim: ' + t.name + '.\nCode: ' + (rew[t.p] && rew[t.p].code) + '\n\n';
+      return 'mailto:chris@scar.lat?subject=' + encodeURIComponent((paid ? 'Booking: ' : 'Logo points reward: ') + t.name) + '&body=' + encodeURIComponent(body);
+    }
+    function paintTiers(n) {
+      var box = document.querySelector('.lg-tiers'); if (!box) return;
+      box.innerHTML = TIERS.map(function (t) {
+        var got = n >= t.p;
+        if (got && !(rew[t.p] && rew[t.p].code)) { rew[t.p] = rew[t.p] || {}; rew[t.p].code = 'SCAR-' + t.p + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); saveRew(); }
+        return '<span class="lg-tier' + (got ? ' got' : '') + '"><b>' + t.name + '</b><span>' + (got ? 'Unlocked \u00b7 ' : t.p + ' points \u00b7 or book it now \u00b7 ') + t.what + '</span>' +
+          '<a href="' + tierMail(t, n, !got) + '">' + (got ? 'Claim' : 'Book now') + '</a></span>';
+      }).join('');
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('.lg-rw-btn'); if (!b) return;
+      var box = document.querySelector('.lg-tiers'), open = box.hidden;
+      box.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.textContent = open ? 'Hide rewards' : 'See rewards';
+    });
+    function paintProgress(n) {
+      paintTiers(n);
+      var pr = progress(n);
+      document.querySelectorAll('.lg-bar i').forEach(function (i) { i.style.width = pr.pct + '%'; });
+      document.querySelectorAll('.lg-next em, .deck-pts em').forEach(function (e) { e.textContent = pr.label; });
     }
     function showPoints(bump) {
-      ptsEl.textContent = points();
+      var n = points();
+      paintProgress(n);
+      var hit = TIERS.filter(function (t) { return n >= t.p && !(rew[t.p] && rew[t.p].seen); }).pop();
+      if (hit && bump) setTimeout(function () { unlock(hit, n); }, 700);
+      ptsEl.textContent = n;
       if (bump) { ptsEl.classList.remove('bump'); void ptsEl.offsetWidth; ptsEl.classList.add('bump'); setTimeout(function () { ptsEl.classList.remove('bump'); }, 300); }
     }
     showPoints(false);
@@ -525,6 +595,8 @@
     var why = $('.why'), wForm = $('form', why), wInp = $('input', why), asked = null, skipped = {}, hideT = 0;
     function ask(l, v) {
       if (!l || !v || v === 'none') return;
+      if (why.classList.contains('unlock') && why.classList.contains('show')) return; // let the reward be seen first
+      why.classList.remove('unlock');
       asked = { l: l, v: v };
       $('.w-logo img', why).src = src(l);
       $('.w-icon', why).innerHTML = v === 'like' ? UP : DOWN;
@@ -534,6 +606,20 @@
       why.classList.add('show');
       clearTimeout(hideT); hideT = setTimeout(function () { if (document.activeElement !== wInp && !wInp.value) why.classList.remove('show'); }, 9000);
     }
+    function unlock(t, n) {
+      TIERS.forEach(function (x) { if (x.p <= t.p) { rew[x.p] = rew[x.p] || {}; rew[x.p].seen = 1; } });
+      if (!rew[t.p].code) rew[t.p].code = 'SCAR-' + t.p + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      saveRew();
+      clearTimeout(hideT);
+      why.classList.add('unlock');
+      $('.w-logo img', why).src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>');
+      $('.w-icon', why).innerHTML = '';
+      $('.w-q', why).textContent = 'You unlocked: ' + t.name + ' \u2014 ' + t.what + '.';
+      $('.w-claim', why).href = tierMail(t, n, false);
+      why.classList.add('show');
+    }
+    $('.w-later', why).addEventListener('click', function () { why.classList.remove('show'); setTimeout(function () { why.classList.remove('unlock'); }, 400); });
+    why.addEventListener('click', function (e) { if (e.target.closest('.w-claim')) { setTimeout(function () { why.classList.remove('show'); why.classList.remove('unlock'); }, 300); } });
     function pending() { return LOGOS.filter(function (x) { var v = voteOf(x); return (v === 'like' || v === 'dislike') && !reasons[id(x)] && !skipped[x.slug]; }); }
     function next() { var p = pending().filter(function (x) { return !asked || x.slug !== asked.l.slug; }); if (p.length) setTimeout(function () { ask(p[p.length - 1], voteOf(p[p.length - 1])); }, 350); else why.classList.remove('show'); }
     wInp.addEventListener('focus', function () { clearTimeout(hideT); });
