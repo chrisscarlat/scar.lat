@@ -382,8 +382,8 @@
         desc: 'A coin with a lightning cut through it, turning the "C" into something fast. It holds up as an app icon and next to the rounded wordmark.' },
       { slug: 'certil', alts: ['certil-2'], name: 'CERTIL', industry: 'Sovereign AI consulting', location: 'Germany', year: '',
         desc: 'Sovereign AI consulting in Germany. A C built from solid blocks that climbs into a step, like data kept in its own place and built on with care. It works alone as a mark or leads the CERTIL wordmark.' },
-      { slug: 'berlinblockchainweek', name: 'Berlin Blockchain Week', industry: 'Tech · Festival week', location: 'Berlin\nGermany', year: '2018',
-        desc: 'The Brandenburg Gate drawn as a week: seven columns for the seven days, the last two in red for Saturday and Sunday. The original 2018 mark, still the base of the 2025 and 2026 editions.' },
+      { slug: 'berlinblockchainweek', alts: ['berlinblockchainweek-2', 'berlinblockchainweek-3'], name: 'Berlin Blockchain Week', industry: 'Tech · Festival week', location: 'Berlin\nGermany', year: '2018 · 2020',
+        desc: 'The Brandenburg Gate drawn as a week: seven columns for the seven days, the last two in red for Saturday and Sunday. The original 2018 mark, still the base of the 2025 and 2026 editions. For 2020 I drew a new BBW monogram in rounded blocks, stacked or in one line.' },
       { slug: 'infotop', name: 'Infotop', industry: 'Geodesy · Land survey', location: 'Romania', year: '2004',
         desc: 'A geodesy company in Romania, surveying and measuring land and space. One continuous line runs through the word, like a survey line traced across the ground: it arches over as the f, loops under the n and swings round under t and o into the p.' },
       { slug: 'cavalryvc', alts: ['cavalryvc-2', 'cavalryvc-3'], name: 'Cavalry VC', industry: 'Venture capital', location: 'Berlin\nGermany', year: '2024',
@@ -449,7 +449,7 @@
     var MOBILE = function () { return window.innerWidth <= 768; };
     var $ = function (s, r) { return (r || document).querySelector(s); };
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-    var SV = '?v=20261211b'; // bump when logo files change, so browsers fetch the new ones
+    var SV = '?v=20261211c'; // bump when logo files change, so browsers fetch the new ones
     var src = function (l) { return './svg/' + l.slug + '.svg' + SV; };
     var id = function (l) { return '/logos/svg/' + l.slug + '.svg'; };
 
