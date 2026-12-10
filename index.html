@@ -27,7 +27,7 @@
 	    opacity: 1 !important; pointer-events: all !important; transform: none !important; }
 	</style>
 
-  <script type="module" crossorigin src="./assets/index-v2.js?v=20261210w"></script>
+  <script type="module" crossorigin src="./assets/index-v2.js?v=20261211a"></script>
   <link rel="stylesheet" href="./assets/index-89f78340.css">
   <!-- Duofy (git submodule vendor/duofy, tag v1.0.0): the portfolio as a book, opened by the book icon. Same content as text on /book/. -->
   <link rel="stylesheet" href="/vendor/duofy/duofy.css?v=1.1.0">
@@ -1494,7 +1494,7 @@
     </button>
   </div>
 
-  <script src="./assets/case-studies.js?v=20261210y"></script>
+  <script src="./assets/case-studies.js?v=20261211a"></script>
   <script src="./assets/consent.js?v=20261125b"></script>
   <script src="./assets/gravity.js?v=20261118a" defer></script>
   <script>
@@ -2536,6 +2536,20 @@
     window.addEventListener('load', align);
     if (document.fonts) document.fonts.ready.then(align);
     align();
+  })();
+</script>
+<script>
+  /* scar.lat/#case=<project-name> opens that project's images and story (used by links in the CV) */
+  (function () {
+    var m = location.hash.match(/^#case=([a-z0-9-]+)$/); if (!m) return;
+    var slug = function (t) { return (t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+    var tries = 0, t = setInterval(function () {
+      var it = [].slice.call(document.querySelectorAll('.portfolio-item')).find(function (e) {
+        var w = e.closest('.item'), b = w && w.querySelector('.brand-name'); return b && slug(b.textContent) === m[1];
+      });
+      if (it && document.querySelectorAll('.portfolio-item').length) { clearInterval(t); setTimeout(function () { it.click(); }, 2600); }
+      else if (++tries > 60) clearInterval(t);
+    }, 150);
   })();
 </script>
 </body>
