@@ -111,7 +111,7 @@ h1.display{cursor:default}
 .entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:0 40px;padding:26px 0 30px}
 .entry:last-child::after{display:none}
 .mark{width:60px;height:60px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;margin-bottom:16px;overflow:hidden}
-.mark img{max-width:38px;max-height:36px}
+.mark img{max-width:38px;max-height:36px}.mark img.wide{max-width:50px}
 .mark img.full{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
 .mark .t{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:center;line-height:1.1}
 .co{font-size:20px;font-weight:500;color:var(--ink);letter-spacing:-.01em;line-height:1.2}
@@ -279,7 +279,7 @@ h1.display{cursor:default}
   .entry{gap:0 7mm;padding:4mm 0 4.6mm}
   .entry .side,.pull,.pts li,.client,.item,.q,.rows li{break-inside:avoid}
   .mark{width:12mm;height:12mm;border-radius:2.8mm;margin-bottom:2.6mm}
-  .mark img{max-width:7.8mm;max-height:7.4mm}
+  .mark img{max-width:7.8mm;max-height:7.4mm}.mark img.wide{max-width:10mm}
   .mark .t{font-size:5pt}
   .co{font-size:11pt}
   .desc{font-size:8.2pt;margin-top:1mm}
@@ -360,7 +360,7 @@ h1.display{cursor:default}
   <nav class="wall" aria-label="Selected brands and clients">
     <a href="https://www.amazon.de" title="Amazon"><img style="--r:2.929" src="assets/logos/cv/client-amazon.svg" alt="Amazon"></a>
     <a href="https://www.lidl.com" title="Lidl · 50 years"><img style="--r:1.000;--k:0.82" src="assets/logos/cv/client-lidl.svg" alt="Lidl"></a>
-    <a href="https://www.gebr-heinemann.com" title="Gebr. Heinemann · airport retail"><img style="--r:4.196;--k:1.12" src="assets/logos/cv/client-heinemann.svg" alt="Gebr. Heinemann · airport retail"></a>
+    <a href="https://www.gebr-heinemann.com" title="Gebr. Heinemann · airport retail"><img style="--r:4.196;--k:.78" src="assets/logos/cv/client-heinemann.svg" alt="Gebr. Heinemann · airport retail"></a>
     <a href="https://www.adac.de" title="ADAC"><img style="--r:0.999;--k:0.8" src="assets/logos/cv/client-adac.svg" alt="ADAC"></a>
     <a href="https://www.credit-suisse.com" title="Credit Suisse"><img style="--r:3.745;--k:1.15" src="assets/logos/cv/client-credit-suisse.svg" alt="Credit Suisse"></a>
     <a href="https://www.mozilla.org" title="Mozilla"><img style="--r:3.033" src="assets/logos/cv/client-mozilla.svg" alt="Mozilla"></a>
@@ -403,7 +403,6 @@ h1.display{cursor:default}
 
   <article class="entry rule rv">
     <div class="side">
-      <div class="mark"><img src="assets/logos/cv/certil-mark.svg" alt=""></div>
       <div class="co">CERTIL</div>
       <p class="desc">Builds the technology behind a strategic portfolio of projects.</p>
       <ul class="go cap"><li><a class="ln blue arrow" href="https://www.certil.com">certil.com</a></li><li><a class="ln blue arrow" href="https://certil.front.style">Brand library on Front.Style</a></li><li><a class="ln blue arrow" href="https://www.linkedin.com/company/146344177/">LinkedIn</a></li></ul>
@@ -423,7 +422,6 @@ h1.display{cursor:default}
 
   <article class="entry rule rv">
     <div class="side">
-      <div class="mark"><img src="assets/logos/cv/whybrilliant-mark.svg" alt=""></div>
       <div class="co">WhyBrilliant</div>
       <p class="desc">AI-native recruiting platform.</p>
       <ul class="go cap">
@@ -447,7 +445,6 @@ h1.display{cursor:default}
 
   <article class="entry rule rv">
     <div class="side">
-      <div class="mark"><img src="assets/logos/cv/simplifium-bird.svg" alt=""></div>
       <div class="co">Simplifium</div>
       <p class="desc">White-label education apps. First app: Einbürgerungstest, the German citizenship test.</p>
       <div class="stores"><a href="https://apps.apple.com/de/app/einb%C3%BCrgerungstest/id6757317552" title="Einbürgerungstest on the App Store"><img src="assets/logos/cv/appstore-badge.svg" alt="Available on the App Store"></a></div>
@@ -465,7 +462,6 @@ h1.display{cursor:default}
 
   <article class="entry rule rv">
     <div class="side">
-      <div class="mark"><img src="assets/logos/cv/district.svg" alt=""></div>
       <div class="co">DISTRICT VR</div>
       <p class="desc">Virtual clubbing and music-performance platform built in Unreal Engine.</p>
       <ul class="go cap">
@@ -533,7 +529,7 @@ h1.display{cursor:default}
         <p>Redesigned the website and brand system for an <b>AI breast-cancer screening platform</b>, making medical and AI content clear and trustworthy.</p>
       </div>
       <div class="client rule">
-        <div class="top"><span class="nm"><img src="assets/logos/cv/alephalpha.svg" alt=""><a class="ln" href="https://aleph-alpha.com">ALEPH ALPHA AI</a></span><span class="cap muted">Oct 2021 — Feb 2022 · Berlin</span></div>
+        <div class="top"><span class="nm"><img src="assets/logos/cv/alephalpha-logo.svg" alt=""><a class="ln" href="https://aleph-alpha.com">ALEPH ALPHA AI</a></span><span class="cap muted">Oct 2021 — Feb 2022 · Berlin</span></div>
         <div class="cap">First designer · Brand, Web &amp; Interface · Design &amp; Code</div>
         <p>Designed the <b>logo, brand and product</b> for one of Europe's leading sovereign AI companies, plus the website, developer dashboard and <b>LLM playground</b> UI.</p>
       </div>
@@ -583,7 +579,7 @@ h1.display{cursor:default}
 
   <article class="entry rule rv">
     <div class="side">
-      <div class="mark"><img src="assets/logos/cv/financefox-mark.svg" alt=""></div>
+      <div class="mark"><img class="wide" src="assets/logos/cv/client-wefox.svg" alt="wefox"></div>
       <div class="co">FinanceFox <span class="was">→ wefox</span></div>
       <p class="desc">Insurtech, now a German unicorn. First designer &amp; brand designer.</p>
       <ul class="go cap"><li><a class="ln blue arrow" href="https://www.cristianscarlat.com/portfolio/financefox/">Rebranding case study</a></li></ul>
