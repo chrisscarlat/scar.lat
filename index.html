@@ -27,7 +27,7 @@
 	    opacity: 1 !important; pointer-events: all !important; transform: none !important; }
 	</style>
 
-  <script type="module" crossorigin src="./assets/index-v2.js?v=20261210r"></script>
+  <script type="module" crossorigin src="./assets/index-v2.js?v=20261210s"></script>
   <link rel="stylesheet" href="./assets/index-89f78340.css">
   <!-- Duofy (git submodule vendor/duofy, tag v1.0.0): the portfolio as a book, opened by the book icon. Same content as text on /book/. -->
   <link rel="stylesheet" href="/vendor/duofy/duofy.css?v=1.1.0">
@@ -1290,6 +1290,27 @@
 
     /* Sticky, readable caption at the bottom of the screen (no background box —
        a text halo keeps it legible over any image, and the image is framed above it). */
+    /* back cursor on the left half of an image */
+    .zoom-cursor.prev .zc-next { transform: rotate(180deg); }
+    /* step indicator + Esc hint while a project is open */
+    .zoom-prog { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 100003; margin-left: 0; translate: -50% 0;
+      display: flex; align-items: center; gap: 14px; padding: 9px 14px; border-radius: 999px; background: rgba(255,255,255,.94); color: #16161a;
+      box-shadow: 0 6px 22px rgba(0,0,0,.18); font: 600 11px/1 Geist, Helvetica, Arial, sans-serif; letter-spacing: .04em;
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .4s ease .2s, transform .4s ease .2s; }
+    body.zoom-mode .zoom-prog { opacity: 1; transform: none; pointer-events: auto; }
+    .zoom-prog[hidden] { display: none; }
+    .zp-dots { display: flex; gap: 5px; align-items: center; }
+    .zp-dots button { width: 6px; height: 6px; border-radius: 50%; border: 0; padding: 0; background: rgba(0,0,0,.22); cursor: pointer; transition: width .25s ease, background .25s ease, border-radius .25s ease; }
+    .zp-dots button.on { width: 18px; border-radius: 3px; background: #16161a; }
+    .zp-dots button:hover { background: rgba(0,0,0,.55); }
+    .zp-n { font-variant-numeric: tabular-nums; min-width: 34px; text-align: center; }
+    .zp-esc { display: flex; align-items: center; gap: 6px; padding-left: 14px; border-left: 1px solid rgba(0,0,0,.14); font-weight: 400; opacity: .7; }
+    .zp-esc kbd { font: 600 10px/1 Geist, Helvetica, Arial, sans-serif; border: 1px solid rgba(0,0,0,.35); border-radius: 4px; padding: 3px 5px; }
+    .zp-many .zp-dots button { width: 4px; height: 4px; } .zp-many .zp-dots button.on { width: 12px; }
+    html.dark .zoom-prog { background: rgba(22,22,26,.94); color: #fff; }
+    html.dark .zp-dots button { background: rgba(255,255,255,.28); } html.dark .zp-dots button.on { background: #fff; }
+    html.dark .zp-esc { border-color: rgba(255,255,255,.2); } html.dark .zp-esc kbd { border-color: rgba(255,255,255,.45); }
+    @media (hover: none), (max-width: 700px) { .zoom-prog { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); } .zp-esc { display: none; } }
     .zoom-cap {
       position: fixed; left: 0; bottom: 0; z-index: 100002; pointer-events: none;
       text-align: left; padding: 18px 24px calc(20px + env(safe-area-inset-bottom, 0px));
@@ -1813,7 +1834,29 @@
         zoom.layer.style.setProperty('--s', (1 / (Z * (zoom.userScale || 1))).toFixed(4));
       }
       function canNext() { return !zoom.isVideo && zoom.slides.length > 1; }
-      function updateCount() { countEl.textContent = (zoom.i + 1) + ' / ' + zoom.slides.length; }
+      var zprog = document.createElement('div');
+      zprog.className = 'zoom-prog notranslate'; zprog.setAttribute('translate', 'no');
+      zprog.innerHTML = '<div class="zp-dots" role="tablist" aria-label="Images"></div><span class="zp-n" aria-live="polite"></span><span class="zp-esc"><kbd>Esc</kbd> to close</span>';
+      document.body.appendChild(zprog);
+      var zpDots = zprog.querySelector('.zp-dots'), zpN = zprog.querySelector('.zp-n');
+      zpDots.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b || !zoom.active) return;
+        var to = +b.dataset.i; if (to !== zoom.i) { setSlide(to); if (typeof showStoryTip === 'function') showStoryTip(true); }
+      });
+      function updateCount() {
+        var n = zoom.slides.length;
+        countEl.textContent = (zoom.i + 1) + ' / ' + n;
+        var multi = canNext();
+        zpN.textContent = multi ? (zoom.i + 1) + ' / ' + n : '';
+        zpDots.style.display = multi ? '' : 'none';
+        zprog.classList.toggle('zp-many', n > 14);
+        if (zpDots.children.length !== (multi ? n : 0)) {
+          var h = ''; for (var k = 0; multi && k < n; k++) h += '<button type="button" data-i="' + k + '" aria-label="Image ' + (k + 1) + '"></button>';
+          zpDots.innerHTML = h;
+        }
+        for (var j = 0; j < zpDots.children.length; j++) zpDots.children[j].classList.toggle('on', j === zoom.i);
+      }
+      function leftHalf(x) { var b = (zoom.layer || zoom.box).getBoundingClientRect(); return x < b.left + b.width / 2; }
       function setSlide(idx) {
         if (!zoom.slides.length || !zoom.img) return;
         var dir = idx >= zoom.i ? 1 : -1;
@@ -2067,7 +2110,7 @@
           return;
         }
         // over the like/dislike buttons or the top bar: normal pointer, no close countdown
-        var onUI = !!(e.target && e.target.closest && e.target.closest('.vote-bar, .theme-toggle, .frame-left, .frame-right'));
+        var onUI = !!(e.target && e.target.closest && e.target.closest('.vote-bar, .theme-toggle, .frame-left, .frame-right, .zoom-prog'));
         document.body.classList.toggle('zoom-ui', onUI);
         if (onUI) { exitClosing(); cur.classList.remove('next'); return; }
         if (zoom.settling) return;
@@ -2075,6 +2118,7 @@
         // instead of closing straight away. Re-entering the card cancels it.
         var over = overImage(e.clientX, e.clientY);
         cur.classList.toggle('next', over && canNext());
+        cur.classList.toggle('prev', over && canNext() && leftHalf(e.clientX));
         if (storyFor(zoom.key) && !zoom.isVideo && !MOBILE()) {
           if (over) { renderStory(); positionTip(e.clientX, e.clientY); stip.classList.add('show'); clearTimeout(stipAutoT); }
           else stip.classList.remove('show');
@@ -2120,7 +2164,7 @@
       // Click while zoomed: on the image -> next image; outside -> zoom out now.
       window.addEventListener('click', function (e) {
         if (!zoom.active) return;
-        if (e.target && e.target.closest && e.target.closest('.vote-bar, .story-tip.docked')) return; // like / dislike, text panel
+        if (e.target && e.target.closest && e.target.closest('.vote-bar, .story-tip.docked, .zoom-prog')) return; // like / dislike, text panel, steps
         e.stopImmediatePropagation(); e.preventDefault();
         if (zoom.swiped && performance.now() - zoom.swiped < 600) return; // end of a swipe, not a tap
         if (zoom.cmpHold && performance.now() - zoom.cmpHold < 500) { zoom.cmpHold = 0; return; } // slider drag
@@ -2133,7 +2177,7 @@
           return;
         }
         if (overImage(e.clientX, e.clientY)) {
-          if (canNext()) { setSlide(zoom.i + 1); return; }
+          if (canNext()) { setSlide(zoom.i + (leftHalf(e.clientX) ? -1 : 1)); if (typeof showStoryTip === 'function') showStoryTip(true); return; }
           // only one image: a click closes it, same as clicking outside
         }
         zoomOut(); // outside the image: close straight away
@@ -2206,7 +2250,11 @@
         zoomInto(item, keyForItem(item));
       }, true);
 
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && zoom.active) zoomOut(); });
+      document.addEventListener('keydown', function (e) {
+        if (!zoom.active) return;
+        if (e.key === 'Escape') zoomOut();
+        else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && canNext()) { e.preventDefault(); setSlide(zoom.i + (e.key === 'ArrowRight' ? 1 : -1)); if (typeof showStoryTip === 'function') showStoryTip(true); }
+      });
     })();
   </script>
 
