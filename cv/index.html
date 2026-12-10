@@ -93,6 +93,10 @@ h1.display{cursor:default}
 .wall a:nth-child(10n){border-right:0}
 .wall a:hover{opacity:1}
 .wall{--a:38px;--sw:94%;--sh:46px}
+.wall{grid-template-columns:repeat(8,1fr)}.wall a:nth-child(10n){border-right:1px solid var(--line)}.wall>:nth-child(8n){border-right:0!important}
+.made{margin-top:30px}.made-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px}
+.made-grid>span{height:84px;display:flex;align-items:center;justify-content:center;padding:0 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);opacity:.55}
+.made-grid{--a:30px;--sh:40px}
 .wall img{height:min(var(--sh),calc(var(--a) * var(--k,1) * pow(var(--r),-.42)));width:auto;max-width:var(--sw);object-fit:contain}
 
 /* ---------- sections ---------- */
@@ -187,9 +191,9 @@ h1.display{cursor:default}
   .stat:nth-child(3){border-right:0}
   .stat:nth-child(4){padding-left:0}
   .stat:nth-child(n+4){border-top:1px solid var(--line)}
-  .wall{grid-template-columns:repeat(5,1fr)}
-  .wall a:nth-child(10n){border-right:1px solid var(--line)}
-  .wall a:nth-child(5n){border-right:0}
+  .wall{grid-template-columns:repeat(4,1fr)}
+  .wall>*{border-right:1px solid var(--line)!important}
+  .wall>:nth-child(4n){border-right:0!important}
   .entry{grid-template-columns:1fr;gap:18px}
   .sec{padding-top:72px}
 }
@@ -205,9 +209,9 @@ h1.display{cursor:default}
   .stat:nth-child(even){padding-left:12px;border-left:1px solid var(--line)}
   .stat:nth-child(-n+2){border-top:0}
   .stat b{font-size:26px}
-  .wall{grid-template-columns:repeat(3,1fr)}
+  .wall{grid-template-columns:repeat(4,1fr)}
   .wall a{height:80px;border-right:1px solid var(--line)!important}
-  .wall a:nth-child(3n){border-right:0!important}
+  .wall>:nth-child(4n){border-right:0!important}
   .when,.client .top{flex-direction:column;gap:2px}
   .when .date{text-align:left}
   .rows li,.skills li{grid-template-columns:1fr;gap:3px}
@@ -239,6 +243,8 @@ h1.display{cursor:default}
   .stat b{font-size:15pt}.stat span{margin-top:1mm}
   .wall a{height:16mm;padding:0 1mm;opacity:.75}
   .wall{--a:8.2mm;--sh:10mm}
+  .sec-exp{break-before:page;padding-top:0}
+  .made{margin-top:5mm}.made-grid>span{height:13mm;padding:0 1mm;opacity:.7}.made-grid{--a:6.4mm;--sh:8.5mm}
   .sec{padding-top:10mm}
   .sec-head{padding-bottom:1.8mm;break-after:avoid}
   .entry{gap:0 7mm;padding:4mm 0 4.6mm}
@@ -330,18 +336,41 @@ h1.display{cursor:default}
     <a href="https://www.amnesty.org" title="Amnesty International"><img style="--r:0.998;--k:1.12" src="assets/logos/cv/client-amnesty.svg" alt="Amnesty International"></a>
     <a href="https://aleph-alpha.com" title="Aleph Alpha"><img style="--r:1.915;--k:1.25" src="assets/logos/cv/alephalpha-logo.svg" alt="Aleph Alpha"></a>
     <a href="https://www.grover.com" title="Grover"><img style="--r:2.699" src="assets/logos/cv/client-grover.svg" alt="Grover"></a>
-    <a href="https://www.wefox.com" title="FinanceFox / wefox"><img style="--r:0.797;--k:0.86" src="assets/logos/cv/financefox-mark.svg" alt="FinanceFox / wefox"></a>
+    <a href="https://www.wefox.com" title="wefox (FinanceFox)"><img style="--r:3.698;--k:.82" src="assets/logos/cv/client-wefox.svg" alt="wefox"></a>
     <a href="https://www.ashoka.org" title="Ashoka"><img style="--r:1.122;--k:1.12" src="assets/logos/cv/ashoka-square.svg" alt="Ashoka"></a>
     <a href="https://www.lbb.de" title="LBB"><img style="--r:2.412" src="assets/logos/cv/client-lbb.svg" alt="LBB"></a>
-    <a href="https://certil.front.style" title="CERTIL"><img style="--r:5.615;--k:1.0" src="assets/logos/cv/certil.svg" alt="CERTIL"></a>
-    <a href="https://whybrilliant.com" title="WhyBrilliant"><img style="--r:4.806;--k:1.12" src="assets/logos/cv/whybrilliant.svg" alt="WhyBrilliant"></a>
-    <a href="https://district.berlin" title="District VR"><img style="--r:0.874;--k:0.86" src="assets/logos/cv/district.svg" alt="District VR"></a>
-    <a href="https://simplifium.com" title="Simplifium · Einbürgerungstest"><img style="--r:1.202;--k:0.95" src="assets/logos/cv/simplifium-bird.svg" alt="Simplifium · Einbürgerungstest"></a>
   </nav>
+  <div class="made"><div class="made-head cap"><span>Logos I designed</span><a class="ln blue arrow" href="https://scar.lat/logos">All logos on scar.lat/logos</a></div>
+  <div class="wall made-grid" aria-label="Logos designed by Chris Scarlat">
+    <span><img style="--r:1.464" src="assets/logos/designed/certil.svg" alt="certil"></span>
+    <span><img style="--r:1.000" src="assets/logos/designed/whybrilliant.svg" alt="whybrilliant"></span>
+    <span><img style="--r:0.881" src="assets/logos/designed/district.svg" alt="district"></span>
+    <span><img style="--r:1.000" src="assets/logos/designed/grover.svg" alt="grover"></span>
+    <span><img style="--r:0.797" src="assets/logos/designed/financefox.svg" alt="financefox"></span>
+    <span><img style="--r:0.950" src="assets/logos/designed/alephalpha.svg" alt="alephalpha"></span>
+    <span><img style="--r:3.501" src="assets/logos/designed/vara.svg" alt="vara"></span>
+    <span><img style="--r:0.998" src="assets/logos/designed/hamburgstream.svg" alt="hamburgstream"></span>
+    <span><img style="--r:1.201" src="assets/logos/designed/operdigital.svg" alt="operdigital"></span>
+    <span><img style="--r:1.000" src="assets/logos/designed/changemakercompanies.svg" alt="changemakercompanies"></span>
+    <span><img style="--r:0.980" src="assets/logos/designed/coee.svg" alt="coee"></span>
+    <span><img style="--r:1.417" src="assets/logos/designed/frontstyle.svg" alt="frontstyle"></span>
+    <span><img style="--r:1.239" src="assets/logos/designed/fascinationstreetpartners.svg" alt="fascinationstreetpartners"></span>
+    <span><img style="--r:1.468" src="assets/logos/designed/livingalbumexperience.svg" alt="livingalbumexperience"></span>
+    <span><img style="--r:1.925" src="assets/logos/designed/longcutrecords.svg" alt="longcutrecords"></span>
+    <span><img style="--r:1.231" src="assets/logos/designed/northandes.svg" alt="northandes"></span>
+    <span><img style="--r:1.065" src="assets/logos/designed/spellbound.svg" alt="spellbound"></span>
+    <span><img style="--r:0.884" src="assets/logos/designed/sacredbyte.svg" alt="sacredbyte"></span>
+    <span><img style="--r:1.007" src="assets/logos/designed/sensingmind.svg" alt="sensingmind"></span>
+    <span><img style="--r:1.971" src="assets/logos/designed/liveloop.svg" alt="liveloop"></span>
+    <span><img style="--r:0.885" src="assets/logos/designed/wildblume.svg" alt="wildblume"></span>
+    <span><img style="--r:1.139" src="assets/logos/designed/musicmoon.svg" alt="musicmoon"></span>
+    <span><img style="--r:2.057" src="assets/logos/designed/1618.svg" alt="1618"></span>
+    <span><img style="--r:0.552" src="assets/logos/designed/iehana.svg" alt="iehana"></span>
+  </div></div>
 </section>
 
 <!-- ================= EXPERIENCE ================= -->
-<section class="sec">
+<section class="sec sec-exp">
   <div class="sec-head rule cap"><span><span class="idx">(01)</span>Experience</span><span class="muted">2015 — today</span></div>
 
   <article class="entry rule rv">
@@ -470,7 +499,7 @@ h1.display{cursor:default}
         <p>Redesigned the website and brand system for an <b>AI breast-cancer screening platform</b>, making medical and AI content clear and trustworthy.</p>
       </div>
       <div class="client rule">
-        <div class="top"><span class="nm"><img src="assets/logos/cv/alephalpha.svg" alt=""><a class="ln" href="https://aleph-alpha.com">Aleph Alpha AI</a></span><span class="cap muted">Oct 2021 — Feb 2022 · Berlin</span></div>
+        <div class="top"><span class="nm"><img src="assets/logos/cv/alephalpha.svg" alt=""><a class="ln" href="https://aleph-alpha.com">ALEPH ALPHA AI</a></span><span class="cap muted">Oct 2021 — Feb 2022 · Berlin</span></div>
         <div class="cap">First designer · Brand, Web &amp; Interface · Design &amp; Code</div>
         <p>Designed the <b>logo, brand and product</b> for one of Europe's leading sovereign AI companies, plus the website, developer dashboard and <b>LLM playground</b> UI.</p>
       </div>
