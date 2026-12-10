@@ -17,7 +17,7 @@
   var css = document.createElement('style');
   css.textContent =
     '.sm-frame{position:fixed;top:0;left:0;right:0;z-index:100010;display:flex;align-items:center;justify-content:space-between;padding:30px;' +
-      'color:#fff;mix-blend-mode:difference;pointer-events:none;font-family:Inter,Helvetica,Arial,sans-serif;text-transform:uppercase}' +
+      'color:#fff;mix-blend-mode:difference;pointer-events:none;font-family:Geist,Helvetica,Arial,sans-serif;text-transform:uppercase}' +
     '.sm-frame>*{pointer-events:auto}' +
     '.sm-name{font-size:14.4px;font-weight:600;color:inherit;text-decoration:none;letter-spacing:normal}' +
     '.sm-toggle{display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:8px;margin:-8px;border:0;background:none;color:inherit;cursor:pointer}' +
@@ -35,12 +35,15 @@
     '.sm-panel{position:fixed;z-index:100009;top:20px;right:20px;bottom:20px;width:min(360px,calc(100vw - 40px));border-radius:20px;' +
       'display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:64px clamp(34px,4vw,60px) 28px;box-sizing:border-box;' +
       'background:rgba(255,255,255,.92);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);box-shadow:-24px 0 70px rgba(0,0,0,.18);' +
-      'transform:translateX(calc(100% + 40px));transition:transform .5s cubic-bezier(.33,1,.68,1);font-family:Inter,Helvetica,Arial,sans-serif;text-transform:uppercase}' +
+      'transform:translateX(calc(100% + 40px));transition:transform .5s cubic-bezier(.33,1,.68,1);font-family:Geist,Helvetica,Arial,sans-serif;text-transform:uppercase}' +
     '.sm-open .sm-panel{transform:translateX(0)}' +
     '.sm-panel a{color:#000;text-decoration:none;white-space:nowrap;line-height:1.2}.sm-panel a:hover{text-decoration:underline}' +
     '.sm-panel>a{font-size:clamp(26px,2.6vw,34px);font-weight:700;letter-spacing:-.01em}.sm-panel>a:first-child{margin-top:auto}' +
-    '.sm-theme{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(0,0,0,.25);border-radius:999px;padding:8px 14px;background:none;color:#000;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}' +
-    '.sm-theme:hover{border-color:#000}.sm-theme svg{width:16px;height:16px}' +
+    '.sm-theme{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:32px;height:32px;border:0;background:none;padding:0;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}' +
+    '.sm-theme:hover{transform:translate(-50%,-50%) scale(1.22) rotate(-14deg)}.sm-theme:active{transform:translate(-50%,-50%) scale(.85) rotate(6deg)}' +
+    '.sm-theme svg{position:absolute;width:18px;height:18px;transition:opacity .4s ease,transform .6s cubic-bezier(.34,1.56,.64,1)}' +
+    '.sm-theme .sm-moon{opacity:0;transform:rotate(-120deg) scale(.2)}html.dark .sm-theme .sm-sun{opacity:0;transform:rotate(120deg) scale(.2)}html.dark .sm-theme .sm-moon{opacity:1;transform:none}' +
+    '.sm-theme:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:8px}' +
     '.sm-foot{margin-top:auto;display:flex;flex-direction:column;align-items:inherit;gap:10px}.sm-foot a{font-size:13px}' +
     '@media (max-width:1024px){' +
       '.sm-frame{padding:20px;align-items:flex-start}.sm-name{font-size:18px}' +
@@ -54,6 +57,7 @@
   frame.className = 'sm-frame notranslate';
   frame.setAttribute('translate', 'no');
   frame.innerHTML = '<a class="sm-name" href="/">CHRIS SCARLAT</a>' +
+    '<button type="button" class="sm-theme" aria-label="Toggle light / dark theme"></button>' +
     '<div class="sm-right"><button class="sm-book book-toggle" type="button" aria-label="Open the portfolio as a book" data-duofy-show="landscape-and-foldables">' +
       '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.2 5.1 7.6 4.5 4 4.5v13c3.6 0 6.2.6 8 2 1.8-1.4 4.4-2 8-2v-13c-3.6 0-6.2.6-8 2z"/><path d="M12 6.5v13"/></svg>' +
     '</button>' +
@@ -69,10 +73,11 @@
   panel.setAttribute('aria-label', 'Menu');
   var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
   var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';
-  panel.innerHTML = LINKS.map(link).join('') + '<div class="sm-foot"><button type="button" class="sm-theme"></button>' + FOOT.map(link).join('') + '</div>';
+  panel.innerHTML = LINKS.map(link).join('') + '<div class="sm-foot">' + FOOT.map(link).join('') + '</div>';
   // light / dark: the choice is kept for the whole site (pages that support html.dark follow it)
-  var themeBtn = panel.querySelector('.sm-theme');
-  function paintTheme() { var d = document.documentElement.classList.contains('dark'); themeBtn.innerHTML = (d ? SUN : MOON) + (d ? 'Light mode' : 'Dark mode'); themeBtn.setAttribute('aria-pressed', d ? 'true' : 'false'); }
+  var themeBtn = frame.querySelector('.sm-theme');
+  themeBtn.innerHTML = SUN.replace('<svg ','<svg class="sm-sun" ') + MOON.replace('<svg ','<svg class="sm-moon" ');
+  function paintTheme() { themeBtn.setAttribute('aria-pressed', document.documentElement.classList.contains('dark') ? 'true' : 'false'); }
   try { var savedTheme = localStorage.getItem('scarlat-theme'); if (savedTheme) document.documentElement.classList.toggle('dark', savedTheme === 'dark'); } catch (e) {}
   paintTheme();
   themeBtn.addEventListener('click', function () { var d = !document.documentElement.classList.contains('dark'); document.documentElement.classList.toggle('dark', d); try { localStorage.setItem('scarlat-theme', d ? 'dark' : 'light'); } catch (e) {} paintTheme(); });
