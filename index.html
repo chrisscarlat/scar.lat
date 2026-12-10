@@ -11,10 +11,7 @@
 	<link rel="icon" href="./fav/fav.svg">
 	<link rel="mask-icon" href="./fav/fav-mask.svg" color="#FFFFFF">
 	<link rel="apple-touch-icon" href="./fav/apple-touch.png">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-	<style>* { font-family: 'Inter', Helvetica, Arial, sans-serif !important; }</style>
+	<style>* { font-family: 'Geist', Helvetica, Arial, sans-serif !important; }</style>
 	<script>
 	  // /?chat → chat-only view, embedded by the other pages (logos, gallery, imprint) in their side panel.
 	  if (/[?&]chat\b/.test(location.search)) { window.CHAT_ONLY = true; document.documentElement.classList.add('chat-only'); }
@@ -53,6 +50,8 @@
 	<meta name="twitter:description" content="Chris Scarlat has been designing brands since 1998. Brand and digital product consulting from Berlin, for Amazon, Grover, DISTRICT Berlin, TEDx Amsterdam and more.">
 	<meta name="twitter:image" content="https://scar.lat/img/og.jpg">
 	<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://scar.lat/#person", "name": "Chris Scarlat", "alternateName": "Cristian-Alin Scarlat", "url": "https://scar.lat/", "image": "https://scar.lat/img/og.jpg", "email": "mailto:chris@scar.lat", "telephone": "+49 170 595 8989", "jobTitle": "Brand & Digital Product Consultant", "description": "Designing brands since 1998. Brand and digital product consulting from Berlin.", "address": {"@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE"}, "sameAs": ["https://linkedin.com/in/scarlat"], "knowsAbout": ["Brand consulting", "Digital product consulting", "Product design", "Brand identity", "Logo design", "UX design", "Creative direction", "Experience design"], "worksFor": {"@id": "https://scar.lat/#org"}}, {"@type": "Organization", "@id": "https://scar.lat/#org", "name": "Simplifium UG (haftungsbeschränkt)", "url": "https://www.simplifium.com", "email": "mailto:cs@simplifium.com", "telephone": "+49 170 595 8989", "address": {"@type": "PostalAddress", "streetAddress": "Köpenicker Ch 3a", "postalCode": "10317", "addressLocality": "Berlin", "addressCountry": "DE"}, "founder": {"@id": "https://scar.lat/#person"}}, {"@type": "WebSite", "@id": "https://scar.lat/#website", "url": "https://scar.lat/", "name": "Chris Scarlat", "inLanguage": "en", "publisher": {"@id": "https://scar.lat/#person"}}, {"@type": "ProfilePage", "@id": "https://scar.lat/#page", "url": "https://scar.lat/", "name": "Chris Scarlat — Product, Brand, Designer", "isPartOf": {"@id": "https://scar.lat/#website"}, "mainEntity": {"@id": "https://scar.lat/#person"}}]}</script>
+  <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/geist.css">
 </head>
 <body>
 	<main id="main">
@@ -872,7 +871,7 @@
     .country-code { font-size: 13px !important; }
     .country-dropdown { min-width: 250px !important; }
     .country-option { padding: 10px 12px !important; }
-    * { font-family: Helvetica, Arial, sans-serif !important; }
+    * { font-family: 'Geist', Helvetica, Arial, sans-serif !important; }
     /* Updated for 20% larger text */
     .frame { font-size: 14.4rem !important; }
     @media (max-width: 1024px) {
@@ -1229,9 +1228,9 @@
     .cmp .cmp-line { position: absolute; top: 0; bottom: 0; left: var(--p); width: calc(2px * var(--s, 1)); transform: translateX(-50%); background: #fff; box-shadow: 0 0 calc(6px * var(--s, 1)) rgba(0,0,0,.35); pointer-events: none; }
     .cmp .cmp-knob { position: absolute; top: 50%; left: var(--p); width: calc(46px * var(--s, 1)); height: calc(46px * var(--s, 1)); transform: translate(-50%, -50%);
       border-radius: 50%; background: #fff; color: #111; display: flex; align-items: center; justify-content: center; gap: calc(6px * var(--s, 1));
-      font: 600 calc(18px * var(--s, 1))/1 Inter, Helvetica, Arial, sans-serif; box-shadow: 0 calc(2px * var(--s, 1)) calc(12px * var(--s, 1)) rgba(0,0,0,.3); pointer-events: none; }
+      font: 600 calc(18px * var(--s, 1))/1 Geist, Helvetica, Arial, sans-serif; box-shadow: 0 calc(2px * var(--s, 1)) calc(12px * var(--s, 1)) rgba(0,0,0,.3); pointer-events: none; }
     .cmp .cmp-tag { position: absolute; top: calc(10px * var(--s, 1)); padding: calc(4px * var(--s, 1)) calc(9px * var(--s, 1)); border-radius: 999px;
-      background: rgba(17,17,17,.7); color: #fff; font: 600 calc(10px * var(--s, 1))/1.2 Inter, Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
+      background: rgba(17,17,17,.7); color: #fff; font: 600 calc(10px * var(--s, 1))/1.2 Geist, Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
     .cmp .cmp-tag.b { left: calc(10px * var(--s, 1)); }
     .cmp .cmp-tag.a { right: calc(10px * var(--s, 1)); }
 
@@ -1412,7 +1411,7 @@
     body.zoom-ui .zoom-cursor { opacity: 0 !important; }
     .swipe-stamp {
       position: fixed; left: 50%; top: 50%; z-index: 100004; pointer-events: none;
-      font: 800 44px/1 Inter, Helvetica, Arial, sans-serif; letter-spacing: .06em;
+      font: 800 44px/1 Geist, Helvetica, Arial, sans-serif; letter-spacing: .06em;
       padding: 8px 18px; border: 5px solid currentColor; border-radius: 12px;
       background: rgba(255,255,255,.88); opacity: 0; transition: opacity .2s ease;
       transform: translate(-50%,-50%) rotate(-12deg);
@@ -1433,7 +1432,7 @@
     .gravity-btn {
       position: fixed; left: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 100011;
       display: flex; align-items: center; gap: 7px; padding: 10px 14px 10px 12px; border-radius: 999px;
-      border: 0; background: #16161a; color: #fff; font: 600 12px/1 Inter, Helvetica, Arial, sans-serif;
+      border: 0; background: #16161a; color: #fff; font: 600 12px/1 Geist, Helvetica, Arial, sans-serif;
       letter-spacing: .02em; box-shadow: 0 8px 24px rgba(0,0,0,.22); cursor: pointer;
       transition: transform .2s cubic-bezier(.34,1.56,.64,1), background .2s ease, color .2s ease, opacity .25s ease;
     }
@@ -1449,14 +1448,14 @@
     .gv-img { border-radius: 6px; overflow: hidden; background: #f2f2f2; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
     .gv-img.gv-logo { background: #fff; }
     .gv-img img, .gv-img video { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-    .gv-txt { background: #fff; color: #16161a; border: 1px solid #e4e4e4; border-radius: 10px; padding: 9px 11px; font: 400 11px/1.35 Inter, Helvetica, Arial, sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+    .gv-txt { background: #fff; color: #16161a; border: 1px solid #e4e4e4; border-radius: 10px; padding: 9px 11px; font: 400 11px/1.35 Geist, Helvetica, Arial, sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
     .gv-txt .brand-name { display: block; font-weight: 700; text-transform: uppercase; margin-bottom: 3px; }
     html.dark .gv-txt { background: #1b1b20; color: #f0f0f2; border-color: #2c2c33; }
     html.dark .gv-img.gv-logo img { filter: invert(1) brightness(2.4) grayscale(1); }
     html.dark .gv-img.gv-logo { background: #1b1b20; }
     .gravity-toast {
       position: fixed; left: 50%; top: 72px; transform: translate(-50%, -8px); z-index: 100013; max-width: calc(100vw - 32px);
-      background: #16161a; color: #fff; font: 500 12px/1.4 Inter, Helvetica, Arial, sans-serif; padding: 9px 13px; border-radius: 10px;
+      background: #16161a; color: #fff; font: 500 12px/1.4 Geist, Helvetica, Arial, sans-serif; padding: 9px 13px; border-radius: 10px;
       opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; text-align: center;
     }
     .gravity-toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -2235,7 +2234,7 @@
   <!-- Client logos: hover (or tap) shows what Chris did for that client. Logos without an entry show no tooltip. -->
   <style>
     .cl-tip { position: fixed; z-index: 100015; max-width: 280px; padding: 12px 14px; border-radius: 14px; background: #000; color: #fff;
-      font: 400 12.5px/1.45 Inter, Helvetica, Arial, sans-serif; pointer-events: none; opacity: 0; transform: translateY(6px);
+      font: 400 12.5px/1.45 Geist, Helvetica, Arial, sans-serif; pointer-events: none; opacity: 0; transform: translateY(6px);
       transition: opacity .2s ease, transform .2s ease; box-shadow: 0 12px 36px rgba(0,0,0,.25); }
     .cl-tip.show { opacity: 1; transform: none; }
     .cl-tip b { display: block; font-weight: 600; font-size: 13.5px; margin-bottom: 3px; }

@@ -8,22 +8,19 @@
   <meta name="robots" content="index, follow">
   <link rel="icon" href="../fav/fav.ico" sizes="any">
   <link rel="icon" href="../fav/fav.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/vendor/duofy/duofy.css?v=1.1.0">
   <script src="/vendor/duofy/duofy.js?v=1.1.0" defer></script>
   <script src="/assets/book.js?v=20261127b" defer></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { background: #fff; }
-    body { font-family: 'Inter', Helvetica, Arial, sans-serif; color: #16161a; background: #fff; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    body { font-family: 'Geist', Helvetica, Arial, sans-serif; color: #16161a; background: #fff; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     a { color: inherit; }
     main { max-width: 760px; margin: 0 auto; padding: 128px 28px 96px; }
     h1 { font-size: clamp(44px, 9vw, 96px); font-weight: 700; letter-spacing: -.04em; line-height: .95; text-transform: uppercase; }
     .lede { margin-top: 20px; font-size: 18px; color: #55554f; max-width: 560px; }
     .read { display: none; align-items: center; gap: 10px; min-height: 44px; margin-top: 28px; padding: 0 20px 0 16px; border: 0; border-radius: 999px;
-      background: #16161a; color: #fff; font: 600 14px/1 'Inter', Helvetica, Arial, sans-serif; cursor: pointer; }
+      background: #16161a; color: #fff; font: 600 14px/1 'Geist', Helvetica, Arial, sans-serif; cursor: pointer; }
     @media (pointer: coarse) and (orientation: landscape), (pointer: coarse) and (max-width: 767.98px) and (min-aspect-ratio: 74/100) { .read { display: inline-flex; } }
     .read svg { width: 22px; height: 22px; flex: none; }
     .read:hover { background: #333; }
@@ -48,9 +45,11 @@
   <meta property="og:title" content="Chris Scarlat — Portfolio">
   <meta property="og:description" content="Selected brand and digital product work by Chris Scarlat. Also readable as a book.">
   <meta property="og:image" content="https://scar.lat/img/og.jpg">
+  <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/geist.css">
 </head>
 <body>
-  <script src="/assets/site-menu.js?v=20261210a" defer></script>
+  <script src="/assets/site-menu.js?v=20261210b" defer></script>
 
   <!-- Everything in the book (/book/book.json) is here as normal text: the book is a second way to read it, never the only one. -->
   <main>
