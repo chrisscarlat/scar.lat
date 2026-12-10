@@ -93,7 +93,7 @@ h1.display{cursor:default}
 .wall a:nth-child(10n){border-right:0}
 .wall a:hover{opacity:1}
 .wall{--a:38px;--sw:94%;--sh:46px}
-.wall{grid-template-columns:repeat(7,1fr)}.wall>*{border-right:1px solid var(--line)}.wall>:nth-child(7n){border-right:0!important}
+.wall{grid-template-columns:repeat(9,1fr)}.wall>*{border-right:1px solid var(--line)}.wall>:nth-child(9n){border-right:0!important}
 .wall .more{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#888);text-decoration:none}
 .made{margin-top:30px}.made-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px}
 .made-grid>span{height:84px;display:flex;align-items:center;justify-content:center;padding:0 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);opacity:.55}
@@ -225,7 +225,14 @@ h1.display{cursor:default}
 /* ---------- print / PDF (A4) ---------- */
 @page{size:A4;margin:12mm 13mm}
 @page logos{margin:0}
-.dl{display:inline-flex;gap:12px;align-items:baseline}
+.dl{position:relative;display:inline-block}
+.dl summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.dl summary::-webkit-details-marker{display:none}
+.dl-car{transition:transform .2s}.dl[open] .dl-car{transform:rotate(180deg)}
+.dl-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:40;min-width:240px;background:var(--bg,#fff);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.12);padding:6px;display:flex;flex-direction:column}
+.dl-menu a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:7px;text-decoration:none;color:inherit;text-transform:none;letter-spacing:0;font-size:13px}
+.dl-menu a:hover{background:rgba(0,0,0,.05)}
+.dl-menu .pdf-i{width:22px;height:22px;flex:none;color:#d92d20}
 .lp{background:#000;color:#fff;padding:56px var(--pad) 64px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .lp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px}
 .lp-head h2{font-size:clamp(40px,6vw,72px);line-height:.92;letter-spacing:-.04em;font-weight:600;margin:0}
@@ -297,13 +304,20 @@ h1.display{cursor:default}
 <body>
 
 <header class="topbar cap">
-  <span class="me">Chris Scarlat — CV 2026</span>
+  <span class="me">Chris Scarlat</span>
   <nav aria-label="Links">
     <a class="ln" href="https://scar.lat">scar.lat</a>
     <a class="ln" href="https://www.linkedin.com/in/scarlat">LinkedIn</a>
     <a class="ln" href="https://github.com/chrisscarlat">GitHub</a>
     <a class="ln" href="https://calendar.scar.lat">Book a call</a>
-    <span class="dl"><span class="muted">PDF</span> <a class="ln pdf" href="Chris-Scarlat-CV.pdf" download>CV</a> <a class="ln pdf" href="Chris-Scarlat-CV-Brand.pdf" download>Brand &amp; logo CV</a> <a class="ln pdf" href="Chris-Scarlat-CV-Product.pdf" download>Product CV</a></span>
+    <details class="dl">
+      <summary class="ln pdf">Download CV <svg class="dl-car" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+      <div class="dl-menu">
+        <a href="Chris-Scarlat-CV.pdf" download><svg class="pdf-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5v14.5h-12.5z"/><path d="M14 2.5V7h4.5"/><text x="12.2" y="17.2" text-anchor="middle" font-size="5.2" font-weight="700" fill="currentColor" stroke="none" font-family="Geist,Arial,sans-serif">PDF</text></svg><span>CV</span></a>
+        <a href="Chris-Scarlat-CV-Brand.pdf" download><svg class="pdf-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5v14.5h-12.5z"/><path d="M14 2.5V7h4.5"/><text x="12.2" y="17.2" text-anchor="middle" font-size="5.2" font-weight="700" fill="currentColor" stroke="none" font-family="Geist,Arial,sans-serif">PDF</text></svg><span>CV Brand &amp; Logo Design</span></a>
+        <a href="Chris-Scarlat-CV-Product.pdf" download><svg class="pdf-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5v14.5h-12.5z"/><path d="M14 2.5V7h4.5"/><text x="12.2" y="17.2" text-anchor="middle" font-size="5.2" font-weight="700" fill="currentColor" stroke="none" font-family="Geist,Arial,sans-serif">PDF</text></svg><span>CV Product Design</span></a>
+      </div>
+    </details>
   </nav>
 </header>
 
@@ -322,7 +336,7 @@ h1.display{cursor:default}
       <li class="rule"><span class="muted">Email</span><a class="ln" href="mailto:chris@scar.lat">chris@scar.lat</a></li>
       <li class="rule"><span class="muted">Phone</span><a class="ln" href="tel:+491705958989">+49 170 595 8989</a></li>
       <li class="rule"><span class="muted">1:1 call</span><a class="ln" href="https://calendar.scar.lat">Book on Calendly</a></li>
-      <li class="rule"><span class="muted">Group call</span><a class="ln" href="https://poll.front.style">Find a time · poll.front.style</a></li>
+      <li class="rule"><span class="muted">Website</span><a class="ln" href="https://scar.lat">scar.lat</a></li>
     </ul>
   </div>
 
@@ -349,6 +363,9 @@ h1.display{cursor:default}
     <a href="https://www.heinemann-dutyfree.com" title="Gebr. Heinemann · airport retail"><img style="--r:4.196;--k:1.12" src="assets/logos/cv/client-heinemann.svg" alt="Gebr. Heinemann · airport retail"></a>
     <a href="https://www.adac.de" title="ADAC"><img style="--r:0.999;--k:0.8" src="assets/logos/cv/client-adac.svg" alt="ADAC"></a>
     <a href="https://www.credit-suisse.com" title="Credit Suisse"><img style="--r:3.745;--k:1.15" src="assets/logos/cv/client-credit-suisse.svg" alt="Credit Suisse"></a>
+    <a href="https://www.mozilla.org" title="Mozilla"><img style="--r:3.033" src="assets/logos/cv/client-mozilla.svg" alt="Mozilla"></a>
+    <a href="https://www.novonordisk.com" title="Novo Nordisk"><img style="--r:1.317;--k:1.15" src="assets/logos/cv/client-novo-nordisk.svg" alt="Novo Nordisk"></a>
+    <a href="https://www.bitdefender.com" title="Bitdefender"><img style="--r:1.835;--k:1.05" src="assets/logos/cv/client-bitdefender.svg" alt="Bitdefender"></a>
     <a href="https://www.rolandberger.com" title="Roland Berger"><img style="--r:2.065" src="assets/logos/cv/client-roland-berger.svg" alt="Roland Berger"></a>
     <a href="https://www.bcg.com/x" title="BCG Digital Ventures"><img style="--r:1.840;--k:1.55" src="assets/logos/cv/client-bcgdv.svg" alt="BCG Digital Ventures"></a>
     <a href="https://leica-camera.com" title="Leica"><img style="--r:1.000;--k:0.86" src="assets/logos/cv/client-leica.svg" alt="Leica"></a>
@@ -365,6 +382,18 @@ h1.display{cursor:default}
     <a href="https://www.wefox.com" title="wefox (FinanceFox)"><img style="--r:3.698;--k:.82" src="assets/logos/cv/client-wefox.svg" alt="wefox"></a>
     <a href="https://www.ashoka.org" title="Ashoka"><img style="--r:1.122;--k:1.12" src="assets/logos/cv/ashoka-square.svg" alt="Ashoka"></a>
     <a href="https://www.lbb.de" title="LBB"><img style="--r:2.412" src="assets/logos/cv/client-lbb.svg" alt="LBB"></a>
+    <a href="https://senacor.com" title="Senacor"><img style="--r:4.541" src="assets/logos/cv/client-senacor.svg" alt="Senacor"></a>
+    <a href="https://www.tedxamsterdam.com" title="TEDx Amsterdam"><img style="--r:2.246" src="assets/logos/cv/client-tedx-amsterdam.svg" alt="TEDx Amsterdam"></a>
+    <a href="https://www.mensa.org" title="Mensa"><img style="--r:0.705;--k:1.1" src="assets/logos/cv/client-mensa.svg" alt="Mensa"></a>
+    <a href="https://impacthub.net" title="Impact Hub"><img style="--r:1.0;--k:0.9" src="assets/logos/cv/client-impact-hub.svg" alt="Impact Hub"></a>
+    <a href="https://www.liechtensteinlife.com" title="LiechtensteinLife"><img style="--r:1.226;--k:1.1" src="assets/logos/cv/client-liechtenstein-life.svg" alt="LiechtensteinLife"></a>
+    <a href="https://www.metabolic.nl" title="Metabolic"><img style="--r:0.729;--k:1.15" src="assets/logos/cv/client-metabolic.svg" alt="Metabolic"></a>
+    <a href="https://www.icr.ro" title="Romanian Cultural Institute"><img style="--r:0.948;--k:1.15" src="assets/logos/cv/client-icr.svg" alt="Romanian Cultural Institute"></a>
+    <a title="Verworner-Krause Kammerorchester"><img style="--r:1.876" src="assets/logos/cv/client-vkko.svg" alt="Verworner-Krause Kammerorchester"></a>
+    <a title="Design Management Network"><img style="--r:1.621;--k:1.1" src="assets/logos/cv/client-dmn.svg" alt="Design Management Network"></a>
+    <a title="BISO"><img style="--r:3.068;--k:0.9" src="assets/logos/cv/client-biso.svg" alt="BISO"></a>
+    <a title="Octagon Club Seoul"><img style="--r:4.827;--k:0.85" src="assets/logos/cv/client-octagon.svg" alt="Octagon Club Seoul"></a>
+    <a title="Seoul Blocks"><img style="--r:0.69;--k:1.15" src="assets/logos/cv/client-seoul-blocks.svg" alt="Seoul Blocks"></a>
     </nav>
 </section>
 
@@ -655,7 +684,7 @@ h1.display{cursor:default}
   <div class="display" aria-hidden="true">Chris Scarlat</div>
   <div class="bar rule cap">
     <span class="muted">Chris Alin V. Scarlat · Berlin · 2026</span>
-    <span><a class="ln" href="mailto:chris@scar.lat">chris@scar.lat</a> &nbsp;·&nbsp; <a class="ln" href="https://calendar.scar.lat">Book a call</a> &nbsp;·&nbsp; <a class="ln" href="https://poll.front.style">Group time</a> &nbsp;·&nbsp; <a class="ln" href="https://github.com/chrisscarlat">GitHub</a></span>
+    <span><a class="ln" href="mailto:chris@scar.lat">chris@scar.lat</a> &nbsp;·&nbsp; <a class="ln" href="https://calendar.scar.lat">Book a call</a> &nbsp;·&nbsp; <a class="ln" href="https://scar.lat">scar.lat</a> &nbsp;·&nbsp; <a class="ln" href="https://github.com/chrisscarlat">GitHub</a></span>
   </div>
 </footer>
 
@@ -690,6 +719,7 @@ h1.display{cursor:default}
   h.addEventListener('click',function(e){if(e.pointerType!=='mouse')pk.classList.toggle('on')});
   addEventListener('scroll',function(){if(pk.classList.contains('on')&&!h.matches(':hover'))pk.classList.remove('on')},{passive:true});
 })();
+(function(){var d=document.querySelector('details.dl');if(!d)return;document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape')d.open=false})})();
 </script>
 </body>
 </html>
