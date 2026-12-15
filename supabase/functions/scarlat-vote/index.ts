@@ -110,10 +110,16 @@ Deno.serve(async (req) => {
       reason: clip(v.reason, 140),
       reason_vote: v.reason_vote === "like" || v.reason_vote === "dislike" ? v.reason_vote : null,
       client_ts: typeof v.ts === "string" && !isNaN(Date.parse(v.ts)) ? v.ts : null,
+      // seconds the case was open when the vote was cast (0 to 1800); null from the logo page
+      time_open_s: Number.isFinite(Number(v.secs)) && v.secs !== null && v.secs !== "" ? Math.max(0, Math.min(1800, Math.round(Number(v.secs)))) : null,
       ...place,
     }));
   if (!rows.length) return new Response("empty", { status: 400, headers: cors });
-  const { error } = await sb.from("scarlat_votes").insert(rows);
+  let { error } = await sb.from("scarlat_votes").insert(rows);
+  if (error && /time_open_s/.test(error.message)) {
+    // column not added yet: keep the votes, drop only the time
+    ({ error } = await sb.from("scarlat_votes").insert(rows.map(({ time_open_s: _t, ...r }) => r)));
+  }
   if (error) { console.error("insert failed", error.message); return new Response("db", { status: 500, headers: cors }); }
   return new Response(JSON.stringify({ ok: rows.length }), { headers: { ...cors, "content-type": "application/json" } });
 });
