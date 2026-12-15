@@ -9,3 +9,5 @@ exclude:
   - vendor/duofy/tools
   - vendor/duofy/README.md
   - vendor/duofy/README.pdf
+  - tools
+  - CASE-STUDIES-TODO.md
