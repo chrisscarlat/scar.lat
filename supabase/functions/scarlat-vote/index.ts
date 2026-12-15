@@ -115,11 +115,20 @@ Deno.serve(async (req) => {
       ...place,
     }));
   if (!rows.length) return new Response("empty", { status: 400, headers: cors });
-  let { error } = await sb.from("scarlat_votes").insert(rows);
-  if (error && /time_open_s/.test(error.message)) {
-    // column not added yet: keep the votes, drop only the time
-    ({ error } = await sb.from("scarlat_votes").insert(rows.map(({ time_open_s: _t, ...r }) => r)));
+  // A column whose migration has not run yet (reason, reason_vote, time_open_s)
+  // must never cost the vote: drop that one field and try again.
+  const OPTIONAL = new Set(["reason", "reason_vote", "time_open_s"]);
+  let data: Record<string, unknown>[] = rows;
+  const dropped: string[] = [];
+  let { error } = await sb.from("scarlat_votes").insert(data);
+  for (let i = 0; error && i < OPTIONAL.size; i++) {
+    const col = /'([a-z_]+)' column/.exec(error.message)?.[1];
+    if (!col || !OPTIONAL.has(col)) break;
+    dropped.push(col);
+    data = data.map(({ [col]: _x, ...r }) => r);
+    ({ error } = await sb.from("scarlat_votes").insert(data));
   }
+  if (dropped.length) console.warn("missing columns, run the migrations:", dropped.join(", "));
   if (error) { console.error("insert failed", error.message); return new Response("db", { status: 500, headers: cors }); }
-  return new Response(JSON.stringify({ ok: rows.length }), { headers: { ...cors, "content-type": "application/json" } });
+  return new Response(JSON.stringify({ ok: rows.length, ...(dropped.length ? { missing: dropped } : {}) }), { headers: { ...cors, "content-type": "application/json" } });
 });
