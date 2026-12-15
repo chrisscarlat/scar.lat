@@ -153,9 +153,22 @@ h1{font-size:clamp(40px,7vw,88px);line-height:.98;letter-spacing:-.03em;font-wei
 .wk-more{margin-top:72px;padding-top:28px;border-top:1px solid #e6e4df;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:15px}
 .wk-src{margin-top:40px;font-size:15px;color:#55554f}
 footer{border-top:1px solid #e6e4df;margin-top:40px;padding:28px;font-size:14px;color:#55554f;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center}
-.wk-list{list-style:none;margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 32px}
-.wk-list a{text-decoration:none;font-weight:600}.wk-list a:hover{text-decoration:underline}
-.wk-list span{color:#55554f}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+sup.bm{font-size:.6em;line-height:0;vertical-align:.75em;color:#6b6b66;font-weight:400;white-space:nowrap}
+.bd{display:block;font-size:.8em;color:#6b6b66}
+abbr[title]{text-decoration:none;cursor:help}
+.sw-tabs{display:none;gap:0;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.sw-on .sw-tabs{display:flex}
+.sw-tabs button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;opacity:.55;text-decoration:none}
+.sw-tabs button+button::before{content:"·" / "";display:inline-block;padding:0 .6em;opacity:.7}
+.sw-tabs button:hover{opacity:.85}
+.sw-tabs button[aria-selected=true]{opacity:1;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.sw-tabs button:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+.wk-index h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin-top:48px}
+.wk-index ul{list-style:none;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px 32px}
+.wk-index li a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(22,22,26,.3)}
+.wk-index li a:hover{text-decoration-color:currentColor}
+.sw-on .sw-view h2:first-child{margin-top:32px}
 @media (max-width:640px){body{font-size:16px}.wk-top{padding:16px;font-size:13px;flex-direction:column;align-items:flex-start}.wk-head{padding:48px 16px 40px}.wk-body{padding:40px 16px 32px}.wk-sec{margin-top:48px}}
 """
 
@@ -165,7 +178,8 @@ def head(title, desc, canon, image, ld):
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="manifest" href="/site.webmanifest">
   <title>%(t)s</title>
   <meta name="description" content="%(d)s">
   <meta name="robots" content="index, follow">
@@ -312,43 +326,92 @@ def sort_key(name):
     return re.sub(r'^the\s+', '', name.lower())
 
 
+def bsort(b):
+    return sort_key(b.get('sort') or b['name'])
+
+
+def case_city(c):
+    """A case's city: tools/work.json first ("" means none), then case-studies.js."""
+    return c['city'] if 'city' in c else (DATA[c['key']].get('city') or None)
+
+
 def brands():
+    """Every brand in the index: case studies, brands on /logos/, logos on the home page wall and
+    brands with no logo yet, with the facts in tools/work.json (brands) laid over them."""
     lp = META['logoPage']
     merge = lp.get('_merge', {})
+    edits = META.get('brands', {})
     out = {}
     for c in CASES:
-        out[c['slug']] = {'name': c['name'], 'href': '/work/%s/' % c['slug'], 'group': c['group'],
-                          'year': c.get('year'), 'start': c.get('startYear')}
+        out['case:' + c['slug']] = {'name': c.get('brand') or c['name'], 'sort': c.get('sort'), 'href': '/work/%s/' % c['slug'],
+                                    'group': c['group'], 'city': case_city(c), 'year': c.get('year'),
+                                    'start': c.get('startYear'), 'desc': c.get('desc')}
     for b in logo_page_brands():
-        if b['slug'] in merge:
+        if b['slug'] in merge or edits.get('logo:' + b['slug'], {}).get('remove'):
             continue
         g = lp.get(b['slug'])
         if not g:
             TODO.append(('brand index', 'Logo page brand "%s" has no industry group in tools/work.json.' % b['name']))
             g = 'Other clients'
         y = re.match(r'\d{4}', b['year'] or '')
-        out['logo:' + b['slug']] = {'name': b['name'], 'href': None, 'group': g, 'year': b['year'] or None, 'start': y.group(0) if y else None}
-    names = {v['name'].lower() for v in out.values()}
+        out['logo:' + b['slug']] = {'name': b['name'], 'href': None, 'group': g, 'year': plain(b['year']) or None,
+                                    'start': y.group(0) if y else None}
     for f, v in META['clientLogos'].items():
-        if f.startswith('_') or v.get('case') or v['name'].lower() in names:
+        if f.startswith('_') or v.get('case'):
             continue
-        names.add(v['name'].lower())
         out['client:' + f] = {'name': v['name'], 'href': None, 'group': 'Other clients', 'year': None, 'start': None}
-    return sorted(out.values(), key=lambda b: sort_key(b['name']))
+    for k, v in edits.items():
+        if k.startswith('new:'):
+            out[k] = {'href': None, 'year': None, 'start': None}
+        if v.get('remove'):
+            out.pop(k, None)
+            continue
+        if k not in out:
+            sys.exit('tools/work.json brands: %s matches no brand' % k)
+        out[k].update(v)
+    seen, res = set(), []
+    for k, b in out.items():  # a name that is on the logo wall and on /logos/ is listed once
+        n = b['name'].lower()
+        if n in seen:
+            continue
+        seen.add(n)
+        res.append(b)
+    for b in res:
+        if not b.get('start'):
+            TODO.append(('brand index', '%s: year not in the repo yet.' % b['name']))
+        if b.get('city') is None:
+            TODO.append(('brand index', '%s: city not in the repo yet.' % b['name']))
+    return sorted(res, key=bsort)
+
+
+def brand_name(b):
+    n = e(b['name'])
+    if b.get('title'):
+        n = '<abbr title="%s">%s</abbr>' % (e(b['title']), n)
+    return n
+
+
+def meta_sup(b, show_year=True):
+    """City and year, small and raised after the name. Real text, so a screen reader says "Grover, Berlin, 2016"."""
+    bits = [x for x in (b.get('tag'), b.get('city'), plain(b.get('year')) if show_year else None) if x]
+    if not bits:
+        return ''
+    return '<span class="vh">, </span>&thinsp;<sup class="bm">%s</sup>' % e(', '.join(bits))
 
 
 def li(b, show_year=True):
-    y = ' <span>%s</span>' % e(plain(b['year'])) if show_year and b.get('year') else ''
+    name = brand_name(b)
     if b['href']:
-        return '<li><a href="%s">%s</a>%s</li>' % (b['href'], e(b['name']), y)
-    return '<li>%s%s</li>' % (e(b['name']), y)
+        name = '<a href="%s">%s</a>' % (b['href'], name)
+    desc = '<span class="bd">%s</span>' % e(plain(b['desc'])) if b.get('desc') else ''
+    return '<li>%s%s%s</li>' % (name, meta_sup(b, show_year), desc)
 
 
 def index_views(bs, hlevel='h3'):
     # A to Z
     letters = {}
     for b in bs:
-        k = sort_key(b['name'])[:1].upper()
+        k = bsort(b)[:1].upper()
         letters.setdefault(k if k.isalpha() else '#', []).append(b)
     order = sorted(letters, key=lambda k: (k != '#', k))
     az = ''.join('<%s>%s</%s><ul>%s</ul>' % (hlevel, k, hlevel, ''.join(li(b) for b in letters[k])) for k in order)
@@ -365,46 +428,79 @@ def index_views(bs, hlevel='h3'):
     yr = ''
     for y in sorted([k for k in years if k], reverse=True) + ([''] if '' in years else []):
         label = y or 'Year not confirmed yet'
-        yr += '<%s>%s</%s><ul>%s</ul>' % (hlevel, label, hlevel, ''.join(li(b, show_year=bool(y) and b.get('year') != y) for b in years[y]))
+        yr += '<%s>%s</%s><ul>%s</ul>' % (hlevel, label, hlevel, ''.join(li(b, show_year=bool(y) and plain(b.get('year')) != y) for b in years[y]))
     return az, ind, yr
+
+
+VIEWS = (('az', 'A to Z'), ('ind', 'Industry'), ('year', 'Year'))
+
+
+def switch(prefix, label, selected, views):
+    """Three plain text tabs, the active one underlined. Without JavaScript the tabs stay hidden and the selected view shows."""
+    tabs = ''.join('<button type="button" role="tab" id="%s-t-%s" aria-controls="%s-v-%s" aria-selected="%s" tabindex="%s">%s</button>' % (
+        prefix, v, prefix, v, 'true' if v == selected else 'false', '0' if v == selected else '-1', t) for v, t in VIEWS)
+    panels = ''.join('<div class="sw-view" role="tabpanel" id="%s-v-%s" aria-labelledby="%s-t-%s" data-v="%s"%s>%s</div>' % (
+        prefix, v, prefix, v, v, '' if v == selected else ' hidden', views[v]) for v, _ in VIEWS)
+    return '<div class="sw-tabs" role="tablist" aria-label="%s">%s</div>' % (e(label), tabs), panels
 
 
 def build_menu_index(bs):
     az, ind, yr = index_views(bs)
-    return ('<section class="bx" aria-labelledby="bx-title"><h2 id="bx-title" class="bx-title">Brand index</h2>'
-            '<div class="bx-tabs" role="group" aria-label="Sort the brand index">'
-            '<button type="button" data-v="az" aria-pressed="true">A to Z</button>'
-            '<button type="button" data-v="ind" aria-pressed="false">By industry</button>'
-            '<button type="button" data-v="year" aria-pressed="false">By year</button></div>'
-            '<div class="bx-view" data-v="az">%s</div><div class="bx-view" data-v="ind" hidden>%s</div>'
-            '<div class="bx-view" data-v="year" hidden>%s</div></section>') % (az, ind, yr)
+    tabs, panels = switch('bx', 'Sort the brand index', 'az', {'az': az, 'ind': ind, 'year': yr})
+    return ('<section class="bx" aria-label="Brand index"><div class="bx-bar">'
+            '<button type="button" class="bx-toggle" aria-expanded="false" aria-controls="bx-panel">Index</button>%s</div>'
+            '<div class="bx-panel" id="bx-panel"><div class="bx-inner">%s</div></div></section>') % (tabs, panels)
+
+
+WORK_JS = """<script>
+(function () {
+  // Tabs: A to Z, Industry, Year. Arrow keys move between them.
+  document.querySelectorAll('[role=tablist]').forEach(function (list) {
+    var tabs = [].slice.call(list.querySelectorAll('[role=tab]'));
+    function pick(t, focus) {
+      tabs.forEach(function (o) {
+        var on = o === t; o.setAttribute('aria-selected', String(on)); o.tabIndex = on ? 0 : -1;
+        document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) t.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('keydown', function (ev) {
+        var n = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
+        if (ev.key === 'Home') n = -i; if (ev.key === 'End') n = tabs.length - 1 - i;
+        if (n === undefined) return;
+        ev.preventDefault(); pick(tabs[(i + n + tabs.length) % tabs.length], true);
+      });
+    });
+    list.closest('.js-sw').classList.add('sw-on');
+  });
+})();
+</script>
+"""
 
 
 def build_work_index():
     url = SITE + '/work/'
-    secs = ''
-    for g in GROUPS:
-        cs = sorted([c for c in CASES if c['group'] == g], key=lambda c: sort_key(c['name']))
-        if not cs:
-            continue
-        gid = re.sub(r'[^a-z0-9]+', '-', g.lower()).strip('-')
-        items = ''
-        for c in cs:
-            client = DATA[c['key']].get('client') or c['name']
-            meta = [plain(client)] if client != c['name'] else []
-            if c.get('year'):
-                meta.append(plain(c['year']))
-            items += '<li><a href="/work/%s/">%s</a>%s</li>' % (c['slug'], e(c['name']), (' <span>%s</span>' % e(' · '.join(meta))) if meta else '')
-        secs += '<section class="wk-sec" aria-labelledby="%s"><h2 id="%s">%s</h2><ul class="wk-list">%s</ul></section>\n' % (gid, gid, e(g), items)
+    items = []
+    for c in CASES:
+        d = DATA[c['key']]
+        client = d.get('client') or c['name']
+        items.append({'name': c['name'], 'sort': c.get('sort'), 'href': '/work/%s/' % c['slug'], 'group': c['group'],
+                      'city': case_city(c), 'year': c.get('year'), 'start': c.get('startYear'),
+                      'desc': plain(client) if not c['name'].lower().startswith(client.lower()) and client != c.get('brand') else c.get('desc')})
+    items.sort(key=bsort)
+    az, ind, yr = index_views(items, 'h2')
+    tabs, panels = switch('wk', 'Sort the case studies', 'ind', {'az': az, 'ind': ind, 'year': yr})
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "@id": url + "#page", "url": url,
           "name": "Case studies by Chris Scarlat", "author": PERSON,
           "hasPart": [{"@type": "CreativeWork", "name": c['name'], "url": "%s/work/%s/" % (SITE, c['slug'])} for c in CASES]}
     desc = 'Case studies by Chris Scarlat, grouped by industry: fintech, AI, technology, health, retail, games, music and culture.'
     page = head('Case studies by industry · Chris Scarlat', desc, url, SITE + '/img/og.jpg', ld_script(ld))
     page += '<body>\n' + top('/work/')
-    page += '<main id="main">\n<header class="wk-head"><p class="wk-kicker">Work</p><h1>Case studies by industry</h1></header>\n'
-    page += '<div class="wk-body">\n%s</div>\n</main>\n' % secs
-    page += FOOT + '</body>\n</html>\n'
+    page += '<main id="main">\n<header class="wk-head"><p class="wk-kicker">Work</p><h1>Case studies</h1></header>\n'
+    page += '<div class="wk-body js-sw wk-index">\n%s\n%s</div>\n</main>\n' % (tabs, panels)
+    page += FOOT + WORK_JS + '</body>\n</html>\n'
     wr('work/index.html', page)
 
 

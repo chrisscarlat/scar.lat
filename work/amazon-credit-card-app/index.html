@@ -2,7 +2,8 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="manifest" href="/site.webmanifest">
   <title>Amazon Germany Credit Card App case study · Chris Scarlat</title>
   <meta name="description" content="As sole UX/UI designer, on a freelance basis, I designed the Amazon Germany credit-card app, a product used daily by around two million people.">
   <meta name="robots" content="index, follow">
@@ -48,23 +49,36 @@ h1{font-size:clamp(40px,7vw,88px);line-height:.98;letter-spacing:-.03em;font-wei
 .wk-more{margin-top:72px;padding-top:28px;border-top:1px solid #e6e4df;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:15px}
 .wk-src{margin-top:40px;font-size:15px;color:#55554f}
 footer{border-top:1px solid #e6e4df;margin-top:40px;padding:28px;font-size:14px;color:#55554f;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center}
-.wk-list{list-style:none;margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 32px}
-.wk-list a{text-decoration:none;font-weight:600}.wk-list a:hover{text-decoration:underline}
-.wk-list span{color:#55554f}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+sup.bm{font-size:.6em;line-height:0;vertical-align:.75em;color:#6b6b66;font-weight:400;white-space:nowrap}
+.bd{display:block;font-size:.8em;color:#6b6b66}
+abbr[title]{text-decoration:none;cursor:help}
+.sw-tabs{display:none;gap:0;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.sw-on .sw-tabs{display:flex}
+.sw-tabs button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;opacity:.55;text-decoration:none}
+.sw-tabs button+button::before{content:"·" / "";display:inline-block;padding:0 .6em;opacity:.7}
+.sw-tabs button:hover{opacity:.85}
+.sw-tabs button[aria-selected=true]{opacity:1;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.sw-tabs button:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+.wk-index h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin-top:48px}
+.wk-index ul{list-style:none;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px 32px}
+.wk-index li a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(22,22,26,.3)}
+.wk-index li a:hover{text-decoration-color:currentColor}
+.sw-on .sw-view h2:first-child{margin-top:32px}
 @media (max-width:640px){body{font-size:16px}.wk-top{padding:16px;font-size:13px;flex-direction:column;align-items:flex-start}.wk-head{padding:48px 16px 40px}.wk-body{padding:40px 16px 32px}.wk-sec{margin-top:48px}}
 </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://scar.lat/work/amazon-credit-card-app/#work", "name": "Amazon Germany Credit Card App", "url": "https://scar.lat/work/amazon-credit-card-app/", "author": {"@type": "Person", "@id": "https://scar.lat/#person", "name": "Chris Scarlat", "url": "https://scar.lat/"}, "creator": {"@type": "Person", "@id": "https://scar.lat/#person", "name": "Chris Scarlat", "url": "https://scar.lat/"}, "inLanguage": "en", "description": "As sole UX/UI designer, on a freelance basis, I designed the Amazon Germany credit-card app, a product used daily by around two million people.", "image": "https://scar.lat/img/og.jpg", "about": {"@type": "Organization", "name": "Amazon"}, "genre": "Fintech / E-commerce", "keywords": "UX and UI design of the credit card app", "isPartOf": {"@type": "CollectionPage", "@id": "https://scar.lat/work/#page", "url": "https://scar.lat/work/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://scar.lat/work/amazon-credit-card-app/#work", "name": "Amazon Germany Credit Card App", "url": "https://scar.lat/work/amazon-credit-card-app/", "author": {"@type": "Person", "@id": "https://scar.lat/#person", "name": "Chris Scarlat", "url": "https://scar.lat/"}, "creator": {"@type": "Person", "@id": "https://scar.lat/#person", "name": "Chris Scarlat", "url": "https://scar.lat/"}, "inLanguage": "en", "description": "As sole UX/UI designer, on a freelance basis, I designed the Amazon Germany credit-card app, a product used daily by around two million people.", "image": "https://scar.lat/img/og.jpg", "about": {"@type": "Organization", "name": "Amazon"}, "genre": "Fintech / E-commerce", "locationCreated": {"@type": "Place", "name": "Munich"}, "dateCreated": "2018", "keywords": "UX and UI design of the credit card app", "isPartOf": {"@type": "CollectionPage", "@id": "https://scar.lat/work/#page", "url": "https://scar.lat/work/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wk-top"><a href="/">Chris Scarlat</a><nav aria-label="Site"><a href="/">Work</a><a href="/work/">All case studies</a><a href="/logos/">Logo design</a><a href="/gallery/">Gallery</a></nav></header>
 <main id="main"><article>
-<header class="wk-head"><p class="wk-kicker">Case study</p><h1>Amazon Germany Credit Card App</h1><dl class="wk-facts"><div><dt>Client</dt><dd>Amazon</dd></div><div><dt>Industry</dt><dd>Fintech / E-commerce</dd></div><div><dt>What I did</dt><dd>UX and UI design of the credit card app</dd></div><div class="wide"><dt>Result</dt><dd>Used daily by around two million people.</dd></div></dl></header>
+<header class="wk-head"><p class="wk-kicker">Case study</p><h1>Amazon Germany Credit Card App</h1><dl class="wk-facts"><div><dt>Client</dt><dd>Amazon</dd></div><div><dt>Industry</dt><dd>Fintech / E-commerce</dd></div><div><dt>City</dt><dd>Munich</dd></div><div><dt>Year</dt><dd>2018</dd></div><div><dt>What I did</dt><dd>UX and UI design of the credit card app</dd></div><div class="wide"><dt>Result</dt><dd>Used daily by around two million people.</dd></div></dl></header>
 <div class="wk-body">
 <div class="wk-hero"><img src="/img/amazon.gif" alt="Amazon Germany Credit Card App: amazon" fetchpriority="high"></div>
 <section class="wk-sec" aria-labelledby="s1"><h2 id="s1">About the project</h2><p>As sole UX/UI designer, on a freelance basis, I designed the Amazon Germany credit-card app, a product used daily by around two million people.</p><p>The work spanned the end-to-end experience: onboarding, account management and daily-use flows, all held to Amazon-scale standards of reliability and polish. The detailed case study is password-protected.</p></section>
 <p class="wk-src">This project is also on <a href="https://www.cultural.design/portfolio/amazon/">cultural.design</a>.</p>
-<nav class="wk-more" aria-label="More case studies"><a href="/work/aleph-alpha/">Previous: ALEPH ALPHA</a><a href="/work/">All case studies</a><a href="/work/amorf/">Next: amorf</a></nav>
+<nav class="wk-more" aria-label="More case studies"><a href="/work/aleph-alpha/">Previous: Aleph Alpha AI</a><a href="/work/">All case studies</a><a href="/work/amorf/">Next: amorf</a></nav>
 </div>
 </article></main>
 <footer><a href="mailto:chris@scar.lat">chris@scar.lat</a><a href="https://calendar.scar.lat">Book a call</a><a href="https://linkedin.com/in/scarlat">LinkedIn</a><a href="/imprint/">Imprint</a></footer>

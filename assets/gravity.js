@@ -18,7 +18,7 @@
   btn.type = 'button';
   btn.className = 'gravity-btn';
   btn.setAttribute('aria-pressed', 'false');
-  btn.innerHTML = PHONE + '<span class="gv-label">Tilt me</span>';
+  btn.innerHTML = PHONE + '<span class="gv-label">Gravity off</span>';
   document.body.appendChild(btn);
 
   var toastEl = document.createElement('div');
@@ -212,7 +212,7 @@
     if (worldEl) { worldEl.remove(); worldEl = null; }
     document.body.classList.remove('gravity-on');
     btn.setAttribute('aria-pressed', 'false');
-    btn.querySelector('.gv-label').textContent = 'Tilt me';
+    btn.querySelector('.gv-label').textContent = 'Gravity off';
   }
 
   btn.addEventListener('click', function (e) {

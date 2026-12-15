@@ -2,7 +2,8 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="manifest" href="/site.webmanifest">
   <title>Stegreif Orchestra case study · Chris Scarlat</title>
   <meta name="description" content="Stegreif is an improvising symphony orchestra from Berlin. Its concerts break the usual rules: musicians play in the middle of the audience, on the floor…">
   <meta name="robots" content="index, follow">
@@ -48,18 +49,31 @@ h1{font-size:clamp(40px,7vw,88px);line-height:.98;letter-spacing:-.03em;font-wei
 .wk-more{margin-top:72px;padding-top:28px;border-top:1px solid #e6e4df;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:15px}
 .wk-src{margin-top:40px;font-size:15px;color:#55554f}
 footer{border-top:1px solid #e6e4df;margin-top:40px;padding:28px;font-size:14px;color:#55554f;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center}
-.wk-list{list-style:none;margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 32px}
-.wk-list a{text-decoration:none;font-weight:600}.wk-list a:hover{text-decoration:underline}
-.wk-list span{color:#55554f}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+sup.bm{font-size:.6em;line-height:0;vertical-align:.75em;color:#6b6b66;font-weight:400;white-space:nowrap}
+.bd{display:block;font-size:.8em;color:#6b6b66}
+abbr[title]{text-decoration:none;cursor:help}
+.sw-tabs{display:none;gap:0;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.sw-on .sw-tabs{display:flex}
+.sw-tabs button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;opacity:.55;text-decoration:none}
+.sw-tabs button+button::before{content:"·" / "";display:inline-block;padding:0 .6em;opacity:.7}
+.sw-tabs button:hover{opacity:.85}
+.sw-tabs button[aria-selected=true]{opacity:1;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.sw-tabs button:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+.wk-index h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin-top:48px}
+.wk-index ul{list-style:none;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px 32px}
+.wk-index li a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(22,22,26,.3)}
+.wk-index li a:hover{text-decoration-color:currentColor}
+.sw-on .sw-view h2:first-child{margin-top:32px}
 @media (max-width:640px){body{font-size:16px}.wk-top{padding:16px;font-size:13px;flex-direction:column;align-items:flex-start}.wk-head{padding:48px 16px 40px}.wk-body{padding:40px 16px 32px}.wk-sec{margin-top:48px}}
 </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://scar.lat/work/stegreif-orchestra/#work", "name": "Stegreif Orchestra", "url": "https://scar.lat/work/stegreif-orchestra/", "author": {"@type": "Person", "@id": "https://scar.lat/#person", "name": "Chris Scarlat", "url": "https://scar.lat/"}, "creator": {"@type": "Person", "@id": "https://scar.lat/#person", "name": "Chris Scarlat", "url": "https://scar.lat/"}, "inLanguage": "en", "description": "Stegreif is an improvising symphony orchestra from Berlin. Its concerts break the usual rules: musicians play in the middle of the audience, on the floor…", "image": "https://scar.lat/img/stegreif/hero.webp", "about": {"@type": "Organization", "name": "Stegreif Orchestra"}, "genre": "Music, Orchestra, Events", "locationCreated": {"@type": "Place", "name": "Berlin"}, "keywords": "Rebranding, Design, Print", "isPartOf": {"@type": "CollectionPage", "@id": "https://scar.lat/work/#page", "url": "https://scar.lat/work/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://scar.lat/work/stegreif-orchestra/#work", "name": "Stegreif Orchestra", "url": "https://scar.lat/work/stegreif-orchestra/", "author": {"@type": "Person", "@id": "https://scar.lat/#person", "name": "Chris Scarlat", "url": "https://scar.lat/"}, "creator": {"@type": "Person", "@id": "https://scar.lat/#person", "name": "Chris Scarlat", "url": "https://scar.lat/"}, "inLanguage": "en", "description": "Stegreif is an improvising symphony orchestra from Berlin. Its concerts break the usual rules: musicians play in the middle of the audience, on the floor…", "image": "https://scar.lat/img/stegreif/hero.webp", "about": {"@type": "Organization", "name": "Stegreif Orchestra"}, "genre": "Music, Orchestra, Events", "locationCreated": {"@type": "Place", "name": "Berlin"}, "dateCreated": "2017", "keywords": "Rebranding, Design, Print", "isPartOf": {"@type": "CollectionPage", "@id": "https://scar.lat/work/#page", "url": "https://scar.lat/work/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wk-top"><a href="/">Chris Scarlat</a><nav aria-label="Site"><a href="/">Work</a><a href="/work/">All case studies</a><a href="/logos/">Logo design</a><a href="/gallery/">Gallery</a></nav></header>
 <main id="main"><article>
-<header class="wk-head" style="--bc:#E3001B;--bt:#FFFFFF"><p class="wk-kicker">Case study</p><h1>Stegreif Orchestra</h1><dl class="wk-facts"><div><dt>Client</dt><dd>Stegreif Orchestra</dd></div><div><dt>Industry</dt><dd>Music, Orchestra, Events</dd></div><div><dt>City</dt><dd>Berlin</dd></div><div><dt>What I did</dt><dd>Rebranding, Design, Print</dd></div></dl></header>
+<header class="wk-head" style="--bc:#E3001B;--bt:#FFFFFF"><p class="wk-kicker">Case study</p><h1>Stegreif Orchestra</h1><dl class="wk-facts"><div><dt>Client</dt><dd>Stegreif Orchestra</dd></div><div><dt>Industry</dt><dd>Music, Orchestra, Events</dd></div><div><dt>City</dt><dd>Berlin</dd></div><div><dt>Year</dt><dd>2017</dd></div><div><dt>What I did</dt><dd>Rebranding, Design, Print</dd></div></dl></header>
 <div class="wk-body">
 <div class="wk-hero"><img src="/img/stegreif/hero.webp" alt="Stegreif Orchestra: hero" fetchpriority="high"></div>
 <section class="wk-sec" aria-labelledby="s1"><h2 id="s1">The improvising symphony orchestra</h2><p>Stegreif is an improvising symphony orchestra from Berlin. Its concerts break the usual rules: musicians play in the middle of the audience, on the floor and in the aisles. The brief: a rebrand that sounds like that.</p><div class="wk-figs"><figure><img src="/img/stegreif/concert.webp" alt="Stegreif Orchestra, The improvising symphony orchestra: concert" loading="lazy" decoding="async"></figure><figure><img src="/img/stegreif/live-1.webp" alt="Stegreif Orchestra, The improvising symphony orchestra: live" loading="lazy" decoding="async"></figure></div></section>
@@ -71,7 +85,7 @@ footer{border-top:1px solid #e6e4df;margin-top:40px;padding:28px;font-size:14px;
 <section class="wk-sec" aria-labelledby="s7"><h2 id="s7">Among the audience</h2><p>The orchestra plays in a ring with the audience inside it, under the chandeliers of a concert hall and in close-up sets with guitar and drums.</p><div class="wk-figs"><figure><img src="/img/stegreif/live-2.webp" alt="Stegreif Orchestra, Among the audience: live" loading="lazy" decoding="async"></figure><figure><img src="/img/stegreif/live-3.webp" alt="Stegreif Orchestra, Among the audience: live" loading="lazy" decoding="async"></figure><figure><img src="/img/stegreif/live-4.webp" alt="Stegreif Orchestra, Among the audience: live" loading="lazy" decoding="async"></figure></div></section>
 <section class="wk-sec" aria-labelledby="s8"><h2 id="s8">Up close</h2><p>The musicians, from bass and cello to strings in a dark church: the kind of energy the new mark had to hold.</p><div class="wk-figs"><figure><img src="/img/stegreif/live-5.webp" alt="Stegreif Orchestra, Up close: live" loading="lazy" decoding="async"></figure><figure><img src="/img/stegreif/live-6.webp" alt="Stegreif Orchestra, Up close: live" loading="lazy" decoding="async"></figure><figure><img src="/img/stegreif/live-7.webp" alt="Stegreif Orchestra, Up close: live" loading="lazy" decoding="async"></figure><figure><img src="/img/stegreif/live-8.webp" alt="Stegreif Orchestra, Up close: live" loading="lazy" decoding="async"></figure></div></section>
 <p class="wk-src">This project is also on <a href="https://www.cultural.design/portfolio/stegreif/">cultural.design</a>.</p>
-<nav class="wk-more" aria-label="More case studies"><a href="/work/roa/">Previous: Roa</a><a href="/work/">All case studies</a><a href="/work/tedx-amsterdam/">Next: TEDx Amsterdam</a></nav>
+<nav class="wk-more" aria-label="More case studies"><a href="/work/roa/">Previous: ROA</a><a href="/work/">All case studies</a><a href="/work/tedx-amsterdam/">Next: TEDx Amsterdam</a></nav>
 </div>
 </article></main>
 <footer><a href="mailto:chris@scar.lat">chris@scar.lat</a><a href="https://calendar.scar.lat">Book a call</a><a href="https://linkedin.com/in/scarlat">LinkedIn</a><a href="/imprint/">Imprint</a></footer>
