@@ -4,7 +4,14 @@
 	<meta charset="utf-8">
 	<!-- Relative links (./img, ./logos) always mean the site root, also while the viewer shows a /work/ address -->
 	<base href="/">
-	<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=5">
+	<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=5,viewport-fit=cover">
+	<link rel="manifest" href="/site.webmanifest">
+	<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#0e0e12" media="(prefers-color-scheme: dark)">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+	<meta name="apple-mobile-web-app-title" content="SCARLAT">
 	<meta name="format-detection" content="telephone=no">
 	<meta name="robots" content="index, follow, max-image-preview:large">
 	<title>Chris Scarlat — Product, Brand, Designer</title>
@@ -29,7 +36,7 @@
 	    opacity: 1 !important; pointer-events: all !important; transform: none !important; }
 	</style>
 
-  <script type="module" crossorigin src="./assets/index-v2.js?v=20261211b"></script>
+  <script type="module" crossorigin src="./assets/index-v2.js?v=20261215a"></script>
   <link rel="stylesheet" href="./assets/index-89f78340.css">
   <!-- Duofy (git submodule vendor/duofy, tag v1.0.0): the portfolio as a book, opened by the book icon. Same content as text on /book/. -->
   <link rel="stylesheet" href="/vendor/duofy/duofy.css?v=1.1.0">
@@ -58,7 +65,7 @@
 <body>
 	<header class="frame">
 			<div class="frame-left">
-				<h1><a href="https://scar.lat">CHRIS SCARLAT</a></h1>
+				<h1><a href="https://scar.lat"><span class="nm-first">CHRIS </span>SCARLAT</a></h1>
 			</div>
 
 			<div class="frame-right">
@@ -1501,7 +1508,7 @@
 window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "Client-amazon.svg": "Amazon", "Client-amnesty-international.svg": "Amnesty International", "Client-bitdefender.svg": "Bitdefender", "Client-cn.svg": "Cartoon Network", "Client-coee.svg": "The College of Extraordinary Experiences", "Client-dso.svg": "Deutsches Symphonie-Orchester Berlin", "Client-grover.svg": "Grover", "Client-icr.svg": "Romanian Cultural Institute", "Client-knauf.svg": "Knauf", "Client-lbb.svg": "LBB", "Client-leica.svg": "Leica", "Client-mensa.svg": "Mensa", "Client-roland-berger.svg": "Roland Berger", "Client-tedx.svg": "TEDx Amsterdam", "Client-verimi.svg": "Verimi", "Client-kulturstiftung-des-bundes.svg": "Kulturstiftung des Bundes", "Client-Heinemann.svg": "Heinemann", "client-bcgdv.svg": "BCG Digital Ventures", "client-biso.svg": "BISO", "client-neukoellner-oper.svg": "Neuköllner Oper", "client-credit-suisse.svg": "Credit Suisse", "client-mozilla.svg": "Mozilla", "client-novo-nordisk.svg": "Novo Nordisk", "client-senacor.svg": "Senacor", "client-tedx-amsterdam.svg": "TEDx Amsterdam", "client-impact-hub.svg": "Impact Hub", "client-liechtenstein-life.svg": "LiechtensteinLife", "client-metabolic.svg": "Metabolic", "client-vkko.svg": "VKKO", "client-dmn.svg": "Design Management Network", "client-octagon.svg": "Octagon", "client-seoul-blocks.svg": "Seoul Blocks", "client-udk-full.svg": "Universität der Künste Berlin", "client-bas-full.svg": "Berlin Centre for Advanced Studies in Arts and Sciences"};</script><!-- BUILD-WORK:DATA:END -->
   <script src="./assets/case-studies.js?v=20261211b"></script>
   <script src="./assets/consent.js?v=20261125b"></script>
-  <script src="./assets/gravity.js?v=20261118a" defer></script>
+  <script src="./assets/gravity.js?v=20261215a" defer></script>
   <script>
     (function () {
       var DATA = window.CASE_STUDIES || {};
@@ -2708,6 +2715,72 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       }
     });
   })();
+</script>
+<!-- Phones: one-line header, safe areas, real document scrolling (so Safari and Chrome can hide their bars), no floating chat -->
+<style>
+  :root { --sat: env(safe-area-inset-top, 0px); --sar: env(safe-area-inset-right, 0px); --sal: env(safe-area-inset-left, 0px); --sab: env(safe-area-inset-bottom, 0px); }
+  @media (max-width: 1024px) {
+    /* name, theme icon, language and menu share one centre line (32px from the top, below the notch) */
+    .frame { align-items: center !important; padding: calc(20px + var(--sat)) calc(20px + var(--sar)) 20px calc(20px + var(--sal)) !important; }
+    .frame .frame-left, .frame .frame-right { height: 24px; align-items: center; }
+    .frame .frame-left h1 { line-height: 24px; }
+    .frame .menu-toggle { margin: -10px -8px -10px 0; display: flex !important; align-items: center; }
+    .frame .header-lang { height: 24px; }
+    .theme-toggle { top: calc(16px + var(--sat)) !important; }
+    .frame .cdawrap, .frame .menu-overlay { height: 100vh; height: 100dvh; }
+    .frame .cdawrap { padding-top: calc(64px + var(--sat)); padding-bottom: calc(24px + var(--sab)); }
+  }
+  /* "SCARLAT" only on phones; "CHRIS" stays in the text for screen readers and search engines */
+  @media (max-width: 767.98px) {
+    .frame .nm-first { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+  /* Floating chat (the round photo button) only on larger screens */
+  @media (max-width: 767.98px) { html:not(.chat-only) .chat-widget { display: none !important; } }
+  .ck-bar { margin-bottom: var(--sab); }
+  #hero { height: 100vh; height: 100dvh; }
+  /* Touch screens: the document scrolls up and down (JS below), the grid follows; sideways stays a finger drag */
+  html.native-y { overflow-x: hidden !important; overflow-y: auto !important; overscroll-behavior-y: none; }
+  html.native-y body { overflow: visible !important; }
+  html.native-y #hero { position: fixed !important; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; touch-action: pan-y !important; }
+  html.native-y.ny-lock { overflow: hidden !important; }
+</style>
+<script>
+(function () {
+  // The homepage grid is a canvas you drag around. It used to swallow every touch, so the document never
+  // scrolled and phones kept their address bar and toolbars. On touch screens the page now scrolls for real
+  // (a tall, empty body); each scroll step moves the grid up or down, so the browser bars can collapse.
+  if (window.CHAT_ONLY || !matchMedia('(pointer: coarse)').matches) return;
+  var tries = 0;
+  (function wait() {
+    var g = window.scarGrid;
+    if (!g) { if (++tries < 200) setTimeout(wait, 50); return; }
+    var de = document.documentElement;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scarNativeY = true;
+    de.classList.add('native-y');
+    var H = Math.max(screen.height, innerHeight);
+    document.body.style.minHeight = (H * 400) + 'px'; // far more than anyone scrolls; the grid itself repeats
+    var y0 = H * 200, base = g.scroll.target.y;
+    window.scrollTo(0, y0);
+    function sync() { y0 = window.scrollY; base = g.scroll.target.y; }
+    window.addEventListener('scroll', function () {
+      if (de.classList.contains('ny-lock')) return;
+      g.scroll.target.y = base - (window.scrollY - y0);
+    }, { passive: true });
+    // no page scrolling while a project, the menu or gravity is open
+    function lock() {
+      var on = document.body.classList.contains('zoom-mode') || document.body.classList.contains('gravity-on') ||
+        !!document.querySelector('.frame.menu-open');
+      if (on !== de.classList.contains('ny-lock')) { de.classList.toggle('ny-lock', on); if (!on) sync(); }
+    }
+    new MutationObserver(lock).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    var fr = document.querySelector('.frame');
+    if (fr) new MutationObserver(lock).observe(fr, { attributes: true, attributeFilter: ['class'] });
+    // the grid rebuilds itself when the width changes (turning the phone): start again from there
+    var w = innerWidth;
+    window.addEventListener('resize', function () { if (innerWidth !== w) { w = innerWidth; setTimeout(sync, 0); } });
+  })();
+})();
 </script>
 </body>
 

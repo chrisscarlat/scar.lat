@@ -1,0 +1,14 @@
+{
+  "name": "Chris Scarlat",
+  "short_name": "SCARLAT",
+  "description": "Brand and product design by Chris Scarlat, Berlin.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/fav/android-chrome.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/fav/apple-touch.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
