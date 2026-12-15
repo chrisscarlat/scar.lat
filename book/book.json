@@ -19,7 +19,7 @@
         "show": true,
         "title": "Chris Scarlat",
         "subtitle": "Portfolio",
-        "description": "Designing brands since 1998. Brand and digital product consulting from Berlin."
+        "description": "Designing brands since 1996. Brand and digital product consulting from Berlin."
     },
     "front": {
         "image": "../img/chris-scarlat.png",
@@ -53,7 +53,7 @@
             "image": "../img/grover.jpg",
             "fit": "cover",
             "color": "#7a1fd6",
-            "alt": "Grover, Berlin 2016–2017. Chief Creative Officer: brand design, website, materials, dashboard and campaigns. The Grover logo, a white ring, on a purple to pink gradient."
+            "alt": "Grover, Berlin 2016. Founding Designer: brand design, website, materials, dashboard and campaigns. The Grover logo, a white ring, on a purple to pink gradient."
         },
         {
             "image": "../img/tedx.jpg",
@@ -77,7 +77,7 @@
             "image": "../img/iehana.webp",
             "fit": "contain",
             "color": "#ffffff",
-            "alt": "IEHANA™ Cosmetics, rebranding and packaging redesign, Bucharest 2019. A hand reaching out to touch a tree trunk in soft light."
+            "alt": "Iehana Cosmetics, rebranding and packaging redesign, Bucharest 2019. A hand reaching out to touch a tree trunk in soft light."
         },
         {
             "image": "../img/dstoq.webp",

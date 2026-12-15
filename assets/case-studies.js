@@ -101,8 +101,8 @@ window.CASE_STUDIES = {
       "The website and the digital elements followed: a homepage on the farm, pricing, a share pop-up that asks how to send a personal message to a friend. The rooster and the farmer also made it onto T-shirts."
     ]
   },
-  "1618 Jewelry™": {
-    "title": "1618 Jewelry™",
+  "1618™JEWELRY": {
+    "title": "1618™JEWELRY",
     "client": "1618 Jewelry",
     "city": "Wrocław",
     "industry": "Jewelry & Craft",
@@ -280,7 +280,7 @@ window.CASE_STUDIES = {
     "year": "2018–19",
     "hero": "https://www.cultural.design/wp-content/uploads/2019/12/new-Detect-Classic-Festival.jpg",
     "images": [
-      "./img/detect-classic-festival-logo.svg",
+      "./img/detect-classic-festival-logo.svg", "./img/detect/oh-my-god-schubert-mock-1.webp", "./img/detect/oh-my-god-schubert-poster.webp",
       "https://www.cultural.design/wp-content/uploads/2019/12/photo-1504680177321-2e6a879aac86-scaled.jpeg",
       "https://www.cultural.design/wp-content/uploads/2019/12/photo-1465847899084-d164df4dedc6-scaled.jpeg",
       "https://www.cultural.design/wp-content/uploads/2019/12/Nalepastr_Polyhymnia01.jpg",
@@ -319,7 +319,7 @@ window.CASE_STUDIES = {
           "./img/grover.jpg",
           "./img/grover/film.webp"
         ],
-        "text": "Grover rents out tech by the month: 1, 3, 6 or 12 month plans, 1500+ products, no contract, no deposit, no full price payment and 90% insurance coverage. As Chief Creative Officer I looked after and redesigned the brand from 2016 to 2018."
+        "text": "Grover rents out tech by the month: 1, 3, 6 or 12 month plans, 1500+ products, no contract, no deposit, no full price payment and 90% insurance coverage. As Founding Designer I led design and shaped the brand and the product, from 2016 to 2018."
       },
       {
         "title": "One logo, four years",
@@ -500,7 +500,7 @@ window.CASE_STUDIES = {
       "./img/grover/grover2-page.webp"
     ],
     "paras": [
-      "Grover rents out tech by the month: 1, 3, 6 or 12 month plans, 1500+ products, no contract, no deposit, no full price payment and 90% insurance coverage. As Chief Creative Officer I looked after and redesigned the brand from 2016 to 2018.",
+      "Grover rents out tech by the month: 1, 3, 6 or 12 month plans, 1500+ products, no contract, no deposit, no full price payment and 90% insurance coverage. As Founding Designer I led design and shaped the brand and the product, from 2016 to 2018.",
       "Drag the slider to compare. We started from a brand manual made in 2016 by a New York agency: a black wordmark with a glossy ball for the o. It grew into the ring and wordmark, refined year by year from 2016 to 2019.",
       "Drag the slider to compare. The shop and website were full of conflicts and bugs, with over 16,000 lines of CSS in the front end. It had a few hundred conversions a day, so it had to stay live while we fixed it. First came quick fixes to the most sensitive pages: home and categories.",
       "We built clean, coded libraries. From there we could replace single elements, then parts of pages, then whole pages, until everything was reliable, secure and responsive on desktop and mobile.",
@@ -990,9 +990,9 @@ window.CASE_STUDIES = {
       "Metabolic Ventures builds and backs new organisations that improve how the global metabolism works, increase resource security and empower people. The M now sits on the windows, right where that work happens."
     ]
   },
-  "IEHANA™ Cosmetics": {
-    "title": "IEHANA™ Cosmetics",
-    "client": "IEHANA Cosmetics",
+  "Iehana Cosmetics": {
+    "title": "Iehana Cosmetics",
+    "client": "Iehana Cosmetics",
     "city": "Bucharest",
     "industry": "Organic Cosmetics",
     "year": "2019",
@@ -1007,7 +1007,7 @@ window.CASE_STUDIES = {
           "./img/iehana.webp",
           "./img/iehana/product-hero.webp"
         ],
-        "text": "IEHANA makes luxury organic cosmetics in Bucharest, from make-up removers with Kangen water to shampoos with ceramides and Ayurvedic herbs. The products were good. The brand and the bottles didn’t look the part yet. The brief: a rebrand and a full packaging redesign."
+        "text": "Iehana makes luxury organic cosmetics in Bucharest, from make-up removers with Kangen water to shampoos with ceramides and Ayurvedic herbs. The products were good. The brand and the bottles didn’t look the part yet. The brief: a rebrand and a full packaging redesign."
       },
       {
         "title": "Drawn from water",
@@ -1068,7 +1068,7 @@ window.CASE_STUDIES = {
       "./img/iehana/instagram.webp"
     ],
     "paras": [
-      "IEHANA makes luxury organic cosmetics in Bucharest, from make-up removers with Kangen water to shampoos with ceramides and Ayurvedic herbs. The products were good. The brand and the bottles didn’t look the part yet. The brief: a rebrand and a full packaging redesign.",
+      "Iehana makes luxury organic cosmetics in Bucharest, from make-up removers with Kangen water to shampoos with ceramides and Ayurvedic herbs. The products were good. The brand and the bottles didn’t look the part yet. The brief: a rebrand and a full packaging redesign.",
       "The mark started with 水, the character for water. Its strokes became a seedling: three leaves above and roots below. We tried a drop, a diamond and a dot as the base before settling on roots, the plant drawing up water.",
       "Drag the slider to compare. Before: a boxed wordmark with “luxury organic cosmetics” in script. After: the seedling over a light, widely spaced IEHANA. A sign that works on its own, from a jar lid to a sticker.",
       "Drag to compare. The clear bottle with a white label became glossy black glass, with the white seedling, a few quiet lines of type and “Made in Romania”. It finally looks like the luxury product it is.",
@@ -1338,8 +1338,8 @@ window.CASE_STUDIES = {
       "The 250,000 spectators are far more open to a brand than the runners. So the rule: no distraction, stay part of the race. The map ends in ideas for each stage, from VR training on the Berlin route and Mozilla cheering points to branded thermal blankets and dinosaur costumes chasing the last runners."
     ]
   },
-  "FinanceFox": {
-    "title": "FinanceFox",
+  "FinanceFox (wefox)": {
+    "title": "FinanceFox (wefox)",
     "client": "FinanceFox (wefox)",
     "city": "Zürich",
     "industry": "Technology, Insurance",
@@ -1452,8 +1452,8 @@ window.CASE_STUDIES = {
       "The 2016 TV spot ends on the brand: the fox with a limited-time offer of free phone insurance, then the shield and the line “Mein Versicherungsheld”, my insurance hero."
     ]
   },
-  "Roa": {
-    "title": "Roa",
+  "ROA": {
+    "title": "ROA",
     "client": "Roa",
     "city": "Bucharest",
     "industry": "Mental health, Personal development",
@@ -1556,8 +1556,8 @@ window.CASE_STUDIES = {
       "To get to market fast and test with real users, we cut the scope to three features. A, Personal Universe: a chat-based self-awareness questionnaire. B, Indicators: the focus areas you want to work on. C, Journey: a library of questions, challenges and practices that adapts to your answers."
     ]
   },
-  "ALEPH ALPHA": {
-    "title": "ALEPH ALPHA",
+  "Aleph Alpha AI": {
+    "title": "Aleph Alpha AI",
     "client": "ALEPH ALPHA",
     "city": "Berlin · Heidelberg",
     "industry": "Artificial intelligence, Sovereign LLMs",
@@ -1717,9 +1717,9 @@ window.CASE_STUDIES = {
       "The work began with a problem I found in the old identity, then moved through research, the letters aleph and alpha, a geometric blueprint and many rounds of shaping, to a full system: mark, icons, colour, keynotes and a new website."
     ]
   },
-  "LiechtensteinLife": {
-    "title": "LiechtensteinLife",
-    "client": "LiechtensteinLife",
+  "Liechtenstein Life": {
+    "title": "Liechtenstein Life",
+    "client": "Liechtenstein Life",
     "city": "Liechtenstein",
     "industry": "Life insurance, Pensions",
     "year": "2021",
@@ -1733,7 +1733,7 @@ window.CASE_STUDIES = {
         "images": [
           "./case-studies/liechtenstein-life/logo.svg"
         ],
-        "text": "In 2021 I rebranded LiechtensteinLife, a life insurer and pension specialist from Liechtenstein. The new mark is a sphere wrapped in a spiral, a cocoon that protects what grows inside, and it carries the whole family of brands: Liechtenstein Life, Prosperity and Partner Life."
+        "text": "In 2021 I rebranded Liechtenstein Life, a life insurer and pension specialist from Liechtenstein. The new mark is a sphere wrapped in a spiral, a cocoon that protects what grows inside, and it carries the whole family of brands: Liechtenstein Life, Prosperity and Partner Life."
       },
       {
         "title": "Der Vorsorgespezialist aus Liechtenstein",
@@ -1748,7 +1748,7 @@ window.CASE_STUDIES = {
       "./case-studies/liechtenstein-life/website-2021.jpg"
     ],
     "paras": [
-      "In 2021 I rebranded LiechtensteinLife, a life insurer and pension specialist from Liechtenstein. The new mark is a sphere wrapped in a spiral, a cocoon that protects what grows inside, and it carries the whole family of brands: Liechtenstein Life, Prosperity and Partner Life.",
+      "In 2021 I rebranded Liechtenstein Life, a life insurer and pension specialist from Liechtenstein. The new mark is a sphere wrapped in a spiral, a cocoon that protects what grows inside, and it carries the whole family of brands: Liechtenstein Life, Prosperity and Partner Life.",
       "I also redesigned the website, desktop and mobile: big, warm portraits instead of stock finance imagery, a clear promise (“the pension specialist from Liechtenstein”), copper accents, and one main action on every screen, finding an adviser nearby."
     ]
   }
