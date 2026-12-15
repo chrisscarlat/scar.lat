@@ -1,0 +1,457 @@
+{
+  "_about": "Facts for the /work/ case study pages and the brand index. build-work.py reads this file and assets/case-studies.js. A field set to null is a fact the repo has in two versions or not at all: it stays off the pages until you fill it in (see CASE-STUDIES-TODO.md).",
+  "groups": [
+    "Fintech, finance and insurance",
+    "AI",
+    "Technology and apps",
+    "Health",
+    "Retail and consumer brands",
+    "Games and VR",
+    "Music",
+    "Culture, events and education",
+    "Sustainability",
+    "Studios, agencies and personal brands",
+    "Other clients"
+  ],
+  "cases": [
+    {
+      "slug": "aleph-alpha",
+      "key": "ALEPH ALPHA",
+      "name": "ALEPH ALPHA",
+      "group": "AI",
+      "year": null,
+      "startYear": "2021",
+      "role": "First designer",
+      "result": null,
+      "conflicts": {
+        "year": "2021 to 2022 (case-studies.js); 2021 (home grid caption, /logos/); Oct 2021 to Feb 2022 (CV)"
+      }
+    },
+    {
+      "slug": "amazon-credit-card-app",
+      "key": "Amazon Germany Credit Card App",
+      "name": "Amazon Germany Credit Card App",
+      "group": "Fintech, finance and insurance",
+      "year": null,
+      "startYear": null,
+      "city": null,
+      "role": null,
+      "did": "UX and UI design of the credit card app",
+      "result": "Used daily by around two million people.",
+      "conflicts": {
+        "year": "2018 to 2020 (case-studies.js, llms.txt, logo tooltip); 2018 (home grid caption); 2019 (/logos/); Aug 2022 to Feb 2023 (CV)",
+        "city": "Munich (case-studies.js, grid caption, /logos/, tooltip); Berlin (CV)",
+        "role": "Freelance, solo UX UI designer (grid caption, case text, tooltip); Lead UX/UI Designer, with Roland Berger, LBBW, Senacor, Cofinpro (CV)"
+      }
+    },
+    {
+      "slug": "amorf",
+      "key": "amorf band",
+      "name": "amorf",
+      "group": "Music",
+      "year": "2024",
+      "startYear": "2024",
+      "role": null,
+      "did": "Album design",
+      "result": null
+    },
+    {
+      "slug": "college-of-extraordinary-experiences",
+      "key": "The College of Extraordinary Experiences",
+      "name": "The College of Extraordinary Experiences",
+      "group": "Culture, events and education",
+      "year": null,
+      "startYear": null,
+      "role": null,
+      "result": "Ten editions of the college.",
+      "conflicts": {
+        "year": "2016, 10 editions (case-studies.js); Since 2016 (grid caption); 2015 to present (llms.txt, logo tooltip); 2016 (/logos/); 2016 to 2022 (CV)",
+        "city": "Czocha Castle, Poland (case-studies.js, grid); Copenhagen, Denmark (/logos/); Czocha Castle, Poland and Copenhagen (CV)"
+      },
+      "city": null
+    },
+    {
+      "slug": "detect-classic-festival",
+      "key": "DETECT CLASSIC FESTIVAL 2019",
+      "name": "Detect Classic Festival",
+      "group": "Music",
+      "year": null,
+      "startYear": null,
+      "role": null,
+      "did": "Rebranding, print and digital: full material redesign, ads, website",
+      "result": null,
+      "conflicts": {
+        "year": "2018 to 19 (case-studies.js, llms.txt); 2019 (grid caption and its title \"DETECT CLASSIC FESTIVAL 2019\"); 2017 (/logos/)"
+      }
+    },
+    {
+      "slug": "district-berlin",
+      "key": "DISTRICT BERLIN",
+      "name": "DISTRICT BERLIN",
+      "group": "Games and VR",
+      "year": null,
+      "startYear": null,
+      "role": "Chief Creative Officer",
+      "did": "Branding, game design, web design",
+      "result": "Won the Epic Games MegaGrant in 2024. Cut concept-to-pitch time by 70% and brought the relaunch forward by 8+ months.",
+      "conflicts": {
+        "year": "2024 (case-studies.js, grid, /logos/, llms.txt); Dec 2023 to Apr 2025 (CV)"
+      }
+    },
+    {
+      "slug": "dstoq",
+      "key": "DSTOQ",
+      "name": "DSTOQ",
+      "group": "Fintech, finance and insurance",
+      "year": "2018",
+      "startYear": "2018",
+      "role": null,
+      "result": null
+    },
+    {
+      "slug": "financefox",
+      "key": "FinanceFox",
+      "name": "FinanceFox",
+      "group": "Fintech, finance and insurance",
+      "year": null,
+      "startYear": "2015",
+      "role": "Founding product and brand designer",
+      "result": null,
+      "conflicts": {
+        "year": "2015 (case-studies.js, grid, /logos/, llms.txt); Aug 2015 to Aug 2016 (CV)",
+        "city": "Zürich (case-studies.js); Zurich (grid, /logos/, llms.txt); Zürich / Berlin (CV)"
+      },
+      "city": null
+    },
+    {
+      "slug": "grover",
+      "key": "Grover",
+      "name": "Grover",
+      "group": "Fintech, finance and insurance",
+      "year": null,
+      "startYear": "2016",
+      "role": null,
+      "result": "Shipped the dashboard, onboarding, leasing and checkout flows for 2M+ subscribers. Led a brand refresh and UX overhaul alongside the Series A/A+ fundraising that lifted conversion by 28%.",
+      "conflicts": {
+        "year": "2016 to 2018 (case-studies.js, llms.txt, /logos/, tooltip); 2016-2017 (grid caption); Aug 2016 to Sep 2018 (CV)",
+        "role": "Chief Creative Officer (grid caption); Founding Creative Director, first designer and brand designer (CV)"
+      }
+    },
+    {
+      "slug": "iehana",
+      "key": "IEHANA™ Cosmetics",
+      "name": "IEHANA Cosmetics",
+      "group": "Retail and consumer brands",
+      "year": "2019",
+      "startYear": "2019",
+      "role": null,
+      "result": null
+    },
+    {
+      "slug": "1618-jewelry",
+      "key": "1618 Jewelry™",
+      "name": "1618 Jewelry",
+      "group": "Retail and consumer brands",
+      "year": null,
+      "startYear": null,
+      "role": null,
+      "did": "Renaming, logo, photography art direction, packaging, t-shirt line, website",
+      "result": null,
+      "conflicts": {
+        "year": "2016 (case-studies.js, grid, llms.txt); 2017 (/logos/)",
+        "name": "1618 Jewelry (case-studies.js, grid); 1618 Natural Design Jewelry (/logos/)"
+      }
+    },
+    {
+      "slug": "liechtenstein-life",
+      "key": "LiechtensteinLife",
+      "name": "LiechtensteinLife",
+      "group": "Fintech, finance and insurance",
+      "year": "2021",
+      "startYear": "2021",
+      "role": null,
+      "result": null
+    },
+    {
+      "slug": "metabolic",
+      "key": "Metabolic",
+      "name": "Metabolic",
+      "group": "Sustainability",
+      "year": "2012",
+      "startYear": "2012",
+      "role": null,
+      "result": null
+    },
+    {
+      "slug": "moonbase-social",
+      "key": "Moonbase Social",
+      "name": "Moonbase Social",
+      "group": "Technology and apps",
+      "year": null,
+      "startYear": null,
+      "role": null,
+      "did": "Rebranding, website design and front-end code",
+      "result": null,
+      "conflicts": {
+        "year": "2020 (case-studies.js, grid, llms.txt); 2019 (/logos/)",
+        "name": "Moonbase Social (site); MOONBASE™, \"Social-first agency\" (/logos/)"
+      }
+    },
+    {
+      "slug": "mozilla",
+      "key": "Mozilla",
+      "name": "Mozilla",
+      "group": "Technology and apps",
+      "year": "2017",
+      "startYear": "2017",
+      "role": null,
+      "result": null
+    },
+    {
+      "slug": "real-farm-game",
+      "key": "Real Farm Game",
+      "name": "Real Farm Game",
+      "group": "Games and VR",
+      "year": null,
+      "startYear": "2013",
+      "role": "Creative Director",
+      "result": null,
+      "conflicts": {
+        "year": "2013 to 2014 (case-studies.js, llms.txt); 2013 (grid caption, CV: Neogames, Creative Director)"
+      }
+    },
+    {
+      "slug": "roa",
+      "key": "Roa",
+      "name": "Roa",
+      "group": "Health",
+      "year": null,
+      "startYear": null,
+      "role": null,
+      "result": null,
+      "conflicts": {
+        "year": "2020 to 2021 (case-studies.js); 2021 (grid caption); 2024 (/logos/)"
+      }
+    },
+    {
+      "slug": "stegreif-orchestra",
+      "key": "Stegreif Orchestra",
+      "name": "Stegreif Orchestra",
+      "group": "Music",
+      "year": null,
+      "startYear": null,
+      "role": null,
+      "result": null,
+      "conflicts": {
+        "year": "2018 (case-studies.js); 2016 (grid caption); 2016 to 2018 (llms.txt, /logos/)"
+      }
+    },
+    {
+      "slug": "tedx-amsterdam",
+      "key": "TEDx Amsterdam",
+      "name": "TEDx Amsterdam",
+      "group": "Culture, events and education",
+      "year": "2012",
+      "startYear": "2012",
+      "role": null,
+      "did": "Print design: a cut-and-fold flyer",
+      "result": null
+    },
+    {
+      "slug": "tiptrace",
+      "key": "TipTrace",
+      "name": "TipTrace",
+      "group": "Technology and apps",
+      "year": null,
+      "startYear": null,
+      "role": null,
+      "result": null,
+      "conflicts": {
+        "year": "2013 (case-studies.js, llms.txt); 2011 (grid caption \"Amsterdam 2011\")"
+      }
+    },
+    {
+      "slug": "transsylvania-phoenix",
+      "key": "Transsylvania Phoenix Rock Band",
+      "name": "Transsylvania Phoenix",
+      "group": "Music",
+      "year": "2024",
+      "startYear": "2024",
+      "role": null,
+      "did": "50th anniversary rebrand",
+      "result": null,
+      "conflicts": {
+        "name": "Transsylvania Phoenix (site); Transylvania Phoenix (CV)"
+      }
+    }
+  ],
+  "logoPage": {
+    "_about": "Brands from /logos/ that have no case study. Group is my proposal from the industry written on /logos/.",
+    "longcutrecords": "Music",
+    "northandes": "Retail and consumer brands",
+    "wildblume": "Retail and consumer brands",
+    "liveloop": "Music",
+    "musicmoon": "Music",
+    "drkeck-mark": "Health",
+    "changemakercompanies": "Other clients",
+    "comicoin": "Fintech, finance and insurance",
+    "certil": "AI",
+    "berlinblockchainweek": "Culture, events and education",
+    "infotop": "Other clients",
+    "cavalryvc": "Fintech, finance and insurance",
+    "culturaldesign": "Studios, agencies and personal brands",
+    "a2media": "Studios, agencies and personal brands",
+    "blueverry": "Music",
+    "barbaraneuhofer": "Studios, agencies and personal brands",
+    "mischablanos": "Music",
+    "operdigital": "Culture, events and education",
+    "futurevibrations": "Music",
+    "whybrilliant": "AI",
+    "vara": "AI",
+    "fascinationstreetpartners": "Music",
+    "livingalbumexperience": "Music",
+    "spellbound": "Other clients",
+    "sacredbyte": "Other clients",
+    "sensingmind": "Other clients",
+    "montag": "Culture, events and education",
+    "hamburgstream": "Music",
+    "goya": "Retail and consumer brands",
+    "thiagolima": "Health",
+    "healthquotient": "Health",
+    "frontstyle": "Technology and apps",
+    "_merge": {
+      "grover": "grover",
+      "district": "district-berlin",
+      "stegreif": "stegreif-orchestra",
+      "alephalpha": "aleph-alpha",
+      "liechtensteinlife": "liechtenstein-life",
+      "roa": "roa",
+      "iehana": "iehana",
+      "coee": "college-of-extraordinary-experiences",
+      "1618": "1618-jewelry",
+      "financefox": "financefox",
+      "moonbase": "moonbase-social",
+      "detect": "detect-classic-festival",
+      "amazoncard": "amazon-credit-card-app"
+    }
+  },
+  "clientLogos": {
+    "_about": "Logo files in the home page grid. name is the alt text. case links the logo's brand to its case study in the index.",
+    "Client-adac.svg": {
+      "name": "ADAC"
+    },
+    "Client-adamos.svg": {
+      "name": "ADAMOS"
+    },
+    "Client-amazon.svg": {
+      "name": "Amazon",
+      "case": "amazon-credit-card-app"
+    },
+    "Client-amnesty-international.svg": {
+      "name": "Amnesty International"
+    },
+    "Client-bitdefender.svg": {
+      "name": "Bitdefender"
+    },
+    "Client-cn.svg": {
+      "name": "Cartoon Network"
+    },
+    "Client-coee.svg": {
+      "name": "The College of Extraordinary Experiences",
+      "case": "college-of-extraordinary-experiences"
+    },
+    "Client-dso.svg": {
+      "name": "Deutsches Symphonie-Orchester Berlin"
+    },
+    "Client-grover.svg": {
+      "name": "Grover",
+      "case": "grover"
+    },
+    "Client-icr.svg": {
+      "name": "Romanian Cultural Institute"
+    },
+    "Client-knauf.svg": {
+      "name": "Knauf"
+    },
+    "Client-lbb.svg": {
+      "name": "LBB"
+    },
+    "Client-leica.svg": {
+      "name": "Leica"
+    },
+    "Client-mensa.svg": {
+      "name": "Mensa"
+    },
+    "Client-roland-berger.svg": {
+      "name": "Roland Berger"
+    },
+    "Client-tedx.svg": {
+      "name": "TEDx Amsterdam",
+      "case": "tedx-amsterdam"
+    },
+    "Client-verimi.svg": {
+      "name": "Verimi"
+    },
+    "Client-kulturstiftung-des-bundes.svg": {
+      "name": "Kulturstiftung des Bundes"
+    },
+    "Client-Heinemann.svg": {
+      "name": "Heinemann"
+    },
+    "client-bcgdv.svg": {
+      "name": "BCG Digital Ventures"
+    },
+    "client-biso.svg": {
+      "name": "BISO"
+    },
+    "client-neukoellner-oper.svg": {
+      "name": "Neuköllner Oper"
+    },
+    "client-credit-suisse.svg": {
+      "name": "Credit Suisse"
+    },
+    "client-mozilla.svg": {
+      "name": "Mozilla",
+      "case": "mozilla"
+    },
+    "client-novo-nordisk.svg": {
+      "name": "Novo Nordisk"
+    },
+    "client-senacor.svg": {
+      "name": "Senacor"
+    },
+    "client-tedx-amsterdam.svg": {
+      "name": "TEDx Amsterdam",
+      "case": "tedx-amsterdam"
+    },
+    "client-impact-hub.svg": {
+      "name": "Impact Hub"
+    },
+    "client-liechtenstein-life.svg": {
+      "name": "LiechtensteinLife",
+      "case": "liechtenstein-life"
+    },
+    "client-metabolic.svg": {
+      "name": "Metabolic",
+      "case": "metabolic"
+    },
+    "client-vkko.svg": {
+      "name": "VKKO"
+    },
+    "client-dmn.svg": {
+      "name": "Design Management Network"
+    },
+    "client-octagon.svg": {
+      "name": "Octagon"
+    },
+    "client-seoul-blocks.svg": {
+      "name": "Seoul Blocks"
+    },
+    "client-udk-full.svg": {
+      "name": "Universität der Künste Berlin"
+    },
+    "client-bas-full.svg": {
+      "name": "Berlin Centre for Advanced Studies in Arts and Sciences"
+    }
+  }
+}

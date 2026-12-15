@@ -2,6 +2,8 @@
 <html lang="en" dir="ltr">
 <head>
 	<meta charset="utf-8">
+	<!-- Relative links (./img, ./logos) always mean the site root, also while the viewer shows a /work/ address -->
+	<base href="/">
 	<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=5">
 	<meta name="format-detection" content="telephone=no">
 	<meta name="robots" content="index, follow, max-image-preview:large">
@@ -19,7 +21,7 @@
 	<style>
 	  html.chat-only, html.chat-only body { background: transparent !important; overflow: hidden !important; }
 	  html.chat-only body > *:not(main):not(script):not(style) { display: none !important; }
-	  html.chat-only main > *:not(.chat-widget) { display: none !important; }
+	  html.chat-only main > *:not(.chat-widget), html.chat-only body > header.frame { display: none !important; }
 	  html.chat-only .chat-widget { position: fixed !important; inset: 0 !important; }
 	  html.chat-only .chat-widget .chat-toggle { display: none !important; }
 	  html.chat-only .chat-widget .chat-window { position: fixed !important; inset: 0 !important; top: 0 !important; width: 100% !important; max-width: none !important;
@@ -54,8 +56,7 @@
   <link rel="stylesheet" href="/assets/geist.css">
 </head>
 <body>
-	<main id="main">
-		<header class="frame">
+	<header class="frame">
 			<div class="frame-left">
 				<h1><a href="https://scar.lat">CHRIS SCARLAT</a></h1>
 			</div>
@@ -88,7 +89,7 @@
 				</div>
 			</div>
 
-			<div id="cdawrap" class="cdawrap">
+			<nav id="cdawrap" class="cdawrap" aria-label="Main">
 				<a href="./" class="nav-work">WORK</a>
 				<a href="./logos/" class="nav-logos">LOGO DESIGN</a>
 				<a href="./gallery/" class="nav-gallery">GALLERY</a>
@@ -99,11 +100,13 @@
 					<a href="./imprint/" class="nav-imprint">IMPRINT</a>
 				<p class="vote-note">Likes are anonymous. Only an approximate location (country and city) is kept, never your IP address.</p>
 				</div>
-			</div>
+				<!-- BUILD-WORK:MENU:START --><section class="bx" aria-labelledby="bx-title"><h2 id="bx-title" class="bx-title">Brand index</h2><div class="bx-tabs" role="group" aria-label="Sort the brand index"><button type="button" data-v="az" aria-pressed="true">A to Z</button><button type="button" data-v="ind" aria-pressed="false">By industry</button><button type="button" data-v="year" aria-pressed="false">By year</button></div><div class="bx-view" data-v="az"><h3>#</h3><ul><li><a href="/work/1618-jewelry/">1618 Jewelry</a></li></ul><h3>A</h3><ul><li>A2 Media <span>2016</span></li><li>ADAC</li><li>ADAMOS</li><li><a href="/work/aleph-alpha/">ALEPH ALPHA</a></li><li><a href="/work/amazon-credit-card-app/">Amazon Germany Credit Card App</a></li><li>Amnesty International</li><li><a href="/work/amorf/">amorf</a> <span>2024</span></li></ul><h3>B</h3><ul><li>Barbara Neuhofer <span>2024</span></li><li>BCG Digital Ventures</li><li>Berlin Blockchain Week <span>2018 · 2020</span></li><li>Berlin Centre for Advanced Studies in Arts and Sciences</li><li>BISO</li><li>Bitdefender</li><li>Blueverry <span>2024</span></li></ul><h3>C</h3><ul><li>Cartoon Network</li><li>Cavalry VC <span>2024</span></li><li>CERTIL</li><li>Changemaker Companies <span>2024</span></li><li><a href="/work/college-of-extraordinary-experiences/">The College of Extraordinary Experiences</a></li><li>COMICOIN <span>2024</span></li><li>Credit Suisse</li><li>Cultural Design <span>2017</span></li></ul><h3>D</h3><ul><li>Design Management Network</li><li><a href="/work/detect-classic-festival/">Detect Classic Festival</a></li><li>Deutsches Symphonie-Orchester Berlin</li><li><a href="/work/district-berlin/">DISTRICT BERLIN</a></li><li>Dr. Merle Keck <span>2025</span></li><li><a href="/work/dstoq/">DSTOQ</a> <span>2018</span></li></ul><h3>F</h3><ul><li>Fascination Street Partners <span>2021</span></li><li><a href="/work/financefox/">FinanceFox</a></li><li>FRONT STYLE <span>2026</span></li><li>Future Vibrations <span>2024</span></li></ul><h3>G</h3><ul><li>Goya <span>2018</span></li><li><a href="/work/grover/">Grover</a></li></ul><h3>H</h3><ul><li>Hamburg Stream <span>2020</span></li><li>Health Quotient <span>2018</span></li><li>Heinemann</li></ul><h3>I</h3><ul><li><a href="/work/iehana/">IEHANA Cosmetics</a> <span>2019</span></li><li>Impact Hub</li><li>Infotop <span>2004</span></li></ul><h3>K</h3><ul><li>Knauf</li><li>Kulturstiftung des Bundes</li></ul><h3>L</h3><ul><li>LBB</li><li>Leica</li><li><a href="/work/liechtenstein-life/">LiechtensteinLife</a> <span>2021</span></li><li>LIVELOOP <span>2024</span></li><li>The Living Album Experience <span>2021</span></li><li>Longcut Records <span>2024</span></li></ul><h3>M</h3><ul><li>Mensa</li><li><a href="/work/metabolic/">Metabolic</a> <span>2012</span></li><li>Mischa Blanos <span>2023</span></li><li>Montag Magazine <span>2017</span></li><li><a href="/work/moonbase-social/">Moonbase Social</a></li><li><a href="/work/mozilla/">Mozilla</a> <span>2017</span></li><li>MUSICMOON <span>2024</span></li></ul><h3>N</h3><ul><li>Neuköllner Oper</li><li>North Andes Coffee <span>2024</span></li><li>Novo Nordisk</li></ul><h3>O</h3><ul><li>Octagon</li><li>Oper Digital <span>2021</span></li></ul><h3>R</h3><ul><li><a href="/work/real-farm-game/">Real Farm Game</a></li><li><a href="/work/roa/">Roa</a></li><li>Roland Berger</li><li>Romanian Cultural Institute</li></ul><h3>S</h3><ul><li>Sacred Byte <span>2024</span></li><li>Senacor</li><li>Sensing Mind <span>2024</span></li><li>Seoul Blocks</li><li>Spellbound <span>2024</span></li><li><a href="/work/stegreif-orchestra/">Stegreif Orchestra</a></li></ul><h3>T</h3><ul><li><a href="/work/tedx-amsterdam/">TEDx Amsterdam</a> <span>2012</span></li><li>Thiago Lima Training <span>2018</span></li><li><a href="/work/tiptrace/">TipTrace</a></li><li><a href="/work/transsylvania-phoenix/">Transsylvania Phoenix</a> <span>2024</span></li></ul><h3>U</h3><ul><li>Universität der Künste Berlin</li></ul><h3>V</h3><ul><li>Vara AI <span>2024</span></li><li>Verimi</li><li>VKKO</li></ul><h3>W</h3><ul><li>WhyBrilliant <span>2026</span></li><li>Wildblume <span>2024</span></li></ul></div><div class="bx-view" data-v="ind" hidden><h3>Fintech, finance and insurance</h3><ul><li><a href="/work/amazon-credit-card-app/">Amazon Germany Credit Card App</a></li><li>Cavalry VC <span>2024</span></li><li>COMICOIN <span>2024</span></li><li><a href="/work/dstoq/">DSTOQ</a> <span>2018</span></li><li><a href="/work/financefox/">FinanceFox</a></li><li><a href="/work/grover/">Grover</a></li><li><a href="/work/liechtenstein-life/">LiechtensteinLife</a> <span>2021</span></li></ul><h3>AI</h3><ul><li><a href="/work/aleph-alpha/">ALEPH ALPHA</a></li><li>CERTIL</li><li>Vara AI <span>2024</span></li><li>WhyBrilliant <span>2026</span></li></ul><h3>Technology and apps</h3><ul><li>FRONT STYLE <span>2026</span></li><li><a href="/work/moonbase-social/">Moonbase Social</a></li><li><a href="/work/mozilla/">Mozilla</a> <span>2017</span></li><li><a href="/work/tiptrace/">TipTrace</a></li></ul><h3>Health</h3><ul><li>Dr. Merle Keck <span>2025</span></li><li>Health Quotient <span>2018</span></li><li><a href="/work/roa/">Roa</a></li><li>Thiago Lima Training <span>2018</span></li></ul><h3>Retail and consumer brands</h3><ul><li><a href="/work/1618-jewelry/">1618 Jewelry</a></li><li>Goya <span>2018</span></li><li><a href="/work/iehana/">IEHANA Cosmetics</a> <span>2019</span></li><li>North Andes Coffee <span>2024</span></li><li>Wildblume <span>2024</span></li></ul><h3>Games and VR</h3><ul><li><a href="/work/district-berlin/">DISTRICT BERLIN</a></li><li><a href="/work/real-farm-game/">Real Farm Game</a></li></ul><h3>Music</h3><ul><li><a href="/work/amorf/">amorf</a> <span>2024</span></li><li>Blueverry <span>2024</span></li><li><a href="/work/detect-classic-festival/">Detect Classic Festival</a></li><li>Fascination Street Partners <span>2021</span></li><li>Future Vibrations <span>2024</span></li><li>Hamburg Stream <span>2020</span></li><li>LIVELOOP <span>2024</span></li><li>The Living Album Experience <span>2021</span></li><li>Longcut Records <span>2024</span></li><li>Mischa Blanos <span>2023</span></li><li>MUSICMOON <span>2024</span></li><li><a href="/work/stegreif-orchestra/">Stegreif Orchestra</a></li><li><a href="/work/transsylvania-phoenix/">Transsylvania Phoenix</a> <span>2024</span></li></ul><h3>Culture, events and education</h3><ul><li>Berlin Blockchain Week <span>2018 · 2020</span></li><li><a href="/work/college-of-extraordinary-experiences/">The College of Extraordinary Experiences</a></li><li>Montag Magazine <span>2017</span></li><li>Oper Digital <span>2021</span></li><li><a href="/work/tedx-amsterdam/">TEDx Amsterdam</a> <span>2012</span></li></ul><h3>Sustainability</h3><ul><li><a href="/work/metabolic/">Metabolic</a> <span>2012</span></li></ul><h3>Studios, agencies and personal brands</h3><ul><li>A2 Media <span>2016</span></li><li>Barbara Neuhofer <span>2024</span></li><li>Cultural Design <span>2017</span></li></ul><h3>Other clients</h3><ul><li>ADAC</li><li>ADAMOS</li><li>Amnesty International</li><li>BCG Digital Ventures</li><li>Berlin Centre for Advanced Studies in Arts and Sciences</li><li>BISO</li><li>Bitdefender</li><li>Cartoon Network</li><li>Changemaker Companies <span>2024</span></li><li>Credit Suisse</li><li>Design Management Network</li><li>Deutsches Symphonie-Orchester Berlin</li><li>Heinemann</li><li>Impact Hub</li><li>Infotop <span>2004</span></li><li>Knauf</li><li>Kulturstiftung des Bundes</li><li>LBB</li><li>Leica</li><li>Mensa</li><li>Neuköllner Oper</li><li>Novo Nordisk</li><li>Octagon</li><li>Roland Berger</li><li>Romanian Cultural Institute</li><li>Sacred Byte <span>2024</span></li><li>Senacor</li><li>Sensing Mind <span>2024</span></li><li>Seoul Blocks</li><li>Spellbound <span>2024</span></li><li>Universität der Künste Berlin</li><li>Verimi</li><li>VKKO</li></ul></div><div class="bx-view" data-v="year" hidden><h3>2026</h3><ul><li>FRONT STYLE</li><li>WhyBrilliant</li></ul><h3>2025</h3><ul><li>Dr. Merle Keck</li></ul><h3>2024</h3><ul><li><a href="/work/amorf/">amorf</a></li><li>Barbara Neuhofer</li><li>Blueverry</li><li>Cavalry VC</li><li>Changemaker Companies</li><li>COMICOIN</li><li>Future Vibrations</li><li>LIVELOOP</li><li>Longcut Records</li><li>MUSICMOON</li><li>North Andes Coffee</li><li>Sacred Byte</li><li>Sensing Mind</li><li>Spellbound</li><li><a href="/work/transsylvania-phoenix/">Transsylvania Phoenix</a></li><li>Vara AI</li><li>Wildblume</li></ul><h3>2023</h3><ul><li>Mischa Blanos</li></ul><h3>2021</h3><ul><li><a href="/work/aleph-alpha/">ALEPH ALPHA</a></li><li>Fascination Street Partners</li><li><a href="/work/liechtenstein-life/">LiechtensteinLife</a></li><li>The Living Album Experience</li><li>Oper Digital</li></ul><h3>2020</h3><ul><li>Hamburg Stream</li></ul><h3>2019</h3><ul><li><a href="/work/iehana/">IEHANA Cosmetics</a></li></ul><h3>2018</h3><ul><li>Berlin Blockchain Week <span>2018 · 2020</span></li><li><a href="/work/dstoq/">DSTOQ</a></li><li>Goya</li><li>Health Quotient</li><li>Thiago Lima Training</li></ul><h3>2017</h3><ul><li>Cultural Design</li><li>Montag Magazine</li><li><a href="/work/mozilla/">Mozilla</a></li></ul><h3>2016</h3><ul><li>A2 Media</li><li><a href="/work/grover/">Grover</a></li></ul><h3>2015</h3><ul><li><a href="/work/financefox/">FinanceFox</a></li></ul><h3>2013</h3><ul><li><a href="/work/real-farm-game/">Real Farm Game</a></li></ul><h3>2012</h3><ul><li><a href="/work/metabolic/">Metabolic</a></li><li><a href="/work/tedx-amsterdam/">TEDx Amsterdam</a></li></ul><h3>2004</h3><ul><li>Infotop</li></ul><h3>Year not confirmed yet</h3><ul><li><a href="/work/1618-jewelry/">1618 Jewelry</a></li><li>ADAC</li><li>ADAMOS</li><li><a href="/work/amazon-credit-card-app/">Amazon Germany Credit Card App</a></li><li>Amnesty International</li><li>BCG Digital Ventures</li><li>Berlin Centre for Advanced Studies in Arts and Sciences</li><li>BISO</li><li>Bitdefender</li><li>Cartoon Network</li><li>CERTIL</li><li><a href="/work/college-of-extraordinary-experiences/">The College of Extraordinary Experiences</a></li><li>Credit Suisse</li><li>Design Management Network</li><li><a href="/work/detect-classic-festival/">Detect Classic Festival</a></li><li>Deutsches Symphonie-Orchester Berlin</li><li><a href="/work/district-berlin/">DISTRICT BERLIN</a></li><li>Heinemann</li><li>Impact Hub</li><li>Knauf</li><li>Kulturstiftung des Bundes</li><li>LBB</li><li>Leica</li><li>Mensa</li><li><a href="/work/moonbase-social/">Moonbase Social</a></li><li>Neuköllner Oper</li><li>Novo Nordisk</li><li>Octagon</li><li><a href="/work/roa/">Roa</a></li><li>Roland Berger</li><li>Romanian Cultural Institute</li><li>Senacor</li><li>Seoul Blocks</li><li><a href="/work/stegreif-orchestra/">Stegreif Orchestra</a></li><li><a href="/work/tiptrace/">TipTrace</a></li><li>Universität der Künste Berlin</li><li>Verimi</li><li>VKKO</li></ul></div></section><!-- BUILD-WORK:MENU:END -->
+			</nav>
 
 			<div class="menu-overlay"></div>
 		</header>
-		<section id="hero">
+	<main id="main">
+		<section id="hero" aria-label="Selected work">
 			<div id="images"></div>
 		</section>
 
@@ -116,7 +119,7 @@
 			<div class="chat-window">
 				<div class="chat-header">
 					<div class="chat-header-left">
-						<h3>Project Inquiry</h3>
+						<h2 class="chat-title">Project Inquiry</h2>
 						<div class="language-selector notranslate" translate="no"><span class="lang-indicator" aria-hidden="true"></span>
 							<button class="lang-btn active" data-lang="en">EN</button>
 							<button class="lang-btn" data-lang="de">DE</button>
@@ -1494,6 +1497,8 @@
     </button>
   </div>
 
+  <!-- BUILD-WORK:DATA:START --><script>window.WORK_PAGES = {"ALEPH ALPHA": {"slug": "aleph-alpha", "name": "ALEPH ALPHA"}, "Amazon Germany Credit Card App": {"slug": "amazon-credit-card-app", "name": "Amazon Germany Credit Card App"}, "amorf band": {"slug": "amorf", "name": "amorf"}, "The College of Extraordinary Experiences": {"slug": "college-of-extraordinary-experiences", "name": "The College of Extraordinary Experiences"}, "DETECT CLASSIC FESTIVAL 2019": {"slug": "detect-classic-festival", "name": "Detect Classic Festival"}, "DISTRICT BERLIN": {"slug": "district-berlin", "name": "DISTRICT BERLIN"}, "DSTOQ": {"slug": "dstoq", "name": "DSTOQ"}, "FinanceFox": {"slug": "financefox", "name": "FinanceFox"}, "Grover": {"slug": "grover", "name": "Grover"}, "IEHANA™ Cosmetics": {"slug": "iehana", "name": "IEHANA Cosmetics"}, "1618 Jewelry™": {"slug": "1618-jewelry", "name": "1618 Jewelry"}, "LiechtensteinLife": {"slug": "liechtenstein-life", "name": "LiechtensteinLife"}, "Metabolic": {"slug": "metabolic", "name": "Metabolic"}, "Moonbase Social": {"slug": "moonbase-social", "name": "Moonbase Social"}, "Mozilla": {"slug": "mozilla", "name": "Mozilla"}, "Real Farm Game": {"slug": "real-farm-game", "name": "Real Farm Game"}, "Roa": {"slug": "roa", "name": "Roa"}, "Stegreif Orchestra": {"slug": "stegreif-orchestra", "name": "Stegreif Orchestra"}, "TEDx Amsterdam": {"slug": "tedx-amsterdam", "name": "TEDx Amsterdam"}, "TipTrace": {"slug": "tiptrace", "name": "TipTrace"}, "Transsylvania Phoenix Rock Band": {"slug": "transsylvania-phoenix", "name": "Transsylvania Phoenix"}};
+window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "Client-amazon.svg": "Amazon", "Client-amnesty-international.svg": "Amnesty International", "Client-bitdefender.svg": "Bitdefender", "Client-cn.svg": "Cartoon Network", "Client-coee.svg": "The College of Extraordinary Experiences", "Client-dso.svg": "Deutsches Symphonie-Orchester Berlin", "Client-grover.svg": "Grover", "Client-icr.svg": "Romanian Cultural Institute", "Client-knauf.svg": "Knauf", "Client-lbb.svg": "LBB", "Client-leica.svg": "Leica", "Client-mensa.svg": "Mensa", "Client-roland-berger.svg": "Roland Berger", "Client-tedx.svg": "TEDx Amsterdam", "Client-verimi.svg": "Verimi", "Client-kulturstiftung-des-bundes.svg": "Kulturstiftung des Bundes", "Client-Heinemann.svg": "Heinemann", "client-bcgdv.svg": "BCG Digital Ventures", "client-biso.svg": "BISO", "client-neukoellner-oper.svg": "Neuköllner Oper", "client-credit-suisse.svg": "Credit Suisse", "client-mozilla.svg": "Mozilla", "client-novo-nordisk.svg": "Novo Nordisk", "client-senacor.svg": "Senacor", "client-tedx-amsterdam.svg": "TEDx Amsterdam", "client-impact-hub.svg": "Impact Hub", "client-liechtenstein-life.svg": "LiechtensteinLife", "client-metabolic.svg": "Metabolic", "client-vkko.svg": "VKKO", "client-dmn.svg": "Design Management Network", "client-octagon.svg": "Octagon", "client-seoul-blocks.svg": "Seoul Blocks", "client-udk-full.svg": "Universität der Künste Berlin", "client-bas-full.svg": "Berlin Centre for Advanced Studies in Arts and Sciences"};</script><!-- BUILD-WORK:DATA:END -->
   <script src="./assets/case-studies.js?v=20261211b"></script>
   <script src="./assets/consent.js?v=20261125b"></script>
   <script src="./assets/gravity.js?v=20261118a" defer></script>
@@ -2030,6 +2035,7 @@
         // Ignore hover-out while the entrance animation is still running.
         setTimeout(function () { zoom.settling = false; }, ENTER_MS + 120);
         zoom.raf = requestAnimationFrame(pinLoop);
+        document.dispatchEvent(new CustomEvent('scar:zoom', { detail: { open: true, item: item, key: key, layer: layer } }));
       }
 
       // Outside-the-card close affordance: cursor → ×, a ring around it empties
@@ -2064,6 +2070,7 @@
         stamp.style.opacity = 0; document.body.classList.remove('zoom-ui');
         cur.classList.remove('locked'); cur.classList.remove('next');
         document.body.classList.remove('zoom-mode');
+        document.dispatchEvent(new CustomEvent('scar:zoom', { detail: { open: false, item: zoom.item, key: zoom.key } }));
         var item = zoom.item, layer = zoom.layer;
         zoom.session = (zoom.session || 0) + 1; // ignore late image checks
         zoom.active = false; zoom.item = null; zoom.box = null; zoom.locked = false; zoom.cmpDrag = null; zoom.cmpTouch = null;
@@ -2243,7 +2250,7 @@
       grid.addEventListener('click', function (e) {
         if (dragged || zoom.active) return;
         var item = e.target.closest('.item');
-        if (!item || item.classList.contains('logo-item')) return;
+        if (!item || item.classList.contains('logo-item') || item.querySelector('.logo-item')) return; // logos are not clickable
         e.preventDefault();
         e.stopPropagation();
         lastX = e.clientX; lastY = e.clientY;
@@ -2318,14 +2325,7 @@
         var box = e.target.closest && e.target.closest('#images .logo-item');
         box ? show(box, e.clientX, e.clientY) : (cur && hide());
       }, { passive: true });
-      // phones: a tap on a client logo shows its note for a few seconds
-      var tT;
-      document.addEventListener('touchend', function (e) {
-        var box = e.target.closest && e.target.closest('#images .logo-item'); if (!box) return;
-        var t = e.changedTouches[0], r = box.getBoundingClientRect();
-        show(box, Math.max(12, r.left), r.bottom - 10);
-        clearTimeout(tT); tT = setTimeout(hide, 3500);
-      }, { passive: true });
+      // Logos never react to taps or clicks (hover note only, on devices with a pointer).
       window.addEventListener('wheel', hide, { passive: true });
     })();
   </script>
@@ -2550,6 +2550,152 @@
       if (it && document.querySelectorAll('.portfolio-item').length) { clearInterval(t); setTimeout(function () { it.click(); }, 2600); }
       else if (++tries > 60) clearInterval(t);
     }, 150);
+  })();
+</script>
+<!-- Case study links, brand index and logo rules (see tools/build-work.py).
+     Every project tile is a real link to /work/<slug>/. With JavaScript the click opens the
+     viewer instead and the address changes to the case URL; Back or Escape closes it. -->
+<style>
+  /* Logos are plain images: no click, no zoom, no hover scale. Drawn at their real size
+     (no transform, no will-change), so the browser keeps them as crisp vectors at any zoom. */
+  #hero #images .item-image.logo-item { cursor: default !important; transition: none !important; }
+  #hero #images .item-image.logo-item img {
+    transform: none !important; will-change: auto !important; transition: none !important;
+    padding: 15.5% !important; -webkit-user-drag: none; user-select: none;
+  }
+  #hero #images .item-image.logo-item:hover img { transform: none !important; }
+  #hero #images .item:has(.logo-item), #hero #images .item:has(.logo-item) .item-wrapper { will-change: auto !important; }
+  #hero #images .item:has(.logo-item) { cursor: default; }
+
+  /* Project tiles: the link covers the tile; the AR link in the Stegreif caption stays on top */
+  #hero #images .item-link { position: absolute; inset: 0; z-index: 2; -webkit-user-drag: none; }
+  #hero #images .item-link:focus-visible { outline: 2px solid #16161a; outline-offset: 6px; border-radius: 4px; }
+  html.dark #hero #images .item-link:focus-visible { outline-color: #f0f0f2; }
+  #hero #images .artivive-box { position: relative; z-index: 3; }
+  .carousel-layer:focus { outline: none; }
+  .chat-widget .chat-header h2.chat-title { margin: 0; font-size: 13px; font-weight: 600; text-transform: uppercase; }
+
+  /* An open project takes its brand colours: page, top bar and menu alike */
+  html.zb body.zoom-mode, html.zb body.zoom-mode #main, html.zb body.zoom-mode #hero { background: var(--zbg) !important; }
+  html.zb body.zoom-mode .frame, html.zb body.zoom-mode .frame a, html.zb body.zoom-mode .frame h1 a,
+  html.zb body.zoom-mode .frame button, html.zb body.zoom-mode .header-lang-current,
+  html.zb body.zoom-mode .theme-toggle { color: var(--zfg) !important; mix-blend-mode: normal !important; }
+  html.zb body.zoom-mode .frame .cdawrap { background: var(--zbg) !important; }
+  html.zb body.zoom-mode .zoom-cap, html.zb body.zoom-mode .zoom-cap .brand-name { color: var(--zfg) !important; }
+  html.zb body.zoom-mode .frame .cdawrap .vote-note, html.zb body.zoom-mode .bx { color: var(--zfg) !important; }
+  html.zb body.zoom-mode .bx-tabs button { border-color: currentColor; }
+  html.zb body.zoom-mode .bx-tabs button[aria-pressed="true"] { background: var(--zfg); color: var(--zbg) !important; }
+  /* Menu open: the name takes the menu's text colour instead of staying white */
+  .frame.menu-open .frame-left { color: #16161a; }
+  html.dark .frame.menu-open .frame-left { color: #f0f0f2; }
+
+  /* Brand index at the bottom of the menu, smaller than BOOK CALL */
+  .frame .cdawrap { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .bx { width: 100%; margin-top: 26px; text-transform: none; color: #16161a; text-align: left; font-size: 11px; line-height: 1.5; }
+  html.dark .bx { color: #f0f0f2; }
+  .bx-title { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+  .bx-tabs { display: none; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+  .bx.js-on .bx-tabs { display: flex; }
+  .bx-tabs button { font: 600 11px/1 Geist, Helvetica, Arial, sans-serif; padding: 6px 10px; border-radius: 999px;
+    border: 1px solid rgba(22,22,26,.22); background: none; color: inherit; cursor: pointer; }
+  html.dark .bx-tabs button { border-color: rgba(255,255,255,.3); }
+  .bx-tabs button[aria-pressed="true"] { background: #16161a; border-color: #16161a; color: #fff; }
+  html.dark .bx-tabs button[aria-pressed="true"] { background: #f0f0f2; border-color: #f0f0f2; color: #16161a; }
+  .bx h3 { font-size: 11px; font-weight: 700; margin: 14px 0 2px; }
+  .bx ul { list-style: none; columns: 2; column-gap: 18px; }
+  .bx li { break-inside: avoid; font-size: 11px; }
+  .frame .cdawrap .bx li a { font-size: 11px !important; font-weight: 600; white-space: normal; }
+  .bx li span { opacity: .55; }
+  .bx-view[hidden] { display: none; }
+  @media (max-width: 1024px) { .bx { width: min(100%, 420px); padding: 0 24px; } .frame .cdawrap { justify-content: flex-start !important; } }
+</style>
+<script>
+  (function () {
+    var W = window.WORK_PAGES || {}, LN = window.LOGO_NAMES || {}, DATA = window.CASE_STUDIES || {};
+    var root = document.documentElement, baseTitle = document.title;
+
+    // Brand index: A to Z / by industry / by year
+    var bx = document.querySelector('.bx');
+    if (bx) {
+      bx.classList.add('js-on');
+      bx.querySelectorAll('.bx-tabs button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          bx.querySelectorAll('.bx-tabs button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+          bx.querySelectorAll('.bx-view').forEach(function (v) { v.hidden = v.dataset.v !== b.dataset.v; });
+        });
+      });
+    }
+
+    // Tiles become links; logos get their client name as alt text
+    function brandOf(item) { var b = item.querySelector('.brand-name'); return b ? b.textContent.trim() : ''; }
+    function decorate() {
+      document.querySelectorAll('#images .item').forEach(function (item) {
+        var logo = item.querySelector('.logo-item');
+        if (logo) {
+          var img = logo.querySelector('img');
+          if (img && !img.alt) {
+            var f = (img.getAttribute('src') || '').split('/').pop().split('?')[0];
+            if (LN[f]) img.alt = LN[f] + ' logo';
+            img.draggable = false;
+          }
+          var stale = item.querySelector('.item-link'); if (stale) stale.remove();
+          return;
+        }
+        if (item.querySelector('.item-link')) return;
+        var w = W[brandOf(item)]; if (!w) return;
+        var a = document.createElement('a');
+        a.className = 'item-link'; a.href = '/work/' + w.slug + '/'; a.draggable = false;
+        a.setAttribute('aria-label', w.name + ', case study');
+        item.appendChild(a);
+      });
+    }
+    decorate();
+    var grid = document.getElementById('images');
+    if (window.MutationObserver && grid) new MutationObserver(decorate).observe(grid, { childList: true, subtree: true });
+    var n = 0, iv = setInterval(function () { decorate(); if (++n > 20) clearInterval(iv); }, 400);
+
+    // Cmd / Ctrl / Shift click on a tile opens the page itself, as any link does
+    window.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('#images .item-link');
+      if (a && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) e.stopImmediatePropagation();
+    }, true);
+
+    // Viewer open: case URL, brand colours, focus inside. Close: back to /, focus on the tile.
+    var opener = null, pushed = false;
+    document.addEventListener('scar:zoom', function (ev) {
+      var d = ev.detail || {}, w = W[d.key], cs = DATA[d.key];
+      if (d.open) {
+        opener = d.item ? d.item.querySelector('.item-link') : null;
+        if (cs && cs.brandColor) {
+          root.style.setProperty('--zbg', cs.brandColor);
+          root.style.setProperty('--zfg', cs.brandText || '#16161a');
+          root.classList.add('zb');
+        } else root.classList.remove('zb');
+        if (w) {
+          var path = '/work/' + w.slug + '/';
+          if (location.pathname !== path) { history.pushState({ scarCase: w.slug }, '', path); pushed = true; }
+          document.title = w.name + ' case study · Chris Scarlat';
+        }
+        var L = d.layer;
+        if (L) {
+          L.setAttribute('tabindex', '-1'); L.setAttribute('role', 'dialog');
+          L.setAttribute('aria-label', (w ? w.name : (d.key || 'Project')) + ' images. Arrow keys for more, Escape to close.');
+          setTimeout(function () { try { L.focus({ preventScroll: true }); } catch (x) {} }, 60);
+        }
+      } else {
+        root.classList.remove('zb');
+        document.title = baseTitle;
+        if (pushed) { pushed = false; if (history.state && history.state.scarCase) history.back(); }
+        if (opener) { try { opener.focus({ preventScroll: true }); } catch (x) {} }
+        opener = null;
+      }
+    });
+    window.addEventListener('popstate', function () {
+      if (pushed && !(history.state && history.state.scarCase)) {
+        pushed = false;
+        if (document.body.classList.contains('zoom-mode')) document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      }
+    });
   })();
 </script>
 </body>

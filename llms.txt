@@ -12,6 +12,7 @@
 ## Pages
 
 - [Home — portfolio grid](https://scar.lat/): Interactive grid of selected projects with case stories
+- [Case studies by industry](https://scar.lat/work/): Every case study as its own page, e.g. https://scar.lat/work/grover/ and https://scar.lat/work/aleph-alpha/
 - [Logo design](https://scar.lat/logos/): Logos and brand marks designed by Chris Scarlat, with industry and year
 - [Gallery](https://scar.lat/gallery/): Years of work laid out as an explorable 3D scroll
 - [Imprint](https://scar.lat/imprint/): Legal disclosure (Simplifium UG, Berlin)
