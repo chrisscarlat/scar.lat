@@ -1018,6 +1018,9 @@
       transition: transform .35s cubic-bezier(.34,1.56,.64,1) !important;
     }
     #hero #images .item-image.logo-item:hover img { transform: scale(1) translateZ(0) !important; }
+    /* Impact Hub is a tight square mark, so it filled the whole tile: show it smaller */
+    #hero #images .item-image.logo-item img[src*="client-impact-hub"] { transform: scale(.48) translateZ(0) !important; }
+    #hero #images .item-image.logo-item:hover img[src*="client-impact-hub"] { transform: scale(.62) translateZ(0) !important; }
     /* BISO keeps its white (formerly yellow) parts: plain black, no flattening filter */
     #hero #images .item-image.logo-item img[src*="client-biso"] { filter: none !important; }
     html.dark #hero #images .item-image.logo-item img[src*="client-biso"] { filter: invert(1) brightness(1.4) !important; }
@@ -1320,7 +1323,27 @@
     html.dark .zoom-prog { background: rgba(22,22,26,.94); color: #fff; }
     html.dark .zp-dots button { background: rgba(255,255,255,.28); } html.dark .zp-dots button.on { background: #fff; }
     html.dark .zp-esc { border-color: rgba(255,255,255,.2); } html.dark .zp-esc kbd { border-color: rgba(255,255,255,.45); }
-    @media (hover: none), (max-width: 700px) { .zoom-prog { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); } .zp-esc { display: none; } }
+    .zp-line, .zp-next { display: none; }
+    /* Phones: no pill. A thin line along the bottom edge grows with each image (tap it to jump),
+       and "8 / 10" with a next arrow sits bottom right. */
+    @media (hover: none), (max-width: 700px) {
+      .zoom-prog { left: 0; right: 0; bottom: 0; translate: none; padding: 0; gap: 0; border-radius: 0; background: none !important; box-shadow: none;
+        height: calc(56px + env(safe-area-inset-bottom, 0px)); display: block; pointer-events: none !important; }
+      body.zoom-mode .zoom-prog { pointer-events: none !important; }
+      .zp-dots, .zp-esc { display: none !important; }
+      .zoom-prog:not(.zp-multi) { display: none; }
+      .zp-line { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: calc(18px + env(safe-area-inset-bottom, 0px)); pointer-events: auto; cursor: pointer; }
+      .zp-line::before, .zp-line i { content: ""; position: absolute; left: 0; bottom: env(safe-area-inset-bottom, 0px); height: 4px; }
+      .zp-line::before { right: 0; background: rgba(0,0,0,.14); }
+      .zp-line i { width: 0; background: #16161a; transition: width .35s ease; }
+      html.dark .zp-line i { background: #fff; }
+      .zp-n { position: absolute; right: 52px; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); min-width: 0; font: 600 11px/1 Geist, Helvetica, Arial, sans-serif; letter-spacing: .04em; color: #16161a; }
+      .zp-next { display: flex; position: absolute; right: 8px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); width: 40px; height: 36px; padding: 0; border: 0; background: none; color: #16161a; align-items: center; justify-content: center; pointer-events: auto; cursor: pointer; }
+      .zp-next svg { width: 20px; height: 20px; }
+      html.dark .zp-n, html.dark .zp-next { color: #fff; }
+      html.dark .zp-line::before { background: rgba(255,255,255,.16); }
+      body.zoom-mode .zoom-cap { padding-right: 110px; }
+    }
     .zoom-cap {
       position: fixed; left: 0; bottom: 0; z-index: 100002; pointer-events: none;
       text-align: left; padding: 18px 24px calc(20px + env(safe-area-inset-bottom, 0px));
@@ -1859,9 +1882,17 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       function canNext() { return !zoom.isVideo && zoom.slides.length > 1; }
       var zprog = document.createElement('div');
       zprog.className = 'zoom-prog notranslate'; zprog.setAttribute('translate', 'no');
-      zprog.innerHTML = '<div class="zp-dots" role="tablist" aria-label="Images"></div><span class="zp-n" aria-live="polite"></span><span class="zp-esc"><kbd>Esc</kbd> to close</span>';
+      zprog.innerHTML = '<div class="zp-dots" role="tablist" aria-label="Images"></div><span class="zp-n" aria-live="polite"></span><span class="zp-esc"><kbd>Esc</kbd> to close</span><div class="zp-line" role="presentation"><i></i></div><button type="button" class="zp-next" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
       document.body.appendChild(zprog);
-      var zpDots = zprog.querySelector('.zp-dots'), zpN = zprog.querySelector('.zp-n');
+      var zpDots = zprog.querySelector('.zp-dots'), zpN = zprog.querySelector('.zp-n'), zpLine = zprog.querySelector('.zp-line'), zpFill = zpLine.firstChild;
+      // phones: tap anywhere on the bottom line to jump there; the arrow goes to the next image
+      zpLine.addEventListener('click', function (e) {
+        if (!zoom.active || !canNext()) return;
+        var r = zpLine.getBoundingClientRect(), n = zoom.slides.length;
+        var to = Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left) / r.width * n)));
+        if (to !== zoom.i) setSlide(to);
+      });
+      zprog.querySelector('.zp-next').addEventListener('click', function () { if (zoom.active && canNext()) setSlide(zoom.i + 1); });
       zpDots.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b || !zoom.active) return;
         var to = +b.dataset.i; if (to !== zoom.i) { setSlide(to); if (typeof showStoryTip === 'function') showStoryTip(true); }
@@ -1872,6 +1903,8 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         var multi = canNext();
         zpN.textContent = multi ? (zoom.i + 1) + ' / ' + n : '';
         zpDots.style.display = multi ? '' : 'none';
+        zprog.classList.toggle('zp-multi', multi);
+        zpFill.style.width = multi ? ((zoom.i + 1) / n * 100).toFixed(2) + '%' : '0';
         zprog.classList.toggle('zp-many', n > 14);
         if (zpDots.children.length !== (multi ? n : 0)) {
           var h = ''; for (var k = 0; multi && k < n; k++) h += '<button type="button" data-i="' + k + '" aria-label="Image ' + (k + 1) + '"></button>';
