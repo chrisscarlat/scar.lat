@@ -1,767 +1,779 @@
 {
-  "_about": "Facts for the /work/ case study pages and the brand index. build-work.py reads this file and assets/case-studies.js. A field set to null is a fact the repo has in two versions or not at all: it stays off the pages until you fill it in (see CASE-STUDIES-TODO.md).",
-  "groups": [
-    "Fintech, finance and insurance",
-    "AI",
-    "Technology and apps",
-    "Health",
-    "Retail and consumer brands",
-    "Games and VR",
-    "Music",
-    "Culture, events and education",
-    "Sustainability",
-    "Studios, agencies and personal brands",
-    "Non-profit",
-    "Other clients"
-  ],
-  "cases": [
-    {
-      "slug": "aleph-alpha",
-      "key": "Aleph Alpha AI",
-      "name": "Aleph Alpha AI",
-      "group": "AI",
-      "year": "2021",
-      "startYear": "2021",
-      "role": "First designer",
-      "result": null,
-      "city": "Heidelberg"
-    },
-    {
-      "slug": "amazon-credit-card-app",
-      "key": "Amazon Germany Credit Card App",
-      "name": "Amazon Germany Credit Card App",
-      "group": "Fintech, finance and insurance",
-      "year": "2018",
-      "startYear": "2018",
-      "city": "Munich",
-      "role": null,
-      "did": "UX and UI design of the credit card app",
-      "result": "Used daily by around two million people.",
-      "conflicts": {
-        "role": "Freelance, solo UX UI designer (grid caption, case text, tooltip); Lead UX/UI Designer, with Roland Berger, LBBW, Senacor, Cofinpro (CV)"
-      },
-      "brand": "Amazon"
-    },
-    {
-      "slug": "amorf",
-      "key": "amorf band",
-      "name": "amorf",
-      "group": "Music",
-      "year": "2024",
-      "startYear": "2024",
-      "role": null,
-      "did": "Album design",
-      "result": null
-    },
-    {
-      "slug": "college-of-extraordinary-experiences",
-      "key": "The College of Extraordinary Experiences",
-      "name": "The College of Extraordinary Experiences",
-      "group": "Culture, events and education",
-      "year": null,
-      "startYear": null,
-      "role": null,
-      "result": "Ten editions of the college.",
-      "conflicts": {
-        "year": "2016, 10 editions (case-studies.js); Since 2016 (grid caption); 2015 to present (llms.txt, logo tooltip); 2016 (/logos/); 2016 to 2022 (CV)",
-        "city": "Czocha Castle, Poland (case-studies.js, grid); Copenhagen, Denmark (/logos/); Czocha Castle, Poland and Copenhagen (CV)"
-      },
-      "city": null
-    },
-    {
-      "slug": "detect-classic-festival",
-      "key": "DETECT CLASSIC FESTIVAL 2019",
-      "name": "Detect Classic Festival",
-      "group": "Music",
-      "year": "2018",
-      "startYear": "2018",
-      "role": null,
-      "did": "Rebranding, print and digital: full material redesign, ads, website",
-      "result": null,
-      "city": "Berlin"
-    },
-    {
-      "slug": "district-berlin",
-      "key": "DISTRICT BERLIN",
-      "name": "DISTRICT BERLIN",
-      "group": "Games and VR",
-      "year": "2025",
-      "startYear": "2025",
-      "role": "Chief Creative Officer",
-      "did": "Branding, game design, web design",
-      "result": "Won the Epic Games MegaGrant in 2024. Cut concept-to-pitch time by 70% and brought the relaunch forward by 8+ months.",
-      "city": "Berlin",
-      "desc": "VR game, a DJ simulation"
-    },
-    {
-      "slug": "dstoq",
-      "key": "DSTOQ",
-      "name": "DSTOQ",
-      "group": "Fintech, finance and insurance",
-      "year": "2018",
-      "startYear": "2018",
-      "role": null,
-      "result": null
-    },
-    {
-      "slug": "financefox",
-      "key": "FinanceFox (wefox)",
-      "name": "FinanceFox (wefox)",
-      "group": "Fintech, finance and insurance",
-      "year": "2015",
-      "startYear": "2015",
-      "role": "Founding product and brand designer",
-      "result": null,
-      "city": "Zurich"
-    },
-    {
-      "slug": "grover",
-      "key": "Grover",
-      "name": "Grover",
-      "group": "Fintech, finance and insurance",
-      "year": "2016",
-      "startYear": "2016",
-      "role": "Founding Designer. I led design and shaped the brand and the product.",
-      "result": "Shipped the dashboard, onboarding, leasing and checkout flows for 2M+ subscribers. Led a brand refresh and UX overhaul alongside the Series A/A+ fundraising that lifted conversion by 28%.",
-      "city": "Berlin"
-    },
-    {
-      "slug": "iehana",
-      "key": "Iehana Cosmetics",
-      "name": "Iehana Cosmetics",
-      "group": "Retail and consumer brands",
-      "year": "2019",
-      "startYear": "2019",
-      "role": null,
-      "result": null,
-      "city": "Bucharest"
-    },
-    {
-      "slug": "1618-jewelry",
-      "key": "1618™JEWELRY",
-      "name": "1618™JEWELRY",
-      "group": "Retail and consumer brands",
-      "year": "2016",
-      "startYear": "2016",
-      "role": null,
-      "did": "Renaming, logo, photography art direction, packaging, t-shirt line, website",
-      "result": null,
-      "sort": "1618 jewelry",
-      "city": "Wrocław"
-    },
-    {
-      "slug": "liechtenstein-life",
-      "key": "Liechtenstein Life",
-      "name": "Liechtenstein Life",
-      "group": "Fintech, finance and insurance",
-      "year": "2022",
-      "startYear": "2022",
-      "role": null,
-      "result": null,
-      "city": "Liechtenstein"
-    },
-    {
-      "slug": "metabolic",
-      "key": "Metabolic",
-      "name": "Metabolic",
-      "group": "Sustainability",
-      "year": "2012",
-      "startYear": "2012",
-      "role": null,
-      "result": null
-    },
-    {
-      "slug": "moonbase-social",
-      "key": "Moonbase Social",
-      "name": "Moonbase Social",
-      "group": "Technology and apps",
-      "year": "2021",
-      "startYear": "2021",
-      "role": null,
-      "did": "Rebranding, website design and front-end code",
-      "result": null,
-      "city": ""
-    },
-    {
-      "slug": "mozilla",
-      "key": "Mozilla",
-      "name": "Mozilla",
-      "group": "Technology and apps",
-      "year": "2017",
-      "startYear": "2017",
-      "role": null,
-      "result": null
-    },
-    {
-      "slug": "real-farm-game",
-      "key": "Real Farm Game",
-      "name": "Real Farm Game",
-      "group": "Games and VR",
-      "year": "2012",
-      "startYear": "2012",
-      "role": "Creative Director",
-      "result": null,
-      "city": "Seoul"
-    },
-    {
-      "slug": "roa",
-      "key": "ROA",
-      "name": "ROA",
-      "group": "Health",
-      "year": "2024",
-      "startYear": "2024",
-      "role": null,
-      "result": null,
-      "city": "Cluj-Napoca"
-    },
-    {
-      "slug": "stegreif-orchestra",
-      "key": "Stegreif Orchestra",
-      "name": "Stegreif Orchestra",
-      "group": "Music",
-      "year": "2017",
-      "startYear": "2017",
-      "role": null,
-      "result": null,
-      "city": "Berlin"
-    },
-    {
-      "slug": "tedx-amsterdam",
-      "key": "TEDx Amsterdam",
-      "name": "TEDx Amsterdam",
-      "group": "Culture, events and education",
-      "year": "2012",
-      "startYear": "2012",
-      "role": null,
-      "did": "Print design: a cut-and-fold flyer",
-      "result": null
-    },
-    {
-      "slug": "tiptrace",
-      "key": "TipTrace",
-      "name": "TipTrace",
-      "group": "Technology and apps",
-      "year": "2011",
-      "startYear": "2011",
-      "role": null,
-      "result": null,
-      "city": "Amsterdam"
-    },
-    {
-      "slug": "transsylvania-phoenix",
-      "key": "Transsylvania Phoenix Rock Band",
-      "name": "Transsylvania Phoenix",
-      "group": "Music",
-      "year": "2024",
-      "startYear": "2024",
-      "role": null,
-      "did": "50th anniversary rebrand",
-      "result": null,
-      "conflicts": {
-        "name": "Transsylvania Phoenix (site); Transylvania Phoenix (CV)"
-      }
-    }
-  ],
-  "brandsAbout": "Brand index entries. Keys: logo:<slug> (a brand on /logos/), client:<file> (a logo on the home page wall), new:<id> (a brand with no logo yet). Fields: name, sort (sort under this text), group, city, year (as shown), start (the by-year view), title (full name, shown as a tooltip), tag (shown small like the city), desc (one line), remove (leave out of the index). Cases take city, year, desc and brand (the name in the index) from their own entry above.",
-  "brands": {
-    "logo:a2media": {
-      "remove": true
-    },
-    "logo:blueverry": {
-      "remove": true
-    },
-    "logo:operdigital": {
-      "remove": true
-    },
-    "logo:changemakercompanies": {
-      "name": "Ashoka",
-      "group": "Non-profit",
-      "city": "Paris",
-      "year": "2023",
-      "start": "2023",
-      "desc": "One of the largest networks of social entrepreneurs. Brand for Changemaker Companies."
-    },
-    "logo:northandes": {
-      "group": "Retail and consumer brands",
-      "city": "Berlin",
-      "year": "2022",
-      "start": "2022",
-      "desc": "Rebrand, packaging and all design"
-    },
-    "logo:wildblume": {
-      "city": "Salzburg",
-      "year": "2024",
-      "start": "2024"
-    },
-    "logo:certil": {
-      "city": "Berlin",
-      "year": "2026",
-      "start": "2026"
-    },
-    "logo:berlinblockchainweek": {
-      "city": "Berlin",
-      "year": "2018",
-      "start": "2018",
-      "desc": "Logo from 2018, still in use. A 2020 rebrand went another way; they went back to the 2018 logo."
-    },
-    "logo:infotop": {
-      "city": "Bucharest",
-      "year": "2004",
-      "start": "2004"
-    },
-    "logo:cavalryvc": {
-      "group": "Fintech, finance and insurance",
-      "city": "Berlin",
-      "year": "2020",
-      "start": "2020"
-    },
-    "logo:vara": {
-      "group": "AI",
-      "city": "Berlin",
-      "year": "2022",
-      "start": "2022"
-    },
-    "logo:fascinationstreetpartners": {
-      "city": "Los Angeles",
-      "year": "2026",
-      "start": "2026"
-    },
-    "logo:livingalbumexperience": {
-      "city": "Los Angeles",
-      "year": "2022",
-      "start": "2022"
-    },
-    "logo:spellbound": {
-      "city": "Los Angeles",
-      "year": "2024",
-      "start": "2024"
-    },
-    "logo:hamburgstream": {
-      "city": "Hamburg",
-      "year": "2020",
-      "start": "2020"
-    },
-    "logo:goya": {
-      "city": "Brașov",
-      "year": "2018",
-      "start": "2018"
-    },
-    "logo:thiagolima": {
-      "city": "Sydney",
-      "year": "2018",
-      "start": "2018"
-    },
-    "logo:healthquotient": {
-      "city": "Melbourne",
-      "year": "2018",
-      "start": "2018"
-    },
-    "client:Client-adac.svg": {
-      "city": "Berlin",
-      "year": "2018",
-      "start": "2018"
-    },
-    "client:Client-adamos.svg": {
-      "group": "Technology and apps",
-      "city": "Darmstadt",
-      "year": "2019",
-      "start": "2019",
-      "desc": "The first app store for industrial robots in Germany. I designed its first UX and UI."
-    },
-    "client:Client-amnesty-international.svg": {
-      "group": "Non-profit",
-      "city": "Berlin",
-      "year": "2016",
-      "start": "2016"
-    },
-    "client:Client-bitdefender.svg": {
-      "city": "Bucharest",
-      "year": "2007",
-      "start": "2007"
-    },
-    "client:Client-cn.svg": {
-      "city": "Bucharest",
-      "year": "2008",
-      "start": "2008"
-    },
-    "client:Client-icr.svg": {
-      "name": "ICR",
-      "title": "Romanian Cultural Institute (Institutul Cultural Român)",
-      "group": "Culture, events and education",
-      "city": "Bucharest",
-      "year": "2009",
-      "start": "2009"
-    },
-    "client:Client-knauf.svg": {
-      "city": "Munich",
-      "year": "2019",
-      "start": "2019"
-    },
-    "client:Client-lbb.svg": {
-      "city": "Berlin",
-      "year": "2018",
-      "start": "2018"
-    },
-    "client:Client-leica.svg": {
-      "city": "Bucharest",
-      "year": "2005",
-      "start": "2005"
-    },
-    "client:Client-mensa.svg": {
-      "city": "Bucharest",
-      "year": "2009",
-      "start": "2009"
-    },
-    "client:Client-roland-berger.svg": {
-      "city": "Berlin",
-      "year": "2020",
-      "start": "2020"
-    },
-    "client:Client-verimi.svg": {
-      "group": "Fintech, finance and insurance",
-      "city": "Berlin",
-      "year": "2019",
-      "start": "2019"
-    },
-    "client:Client-Heinemann.svg": {
-      "city": "Hamburg",
-      "year": "2026",
-      "start": "2026"
-    },
-    "client:client-neukoellner-oper.svg": {
-      "group": "Culture, events and education",
-      "city": "Berlin",
-      "year": "2022",
-      "start": "2022",
-      "desc": "Project: Oper Digital"
-    },
-    "client:client-credit-suisse.svg": {
-      "group": "Fintech, finance and insurance",
-      "city": "Zurich",
-      "year": "2016",
-      "start": "2016"
-    },
-    "client:client-novo-nordisk.svg": {
-      "city": "Copenhagen",
-      "year": "2011",
-      "start": "2011"
-    },
-    "client:client-senacor.svg": {
-      "city": "Berlin",
-      "year": "2018",
-      "start": "2018"
-    },
-    "client:client-impact-hub.svg": {
-      "city": "Bucharest",
-      "year": "2021",
-      "start": "2021"
-    },
-    "client:client-vkko.svg": {
-      "city": "Munich",
-      "year": "2022",
-      "start": "2022"
-    },
-    "client:client-octagon.svg": {
-      "city": "Seoul",
-      "year": "2013",
-      "start": "2013"
-    },
-    "client:client-seoul-blocks.svg": {
-      "city": "Seoul",
-      "year": "2019",
-      "start": "2019"
-    },
-    "client:client-udk-full.svg": {
-      "group": "Culture, events and education",
-      "city": "Berlin",
-      "year": "2020 to 2022",
-      "start": "2020",
-      "desc": "Videos in 2020, the bus project in 2021 and 2022"
-    },
-    "new:bayston": {
-      "name": "Bayston",
-      "group": "Technology and apps",
-      "city": "Munich",
-      "year": "2022 to 2024",
-      "start": "2022",
-      "desc": "A LinkedIn-like app"
-    },
-    "new:cleanhub": {
-      "name": "CleanHub",
-      "group": "Sustainability",
-      "city": "Berlin",
-      "year": "2020",
-      "start": "2020"
-    },
-    "new:critiqueday": {
-      "name": "Critique Day",
-      "group": "Studios, agencies and personal brands",
-      "city": "Berlin",
-      "year": "2023",
-      "start": "2023",
-      "desc": "critique.day, a design audit consulting project"
-    },
-    "new:empion": {
-      "name": "Empion",
-      "group": "Technology and apps",
-      "city": "Berlin",
-      "year": "2024",
-      "start": "2024",
-      "desc": "A recruiting app"
-    },
-    "new:kinderphilharmonie": {
-      "name": "Kinderphilharmonie",
-      "group": "Music",
-      "city": "Berlin",
-      "year": "2020",
-      "start": "2020",
-      "desc": "The brand and everything around it"
-    },
-    "new:kultursystem": {
-      "name": "KulturSystem",
-      "group": "Culture, events and education",
-      "city": "Berlin",
-      "year": "2019",
-      "start": "2019"
-    },
-    "new:mutatednation": {
-      "name": "Mutated Nation",
-      "group": "Retail and consumer brands",
-      "city": "Seoul",
-      "year": "2013",
-      "start": "2013",
-      "desc": "Fashion"
-    },
-    "new:neuroflash": {
-      "name": "neuroflash",
-      "group": "AI",
-      "city": "Hamburg",
-      "year": "2022",
-      "start": "2022"
-    },
-    "new:oderside": {
-      "name": "ODERSIDE",
-      "tag": "NGO",
-      "group": "Non-profit",
-      "city": "Moryń",
-      "year": "2023",
-      "start": "2023",
-      "desc": "Named after the river Oder"
-    },
-    "new:particlesoup": {
-      "name": "Particle Soup",
-      "group": "Music",
-      "city": "Hamburg",
-      "year": "2023",
-      "start": "2023",
-      "desc": "A series of microtonal concert events"
-    },
-    "new:remi": {
-      "name": "Remi",
-      "group": "Technology and apps",
-      "city": "Berlin",
-      "year": "2021",
-      "start": "2021",
-      "desc": "Employee happiness and management app, built around Slack"
-    },
-    "new:shiftmove": {
-      "name": "shiftmove",
-      "group": "Technology and apps",
-      "city": "Berlin",
-      "year": "2023",
-      "start": "2023",
-      "desc": "The umbrella brand bringing Vimcar and Avrios together"
-    },
-    "new:starn22": {
-      "name": "STARN22",
-      "group": "Technology and apps",
-      "city": "Santiago",
-      "year": "2023",
-      "start": "2023",
-      "desc": "Delivery app for quality food products for supermarkets"
-    },
-    "new:trikestra": {
-      "name": "Trikestra",
-      "group": "Music",
-      "city": "Berlin",
-      "year": "2022",
-      "start": "2022",
-      "desc": "Made for the Kulturstiftung des Bundes"
-    },
-    "new:wydlr": {
-      "name": "WYDLR",
-      "group": "Technology and apps",
-      "city": "Berlin",
-      "year": "2022",
-      "start": "2022",
-      "desc": "Food delivery app for quality products, with recipes"
-    }
+ "_about": "Facts for the /work/ case study pages and the brand index. build-work.py reads this file and assets/case-studies.js. A field set to null is a fact the repo has in two versions or not at all: it stays off the pages until you fill it in (see CASE-STUDIES-TODO.md).",
+ "groups": [
+  "Fintech, finance and insurance",
+  "AI",
+  "Technology and apps",
+  "Health",
+  "Retail and consumer brands",
+  "Games and VR",
+  "Music",
+  "Culture, events and education",
+  "Sustainability",
+  "Studios, agencies and personal brands",
+  "Non-profit",
+  "Other clients"
+ ],
+ "cases": [
+  {
+   "slug": "aleph-alpha",
+   "key": "Aleph Alpha AI",
+   "name": "Aleph Alpha AI",
+   "group": "AI",
+   "year": "2021",
+   "startYear": "2021",
+   "role": "First designer",
+   "result": null,
+   "city": "Heidelberg"
   },
-  "logoPage": {
-    "_about": "Brands from /logos/ that have no case study. Group is my proposal from the industry written on /logos/.",
-    "longcutrecords": "Music",
-    "northandes": "Retail and consumer brands",
-    "wildblume": "Retail and consumer brands",
-    "liveloop": "Music",
-    "musicmoon": "Music",
-    "drkeck-mark": "Health",
-    "changemakercompanies": "Non-profit",
-    "comicoin": "Fintech, finance and insurance",
-    "certil": "AI",
-    "berlinblockchainweek": "Culture, events and education",
-    "infotop": "Other clients",
-    "cavalryvc": "Fintech, finance and insurance",
-    "culturaldesign": "Studios, agencies and personal brands",
-    "barbaraneuhofer": "Studios, agencies and personal brands",
-    "mischablanos": "Music",
-    "operdigital": "Culture, events and education",
-    "futurevibrations": "Music",
-    "whybrilliant": "AI",
-    "vara": "AI",
-    "fascinationstreetpartners": "Music",
-    "livingalbumexperience": "Music",
-    "spellbound": "Other clients",
-    "sacredbyte": "Other clients",
-    "sensingmind": "Other clients",
-    "montag": "Culture, events and education",
-    "hamburgstream": "Music",
-    "goya": "Retail and consumer brands",
-    "thiagolima": "Health",
-    "healthquotient": "Health",
-    "frontstyle": "Technology and apps",
-    "_merge": {
-      "grover": "grover",
-      "district": "district-berlin",
-      "stegreif": "stegreif-orchestra",
-      "alephalpha": "aleph-alpha",
-      "liechtensteinlife": "liechtenstein-life",
-      "roa": "roa",
-      "iehana": "iehana",
-      "coee": "college-of-extraordinary-experiences",
-      "1618": "1618-jewelry",
-      "financefox": "financefox",
-      "moonbase": "moonbase-social",
-      "detect": "detect-classic-festival",
-      "amazoncard": "amazon-credit-card-app"
-    }
+  {
+   "slug": "amazon-credit-card-app",
+   "key": "Amazon Germany Credit Card App",
+   "name": "Amazon Germany Credit Card App",
+   "group": "Fintech, finance and insurance",
+   "year": "2018",
+   "startYear": "2018",
+   "city": "Munich",
+   "role": null,
+   "did": "UX and UI design of the credit card app",
+   "result": "Used daily by around two million people.",
+   "conflicts": {
+    "role": "Freelance, solo UX UI designer (grid caption, case text, tooltip); Lead UX/UI Designer, with Roland Berger, LBBW, Senacor, Cofinpro (CV)"
+   },
+   "brand": "Amazon"
   },
-  "clientLogos": {
-    "_about": "Logo files in the home page grid. name is the alt text. case links the logo's brand to its case study in the index.",
-    "Client-adac.svg": {
-      "name": "ADAC"
-    },
-    "Client-adamos.svg": {
-      "name": "ADAMOS"
-    },
-    "Client-amazon.svg": {
-      "name": "Amazon",
-      "case": "amazon-credit-card-app"
-    },
-    "Client-amnesty-international.svg": {
-      "name": "Amnesty International"
-    },
-    "Client-bitdefender.svg": {
-      "name": "Bitdefender"
-    },
-    "Client-cn.svg": {
-      "name": "Cartoon Network"
-    },
-    "Client-coee.svg": {
-      "name": "The College of Extraordinary Experiences",
-      "case": "college-of-extraordinary-experiences"
-    },
-    "Client-dso.svg": {
-      "name": "Deutsches Symphonie-Orchester Berlin"
-    },
-    "Client-grover.svg": {
-      "name": "Grover",
-      "case": "grover"
-    },
-    "Client-icr.svg": {
-      "name": "ICR, Romanian Cultural Institute"
-    },
-    "Client-knauf.svg": {
-      "name": "KNAUF"
-    },
-    "Client-lbb.svg": {
-      "name": "LBB Bank"
-    },
-    "Client-leica.svg": {
-      "name": "Leica Geosystems"
-    },
-    "Client-mensa.svg": {
-      "name": "MENSA"
-    },
-    "Client-roland-berger.svg": {
-      "name": "Roland Berger"
-    },
-    "Client-tedx.svg": {
-      "name": "TEDx Amsterdam",
-      "case": "tedx-amsterdam"
-    },
-    "Client-verimi.svg": {
-      "name": "Verimi"
-    },
-    "Client-kulturstiftung-des-bundes.svg": {
-      "name": "Kulturstiftung des Bundes"
-    },
-    "Client-Heinemann.svg": {
-      "name": "Heinemann"
-    },
-    "client-bcgdv.svg": {
-      "name": "BCG Digital Ventures"
-    },
-    "client-biso.svg": {
-      "name": "BISO"
-    },
-    "client-neukoellner-oper.svg": {
-      "name": "Neuköllner Oper"
-    },
-    "client-credit-suisse.svg": {
-      "name": "Credit Suisse"
-    },
-    "client-mozilla.svg": {
-      "name": "Mozilla",
-      "case": "mozilla"
-    },
-    "client-novo-nordisk.svg": {
-      "name": "Novo Nordisk"
-    },
-    "client-senacor.svg": {
-      "name": "Senacor"
-    },
-    "client-tedx-amsterdam.svg": {
-      "name": "TEDx Amsterdam",
-      "case": "tedx-amsterdam"
-    },
-    "client-impact-hub.svg": {
-      "name": "Impact Hub"
-    },
-    "client-liechtenstein-life.svg": {
-      "name": "Liechtenstein Life",
-      "case": "liechtenstein-life"
-    },
-    "client-metabolic.svg": {
-      "name": "Metabolic",
-      "case": "metabolic"
-    },
-    "client-vkko.svg": {
-      "name": "VKKO"
-    },
-    "client-dmn.svg": {
-      "name": "Design Management Network"
-    },
-    "client-octagon.svg": {
-      "name": "Octagon"
-    },
-    "client-seoul-blocks.svg": {
-      "name": "Seoul Blocks"
-    },
-    "client-udk-full.svg": {
-      "name": "Universität der Künste Berlin"
-    },
-    "client-bas-full.svg": {
-      "name": "Berlin Centre for Advanced Studies in Arts and Sciences"
-    }
+  {
+   "slug": "amorf",
+   "key": "amorf band",
+   "name": "amorf",
+   "group": "Music",
+   "year": "2024",
+   "startYear": "2024",
+   "role": null,
+   "did": "Album design",
+   "result": null
+  },
+  {
+   "slug": "college-of-extraordinary-experiences",
+   "key": "The College of Extraordinary Experiences",
+   "name": "The College of Extraordinary Experiences",
+   "group": "Culture, events and education",
+   "year": null,
+   "startYear": null,
+   "role": null,
+   "result": "Ten editions of the college.",
+   "conflicts": {
+    "year": "2016, 10 editions (case-studies.js); Since 2016 (grid caption); 2015 to present (llms.txt, logo tooltip); 2016 (/logos/); 2016 to 2022 (CV)",
+    "city": "Czocha Castle, Poland (case-studies.js, grid); Copenhagen, Denmark (/logos/); Czocha Castle, Poland and Copenhagen (CV)"
+   },
+   "city": null
+  },
+  {
+   "slug": "detect-classic-festival",
+   "key": "DETECT CLASSIC FESTIVAL 2019",
+   "name": "Detect Classic Festival",
+   "group": "Music",
+   "year": "2018",
+   "startYear": "2018",
+   "role": null,
+   "did": "Rebranding, print and digital: full material redesign, ads, website",
+   "result": null,
+   "city": "Berlin"
+  },
+  {
+   "slug": "district-berlin",
+   "key": "DISTRICT BERLIN",
+   "name": "DISTRICT BERLIN",
+   "group": "Games and VR",
+   "year": "2025",
+   "startYear": "2025",
+   "role": "Chief Creative Officer",
+   "did": "Branding, game design, web design",
+   "result": "Won the Epic Games MegaGrant in 2024. Cut concept-to-pitch time by 70% and brought the relaunch forward by 8+ months.",
+   "city": "Berlin",
+   "desc": "VR game, a DJ simulation"
+  },
+  {
+   "slug": "dstoq",
+   "key": "DSTOQ",
+   "name": "DSTOQ",
+   "group": "Fintech, finance and insurance",
+   "year": "2018",
+   "startYear": "2018",
+   "role": null,
+   "result": null
+  },
+  {
+   "slug": "financefox",
+   "key": "FinanceFox (wefox)",
+   "name": "FinanceFox (wefox)",
+   "group": "Fintech, finance and insurance",
+   "year": "2015",
+   "startYear": "2015",
+   "role": "Founding product and brand designer",
+   "result": null,
+   "city": "Zurich"
+  },
+  {
+   "slug": "grover",
+   "key": "Grover",
+   "name": "Grover",
+   "group": "Fintech, finance and insurance",
+   "year": "2016",
+   "startYear": "2016",
+   "role": "Founding Designer. I led design and shaped the brand and the product.",
+   "result": "Shipped the dashboard, onboarding, leasing and checkout flows for 2M+ subscribers. Led a brand refresh and UX overhaul alongside the Series A/A+ fundraising that lifted conversion by 28%.",
+   "city": "Berlin"
+  },
+  {
+   "slug": "iehana",
+   "key": "Iehana Cosmetics",
+   "name": "Iehana Cosmetics",
+   "group": "Retail and consumer brands",
+   "year": "2019",
+   "startYear": "2019",
+   "role": null,
+   "result": null,
+   "city": "Bucharest"
+  },
+  {
+   "slug": "1618-jewelry",
+   "key": "1618™JEWELRY",
+   "name": "1618™JEWELRY",
+   "group": "Retail and consumer brands",
+   "year": "2016",
+   "startYear": "2016",
+   "role": null,
+   "did": "Renaming, logo, photography art direction, packaging, t-shirt line, website",
+   "result": null,
+   "sort": "1618 jewelry",
+   "city": "Wrocław"
+  },
+  {
+   "slug": "liechtenstein-life",
+   "key": "Liechtenstein Life",
+   "name": "Liechtenstein Life",
+   "group": "Fintech, finance and insurance",
+   "year": "2022",
+   "startYear": "2022",
+   "role": null,
+   "result": null,
+   "city": "Liechtenstein"
+  },
+  {
+   "slug": "metabolic",
+   "key": "Metabolic",
+   "name": "Metabolic",
+   "group": "Sustainability",
+   "year": "2012",
+   "startYear": "2012",
+   "role": null,
+   "result": null
+  },
+  {
+   "slug": "moonbase-social",
+   "key": "Moonbase Social",
+   "name": "Moonbase Social",
+   "group": "Technology and apps",
+   "year": "2021",
+   "startYear": "2021",
+   "role": null,
+   "did": "Rebranding, website design and front-end code",
+   "result": null,
+   "city": ""
+  },
+  {
+   "slug": "mozilla",
+   "key": "Mozilla",
+   "name": "Mozilla",
+   "group": "Technology and apps",
+   "year": "2017",
+   "startYear": "2017",
+   "role": null,
+   "result": null
+  },
+  {
+   "slug": "real-farm-game",
+   "key": "Real Farm Game",
+   "name": "Real Farm Game",
+   "group": "Games and VR",
+   "year": "2012",
+   "startYear": "2012",
+   "role": "Creative Director",
+   "result": null,
+   "city": "Seoul"
+  },
+  {
+   "slug": "roa",
+   "key": "ROA",
+   "name": "ROA",
+   "group": "Health",
+   "year": "2024",
+   "startYear": "2024",
+   "role": null,
+   "result": null,
+   "city": "Cluj-Napoca"
+  },
+  {
+   "slug": "stegreif-orchestra",
+   "key": "Stegreif Orchestra",
+   "name": "Stegreif Orchestra",
+   "group": "Music",
+   "year": "2017",
+   "startYear": "2017",
+   "role": null,
+   "result": null,
+   "city": "Berlin"
+  },
+  {
+   "slug": "tedx-amsterdam",
+   "key": "TEDx Amsterdam",
+   "name": "TEDx Amsterdam",
+   "group": "Culture, events and education",
+   "year": "2012",
+   "startYear": "2012",
+   "role": null,
+   "did": "Print design: a cut-and-fold flyer",
+   "result": null
+  },
+  {
+   "slug": "tiptrace",
+   "key": "TipTrace",
+   "name": "TipTrace",
+   "group": "Technology and apps",
+   "year": "2011",
+   "startYear": "2011",
+   "role": null,
+   "result": null,
+   "city": "Amsterdam"
+  },
+  {
+   "slug": "transsylvania-phoenix",
+   "key": "Transsylvania Phoenix Rock Band",
+   "name": "Transsylvania Phoenix",
+   "group": "Music",
+   "year": "2024",
+   "startYear": "2024",
+   "role": null,
+   "did": "50th anniversary rebrand",
+   "result": null,
+   "conflicts": {
+    "name": "Transsylvania Phoenix (site); Transylvania Phoenix (CV)"
+   }
+  },
+  {
+   "slug": "hamburg-stream",
+   "key": "Hamburg Stream",
+   "name": "Hamburg Stream",
+   "group": "Culture, events and education",
+   "year": "2020",
+   "startYear": "2020",
+   "role": null,
+   "did": "Concept, Branding, Website, Project Management in partnership with Kultursystem",
+   "result": null,
+   "city": "Hamburg"
   }
+ ],
+ "brandsAbout": "Brand index entries. Keys: logo:<slug> (a brand on /logos/), client:<file> (a logo on the home page wall), new:<id> (a brand with no logo yet). Fields: name, sort (sort under this text), group, city, year (as shown), start (the by-year view), title (full name, shown as a tooltip), tag (shown small like the city), desc (one line), remove (leave out of the index). Cases take city, year, desc and brand (the name in the index) from their own entry above.",
+ "brands": {
+  "logo:a2media": {
+   "remove": true
+  },
+  "logo:blueverry": {
+   "remove": true
+  },
+  "logo:operdigital": {
+   "remove": true
+  },
+  "logo:changemakercompanies": {
+   "name": "Ashoka",
+   "group": "Non-profit",
+   "city": "Paris",
+   "year": "2023",
+   "start": "2023",
+   "desc": "One of the largest networks of social entrepreneurs. Brand for Changemaker Companies."
+  },
+  "logo:northandes": {
+   "group": "Retail and consumer brands",
+   "city": "Berlin",
+   "year": "2022",
+   "start": "2022",
+   "desc": "Rebrand, packaging and all design"
+  },
+  "logo:wildblume": {
+   "city": "Salzburg",
+   "year": "2024",
+   "start": "2024"
+  },
+  "logo:certil": {
+   "city": "Berlin",
+   "year": "2026",
+   "start": "2026"
+  },
+  "logo:berlinblockchainweek": {
+   "city": "Berlin",
+   "year": "2018",
+   "start": "2018",
+   "desc": "Logo from 2018, still in use. A 2020 rebrand went another way; they went back to the 2018 logo."
+  },
+  "logo:infotop": {
+   "city": "Bucharest",
+   "year": "2004",
+   "start": "2004"
+  },
+  "logo:cavalryvc": {
+   "group": "Fintech, finance and insurance",
+   "city": "Berlin",
+   "year": "2020",
+   "start": "2020"
+  },
+  "logo:vara": {
+   "group": "AI",
+   "city": "Berlin",
+   "year": "2022",
+   "start": "2022"
+  },
+  "logo:fascinationstreetpartners": {
+   "city": "Los Angeles",
+   "year": "2026",
+   "start": "2026"
+  },
+  "logo:livingalbumexperience": {
+   "city": "Los Angeles",
+   "year": "2022",
+   "start": "2022"
+  },
+  "logo:spellbound": {
+   "city": "Los Angeles",
+   "year": "2024",
+   "start": "2024"
+  },
+  "logo:hamburgstream": {
+   "city": "Hamburg",
+   "year": "2020",
+   "start": "2020"
+  },
+  "logo:goya": {
+   "city": "Brașov",
+   "year": "2018",
+   "start": "2018"
+  },
+  "logo:thiagolima": {
+   "city": "Sydney",
+   "year": "2018",
+   "start": "2018"
+  },
+  "logo:healthquotient": {
+   "city": "Melbourne",
+   "year": "2018",
+   "start": "2018"
+  },
+  "client:Client-adac.svg": {
+   "city": "Berlin",
+   "year": "2018",
+   "start": "2018"
+  },
+  "client:Client-adamos.svg": {
+   "group": "Technology and apps",
+   "city": "Darmstadt",
+   "year": "2019",
+   "start": "2019",
+   "desc": "The first app store for industrial robots in Germany. I designed its first UX and UI."
+  },
+  "client:Client-amnesty-international.svg": {
+   "group": "Non-profit",
+   "city": "Berlin",
+   "year": "2016",
+   "start": "2016"
+  },
+  "client:Client-bitdefender.svg": {
+   "city": "Bucharest",
+   "year": "2007",
+   "start": "2007"
+  },
+  "client:Client-cn.svg": {
+   "city": "Bucharest",
+   "year": "2008",
+   "start": "2008"
+  },
+  "client:Client-icr.svg": {
+   "name": "ICR",
+   "title": "Romanian Cultural Institute (Institutul Cultural Român)",
+   "group": "Culture, events and education",
+   "city": "Bucharest",
+   "year": "2009",
+   "start": "2009"
+  },
+  "client:Client-knauf.svg": {
+   "city": "Munich",
+   "year": "2019",
+   "start": "2019"
+  },
+  "client:Client-lbb.svg": {
+   "city": "Berlin",
+   "year": "2018",
+   "start": "2018"
+  },
+  "client:Client-leica.svg": {
+   "city": "Bucharest",
+   "year": "2005",
+   "start": "2005"
+  },
+  "client:Client-mensa.svg": {
+   "city": "Bucharest",
+   "year": "2009",
+   "start": "2009"
+  },
+  "client:Client-roland-berger.svg": {
+   "city": "Berlin",
+   "year": "2020",
+   "start": "2020"
+  },
+  "client:Client-verimi.svg": {
+   "group": "Fintech, finance and insurance",
+   "city": "Berlin",
+   "year": "2019",
+   "start": "2019"
+  },
+  "client:Client-Heinemann.svg": {
+   "city": "Hamburg",
+   "year": "2026",
+   "start": "2026"
+  },
+  "client:client-neukoellner-oper.svg": {
+   "group": "Culture, events and education",
+   "city": "Berlin",
+   "year": "2022",
+   "start": "2022",
+   "desc": "Project: Oper Digital"
+  },
+  "client:client-credit-suisse.svg": {
+   "group": "Fintech, finance and insurance",
+   "city": "Zurich",
+   "year": "2016",
+   "start": "2016"
+  },
+  "client:client-novo-nordisk.svg": {
+   "city": "Copenhagen",
+   "year": "2011",
+   "start": "2011"
+  },
+  "client:client-senacor.svg": {
+   "city": "Berlin",
+   "year": "2018",
+   "start": "2018"
+  },
+  "client:client-impact-hub.svg": {
+   "city": "Bucharest",
+   "year": "2021",
+   "start": "2021"
+  },
+  "client:client-vkko.svg": {
+   "city": "Munich",
+   "year": "2022",
+   "start": "2022"
+  },
+  "client:client-octagon.svg": {
+   "city": "Seoul",
+   "year": "2013",
+   "start": "2013"
+  },
+  "client:client-seoul-blocks.svg": {
+   "city": "Seoul",
+   "year": "2019",
+   "start": "2019"
+  },
+  "client:client-udk-full.svg": {
+   "group": "Culture, events and education",
+   "city": "Berlin",
+   "year": "2020 to 2022",
+   "start": "2020",
+   "desc": "Videos in 2020, the bus project in 2021 and 2022"
+  },
+  "new:bayston": {
+   "name": "Bayston",
+   "group": "Technology and apps",
+   "city": "Munich",
+   "year": "2022 to 2024",
+   "start": "2022",
+   "desc": "A LinkedIn-like app"
+  },
+  "new:cleanhub": {
+   "name": "CleanHub",
+   "group": "Sustainability",
+   "city": "Berlin",
+   "year": "2020",
+   "start": "2020"
+  },
+  "new:critiqueday": {
+   "name": "Critique Day",
+   "group": "Studios, agencies and personal brands",
+   "city": "Berlin",
+   "year": "2023",
+   "start": "2023",
+   "desc": "critique.day, a design audit consulting project"
+  },
+  "new:empion": {
+   "name": "Empion",
+   "group": "Technology and apps",
+   "city": "Berlin",
+   "year": "2024",
+   "start": "2024",
+   "desc": "A recruiting app"
+  },
+  "new:kinderphilharmonie": {
+   "name": "Kinderphilharmonie",
+   "group": "Music",
+   "city": "Berlin",
+   "year": "2020",
+   "start": "2020",
+   "desc": "The brand and everything around it"
+  },
+  "new:kultursystem": {
+   "name": "KulturSystem",
+   "group": "Culture, events and education",
+   "city": "Berlin",
+   "year": "2019",
+   "start": "2019"
+  },
+  "new:mutatednation": {
+   "name": "Mutated Nation",
+   "group": "Retail and consumer brands",
+   "city": "Seoul",
+   "year": "2013",
+   "start": "2013",
+   "desc": "Fashion"
+  },
+  "new:neuroflash": {
+   "name": "neuroflash",
+   "group": "AI",
+   "city": "Hamburg",
+   "year": "2022",
+   "start": "2022"
+  },
+  "new:oderside": {
+   "name": "ODERSIDE",
+   "tag": "NGO",
+   "group": "Non-profit",
+   "city": "Moryń",
+   "year": "2023",
+   "start": "2023",
+   "desc": "Named after the river Oder"
+  },
+  "new:particlesoup": {
+   "name": "Particle Soup",
+   "group": "Music",
+   "city": "Hamburg",
+   "year": "2023",
+   "start": "2023",
+   "desc": "A series of microtonal concert events"
+  },
+  "new:remi": {
+   "name": "Remi",
+   "group": "Technology and apps",
+   "city": "Berlin",
+   "year": "2021",
+   "start": "2021",
+   "desc": "Employee happiness and management app, built around Slack"
+  },
+  "new:shiftmove": {
+   "name": "shiftmove",
+   "group": "Technology and apps",
+   "city": "Berlin",
+   "year": "2023",
+   "start": "2023",
+   "desc": "The umbrella brand bringing Vimcar and Avrios together"
+  },
+  "new:starn22": {
+   "name": "STARN22",
+   "group": "Technology and apps",
+   "city": "Santiago",
+   "year": "2023",
+   "start": "2023",
+   "desc": "Delivery app for quality food products for supermarkets"
+  },
+  "new:trikestra": {
+   "name": "Trikestra",
+   "group": "Music",
+   "city": "Berlin",
+   "year": "2022",
+   "start": "2022",
+   "desc": "Made for the Kulturstiftung des Bundes"
+  },
+  "new:wydlr": {
+   "name": "WYDLR",
+   "group": "Technology and apps",
+   "city": "Berlin",
+   "year": "2022",
+   "start": "2022",
+   "desc": "Food delivery app for quality products, with recipes"
+  }
+ },
+ "logoPage": {
+  "_about": "Brands from /logos/ that have no case study. Group is my proposal from the industry written on /logos/.",
+  "longcutrecords": "Music",
+  "northandes": "Retail and consumer brands",
+  "wildblume": "Retail and consumer brands",
+  "liveloop": "Music",
+  "musicmoon": "Music",
+  "drkeck-mark": "Health",
+  "changemakercompanies": "Non-profit",
+  "comicoin": "Fintech, finance and insurance",
+  "certil": "AI",
+  "berlinblockchainweek": "Culture, events and education",
+  "infotop": "Other clients",
+  "cavalryvc": "Fintech, finance and insurance",
+  "culturaldesign": "Studios, agencies and personal brands",
+  "barbaraneuhofer": "Studios, agencies and personal brands",
+  "mischablanos": "Music",
+  "operdigital": "Culture, events and education",
+  "futurevibrations": "Music",
+  "whybrilliant": "AI",
+  "vara": "AI",
+  "fascinationstreetpartners": "Music",
+  "livingalbumexperience": "Music",
+  "spellbound": "Other clients",
+  "sacredbyte": "Other clients",
+  "sensingmind": "Other clients",
+  "montag": "Culture, events and education",
+  "hamburgstream": "Music",
+  "goya": "Retail and consumer brands",
+  "thiagolima": "Health",
+  "healthquotient": "Health",
+  "frontstyle": "Technology and apps",
+  "_merge": {
+   "grover": "grover",
+   "district": "district-berlin",
+   "stegreif": "stegreif-orchestra",
+   "alephalpha": "aleph-alpha",
+   "liechtensteinlife": "liechtenstein-life",
+   "roa": "roa",
+   "iehana": "iehana",
+   "coee": "college-of-extraordinary-experiences",
+   "1618": "1618-jewelry",
+   "financefox": "financefox",
+   "moonbase": "moonbase-social",
+   "detect": "detect-classic-festival",
+   "amazoncard": "amazon-credit-card-app"
+  }
+ },
+ "clientLogos": {
+  "_about": "Logo files in the home page grid. name is the alt text. case links the logo's brand to its case study in the index.",
+  "Client-adac.svg": {
+   "name": "ADAC"
+  },
+  "Client-adamos.svg": {
+   "name": "ADAMOS"
+  },
+  "Client-amazon.svg": {
+   "name": "Amazon",
+   "case": "amazon-credit-card-app"
+  },
+  "Client-amnesty-international.svg": {
+   "name": "Amnesty International"
+  },
+  "Client-bitdefender.svg": {
+   "name": "Bitdefender"
+  },
+  "Client-cn.svg": {
+   "name": "Cartoon Network"
+  },
+  "Client-coee.svg": {
+   "name": "The College of Extraordinary Experiences",
+   "case": "college-of-extraordinary-experiences"
+  },
+  "Client-dso.svg": {
+   "name": "Deutsches Symphonie-Orchester Berlin"
+  },
+  "Client-grover.svg": {
+   "name": "Grover",
+   "case": "grover"
+  },
+  "Client-icr.svg": {
+   "name": "ICR, Romanian Cultural Institute"
+  },
+  "Client-knauf.svg": {
+   "name": "KNAUF"
+  },
+  "Client-lbb.svg": {
+   "name": "LBB Bank"
+  },
+  "Client-leica.svg": {
+   "name": "Leica Geosystems"
+  },
+  "Client-mensa.svg": {
+   "name": "MENSA"
+  },
+  "Client-roland-berger.svg": {
+   "name": "Roland Berger"
+  },
+  "Client-tedx.svg": {
+   "name": "TEDx Amsterdam",
+   "case": "tedx-amsterdam"
+  },
+  "Client-verimi.svg": {
+   "name": "Verimi"
+  },
+  "Client-kulturstiftung-des-bundes.svg": {
+   "name": "Kulturstiftung des Bundes"
+  },
+  "Client-Heinemann.svg": {
+   "name": "Heinemann"
+  },
+  "client-bcgdv.svg": {
+   "name": "BCG Digital Ventures"
+  },
+  "client-biso.svg": {
+   "name": "BISO"
+  },
+  "client-neukoellner-oper.svg": {
+   "name": "Neuköllner Oper"
+  },
+  "client-credit-suisse.svg": {
+   "name": "Credit Suisse"
+  },
+  "client-mozilla.svg": {
+   "name": "Mozilla",
+   "case": "mozilla"
+  },
+  "client-novo-nordisk.svg": {
+   "name": "Novo Nordisk"
+  },
+  "client-senacor.svg": {
+   "name": "Senacor"
+  },
+  "client-tedx-amsterdam.svg": {
+   "name": "TEDx Amsterdam",
+   "case": "tedx-amsterdam"
+  },
+  "client-impact-hub.svg": {
+   "name": "Impact Hub"
+  },
+  "client-liechtenstein-life.svg": {
+   "name": "Liechtenstein Life",
+   "case": "liechtenstein-life"
+  },
+  "client-metabolic.svg": {
+   "name": "Metabolic",
+   "case": "metabolic"
+  },
+  "client-vkko.svg": {
+   "name": "VKKO"
+  },
+  "client-dmn.svg": {
+   "name": "Design Management Network"
+  },
+  "client-octagon.svg": {
+   "name": "Octagon"
+  },
+  "client-seoul-blocks.svg": {
+   "name": "Seoul Blocks"
+  },
+  "client-udk-full.svg": {
+   "name": "Universität der Künste Berlin"
+  },
+  "client-bas-full.svg": {
+   "name": "Berlin Centre for Advanced Studies in Arts and Sciences"
+  }
+ }
 }
