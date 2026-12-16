@@ -277,8 +277,6 @@ window.CASE_STUDIES = {
   "hero": "./img/detect/new-detect-classic-festival.webp",
   "images": [
    "./img/detect-classic-festival-logo.svg",
-   "./img/detect/oh-my-god-schubert-mock-1.webp",
-   "./img/detect/oh-my-god-schubert-poster.webp",
    "./img/detect/photo-1504680177321-2e6a879aac86-scaled.webp",
    "./img/detect/photo-1465847899084-d164df4dedc6-scaled.webp",
    "./img/detect/nalepastr_polyhymnia01.webp",
