@@ -1,0 +1,90 @@
+/* Case study design, shared by the /work/ pages and the case sheet inside the project viewer.
+   Look: small uppercase label / value rows split by thin lines that draw in, a big title that rises letter by letter,
+   text that slides up line by line, links whose underline draws in. Everything is visible without JavaScript. */
+.cs { --cs-ease: cubic-bezier(.16, 1, .3, 1); color: inherit; }
+.cs a { color: inherit; }
+.cs-hd { background: var(--bc, transparent); color: var(--bt, inherit); padding-bottom: 56px; }
+.cs-head { padding: 96px 28px 0; max-width: 1280px; margin: 0 auto; }
+.cs-kicker { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.cs-title { font-size: clamp(44px, 9.5vw, 156px); line-height: .9; letter-spacing: -.045em; font-weight: 700; margin: 18px 0 56px; padding-bottom: .06em; overflow-wrap: anywhere; }
+.cs-facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+.cs-row { position: relative; display: flex; justify-content: space-between; gap: 24px; padding: 11px 0 12px; font-size: 12px; line-height: 1.35; text-transform: uppercase; letter-spacing: .01em; }
+.cs-row dt { flex: 0 0 38%; }
+.cs-row dd { flex: 1; text-align: right; }
+.cs-row.wide { grid-column: 1 / -1; }
+.cs-ln { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform-origin: left center; }
+.cs-ln.top { top: 0; bottom: auto; }
+.cs-facts::before { content: ""; grid-column: 1 / -1; height: 1px; background: currentColor; }
+
+.cs-body { max-width: 1280px; margin: 0 auto; padding: 72px 28px 24px; }
+.cs-hero { margin: 0; }
+.cs-sec { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 40px; padding: 28px 0 8px; margin-top: 80px; }
+.cs-sec > .cs-ln { top: 0; bottom: auto; }
+.cs-sec h2 { font-size: clamp(22px, 2.6vw, 34px); line-height: 1.1; letter-spacing: -.02em; font-weight: 600; }
+.cs-sec p { font-size: 17px; line-height: 1.55; max-width: 62ch; }
+.cs-sec .cs-figs { grid-column: 1 / -1; }
+.cs-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; margin-top: 16px; }
+.cs-figs figure:only-child { grid-column: 1 / -1; }
+.cs figure { overflow: hidden; background: #f3f2ef; }
+.cs figure img { display: block; width: 100%; height: auto; }
+.cs-src { margin-top: 56px; font-size: 12px; text-transform: uppercase; }
+.cs-more { margin-top: 88px; position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 24px; padding: 16px 0 8px; font-size: 12px; text-transform: uppercase; }
+
+/* links: uppercase, a thin line draws in from the left on hover (see case.js), and leaves to the right */
+.lk { position: relative; display: inline-block; text-transform: uppercase; text-decoration: none; letter-spacing: .01em; }
+.lk .lk-l { position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; overflow: hidden; pointer-events: none; }
+.lk .lk-l::after { content: ""; display: block; width: 100%; height: 100%; background: currentColor; transform: translateX(var(--x, -101%)); transition: var(--t, none); }
+.lk:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.lk:focus-visible .lk-l { --x: 0%; }
+@media (hover: none) { .lk .lk-l { --x: 0%; opacity: .35; } }
+
+/* motion: only when the script is on. Without it everything simply shows. */
+.cs-js .cs-ln { transform: scaleX(0); transition: transform 1.5s var(--cs-ease); transition-delay: var(--d, 0ms); }
+.cs-js .in > .cs-ln, .cs-js .in .cs-ln, .cs-js .cs-ln.in { transform: scaleX(1); }
+.cs-js .cs-facts::before { transform: scaleX(0); transform-origin: left; transition: transform 1.5s var(--cs-ease); }
+.cs-js .cs-facts.in::before { transform: scaleX(1); }
+.cs-js .ch { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em .1em; margin: 0 -.02em; perspective: 900px; }
+.cs-js .ch > span { display: inline-block; transform: translateY(108%) rotateX(60deg); transition: transform 1.7s var(--cs-ease); transition-delay: calc(var(--i) * 32ms + 150ms); backface-visibility: hidden; }
+.cs-js .in .ch > span, .cs-js .ch.in > span { transform: none; }
+.cs-js .wd { display: inline-block; white-space: nowrap; }
+.cs-js .ln-m { display: block; overflow: hidden; }
+.cs-js .ln-i { display: block; transform: translateY(108%); transition: transform 1.35s var(--cs-ease); transition-delay: calc(var(--i, 0) * 70ms + var(--d, 0ms)); backface-visibility: hidden; }
+.cs-js .in .ln-i { transform: none; }
+.cs-js figure[data-rev] img { clip-path: inset(0 0 100% 0); transform: scale(1.14); transition: clip-path 1.5s var(--cs-ease), transform 1.9s var(--cs-ease); }
+.cs-js figure[data-rev].in img { clip-path: inset(0); transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cs-js .cs-ln, .cs-js .ch > span, .cs-js .ln-i, .cs-js figure[data-rev] img, .cs-js .cs-facts::before { transition: none !important; transform: none !important; clip-path: none !important; }
+}
+@media (max-width: 700px) {
+  .cs-head { padding: 72px 16px 0; }
+  .cs-body { padding: 48px 16px 16px; }
+  .cs-facts { grid-template-columns: 1fr; }
+  .cs-row dt { flex-basis: 34%; }
+  .cs-sec { grid-template-columns: 1fr; margin-top: 56px; }
+  .cs-sec p { font-size: 16px; }
+}
+
+/* the close button on a stand-alone case page (Esc does the same) */
+.wk-x { position: fixed; z-index: 50; right: 20px; top: 20px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(22, 22, 26, .2); background: rgba(255, 255, 255, .92); color: #16161a;
+  display: flex; align-items: center; justify-content: center; text-decoration: none; }
+button.wk-x { cursor: pointer; padding: 0; }
+.wk-x svg { width: 16px; height: 16px; }
+.wk-page .wk-top { padding-right: 76px; }
+
+/* the sheet inside the project viewer: slides up over the image when you scroll down */
+.cs-sheet { position: fixed; inset: 0; z-index: 100010; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: #fff; color: #16161a;
+  transform: translateY(101%); visibility: hidden; transition: transform .95s cubic-bezier(.16, 1, .3, 1), visibility 0s linear .95s; }
+html.dark .cs-sheet { background: #0e0e12; color: #f0f0f2; }
+html.dark .cs-sheet figure { background: #18181d; }
+.cs-sheet.open { transform: none; visibility: visible; transition: transform .95s cubic-bezier(.16, 1, .3, 1), visibility 0s; }
+.cs-sheet .cs-head { padding-top: 110px; }
+.cs-sheet .cs-foot { max-width: 1280px; margin: 0 auto; padding: 0 28px 56px; }
+.cs-cue { appearance: none; -webkit-appearance: none; background: none; border: 0; padding: 6px 10px; position: fixed; z-index: 100003; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); font: 600 11px/1 Geist, Helvetica, Arial, sans-serif;
+  letter-spacing: .06em; text-transform: uppercase; color: #16161a; opacity: 0; pointer-events: none; transition: opacity .5s ease; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.cs-cue svg { width: 12px; height: 12px; animation: cs-bob 1.8s ease-in-out infinite; }
+html.dark .cs-cue { color: #f0f0f2; }
+html.zb body.zoom-mode .cs-cue { color: var(--zfg); }
+body.zoom-mode .cs-cue.on { opacity: .85; pointer-events: auto; cursor: pointer; }
+body.cs-open .cs-cue, body.cs-open .zoom-close, body.cs-open .theme-toggle, body.cs-open .vote-bar, body.cs-open .zoom-prog, body.cs-open .zoom-cap, body.cs-open .swipe-hint, body.cs-open .zoom-cursor { opacity: 0 !important; pointer-events: none !important; }
+@keyframes cs-bob { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
+@media (max-width: 700px) { .cs-cue { display: none; } .cs-sheet .cs-head { padding-top: 84px; } .cs-sheet .cs-foot { padding: 0 16px 40px; } }
