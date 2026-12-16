@@ -2211,6 +2211,10 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         lastX = e.clientX; lastY = e.clientY;
         cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px';
         e.stopImmediatePropagation(); // freeze the grid's own mouse handling
+        if (sw && sw.mouse) { // dragging the card left / right to dislike / like
+          if (!(e.buttons & 1)) sw = null;
+          else if (zoom.layer && swipeDrag(e)) { e.preventDefault(); exitClosing(); return; }
+        }
         if (zoom.cmpDrag) { // dragging the before / after slider
           if (Math.abs(e.clientX - zoom.cmpDrag.x) > 3) zoom.cmpDrag.moved = true;
           if (zoom.cmpDrag.moved) { setCmpX(e.clientX); stip.classList.remove('show'); }
