@@ -61,6 +61,8 @@
 	<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://scar.lat/#person", "name": "Chris Scarlat", "alternateName": "Cristian-Alin Scarlat", "url": "https://scar.lat/", "image": "https://scar.lat/img/og.jpg", "email": "mailto:chris@scar.lat", "telephone": "+49 170 595 8989", "jobTitle": "Brand & Digital Product Consultant", "description": "Designing brands since 1996. Brand and digital product consulting from Berlin.", "address": {"@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE"}, "sameAs": ["https://linkedin.com/in/scarlat"], "knowsAbout": ["Brand consulting", "Digital product consulting", "Product design", "Brand identity", "Logo design", "UX design", "Creative direction", "Experience design"], "worksFor": {"@id": "https://scar.lat/#org"}}, {"@type": "Organization", "@id": "https://scar.lat/#org", "name": "Simplifium UG (haftungsbeschränkt)", "url": "https://www.simplifium.com", "email": "mailto:cs@simplifium.com", "telephone": "+49 170 595 8989", "address": {"@type": "PostalAddress", "streetAddress": "Köpenicker Ch 3a", "postalCode": "10317", "addressLocality": "Berlin", "addressCountry": "DE"}, "founder": {"@id": "https://scar.lat/#person"}}, {"@type": "WebSite", "@id": "https://scar.lat/#website", "url": "https://scar.lat/", "name": "Chris Scarlat", "inLanguage": "en", "publisher": {"@id": "https://scar.lat/#person"}}, {"@type": "ProfilePage", "@id": "https://scar.lat/#page", "url": "https://scar.lat/", "name": "Chris Scarlat — Product, Brand, Designer", "isPartOf": {"@id": "https://scar.lat/#website"}, "mainEntity": {"@id": "https://scar.lat/#person"}}]}</script>
   <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/geist.css">
+<link rel="stylesheet" href="/assets/case.css">
+<script src="/assets/case.js" defer></script>
 </head>
 <body>
 	<header class="frame">
@@ -1689,7 +1691,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         }
         if (thumb) list = [thumb].concat(list);
         // same file under a relative vs absolute URL counts once
-        list = list.map(function (u) { if (isCmp(u)) return u; try { return new URL(u, location.href).href; } catch (e) { return u; } });
+        list = list.map(function (u) { if (isCmp(u)) return u; try { return new URL(u, document.baseURI).href; } catch (e) { return u; } });
         return list.filter(function (u, i) { return list.indexOf(u) === i; });
       }
       // Only offer "next" for images that really load (some case links are dead).
@@ -1710,7 +1712,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
 
       // ---- Case stories: brand-coloured tooltip (desktop) / sticky panel (mobile) ----
       function MOBILE() { return window.innerWidth <= 768 || !!(window.matchMedia && matchMedia('(hover: none)').matches); }
-      function absUrl(u) { try { return new URL(u, location.href).href; } catch (e) { return u; } }
+      function absUrl(u) { try { return new URL(u, document.baseURI).href; } catch (e) { return u; } }
       function pad2(n) { return (n < 10 ? '0' : '') + n; }
       // Story cases (chapters) everywhere; on phones, any case with a description
       // also gets the panel above the image, holding its description.
@@ -1787,7 +1789,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       function imgId() {
         var u = zoom.isVideo ? (zoom.video && (zoom.video.currentSrc || zoom.video.src)) : zoom.slides[zoom.i];
         if (!u) return '';
-        try { var x = new URL(u, location.href); return x.origin === location.origin ? x.pathname : x.href; } catch (e) { return u; }
+        try { var x = new URL(u, document.baseURI); return x.origin === location.origin ? x.pathname : x.href; } catch (e) { return u; }
       }
       function sendVote(rec) {
         var consent = window.scarConsent ? window.scarConsent() : null;
@@ -2236,15 +2238,17 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
 
       // Wheel / trackpad pinch while zoomed: zoom further into the photo (1×–4×).
       window.addEventListener('wheel', function (e) {
-        if (!zoom.active) return;
+        if (!zoom.active || document.body.classList.contains('cs-open')) return;
         e.stopImmediatePropagation(); e.preventDefault();
-        if (!e.ctrlKey && storyFor(zoom.key) && canNext() && zoom.userScale <= 1.02) {
-          var now = performance.now();
-          if (now - (zoom.wlast || 0) < 450) { zoom.wacc = 0; return; } // let one flick = one image
-          zoom.wacc = (zoom.wacc || 0) + (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX);
+        var hasSheet = !!(window.ScarSheet && window.ScarSheet.has());
+        if (!e.ctrlKey && (hasSheet || (storyFor(zoom.key) && canNext())) && zoom.userScale <= 1.02) {
+          var now = performance.now(), vert = Math.abs(e.deltaY) >= Math.abs(e.deltaX);
+          if (now - (zoom.wlast || 0) < 450) { zoom.wacc = 0; return; } // let one flick = one step
+          zoom.wacc = (zoom.wacc || 0) + (vert ? e.deltaY : e.deltaX);
           if (Math.abs(zoom.wacc) >= 40) {
             zoom.wlast = now; var wd = zoom.wacc > 0 ? 1 : -1; zoom.wacc = 0;
-            setSlide(zoom.i + wd); showStoryTip(true);
+            if (vert && wd > 0 && hasSheet) window.ScarSheet.open(); // scroll down: on into the case study
+            else if (storyFor(zoom.key) && canNext()) { setSlide(zoom.i + wd); showStoryTip(true); }
           }
           return;
         }
@@ -2252,9 +2256,9 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         zoom.userScale = Math.min(4, Math.max(1, zoom.userScale * factor));
         applyHero(true);
       }, { capture: true, passive: false });
-      window.addEventListener('pointermove', function (e) { if (zoom.active) e.stopImmediatePropagation(); }, true);
+      window.addEventListener('pointermove', function (e) { if (zoom.active && !(e.target.closest && e.target.closest('.cs-sheet'))) e.stopImmediatePropagation(); }, true);
       window.addEventListener('mousedown', function (e) {
-        if (!zoom.active) return;
+        if (!zoom.active || (e.target.closest && e.target.closest('.cs-sheet, .cs-cue'))) return;
         e.stopImmediatePropagation();
         startMouseSwipe(e);
         if (e.button === 0 && curCmp() && overImage(e.clientX, e.clientY)) { zoom.cmpDrag = { x: e.clientX, moved: false, grab: nearCmpLine(e.clientX) }; e.preventDefault(); }
@@ -2265,12 +2269,12 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         zoom.cmpHold = (zoom.cmpDrag.moved || zoom.cmpDrag.grab) ? performance.now() : 0;
         zoom.cmpDrag = null;
       }, true);
-      window.addEventListener('pointerdown', function (e) { if (zoom.active) e.stopImmediatePropagation(); }, true);
+      window.addEventListener('pointerdown', function (e) { if (zoom.active && !(e.target.closest && e.target.closest('.cs-sheet, .cs-cue'))) e.stopImmediatePropagation(); }, true);
 
       // Click while zoomed: on the image -> next image; outside -> zoom out now.
       window.addEventListener('click', function (e) {
         if (!zoom.active) return;
-        if (e.target && e.target.closest && e.target.closest('.vote-bar, .story-tip.docked, .zoom-prog, .zoom-close, .zoom-cap')) return; // like / dislike, text panel, steps, close, caption
+        if (e.target && e.target.closest && e.target.closest('.vote-bar, .story-tip.docked, .zoom-prog, .zoom-close, .zoom-cap, .cs-sheet, .cs-cue')) return; // like / dislike, text panel, steps, close, caption
         e.stopImmediatePropagation(); e.preventDefault();
         if (zoom.swiped && performance.now() - zoom.swiped < 600) return; // end of a swipe, not a tap
         if (zoom.cmpHold && performance.now() - zoom.cmpHold < 500) { zoom.cmpHold = 0; return; } // slider drag
@@ -2293,7 +2297,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       window.addEventListener('touchstart', function (e) {
         sw = null; zoom.cmpTouch = null;
         if (!zoom.active || zoom.settling || e.touches.length !== 1 || zoom.userScale > 1.02) return;
-        if (e.target && e.target.closest && e.target.closest('.frame, .vote-bar, .theme-toggle, .chat-widget, .story-tip, .zoom-close, .zoom-cap')) return;
+        if (e.target && e.target.closest && e.target.closest('.frame, .vote-bar, .theme-toggle, .chat-widget, .story-tip, .zoom-close, .zoom-cap, .cs-sheet, .cs-cue')) return;
         var t = e.touches[0];
         if (curCmp() && overImage(t.clientX, t.clientY)) { zoom.cmpTouch = { moved: false }; return; } // slider, not a swipe vote
         sw = { x: t.clientX, y: t.clientY, dx: 0, on: false };
@@ -2310,7 +2314,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       }, { capture: true, passive: false });
       // the drag itself: the card follows the finger or mouse and shows LIKE or NOPE
       function swipeDrag(t) {
-        var dy = t.clientY - sw.y; sw.dx = t.clientX - sw.x;
+        var dy = t.clientY - sw.y; sw.dx = t.clientX - sw.x; sw.dy = dy;
         if (!sw.on && Math.abs(sw.dx) > 10 && Math.abs(sw.dx) > Math.abs(dy)) sw.on = true;
         if (!sw.on) return false;
         var s = zoom.Z * zoom.userScale, L = zoom.layer.style;
@@ -2325,6 +2329,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       }, true);
       function swipeRelease() {
         var s0 = sw; sw = null;
+        if (s0 && !s0.on && !s0.mouse && s0.dy < -80 && Math.abs(s0.dx) < 60 && window.ScarSheet && window.ScarSheet.has()) { window.ScarSheet.open(); return; } // swipe up: the case study
         if (!s0 || !s0.on || !zoom.layer) return;
         zoom.swiped = performance.now();
         var L = zoom.layer.style, s = zoom.Z * zoom.userScale;
@@ -2380,7 +2385,9 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
 
       document.addEventListener('keydown', function (e) {
         if (!zoom.active) return;
+        if (document.body.classList.contains('cs-open')) { if (e.key === 'Escape') zoomOut(); return; }
         if (e.key === 'Escape') zoomOut();
+        else if (e.key === 'ArrowDown' && window.ScarSheet && window.ScarSheet.has()) { e.preventDefault(); window.ScarSheet.open(); }
         else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && canNext()) { e.preventDefault(); setSlide(zoom.i + (e.key === 'ArrowRight' ? 1 : -1)); if (typeof showStoryTip === 'function') showStoryTip(true); }
       });
     })();
@@ -2811,8 +2818,62 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
 
     // Viewer open: case URL, brand colours, focus inside. Close: back to /, focus on the tile.
     var opener = null, pushed = false;
+    // The case study as a sheet that slides up over the open project (same content as the /work/ page)
+    var sheet = null, sheetSlug = null, openedAt = 0, frag = {}, cue = null;
+    function fragment(slug) {
+      if (frag[slug]) return frag[slug];
+      return frag[slug] = fetch('/work/' + slug + '/').then(function (r) { return r.text(); }).then(function (h) {
+        var m = h.match(/<article class="cs">([\s\S]*?)<\/article>/); return m ? m[1] : '';
+      }).catch(function () { delete frag[slug]; return ''; });
+    }
+    function closeBtn() {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'wk-x'; b.setAttribute('aria-label', 'Close (Esc)');
+      b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg>';
+      b.addEventListener('click', function () { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); });
+      return b;
+    }
+    function buildSheet(slug, name) {
+      if (sheet) sheet.remove();
+      sheet = document.createElement('div'); sheet.className = 'cs-sheet'; sheetSlug = slug;
+      sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', name + ' case study'); sheet.tabIndex = -1;
+      sheet.appendChild(closeBtn());
+      var art = document.createElement('article'); art.className = 'cs'; sheet.appendChild(art);
+      var foot = document.createElement('div'); foot.className = 'cs-foot'; sheet.appendChild(foot);
+      sheet.addEventListener('wheel', function (e) {
+        e.stopPropagation();
+        if (sheet.scrollTop <= 0 && e.deltaY < -20 && performance.now() - openedAt > 800) { e.preventDefault(); closeSheet(); }
+      }, { passive: false });
+      var ty = 0;
+      sheet.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
+      sheet.addEventListener('touchmove', function (e) { if (sheet.scrollTop <= 0 && e.touches[0].clientY - ty > 110 && performance.now() - openedAt > 800) closeSheet(); }, { passive: true });
+      document.body.appendChild(sheet);
+      fragment(slug).then(function (h) {
+        if (sheet && sheetSlug === slug) { art.innerHTML = h; if (window.ScarCase) window.ScarCase.enhance(art, sheet); }
+      });
+    }
+    function closeSheet() { if (sheet) sheet.classList.remove('open'); document.body.classList.remove('cs-open'); }
+    function openSheet() {
+      var w = cur && W[cur]; if (!w || !document.body.classList.contains('zoom-mode')) return;
+      if (!sheet || sheetSlug !== w.slug) buildSheet(w.slug, w.name);
+      sheet.scrollTop = 0; openedAt = performance.now();
+      document.body.classList.add('cs-open'); sheet.classList.add('open');
+      setTimeout(function () { try { sheet.focus({ preventScroll: true }); } catch (x) {} }, 60);
+    }
+    var cur = null;
+    window.ScarSheet = { open: openSheet, close: closeSheet, has: function () { return !!(cur && W[cur]) && document.body.classList.contains('zoom-mode'); } };
+    function showCue(on) {
+      if (!cue) {
+        cue = document.createElement('button'); cue.type = 'button'; cue.className = 'cs-cue';
+        cue.innerHTML = 'Case study <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4"/></svg>';
+        cue.addEventListener('click', openSheet); document.body.appendChild(cue);
+      }
+      cue.classList.toggle('on', !!on);
+    }
     document.addEventListener('scar:zoom', function (ev) {
       var d = ev.detail || {}, w = W[d.key], cs = DATA[d.key];
+      cur = d.open && w ? d.key : null; showCue(!!cur);
+      if (d.open && w) { fragment(w.slug); } // warm the case text so the sheet opens at once
+      if (!d.open) { closeSheet(); if (sheet) { var s0 = sheet; sheet = null; sheetSlug = null; setTimeout(function () { s0.remove(); }, 1100); } }
       if (d.open) {
         opener = d.item ? d.item.querySelector('.item-link') : null;
         if (cs && cs.brandColor) {

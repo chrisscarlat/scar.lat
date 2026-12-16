@@ -85,14 +85,14 @@ def figure(case, u, section=None, n=0):
     if u.startswith('compare:'):  # before / after slider in the viewer: both images on the page
         parts = u[8:].split('|')
         before, after = parts[0], parts[-1]
-        return ''.join('<figure><img src="%s" alt="%s" loading="lazy" decoding="async"></figure>' % (
+        return ''.join('<figure data-rev><img src="%s" alt="%s" loading="lazy" decoding="async"></figure>' % (
             e(absu(x)), e('%s (%s)' % (img_alt(case, x, section).replace(' before', ''), label)))
             for x, label in ((before, 'before'), (after, 'after')))
     alt = img_alt(case, u, section)
     if alt is None:
         TODO.append((case['slug'], 'Alt text for image %s (file name says nothing about it).' % u))
         alt = '%s, image %d' % (case['name'], n)
-    return '<figure><img src="%s" alt="%s" loading="lazy" decoding="async"></figure>' % (e(absu(u)), e(alt))
+    return '<figure data-rev><img src="%s" alt="%s" loading="lazy" decoding="async"></figure>' % (e(absu(u)), e(alt))
 
 
 # --- facts ------------------------------------------------------------------
@@ -173,7 +173,7 @@ abbr[title]{text-decoration:none;cursor:help}
 """
 
 
-def head(title, desc, canon, image, ld):
+def head(title, desc, canon, image, ld, extra=''):
     return '''<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -199,12 +199,20 @@ def head(title, desc, canon, image, ld):
   <meta name="twitter:description" content="%(d)s">
   <meta name="twitter:image" content="%(i)s">
   <style>%(css)s</style>
-%(ld)s</head>
-''' % {'t': e(title), 'd': e(desc), 'c': e(canon), 'i': e(image), 'css': CSS, 'ld': ld}
+%(x)s%(ld)s</head>
+''' % {'t': e(title), 'd': e(desc), 'c': e(canon), 'i': e(image), 'css': CSS, 'ld': ld, 'x': extra}
 
 
-def top(current):
+def lk(href, text, attrs=''):
+    return '<a class="lk" href="%s"%s>%s<span class="lk-l"></span></a>' % (href, attrs, text)
+
+
+def top(current, fancy=False):
     nav = [('/', 'Work'), ('/work/', 'All case studies'), ('/logos/', 'Logo design'), ('/gallery/', 'Gallery')]
+    if fancy:
+        links = ''.join(lk(h, t, ' aria-current="page"' if h == current else '') for h, t in nav)
+        return ('<a class="skip" href="#main">Skip to content</a>\n<header class="wk-top">%s'
+                '<nav aria-label="Site">%s</nav></header>\n' % (lk('/', 'Chris Scarlat'), links))
     links = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == current else '', t) for h, t in nav)
     return ('<a class="skip" href="#main">Skip to content</a>\n<header class="wk-top"><a href="/">Chris Scarlat</a>'
             '<nav aria-label="Site">%s</nav></header>\n' % links)
@@ -239,7 +247,7 @@ def build_case(c, prev, nxt):
         if alt is None:
             TODO.append((c['slug'], 'Alt text for the hero image %s.' % hero))
             alt = '%s, main image' % c['name']
-        body.append('<div class="wk-hero"><img src="%s" alt="%s" fetchpriority="high"></div>' % (e(absu(hero)), e(alt)))
+        body.append('<figure class="cs-hero" data-rev><img src="%s" alt="%s" fetchpriority="high"></figure>' % (e(absu(hero)), e(alt)))
 
     story = d.get('story') or []
     if story:
@@ -252,13 +260,13 @@ def build_case(c, prev, nxt):
                 n += 1
                 figs.append(figure(c, u, s.get('title'), n))
             hid = 's%d' % (i + 1)
-            body.append('<section class="wk-sec" aria-labelledby="%s"><h2 id="%s">%s</h2><p>%s</p>%s</section>' % (
+            body.append('<section class="cs-sec" aria-labelledby="%s" data-rev><span class="cs-ln"></span><h2 id="%s" data-lines>%s</h2><p data-lines>%s</p>%s</section>' % (
                 hid, hid, e(plain(s.get('title'))), e(plain(s.get('text'))),
-                ('<div class="wk-figs">%s</div>' % ''.join(figs)) if figs else ''))
+                ('<div class="cs-figs">%s</div>' % ''.join(figs)) if figs else ''))
         rest = [u for u in d.get('images') or [] if u not in seen]
     else:
         paras = ''.join('<p>%s</p>' % e(plain(p)) for p in d.get('paras') or [])
-        body.append('<section class="wk-sec" aria-labelledby="s1"><h2 id="s1">About the project</h2>%s</section>' % paras)
+        body.append('<section class="cs-sec" aria-labelledby="s1" data-rev><span class="cs-ln"></span><h2 id="s1" data-lines>About the project</h2><div>%s</div></section>' % paras)
         rest = [u for u in d.get('images') or [] if u not in seen]
         if len(d.get('paras') or []) < 3:
             TODO.append((c['slug'], 'Text is short (%d paragraph%s). A fuller text may be on cultural.design: please paste it.' % (
@@ -271,19 +279,21 @@ def build_case(c, prev, nxt):
         n += 1
         figs.append(figure(c, u, None, n))
     if figs:
-        body.append('<section class="wk-sec" aria-labelledby="s-img"><h2 id="s-img">More images</h2><div class="wk-figs">%s</div></section>' % ''.join(figs))
+        body.append('<section class="cs-sec" aria-labelledby="s-img" data-rev><span class="cs-ln"></span><h2 id="s-img" data-lines>More images</h2><div class="cs-figs">%s</div></section>' % ''.join(figs))
     if any(u.startswith('http') for u in seen):
         TODO.append((c['slug'], 'Some images load from cultural.design. Copy them into the repo so the page does not depend on that site.'))
     if d.get('url'):
-        body.append('<p class="wk-src">This project is also on <a href="%s">cultural.design</a>.</p>' % e(d['url']))
+        body.append('<p class="cs-src">This project is also on %s.</p>' % lk(e(d['url']), 'cultural.design'))
 
-    more = '<nav class="wk-more" aria-label="More case studies"><a href="/work/%s/">Previous: %s</a><a href="/work/">All case studies</a><a href="/work/%s/">Next: %s</a></nav>' % (
-        prev['slug'], e(prev['name']), nxt['slug'], e(nxt['name']))
+    more = ('<nav class="cs-more" aria-label="More case studies"><span class="cs-ln top"></span>%s%s%s</nav>' % (
+        lk('/work/%s/' % prev['slug'], 'Previous: ' + e(prev['name'])), lk('/work/', 'All case studies'),
+        lk('/work/%s/' % nxt['slug'], 'Next: ' + e(nxt['name']))))
 
     style = ''
     if d.get('brandColor'):
         style = ' style="--bc:%s;--bt:%s"' % (e(d['brandColor']), e(d.get('brandText') or '#16161a'))
-    dl = ''.join('<div%s><dt>%s</dt><dd>%s</dd></div>' % (' class="wide"' if k == 'Result' else '', e(k), e(v)) for k, v in fs)
+    dl = ''.join('<div class="cs-row%s" style="--d:%dms"><dt>%s</dt><dd>%s</dd><span class="cs-ln"></span></div>' % (
+        ' wide' if k == 'Result' else '', 120 + 90 * n_, e(k), e(v)) for n_, (k, v) in enumerate(fs))
 
     ld = {"@context": "https://schema.org", "@type": "CreativeWork", "@id": url + "#work", "name": c['name'], "url": url,
           "author": PERSON, "creator": PERSON, "inLanguage": "en"}
@@ -305,10 +315,13 @@ def build_case(c, prev, nxt):
     ld["isPartOf"] = {"@type": "CollectionPage", "@id": SITE + "/work/#page", "url": SITE + "/work/"}
 
     title = '%s case study · Chris Scarlat' % c['name']
-    page = head(title, desc or ('%s, a case study by Chris Scarlat.' % c['name']), url, og, ld_script(ld))
-    page += '<body>\n' + top(None)
-    page += '<main id="main"><article>\n<header class="wk-head"%s><p class="wk-kicker">Case study</p><h1>%s</h1><dl class="wk-facts">%s</dl></header>\n' % (style, e(c['name']), dl)
-    page += '<div class="wk-body">\n%s\n%s\n</div>\n</article></main>\n' % ('\n'.join(body), more)
+    extra = '  <link rel="stylesheet" href="/assets/case.css">\n  <script src="/assets/case.js" defer></script>\n'
+    page = head(title, desc or ('%s, a case study by Chris Scarlat.' % c['name']), url, og, ld_script(ld), extra)
+    page += '<body class="wk-page">\n' + top(None, True)
+    page += '<a class="wk-x" href="/" aria-label="Close and go back to the work (Esc)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></a>\n'
+    page += ('<main id="main"><article class="cs">\n<div class="cs-hd"%s><header class="cs-head"><p class="cs-kicker">Case study</p>'
+             '<h1 class="cs-title" data-chars data-rev>%s</h1><dl class="cs-facts" data-rev>%s</dl></header></div>\n') % (style, e(c['name']), dl)
+    page += '<div class="cs-body">\n%s\n%s\n</div>\n</article></main>\n' % ('\n'.join(body), more)
     page += FOOT + '</body>\n</html>\n'
     wr('work/%s/index.html' % c['slug'], page)
 
