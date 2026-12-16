@@ -1691,7 +1691,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         }
         if (thumb) list = [thumb].concat(list);
         // same file under a relative vs absolute URL counts once
-        list = list.map(function (u) { if (isCmp(u)) return u; try { return new URL(u, location.href).href; } catch (e) { return u; } });
+        list = list.map(function (u) { if (isCmp(u)) return u; try { return new URL(u, document.baseURI).href; } catch (e) { return u; } });
         return list.filter(function (u, i) { return list.indexOf(u) === i; });
       }
       // Only offer "next" for images that really load (some case links are dead).
@@ -1712,7 +1712,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
 
       // ---- Case stories: brand-coloured tooltip (desktop) / sticky panel (mobile) ----
       function MOBILE() { return window.innerWidth <= 768 || !!(window.matchMedia && matchMedia('(hover: none)').matches); }
-      function absUrl(u) { try { return new URL(u, location.href).href; } catch (e) { return u; } }
+      function absUrl(u) { try { return new URL(u, document.baseURI).href; } catch (e) { return u; } }
       function pad2(n) { return (n < 10 ? '0' : '') + n; }
       // Story cases (chapters) everywhere; on phones, any case with a description
       // also gets the panel above the image, holding its description.
@@ -1789,7 +1789,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       function imgId() {
         var u = zoom.isVideo ? (zoom.video && (zoom.video.currentSrc || zoom.video.src)) : zoom.slides[zoom.i];
         if (!u) return '';
-        try { var x = new URL(u, location.href); return x.origin === location.origin ? x.pathname : x.href; } catch (e) { return u; }
+        try { var x = new URL(u, document.baseURI); return x.origin === location.origin ? x.pathname : x.href; } catch (e) { return u; }
       }
       function sendVote(rec) {
         var consent = window.scarConsent ? window.scarConsent() : null;
