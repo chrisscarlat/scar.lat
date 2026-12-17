@@ -72,6 +72,23 @@ async function locate(ip: string | null): Promise<Geo> {
 
 const clip = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : null);
 
+// Comments: at most COMMENTS_MAX per visitor session (the random "sid" the page makes for one visit) in COMMENTS_WINDOW_MS.
+// Kept in this instance's memory only, nothing is stored; a restart simply resets it.
+const COMMENTS_MAX = 6, COMMENTS_WINDOW_MS = 10 * 60 * 1000;
+const commentLog = new Map<string, number[]>();
+function commentAllowed(sid: unknown): boolean {
+  const key = typeof sid === "string" && sid ? sid.slice(0, 40) : "no-sid";
+  const now = Date.now();
+  const recent = (commentLog.get(key) ?? []).filter((t) => now - t < COMMENTS_WINDOW_MS);
+  if (recent.length >= COMMENTS_MAX) { commentLog.set(key, recent); return false; }
+  recent.push(now);
+  commentLog.set(key, recent);
+  if (commentLog.size > 5000) for (const k of commentLog.keys()) { commentLog.delete(k); if (commentLog.size < 2500) break; }
+  return true;
+}
+// one line of plain text, at most 280 characters, no control characters
+const cleanReason = (v: unknown) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 280) || null : null);
+
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin") || "";
   const cors = { "Access-Control-Allow-Origin": ORIGINS.has(origin) ? origin : "https://scar.lat", "Vary": "Origin" };
@@ -101,20 +118,29 @@ Deno.serve(async (req) => {
   const { why: _why, ...place } = geo;
   const rows = list
     .filter((v: any) => v && typeof v.image === "string" && ["like", "dislike", "none"].includes(v.vote))
+    // honeypot: the page has a hidden field that people never fill; a bot that does is dropped without a word
+    .filter((v: any) => !(typeof v.hp === "string" && v.hp.trim() !== ""))
+    // a comment-only row (vote "none") is dropped when it is empty or this session sent too many; a vote that carries a reason keeps the vote
+    .map((v: any) => {
+      const reason = cleanReason(v.reason);
+      if (!reason) return { ...v, reason: null };
+      return commentAllowed(v.sid) ? { ...v, reason } : { ...v, reason: null, dropComment: true };
+    })
+    .filter((v: any) => !(v.vote === "none" && !v.reason))
     .map((v: any) => ({
       image: clip(v.image, 500)!,
       project: clip(v.project, 120),
       vote: v.vote,
       lang: clip(v.lang, 10),
       device: v.device === "mobile" ? "mobile" : "desktop",
-      reason: clip(v.reason, 140),
+      reason: v.reason,
       reason_vote: v.reason_vote === "like" || v.reason_vote === "dislike" ? v.reason_vote : null,
       client_ts: typeof v.ts === "string" && !isNaN(Date.parse(v.ts)) ? v.ts : null,
       // seconds the case was open when the vote was cast (0 to 1800); null from the logo page
       time_open_s: Number.isFinite(Number(v.secs)) && v.secs !== null && v.secs !== "" ? Math.max(0, Math.min(1800, Math.round(Number(v.secs)))) : null,
       ...place,
     }));
-  if (!rows.length) return new Response("empty", { status: 400, headers: cors });
+  if (!rows.length) return new Response(JSON.stringify({ ok: 0 }), { headers: { ...cors, "content-type": "application/json" } }); // nothing to keep (empty or filtered comment): not an error
   // A column whose migration has not run yet (reason, reason_vote, time_open_s)
   // must never cost the vote: drop that one field and try again.
   const OPTIONAL = new Set(["reason", "reason_vote", "time_open_s"]);
