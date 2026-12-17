@@ -567,6 +567,199 @@ def build_todo():
         out.append('')
     return '\n'.join(out)
 
+# --- portfolio page: scar.lat/portfolio/ (job applications) -----------------------------------------
+# Facts (name, city, year, result, images) come from tools/work.json and assets/case-studies.js.
+# The labelled parts are short quotes of what the case data says; a part the data does not cover is left out.
+PORTFOLIO_FOR = 'Forward Deployed Product Designer, Banyan Software'
+PORTFOLIO_CASES = ['Amazon Germany Credit Card App', 'Heinemann', 'Aleph Alpha AI', 'Grover', 'FinanceFox (wefox)',
+                   'ADAC', 'ADAMOS', 'shiftmove', 'DISTRICT BERLIN']
+PF = {
+    'Amazon Germany Credit Card App': {
+        'name': 'Amazon Credit Card App',
+        'lede': 'The credit card app of Amazon Germany.',
+        'contribution': 'Sole UX and UI designer, freelance. UX and UI design of the whole app: onboarding, account management and daily use flows.',
+        'constraints': 'Held to Amazon scale standards of reliability and polish.',
+        'images': [('img/amazon-app-poster.webp', None, 'cover'), ('img/amazon.gif', 40, 'cover')]},
+    'Aleph Alpha AI': {
+        'lede': 'Builds large language models in Europe, for companies and governments that need AI they control.',
+        'problem': 'The brand still looked like a research project. The old logo used diagonal stripes very close to those of Aleph, a venture capital fund, a risk for a company about to raise money.',
+        'contribution': 'First designer, October 2021 to February 2022. Logo, brand, website and product interfaces.',
+        'constraints': 'Most AI websites of 2021 and 2022 looked alike, dark and technical or soft and abstract. ALEPH ALPHA had to look European, serious and its own.',
+        'shipped': 'A mark of rounded strokes that reads as both aleph and alpha, an icon family, black and white with one lime signal colour, keynote templates, and a rebuilt website with a component set the team could use without a designer in the loop.',
+        'images': [('case-studies/aleph-alpha/old-vs-new.jpg', None, 'cover'), ('case-studies/aleph-alpha/new-website-2021.jpg', None, 'cover'), ('case-studies/aleph-alpha/brand-mockups.jpg', None, 'cover')]},
+    'Grover': {
+        'lede': 'Rents out tech by the month: 1, 3, 6 or 12 month plans, 1500+ products, no contract, no deposit.',
+        'problem': 'The shop and website were full of conflicts and bugs, with over 16,000 lines of CSS in the front end.',
+        'contribution': 'Founding Designer. I led design and shaped the brand and the product from 2016 to 2018.',
+        'constraints': 'A few hundred conversions a day, so the shop had to stay live while it was fixed. Clean, coded libraries replaced single elements, then parts of pages, then whole pages.',
+        'images': [('img/grover/home-after.webp', None, 'cover'), ('img/grover/dashboard-dark.webp', None, 'cover'), ('img/grover/checkout-steps.webp', None, 'cover')]},
+    'FinanceFox (wefox)': {
+        'name': 'wefox (FinanceFox)',
+        'lede': 'The Zurich insurance start-up that became wefox, with all your insurances, tariffs and benefits in one app.',
+        'contribution': 'Founding product and brand designer. Creative direction, rebrand and app redesign.',
+        'shipped': 'A new mark, a fox head cut into a navy shield, with a fox character and a palette taken from him. A redesigned app, dark navy with Flamingo buttons, with the user flow mapped screen by screen from onboarding and SMS verification to the policies. The website.',
+        'images': [('img/financefox/app-screens.webp', None, 'cover'), ('img/financefox/website.webp', None, 'cover'), ('img/financefox/logo-after.webp', None, 'contain')]},
+    'DISTRICT BERLIN': {
+        'lede': 'A DJ VR simulator, built together with Denyo from Beginner.',
+        'contribution': 'Chief Creative Officer. Branding, game design and web design.',
+        'shipped': 'An immersive experience that bridges Berlin club culture and virtual space. Won the Epic Games MegaGrant in 2024. Cut concept-to-pitch time by 70% and brought the relaunch forward by 8+ months.',
+        'images': [('img/district-home.jpg', None, 'cover'), ('img/district-vision.jpg', None, 'cover'), ('img/district2.png', None, 'cover')]},
+}
+PF_AI = [('portfolio/img/front-style-home.jpg', 'front.style, the landing page'),
+         ('portfolio/img/front-style-certil.jpg', 'A brand library on its own subdomain'),
+         ('portfolio/img/front-style-whybrilliant.jpg', 'Another brand library')]
+PF_LINKS = [('scar.lat', 'https://scar.lat'), ('scar.lat/cv/', 'https://scar.lat/cv/'), ('github.com/chrisscarlat', 'https://github.com/chrisscarlat'),
+            ('linkedin.com/in/scarlat', 'https://www.linkedin.com/in/scarlat'), ('chris@scar.lat', 'mailto:chris@scar.lat'), ('calendar.scar.lat', 'https://calendar.scar.lat')]
+PF_CSS = """
+:root{--ink:#111114;--text:#44464e;--muted:#8a8c96;--line:#e3e4e8;--soft:#f4f4f6;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font-family:"Geist",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}p{margin:0}img{display:block}
+.cap{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;line-height:1.3}.muted{color:var(--muted)}
+.ln{color:var(--ink);background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s}.ln:hover{background-size:100% 1px}
+.topbar{position:sticky;top:0;z-index:5;background:#fffffff2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px var(--pad);border-bottom:1px solid var(--line)}
+.topbar nav{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.dlpdf{color:#fff!important;background:var(--ink);border-radius:99px;padding:8px 16px}
+.pg{padding:clamp(40px,7vw,96px) var(--pad);border-bottom:1px solid var(--line)}
+.cover{min-height:calc(100vh - 54px);display:flex;flex-direction:column;justify-content:space-between}
+.cover h1{font-size:clamp(54px,11vw,170px);line-height:.9;letter-spacing:-.05em;font-weight:600;margin:0;color:var(--ink)}
+.cover .role{font-size:clamp(18px,2.2vw,30px);letter-spacing:-.02em;color:var(--ink);margin-top:22px}
+.cover .meta{margin-top:10px;color:var(--muted);font-size:clamp(14px,1.4vw,18px)}
+.cover .for{margin-top:36px}
+.links{display:flex;flex-wrap:wrap;gap:10px 30px;font-size:15px}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.proj h2{font-size:clamp(30px,4vw,54px);line-height:1;letter-spacing:-.04em;font-weight:600;color:var(--ink);margin:10px 0 0}
+.proj .lede{margin-top:14px;color:var(--ink);font-size:16px}
+.parts{margin-top:26px;display:grid;gap:16px}
+.part{border-top:1px solid var(--line);padding-top:10px}.part .cap{color:var(--muted);margin-bottom:5px}.part p{font-size:14px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shots figure{margin:0;background:var(--soft);border-radius:6px;overflow:hidden;aspect-ratio:16/10}.shots figure:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.shots img{width:100%;height:100%;object-fit:cover}.shots img.contain{object-fit:contain;padding:8%}
+.ai h2{font-size:clamp(34px,5vw,72px);line-height:1;letter-spacing:-.045em;font-weight:600;color:var(--ink);margin:10px 0 0}
+.ai .txt{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);margin-top:24px;font-size:16px;color:var(--ink)}
+.ai .shots{margin-top:30px;grid-template-columns:repeat(3,1fr)}.ai .shots figure,.ai .shots figure:first-child{grid-column:auto;aspect-ratio:auto;background:none;overflow:visible}
+.ai .shots img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:var(--soft)}
+.ai figcaption{font-size:11px;color:var(--muted);margin-top:6px}
+.end{min-height:60vh;display:flex;flex-direction:column;justify-content:space-between;border-bottom:0}
+.end h2{font-size:clamp(44px,8vw,120px);line-height:.92;letter-spacing:-.05em;font-weight:600;color:var(--ink);margin:0}
+@media (max-width:860px){.proj,.ai .txt{grid-template-columns:1fr}.ai .shots{grid-template-columns:1fr}}
+@page{size:A4 landscape;margin:0}
+@media print{
+  html,body{width:297mm}body{font-size:9.4pt;line-height:1.45}
+  .topbar{display:none}
+  .pg{width:297mm;height:209.6mm;overflow:hidden;padding:15mm 17mm 13mm;border:0;break-after:page;page-break-after:always;display:flex;flex-direction:column;justify-content:center}
+  .pg.end{break-after:auto;page-break-after:auto}
+  .cover{min-height:0;justify-content:space-between}
+  .cover h1{font-size:88pt}.cover .role{font-size:19pt;margin-top:5mm}.cover .meta{font-size:11pt}.cover .for{margin-top:8mm}.links{font-size:10pt;gap:2mm 8mm}
+  .proj{display:grid;grid-template-columns:92mm 1fr;gap:12mm;align-items:center}
+  .proj h2{font-size:27pt}.proj .lede{font-size:9.6pt;margin-top:3mm}.parts{margin-top:5mm;gap:3.2mm}.part{padding-top:2mm}.part p{font-size:8.5pt;line-height:1.4}.part .cap{font-size:6.4pt;margin-bottom:1mm}
+  .shots{gap:3mm}.shots figure{border-radius:1.2mm}
+  .proj .shots figure:first-child{aspect-ratio:16/8.6}.proj .shots figure{aspect-ratio:16/9.4}
+  .ai .txt{grid-template-columns:6fr 5fr}.ai .shots{grid-template-columns:repeat(3,1fr)}
+  .ai h2{font-size:36pt}.ai .txt{font-size:10pt;margin-top:5mm;gap:10mm}.ai .shots{margin-top:7mm;gap:4mm}.ai figcaption{font-size:6.6pt;margin-top:1.4mm}
+  .end{min-height:0;justify-content:space-between}.end h2{font-size:64pt}
+  .ln{background:none}
+}
+"""
+
+
+def pf_shot(src, frame, name):
+    """Resize a source image (or one frame of a gif) into portfolio/img/ and return its web path."""
+    from PIL import Image
+    out = 'portfolio/img/%s.jpg' % name
+    im = Image.open(os.path.join(ROOT, src))
+    if frame:
+        im.seek(frame)
+    if im.mode in ('RGBA', 'LA', 'P'):
+        im = im.convert('RGBA')
+        bg = Image.new('RGB', im.size, (255, 255, 255))
+        bg.paste(im, mask=im.split()[-1])
+        im = bg
+    im = im.convert('RGB')
+    im.thumbnail((1500, 1500))
+    os.makedirs(os.path.join(ROOT, 'portfolio/img'), exist_ok=True)
+    im.save(os.path.join(ROOT, out), quality=80, optimize=True, progressive=True)
+    return '/' + out
+
+
+def build_portfolio():
+    skipped, secs = [], []
+    for key in PORTFOLIO_CASES:
+        pf = PF.get(key)
+        case = next((c for c in CASES if c['key'] == key), None)
+        if not pf or not case or key not in DATA:
+            skipped.append(key)
+            continue
+        d = DATA[key]
+        shots = []
+        for i, (src, frame, fit) in enumerate(pf['images']):
+            if os.path.exists(os.path.join(ROOT, src)):
+                shots.append((pf_shot(src, frame, '%s-%d' % (case['slug'], i + 1)), fit))
+        if not shots:
+            skipped.append(key)
+            continue
+        year = d['year'] if str(d.get('year', '')).startswith(case['year'] or '#') else case['year']
+        city = case.get('city') or d.get('city')
+        parts = ''
+        for lab, k in (('The problem', 'problem'), ('My contribution', 'contribution'), ('Constraints', 'constraints'), ('What shipped', 'shipped')):
+            txt = pf.get(k)
+            if k == 'shipped' and not txt:
+                txt = case.get('result')
+            if txt:
+                parts += '<div class="part"><div class="cap">%s</div><p>%s</p></div>' % (lab, e(plain(txt)))
+        name = pf.get('name', case['name'])
+        figs = ''.join('<figure><img src="%s" alt="%s, image %d"%s></figure>' % (u, e(name), i + 1, ' class="contain"' if fit == 'contain' else '')
+                       for i, (u, fit) in enumerate(shots))
+        secs.append('<section class="pg proj" id="%s"><div><div class="cap muted">%s, %s</div><h2>%s</h2><p class="lede">%s</p><div class="parts">%s</div></div>'
+                    '<div class="shots">%s</div></section>' % (case['slug'], e(city), e(plain(year)), e(name), e(plain(pf['lede'])), parts, figs))
+    ai_figs = ''.join('<figure><img src="%s" alt="%s"><figcaption>%s</figcaption></figure>' % ('/' + u, e(c), e(c)) for u, c in PF_AI)
+    links = ''.join('<a class="ln" href="%s">%s</a>' % (h, t) for t, h in PF_LINKS)
+    pdf = 'Chris-Scarlat-Portfolio.pdf'
+    page = '''<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chris Scarlat, Portfolio</title>
+<meta name="description" content="Selected work of Chris Scarlat, Product and Brand Designer in Berlin.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="/fav/fav.ico" sizes="any">
+<link rel="icon" href="/fav/fav.svg">
+<link rel="stylesheet" href="/assets/geist.css">
+<style>%(css)s</style>
+</head>
+<body>
+<header class="topbar cap"><a href="/">Chris Scarlat</a><nav aria-label="Links"><a class="ln" href="/cv/">CV</a><a class="ln" href="https://calendar.scar.lat">Book a call</a><a class="dlpdf" href="%(pdf)s" download>Download PDF</a></nav></header>
+<main>
+<section class="pg cover"><div><h1>Chris Scarlat</h1><p class="role">Product and Brand Designer</p><p class="meta">Berlin. Designing since 1996.</p><p class="cap muted for">Portfolio for %(for)s</p></div><div class="links">%(links)s</div></section>
+%(secs)s
+<section class="pg ai"><div class="cap muted">Built with AI</div><h2>front.style</h2>
+<div class="txt"><p>front.style is a working platform for brand libraries that I designed and developed with Claude Code: a subdomain per brand, sign-in, shared access and a Supabase backend.</p><p>scar.lat itself is also built and maintained with Claude Code.</p></div>
+<div class="shots">%(ai)s</div></section>
+<section class="pg end"><h2>Let's talk.</h2><div class="links">%(links)s</div></section>
+</main>
+</body>
+</html>
+''' % {'css': PF_CSS, 'pdf': pdf, 'for': e(PORTFOLIO_FOR), 'links': links, 'secs': '\n'.join(secs), 'ai': ai_figs}
+    wr('portfolio/index.html', page)
+    return skipped
+
+
+def render_portfolio_pdf():
+    """Print portfolio/ to portfolio/Chris-Scarlat-Portfolio.pdf with headless Chrome (python3 tools/build-work.py --pdf)."""
+    import subprocess, time
+    chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+    srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8795', '--bind', '127.0.0.1'], cwd=ROOT,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        time.sleep(1.5)
+        subprocess.run([chrome, '--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--virtual-time-budget=20000',
+                        '--print-to-pdf=' + os.path.join(ROOT, 'portfolio/Chris-Scarlat-Portfolio.pdf'),
+                        'http://127.0.0.1:8795/portfolio/'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    finally:
+        srv.terminate()
+
+
 
 if __name__ == '__main__':
     order = sorted(CASES, key=lambda c: sort_key(c['name']))
@@ -580,4 +773,9 @@ if __name__ == '__main__':
     build_sitemap()
     extra = rd('tools/todo-intro.md') if os.path.exists(os.path.join(ROOT, 'tools/todo-intro.md')) else ''
     wr('CASE-STUDIES-TODO.md', extra + build_todo())
+    skipped = build_portfolio()
+    if skipped:
+        print('portfolio: no case data or images for ' + ', '.join(skipped))
+    if '--pdf' in sys.argv:
+        render_portfolio_pdf()
     print('%d case pages, %d brands in the index, %d open points' % (len(CASES), len(bs), len(TODO)))
