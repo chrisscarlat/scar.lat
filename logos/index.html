@@ -436,6 +436,8 @@
         desc: 'Two half-circles that build a D and a C out of fine radiating lines, like sound fanning out. Made for the festival\'s 2nd edition.' },
       { slug: 'amazoncard', name: 'Amazon Credit Card', industry: 'Fintech · E-commerce', location: 'Munich\nGermany', year: '2019',
         desc: 'The word card above Amazon\'s smile, for the Amazon credit card app in Germany.' },
+      { slug: 'amazoncard-debit', name: 'Amazon Card', industry: 'Fintech · E-commerce', location: 'Munich\nGermany', year: '2018',
+        desc: 'Made for the Amazon credit card app in Germany, in the step from credit to debit: a card mark that works for both.' },
       { slug: 'thiagolima', name: 'Thiago Lima Training', industry: 'Personal training', location: 'Sydney\nAustralia', year: '2018',
         desc: 'A row of peaks that rise and fall like a workout: effort, rest, effort.' },
       { slug: 'healthquotient', name: 'Health Quotient', industry: 'Health', location: 'Melbourne\nAustralia', year: '2018',
@@ -447,7 +449,7 @@
     var MOBILE = function () { return window.innerWidth <= 768; };
     var $ = function (s, r) { return (r || document).querySelector(s); };
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-    var SV = '?v=20261211c'; // bump when logo files change, so browsers fetch the new ones
+    var SV = '?v=20261221a'; // bump when logo files change, so browsers fetch the new ones
     var src = function (l) { return './svg/' + l.slug + '.svg' + SV; };
     var id = function (l) { return '/logos/svg/' + l.slug + '.svg'; };
 
