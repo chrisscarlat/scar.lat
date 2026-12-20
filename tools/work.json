@@ -27,6 +27,19 @@
    "city": "Heidelberg"
   },
   {
+   "slug": "adac-credit-card-app",
+   "key": "ADAC Credit Card App",
+   "name": "ADAC Credit Card App",
+   "group": "Fintech, finance and insurance",
+   "year": "2019",
+   "startYear": "2019",
+   "city": "Berlin",
+   "role": null,
+   "did": "UX and UI design of the credit card app, with onboarding flows, protection packages and installment payments",
+   "result": null,
+   "brand": "ADAC"
+  },
+  {
    "slug": "amazon-credit-card-app",
    "key": "Amazon Germany Credit Card App",
    "name": "Amazon Germany Credit Card App",
@@ -368,11 +381,6 @@
    "year": "2018",
    "start": "2018"
   },
-  "client:Client-adac.svg": {
-   "city": "Berlin",
-   "year": "2018",
-   "start": "2018"
-  },
   "client:Client-adamos.svg": {
    "group": "Technology and apps",
    "city": "Darmstadt",
@@ -665,7 +673,8 @@
  "clientLogos": {
   "_about": "Logo files in the home page grid. name is the alt text. case links the logo's brand to its case study in the index.",
   "Client-adac.svg": {
-   "name": "ADAC"
+   "name": "ADAC",
+   "case": "adac-credit-card-app"
   },
   "Client-adamos.svg": {
    "name": "ADAMOS"
