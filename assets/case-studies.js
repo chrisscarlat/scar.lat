@@ -812,17 +812,67 @@ window.CASE_STUDIES = {
   ],
   "url": "https://www.cultural.design/portfolio/tedx-amsterdam/"
  },
+ "ADAC Credit Card App": {
+  "title": "ADAC Credit Card App",
+  "client": "ADAC",
+  "city": "Berlin",
+  "industry": "Fintech / Mobility club",
+  "year": "2019",
+  "deliverables": "UX design, UI design, Mobile app, User flows",
+  "hero": "./case-studies/adac/app-screens.jpg",
+  "brandColor": "#FFCC00",
+  "brandText": "#111111",
+  "story": [
+   {
+    "title": "A card app in ADAC yellow",
+    "images": [],
+    "text": "The ADAC credit card is a product of Landesbank Berlin (LBB). I designed its app in the ADAC corporate design: the yellow block logo, a black card and a clear yellow tab bar. It uses the same structure as the Amazon card app I designed for the same bank, with its own content."
+   },
+   {
+    "title": "Overview, transactions, packages, financing, card",
+    "images": [],
+    "text": "Five tabs: Overview shows the spend since the last statement as a ring, with an offer for the Platin card. Transactions shows the balance over time and every payment. Packages sells protection, savings and travel cover as three tiles. Financing holds limit increase, part payment, drawing credit, paying in credit and three installments. Card has the card itself, with PIN change and a temporary freeze."
+   },
+   {
+    "title": "Every flow mapped",
+    "images": [
+     "./case-studies/adac/flow-onboarding-to-payments.jpg",
+     "./case-studies/adac/flow-payment-protection.jpg"
+    ],
+    "text": "Behind the screens sits a full map of the app: onboarding with login, credit card number, new username and password, mobile and email check and a PIN; then each tab, and the installment and payment-protection flows with their states, from first offer to confirmation."
+   }
+  ]
+ },
  "Amazon Germany Credit Card App": {
   "title": "Amazon Germany Credit Card App",
   "client": "Amazon",
   "city": "Munich",
   "industry": "Fintech / E-commerce",
   "year": "2018–2020",
+  "deliverables": "UX design, UI design, Mobile app, Web app",
   "hero": "./img/amazon.gif",
-  "images": [],
-  "paras": [
-   "As sole UX/UI designer, working freelance, I designed the Amazon Germany credit-card app, used daily by around two million people.",
-   "The work covered the end-to-end experience: onboarding, account management and daily-use flows, held to Amazon-scale standards of reliability and polish. The detailed case study is password-protected."
+  "story": [
+   {
+    "title": "The app",
+    "images": [
+     "./case-studies/amazon/app-screens.jpg"
+    ],
+    "text": "As sole UX/UI designer, working freelance, I designed the Amazon Germany credit-card app, used daily by around two million people. The Amazon Credit Card is issued in Germany by Landesbank Berlin (LBB), so the app had to carry Amazon's look and LBB's banking rules together. I drew it dark, with Amazon's orange for the balance and teal for bonus points."
+   },
+   {
+    "title": "Five tabs for daily use",
+    "images": [],
+    "text": "The app is built around five tabs: Overview, Transactions, Points, Financing and Card. Overview shows what you have spent since the last statement as a single ring, with your bonus points beside it. Financing gathers a limit increase, part payment, drawing credit, paying in credit and paying Amazon purchases in three installments, each as its own coloured card."
+   },
+   {
+    "title": "The same account on the web",
+    "images": [
+     "./case-studies/amazon/web-transactions.jpg",
+     "./case-studies/amazon/web-financing.jpg",
+     "./case-studies/amazon/web-installments.jpg"
+    ],
+    "text": "I also designed a desktop version of the account, for people who check their card at a computer. It has the transaction list by category with a detail panel and a button to dispute a payment, the financing products, a short explainer for how to buy with the three-installment payment, and an inbox for statements and messages."
+   }
   ],
   "url": "https://www.cultural.design/portfolio/amazon/"
  },
