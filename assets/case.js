@@ -53,6 +53,7 @@
     if (!root || root.dataset.enhanced) return;
     root.dataset.enhanced = '1';
     [].forEach.call(root.querySelectorAll('.cs-cmp'), compare);
+    [].forEach.call(root.querySelectorAll('[data-car]'), carousel);
     var holder = root.closest('.cs-sheet') || document.documentElement;
     holder.classList.add('cs-js');
     var reveal = [].slice.call(root.querySelectorAll('[data-rev]'));
@@ -137,6 +138,95 @@
       if (k) { e.preventDefault(); go(t + k); }
     });
     paint();
+  }
+
+  // screens carousel: drag it, or just move the cursor to the left / right side and it scrolls that way;
+  // a thin line underneath shows how many screens there are and which ones you see
+  var curs;
+  function cursor() {
+    if (curs) return curs;
+    curs = document.createElement('div'); curs.className = 'cs-curs'; curs.setAttribute('aria-hidden', 'true');
+    var a = 'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"';
+    curs.innerHTML = '<span>Drag</span><svg class="l" ' + a + '><path d="M19 12H5M11 6l-6 6 6 6"/></svg><svg class="r" ' + a + '><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    document.body.appendChild(curs); return curs;
+  }
+  function carousel(car) {
+    if (car.dataset.carOn) return; car.dataset.carOn = '1';
+    var track = car.querySelector('.cs-phones'), figs = [].slice.call(track.children).filter(function (n) { return n.tagName === 'FIGURE'; });
+    if (figs.length < 2) return;
+    car.classList.add('on');
+    track.tabIndex = 0; track.setAttribute('role', 'group'); track.setAttribute('aria-label', 'Screens, ' + figs.length + ' in total. Drag, or use the arrow keys.');
+    var bar = document.createElement('div'); bar.className = 'cs-bar'; bar.setAttribute('aria-hidden', 'true');
+    var segs = document.createElement('div'); segs.className = 'cs-segs';
+    var thumb = document.createElement('b'), count = document.createElement('span'); count.className = 'cs-count';
+    figs.forEach(function (_, k) { if (k) { var t = document.createElement('i'); t.style.left = (k / figs.length * 100) + '%'; segs.appendChild(t); } });
+    segs.appendChild(thumb); bar.appendChild(segs); bar.appendChild(count); car.appendChild(bar);
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    function edge() { // first screen lines up with the text column
+      var sec = car.closest('.cs-sec') || car.parentNode, l = sec.getBoundingClientRect().left;
+      var e = car.classList.contains('on') && document.body.classList.contains('wk-page') ? l : 0;
+      car.style.setProperty('--edge', Math.max(e, 0) + 'px');
+    }
+    function max() { return track.scrollWidth - track.clientWidth; }
+    function sync() {
+      var sw = track.scrollWidth, cw = track.clientWidth, sl = track.scrollLeft, m = max();
+      var w = Math.min(1, cw / sw);
+      thumb.style.width = (w * 100) + '%'; thumb.style.left = (m > 0 ? sl / m * (1 - w) * 100 : 0) + '%';
+      var tl = track.getBoundingClientRect().left, first = figs.length, last = -1;
+      figs.forEach(function (f, k) { var r = f.getBoundingClientRect(); if (r.right > tl + 12 && r.left < tl + cw - 12) { first = Math.min(first, k); last = Math.max(last, k); } });
+      if (last < 0) { first = 0; last = 0; }
+      if (m > 0 && sl >= m - 2) last = figs.length - 1;
+      count.textContent = (first === last ? pad(first + 1) : pad(first + 1) + '–' + pad(last + 1)) + ' / ' + pad(figs.length);
+    }
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', function () { edge(); sync(); });
+    edge(); sync(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { edge(); sync(); });
+    track.addEventListener('load', sync, true);
+
+    // clicking / dragging the line moves the carousel
+    var sd = false;
+    function toBar(e) { var b = segs.getBoundingClientRect(), w = Math.min(1, track.clientWidth / track.scrollWidth); var f = (e.clientX - b.left) / b.width; track.scrollLeft = Math.max(0, Math.min(1, (f - w / 2) / (1 - w))) * max(); }
+    segs.addEventListener('pointerdown', function (e) { sd = true; segs.setPointerCapture(e.pointerId); toBar(e); });
+    segs.addEventListener('pointermove', function (e) { if (sd) toBar(e); });
+    segs.addEventListener('pointerup', function () { sd = false; }); segs.addEventListener('pointercancel', function () { sd = false; });
+
+    track.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); track.scrollBy({ left: d * (figs[0].offsetWidth + 16), behavior: reduce ? 'auto' : 'smooth' });
+    });
+
+    if (!window.matchMedia('(hover: hover)').matches) return; // touch: plain native swipe
+    var c = cursor(), cx = -100, cy = -100, tx = -100, ty = -100, inside = false, zone = 0, drag = null, moved = false, raf = 0, last = 0;
+    function look() { c.classList.toggle('l', !drag && zone < 0); c.classList.toggle('r', !drag && zone > 0); c.classList.toggle('grab', !!drag); }
+    function loop(now) {
+      raf = 0; var dt = Math.min(48, now - (last || now)) / 16.7; last = now;
+      cx += (tx - cx) * Math.min(1, .28 * dt); cy += (ty - cy) * Math.min(1, .28 * dt);
+      c.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      if (inside && zone && !drag && !reduce) track.scrollLeft += zone * 15 * dt; // the nearer the edge, the faster
+      if (inside || Math.abs(tx - cx) > .5 || Math.abs(ty - cy) > .5) raf = requestAnimationFrame(loop); else last = 0;
+    }
+    function wake() { if (!raf) raf = requestAnimationFrame(loop); }
+    function setZone(e) {
+      var b = track.getBoundingClientRect(), f = (e.clientX - b.left) / b.width, edgeZone = .3;
+      zone = f < edgeZone ? -(edgeZone - f) / edgeZone : f > 1 - edgeZone ? (f - (1 - edgeZone)) / edgeZone : 0;
+      if (zone < 0 && track.scrollLeft <= 0) zone = 0; if (zone > 0 && track.scrollLeft >= max() - 1) zone = 0;
+      c.dataset.z = zone; look();
+    }
+    track.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; inside = true; tx = cx = e.clientX; ty = cy = e.clientY; c.classList.add('show'); setZone(e); wake(); });
+    track.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; inside = false; zone = 0; c.classList.remove('show'); look(); });
+    track.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return; tx = e.clientX; ty = e.clientY;
+      if (drag) { var dx = e.clientX - drag.x; if (Math.abs(dx) > 3) moved = true; track.scrollLeft = drag.s - dx; } else setZone(e);
+      wake();
+    });
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, s: track.scrollLeft }; moved = false; car.classList.add('drag'); track.setPointerCapture(e.pointerId); look();
+    });
+    var end = function () { if (!drag) return; drag = null; car.classList.remove('drag'); look(); };
+    track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end);
+    // the zone keeps updating while the carousel scrolls under a still cursor
+    track.addEventListener('scroll', function () { if (inside && !drag && !(zone > 0 && track.scrollLeft >= max() - 1) && !(zone < 0 && track.scrollLeft <= 0)) return; if (inside && !drag) { if (track.scrollLeft <= 0 && zone < 0) zone = 0; if (track.scrollLeft >= max() - 1 && zone > 0) zone = 0; look(); } }, { passive: true });
   }
 
   window.ScarCase = { enhance: enhance };

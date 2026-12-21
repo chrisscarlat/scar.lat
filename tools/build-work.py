@@ -234,7 +234,7 @@ def ld_script(obj):
 
 def figs_html(figs):
     if figs and all('/screens/' in f for f in figs):  # phone screens: shown at their own 375 px width, never scaled
-        return '<div class="cs-phones">%s</div>' % ''.join(figs)
+        return '<div class="cs-car" data-car><div class="cs-phones">%s</div></div>' % ''.join(figs)
     return '<div class="cs-figs">%s</div>' % ''.join(figs)
 
 
@@ -367,7 +367,7 @@ def build_case(c, prev, nxt):
     ld["isPartOf"] = {"@type": "CollectionPage", "@id": SITE + "/work/#page", "url": SITE + "/work/"}
 
     title = '%s case study · Chris Scarlat' % c['name']
-    extra = '  <link rel="stylesheet" href="/assets/case.css?v=20261221g">\n  <script src="/assets/case.js?v=20261221g" defer></script>\n'
+    extra = '  <link rel="stylesheet" href="/assets/case.css?v=20261221h">\n  <script src="/assets/case.js?v=20261221h" defer></script>\n'
     page = head(title, desc or ('%s, a case study by Chris Scarlat.' % c['name']), url, og, ld_script(ld), extra)
     page += '<body class="wk-page">\n' + top(None, True)
     page += '<a class="wk-x" href="/" aria-label="Close and go back to the work (Esc)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></a>\n'
