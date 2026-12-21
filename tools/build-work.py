@@ -343,6 +343,9 @@ def build_case(c, prev, nxt):
         '<a class="cs-all" href="/work/" aria-label="All case studies" title="All case studies">%s</a>%s' % (
             GRID_ICON.replace('wk-grid', 'wk-grid cs-grid').replace('width="18" height="18"', 'width="26" height="26"'),
             case_card(nxt, 'Next').replace('class="cs-card"', 'class="cs-card next"'))))
+    more += ('<a class="cs-pull" href="/work/%s/" data-pull aria-label="Next case study: %s"><span class="cs-pull-bg"></span>'
+             '<span class="cs-pull-t"><small>Keep scrolling to enter</small><b>%s</b><i class="cs-pull-bar"><u></u></i></span></a>'
+             % (nxt['slug'], e(nxt['name']), e(nxt['name'])))
 
     style = ''
     if d.get('brandColor'):
@@ -370,7 +373,7 @@ def build_case(c, prev, nxt):
     ld["isPartOf"] = {"@type": "CollectionPage", "@id": SITE + "/work/#page", "url": SITE + "/work/"}
 
     title = '%s case study · Chris Scarlat' % c['name']
-    extra = '  <link rel="stylesheet" href="/assets/case.css?v=20261221j">\n  <script src="/assets/case.js?v=20261221j" defer></script>\n'
+    extra = '  <link rel="stylesheet" href="/assets/case.css?v=20261221k">\n  <script src="/assets/case.js?v=20261221k" defer></script>\n'
     page = head(title, desc or ('%s, a case study by Chris Scarlat.' % c['name']), url, og, ld_script(ld), extra)
     page += '<body class="wk-page">\n' + top(None, True)
     page += '<a class="wk-x" href="/" aria-label="Close and go back to the work (Esc)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></a>\n'
