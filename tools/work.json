@@ -128,6 +128,19 @@
    "city": "Zurich"
   },
   {
+   "slug": "givrs",
+   "key": "Giv.rs",
+   "name": "Giv.rs",
+   "group": "Non-profit",
+   "year": "2012",
+   "startYear": "2012",
+   "city": "Amsterdam",
+   "role": null,
+   "did": "Brand, website and interface design for a URL shortener where every short link raises awareness for a charity",
+   "result": null,
+   "brand": "Giv.rs"
+  },
+  {
    "slug": "grover",
    "key": "Grover",
    "name": "Grover",
