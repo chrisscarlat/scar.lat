@@ -38,17 +38,24 @@
     .gl-top h1 { font-size: clamp(34px, 6vw, 76px); line-height: .95; letter-spacing: -.03em; text-transform: uppercase; font-weight: 600; }
     .gl-top p { margin-top: 12px; font-size: 13px; color: #a3a39e; max-width: 360px; }
     .gl-hint { position: absolute; left: 28px; bottom: 22px; z-index: 5; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #8c8c96; pointer-events: none; }
-    .gcard { position: fixed; z-index: 30; width: min(300px, calc(100vw - 24px)); background: #fff; color: #16161a; border-radius: 16px; padding: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.4);
-      opacity: 0; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+    .gcard { position: fixed; z-index: 30; width: min(300px, calc(100vw - 24px)); max-height: min(430px, calc(100vh - 24px)); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+      background: #000; color: #f0f0f2; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; padding: 18px 20px 8px; box-shadow: 0 18px 50px rgba(0,0,0,.6);
+      opacity: 0; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease; pointer-events: none;
+      scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.4) transparent; }
     .gcard.on { opacity: 1; transform: none; pointer-events: auto; }
-    .gcard h2 { font-size: 20px; letter-spacing: -.01em; line-height: 1.2; }
-    .gcard .sub { color: #6b6b66; font-size: 12px; margin-top: 2px; }
-    .gcard ul { list-style: none; margin-top: 12px; border-top: 1px solid #e6e4df; max-height: 240px; overflow: auto; }
-    .gcard li a { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #e6e4df; font-size: 14px; font-weight: 600; }
+    /* the scroll bar runs along the card's own edge, inside the rounded contour */
+    .gcard::-webkit-scrollbar { width: 6px; }
+    .gcard::-webkit-scrollbar-track { background: transparent; margin: 18px 0; }
+    .gcard::-webkit-scrollbar-thumb { background: rgba(255,255,255,.4); border-radius: 3px; border: 1px solid transparent; background-clip: padding-box; }
+    .gcard h2 { font-size: 20px; letter-spacing: -.01em; line-height: 1.2; padding-right: 30px; }
+    .gcard .sub { color: #8c8c96; font-size: 12px; margin-top: 2px; }
+    .gcard ul { list-style: none; margin-top: 12px; border-top: 1px solid rgba(255,255,255,.14); }
+    .gcard li a { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 14px; font-weight: 600; }
+    .gcard li:last-child a { border-bottom: 0; }
     .gcard li a:hover b { text-decoration: underline; }
-    .gcard li img { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: #eee; }
-    .gcard li span { display: block; color: #6b6b66; font-size: 11px; font-weight: 400; }
-    .gcard .x { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; font-size: 18px; line-height: 1; border-radius: 50%; }
+    .gcard li img { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: #222; }
+    .gcard li span { display: block; color: #8c8c96; font-size: 11px; font-weight: 400; }
+    .gcard .x { position: sticky; float: right; top: 0; margin: -6px -8px 0 0; width: 32px; height: 32px; font-size: 20px; line-height: 1; border-radius: 50%; color: #c9c9c4; }
     .gl-list { max-width: 1100px; margin: 0 auto; padding: 72px 28px 96px; }
     .gl-list h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8c8c96; font-weight: 600; margin-bottom: 18px; }
     .gl-list ul { list-style: none; border-top: 1px solid #222; }
@@ -85,7 +92,7 @@
         city.projects.map(p => '<li><a href="/work/' + p.slug + '/">' + (p.thumb ? '<img alt="" src="' + esc(p.thumb) + '" loading="lazy">' : '<span></span>') + '<div><b>' + esc(p.name) + '</b><span>' + esc(p.year) + '</span></div></a></li>').join('') + '</ul>';
       const w = Math.min(300, innerWidth - 24);
       card.style.left = Math.max(12, Math.min(innerWidth - w - 12, x + 16)) + 'px';
-      card.style.top = Math.max(12, Math.min(innerHeight - 340, y - 20)) + 'px';
+      card.style.top = Math.max(12, Math.min(innerHeight - 450, y - 20)) + 'px';
       card.classList.add('on');
     }
     function hide() { card.classList.remove('on'); cardCity = null; pinned = false; }
