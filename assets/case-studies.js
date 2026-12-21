@@ -865,6 +865,16 @@ window.CASE_STUDIES = {
     "text": "The app is built around five tabs: Overview, Transactions, Points, Financing and Card. Overview shows what you have spent since the last statement as a single ring, with your bonus points beside it. Financing gathers a limit increase, part payment, drawing credit, paying in credit and paying Amazon purchases in three installments, each as its own coloured card."
    },
    {
+    "title": "From wireframes to screens",
+    "images": ["./case-studies/amazon/wireframes-to-screens.jpg"],
+    "text": "The app started as a set of dark wireframes: login, the transaction list with its category and chart views, bonus points, card settings with PIN and freeze, installment payment and the inbox. I worked through them screen by screen until each one became a finished design."
+   },
+   {
+    "title": "Testing the look before launch",
+    "images": ["./case-studies/amazon/ab-test-variants.jpg"],
+    "text": "Before launch the look was tested with users in an A/B test run by the bank and its consultants. The mini click dummy had five key screens in ten variants. They differed in the dashboard (a simple one, a scrollable one, or none, starting on transactions), in the key visual (a horseshoe or the Amazon smile) and in the theme, dark or light. Participants rated the themes and each variant, then gave feedback on what they liked and did not like."
+   },
+   {
     "title": "The same account on the web",
     "images": [
      "./case-studies/amazon/web-transactions.jpg",
