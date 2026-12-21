@@ -2753,10 +2753,12 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
 <style>
   /* Logos are plain images: no click, no zoom, no hover scale. Drawn at their real size
      (no transform, no will-change), so the browser keeps them as crisp vectors at any zoom. */
-  #hero #images .item-image.logo-item { cursor: default !important; transition: none !important; }
+  /* logos are smaller and the box around each one lets clicks through to the tiles behind it; only the mark itself shows the hover note */
+  #hero #images .item-image.logo-item { cursor: default !important; transition: none !important; pointer-events: none !important; }
+  #hero #images .item:has(.logo-item) { pointer-events: none; }
   #hero #images .item-image.logo-item img {
     transform: none !important; will-change: auto !important; transition: none !important;
-    padding: 15.5% !important; -webkit-user-drag: none; user-select: none;
+    padding: 27% !important; -webkit-user-drag: none; user-select: none; pointer-events: auto;
   }
   #hero #images .item-image.logo-item:hover img { transform: none !important; }
   #hero #images .item:has(.logo-item), #hero #images .item:has(.logo-item) .item-wrapper { will-change: auto !important; }
