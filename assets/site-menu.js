@@ -4,7 +4,7 @@
 (function () {
   var here = location.pathname.replace(/index\.html$/, '');
   var LINKS = [
-    ['/', 'WORK'], ['/logos/', 'LOGO DESIGN'], ['/gallery/', 'GALLERY'], ['/music/', 'MUSIC'],
+    ['/', 'WORK'], ['/logos/', 'LOGO DESIGN'], ['/gallery/', 'GALLERY'], ['/music/', 'MUSIC'], ['/globe/', 'GLOBE'],
     ['https://linkedin.com/in/scarlat', 'LinkedIn', true]
   ];
   var FOOT = [['https://calendar.scar.lat', 'BOOK CALL'], ['tel:+491705958989', '+49 170 595 8989'], ['/imprint/', 'IMPRINT']];
