@@ -819,13 +819,12 @@ window.CASE_STUDIES = {
   "industry": "Fintech / Mobility club",
   "year": "2019",
   "deliverables": "UX design, UI design, Mobile app, User flows",
-  "hero": "./case-studies/adac/app-screens.jpg",
   "brandColor": "#FFCC00",
   "brandText": "#111111",
   "story": [
    {
     "title": "A card app in ADAC yellow",
-    "images": [],
+    "images": ["./case-studies/adac/screens/splash.jpg", "./case-studies/adac/screens/overview.jpg", "./case-studies/adac/screens/transactions.jpg", "./case-studies/adac/screens/packages.jpg", "./case-studies/adac/screens/card.jpg", "./case-studies/adac/screens/financing.jpg"],
     "text": "The ADAC credit card is a product of Landesbank Berlin (LBB). I designed its app in the ADAC corporate design: the yellow block logo, a black card and a clear yellow tab bar. It uses the same structure as the Amazon card app I designed for the same bank, with its own content."
    },
    {
@@ -836,8 +835,7 @@ window.CASE_STUDIES = {
    {
     "title": "Every flow mapped",
     "images": [
-     "./case-studies/adac/flow-onboarding-to-payments.jpg",
-     "./case-studies/adac/flow-payment-protection.jpg"
+     "./case-studies/adac/flow-map.jpg"
     ],
     "text": "Behind the screens sits a full map of the app: onboarding with login, credit card number, new username and password, mobile and email check and a PIN; then each tab, and the installment and payment-protection flows with their states, from first offer to confirmation."
    }
@@ -855,7 +853,7 @@ window.CASE_STUDIES = {
    {
     "title": "The app",
     "images": [
-     "./case-studies/amazon/app-screens.jpg"
+     "./case-studies/amazon/screens/dark-splash.jpg", "./case-studies/amazon/screens/dark-overview.jpg", "./case-studies/amazon/screens/dark-transactions.jpg", "./case-studies/amazon/screens/dark-points.jpg", "./case-studies/amazon/screens/dark-financing.jpg", "./case-studies/amazon/screens/dark-card.jpg"
     ],
     "text": "As sole UX/UI designer, working freelance, I designed the Amazon Germany credit-card app, used daily by around two million people. The Amazon Credit Card is issued in Germany by Landesbank Berlin (LBB), so the app had to carry Amazon's look and LBB's banking rules together. I drew it dark, with Amazon's orange for the balance and teal for bonus points."
    },
@@ -870,6 +868,11 @@ window.CASE_STUDIES = {
     "text": "The app started as a set of dark wireframes: login, the transaction list with its category and chart views, bonus points, card settings with PIN and freeze, installment payment and the inbox. I worked through them screen by screen until each one became a finished design."
    },
    {
+   "title": "Dark and light",
+   "images": ["./case-studies/amazon/screens/light-splash.jpg", "./case-studies/amazon/screens/light-overview.jpg", "./case-studies/amazon/screens/light-transactions.jpg", "./case-studies/amazon/screens/light-points.jpg", "./case-studies/amazon/screens/light-financing.jpg", "./case-studies/amazon/screens/light-card.jpg"],
+   "text": "Every screen exists in two themes. The dark one is the one above; the light one keeps the same layout on white, with the same orange and teal accents. Both went into the user test."
+  },
+  {
     "title": "Testing the look before launch",
     "images": ["./case-studies/amazon/ab-test-variants.jpg"],
     "text": "Before launch the look was tested with users in an A/B test run by the bank and its consultants. The mini click dummy had five key screens in ten variants. They differed in the dashboard (a simple one, a scrollable one, or none, starting on transactions), in the key visual (a horseshoe or the Amazon smile) and in the theme, dark or light. Participants rated the themes and each variant, then gave feedback on what they liked and did not like."

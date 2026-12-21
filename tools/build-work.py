@@ -133,7 +133,7 @@ body{font-family:Geist,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.5
 a{color:inherit}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:9;background:#16161a;color:#fff;padding:8px 12px;border-radius:8px}
 .wk-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 28px;text-transform:uppercase;font-size:14px;font-weight:600}
-.wk-top a{text-decoration:none}.wk-top nav{display:flex;flex-wrap:wrap;gap:6px 22px}.wk-top nav a{opacity:.6}.wk-top nav a:hover,.wk-top nav a[aria-current]{opacity:1}
+.wk-top a{text-decoration:none}.wk-grid{display:block;fill:currentColor}.wk-top nav a:has(.wk-grid){display:inline-flex;align-items:center}.wk-top nav{display:flex;flex-wrap:wrap;gap:6px 22px}.wk-top nav a{opacity:.6}.wk-top nav a:hover,.wk-top nav a[aria-current]{opacity:1}
 .wk-head{background:var(--bc,#f3f2ef);color:var(--bt,#16161a);padding:72px 28px 56px}
 .wk-head>*{max-width:1080px;margin-left:auto;margin-right:auto}
 .wk-kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
@@ -207,13 +207,18 @@ def lk(href, text, attrs=''):
     return '<a class="lk" href="%s"%s>%s<span class="lk-l"></span></a>' % (href, attrs, text)
 
 
+GRID_ICON = ('<svg class="wk-grid" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false">'
+             '<rect x="1" y="1" width="7" height="7" rx="1"/><rect x="10" y="1" width="7" height="7" rx="1"/>'
+             '<rect x="1" y="10" width="7" height="7" rx="1"/><rect x="10" y="10" width="7" height="7" rx="1"/></svg>')
+
+
 def top(current, fancy=False):
-    nav = [('/', 'Work'), ('/work/', 'All case studies'), ('/logos/', 'Logo design'), ('/gallery/', 'Gallery')]
+    nav = [('/', 'Work'), ('/work/', GRID_ICON), ('/logos/', 'Logo design'), ('/gallery/', 'Gallery')]
     if fancy:
-        links = ''.join(lk(h, t, ' aria-current="page"' if h == current else '') for h, t in nav)
+        links = ''.join(lk(h, t, (' aria-current="page"' if h == current else '') + (' aria-label="All case studies" title="All case studies"' if h == '/work/' else '')) for h, t in nav)
         return ('<a class="skip" href="#main">Skip to content</a>\n<header class="wk-top">%s'
                 '<nav aria-label="Site">%s</nav></header>\n' % (lk('/', 'Chris Scarlat'), links))
-    links = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == current else '', t) for h, t in nav)
+    links = ''.join('<a href="%s"%s%s>%s</a>' % (h, ' aria-current="page"' if h == current else '', ' aria-label="All case studies" title="All case studies"' if h == '/work/' else '', t) for h, t in nav)
     return ('<a class="skip" href="#main">Skip to content</a>\n<header class="wk-top"><a href="/">Chris Scarlat</a>'
             '<nav aria-label="Site">%s</nav></header>\n' % links)
 
@@ -227,13 +232,50 @@ def ld_script(obj):
 
 
 def figs_html(figs):
-    # one image: shown at its own size. Two or more: a side-scrolling carousel, never squeezed into a grid.
-    if len(figs) < 2:
-        return '<div class="cs-figs">%s</div>' % ''.join(figs)
-    figs = [f.replace(' data-rev', '') for f in figs]  # sideways images must not wait for the vertical reveal
-    return ('<div class="cs-car" data-car><div class="cs-track" tabindex="0" aria-label="Images, scroll sideways">%s</div>'
-            '<button type="button" class="cs-nav prev" aria-label="Previous image">&#8592;</button>'
-            '<button type="button" class="cs-nav next" aria-label="Next image">&#8594;</button></div>') % ''.join(figs)
+    if figs and all('/screens/' in f for f in figs):  # phone screens: shown at their own 375 px width, never scaled
+        return '<div class="cs-phones">%s</div>' % ''.join(figs)
+    return '<div class="cs-figs">%s</div>' % ''.join(figs)
+
+
+THUMB_FALLBACK = {'amazon-credit-card-app': 'img/amazon-app-poster.webp'}
+
+
+def gif_still(u, slug):
+    """A still JPG from the middle of a GIF, so a card can show it without loading the animation."""
+    from PIL import Image
+    src = os.path.join(ROOT, u.lstrip('./'))
+    out = 'case-studies/_thumbs/%s.jpg' % slug
+    try:
+        os.makedirs(os.path.join(ROOT, 'case-studies/_thumbs'), exist_ok=True)
+        im = Image.open(src)
+        im.seek(max(0, getattr(im, 'n_frames', 1) // 3))
+        im = im.convert('RGB')
+        im.thumbnail((900, 900))
+        im.save(os.path.join(ROOT, out), quality=80, optimize=True)
+        return absu(out)
+    except Exception:
+        return None
+
+
+def case_thumb(c):
+    if c['slug'] in THUMB_FALLBACK:
+        return absu(THUMB_FALLBACK[c['slug']])
+    d = DATA[c['key']]
+    cands = ([d.get('hero')] + [u for st in d.get('story') or [] for u in st.get('images') or []] + list(d.get('images') or []))
+    for u in cands:
+        if u and not u.startswith('compare:') and '/screens/' not in u and re.search(r'\.(jpe?g|png|webp)$', u, re.I):
+            return absu(u)
+    for u in cands:
+        if u and not u.startswith('http') and u.lower().endswith('.gif'):
+            return gif_still(u, c['slug'])
+    return None
+
+
+def case_card(c, label):
+    t = case_thumb(c)
+    img = '<img src="%s" alt="%s, preview" loading="lazy" decoding="async">' % (e(t), e(c['name'])) if t else ''
+    return ('<a class="cs-card" href="/work/%s/">%s<span class="cs-card-t"><small>%s</small><b>%s</b></span></a>'
+            % (c['slug'], img, label, e(c['name'])))
 
 
 def build_case(c, prev, nxt):
@@ -295,9 +337,8 @@ def build_case(c, prev, nxt):
     if d.get('url'):
         body.append('<p class="cs-src">This project is also on %s.</p>' % lk(e(d['url']), 'cultural.design'))
 
-    more = ('<nav class="cs-more" aria-label="More case studies"><span class="cs-ln top"></span>%s%s%s</nav>' % (
-        lk('/work/%s/' % prev['slug'], 'Previous: ' + e(prev['name'])), lk('/work/', 'All case studies'),
-        lk('/work/%s/' % nxt['slug'], 'Next: ' + e(nxt['name']))))
+    more = ('<nav class="cs-more" aria-label="More case studies"><span class="cs-ln top"></span>%s%s</nav>' % (
+        case_card(prev, 'Previous'), case_card(nxt, 'Next')))
 
     style = ''
     if d.get('brandColor'):
@@ -325,7 +366,7 @@ def build_case(c, prev, nxt):
     ld["isPartOf"] = {"@type": "CollectionPage", "@id": SITE + "/work/#page", "url": SITE + "/work/"}
 
     title = '%s case study · Chris Scarlat' % c['name']
-    extra = '  <link rel="stylesheet" href="/assets/case.css?v=20261221b">\n  <script src="/assets/case.js?v=20261221b" defer></script>\n'
+    extra = '  <link rel="stylesheet" href="/assets/case.css?v=20261221f">\n  <script src="/assets/case.js?v=20261221f" defer></script>\n'
     page = head(title, desc or ('%s, a case study by Chris Scarlat.' % c['name']), url, og, ld_script(ld), extra)
     page += '<body class="wk-page">\n' + top(None, True)
     page += '<a class="wk-x" href="/" aria-label="Close and go back to the work (Esc)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></a>\n'
