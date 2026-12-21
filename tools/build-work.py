@@ -245,9 +245,9 @@ def gif_still(u, slug):
     """A still JPG from the middle of a GIF, so a card can show it without loading the animation."""
     from PIL import Image
     src = os.path.join(ROOT, u.lstrip('./'))
-    out = 'case-studies/_thumbs/%s.jpg' % slug
+    out = 'case-studies/thumbs/%s.jpg' % slug
     try:
-        os.makedirs(os.path.join(ROOT, 'case-studies/_thumbs'), exist_ok=True)
+        os.makedirs(os.path.join(ROOT, 'case-studies/thumbs'), exist_ok=True)
         im = Image.open(src)
         im.seek(max(0, getattr(im, 'n_frames', 1) // 3))
         im = im.convert('RGB')

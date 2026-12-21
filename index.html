@@ -928,6 +928,8 @@
     /* depth: front works sit above the slower, smaller back layer (assets/index-v2.js marks .is-back) */
     #hero #images .item { z-index: 2; }
     #hero #images .item.is-back { z-index: 1; }
+    /* project tiles (Amazon, amorf …) never sink behind other tiles; only logos use the back layer */
+    #hero #images .item.is-back:has(.portfolio-item) { z-index: 2; }
     #case-detail-overlay { position: fixed; inset: 0; z-index: 100000; visibility: hidden; }
     #case-detail-overlay.open { visibility: visible; }
     .cd-backdrop { position: absolute; inset: 0; background: rgba(20,20,25,0); transition: background .45s ease; }
