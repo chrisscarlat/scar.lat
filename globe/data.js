@@ -56,14 +56,26 @@ export const CITIES = [
     "thumb": "/img/grover.jpg"
    },
    {
+    "slug": "moonbase-social",
+    "name": "Moonbase Social",
+    "year": "2021",
+    "thumb": "/case-studies/thumbs/moonbase-social.jpg"
+   },
+   {
+    "slug": "mozilla",
+    "name": "Mozilla",
+    "year": "2017",
+    "thumb": "/img/mozilla.webp"
+   },
+   {
     "slug": "stegreif-orchestra",
     "name": "Stegreif Orchestra",
     "year": "2017",
     "thumb": "/img/stegreif/hero.webp"
    }
   ],
-  "votes": 5,
-  "likes": 5,
+  "votes": 7,
+  "likes": 7,
   "dislikes": 0,
   "images": [
    {
@@ -81,6 +93,14 @@ export const CITIES = [
    {
     "thumb": "/img/grover.jpg",
     "label": "Grover"
+   },
+   {
+    "thumb": "/case-studies/thumbs/moonbase-social.jpg",
+    "label": "Moonbase Social"
+   },
+   {
+    "thumb": "/img/mozilla.webp",
+    "label": "Mozilla"
    },
    {
     "thumb": "/img/stegreif/hero.webp",
@@ -137,6 +157,98 @@ export const CITIES = [
   ]
  },
  {
+  "key": "hamburg",
+  "name": "Hamburg",
+  "lat": 53.551,
+  "lon": 9.994,
+  "cc": "DE",
+  "projects": [
+   {
+    "slug": "amorf",
+    "name": "amorf",
+    "year": "2024",
+    "thumb": "/case-studies/thumbs/amorf.jpg"
+   },
+   {
+    "slug": "hamburg-stream",
+    "name": "Hamburg Stream",
+    "year": "2020",
+    "thumb": "/img/hamburg-stream/cover.webp"
+   }
+  ],
+  "votes": 2,
+  "likes": 2,
+  "dislikes": 0,
+  "images": [
+   {
+    "thumb": "/case-studies/thumbs/amorf.jpg",
+    "label": "amorf"
+   },
+   {
+    "thumb": "/img/hamburg-stream/cover.webp",
+    "label": "Hamburg Stream"
+   }
+  ]
+ },
+ {
+  "key": "czocha-castle,-poland",
+  "name": "Czocha Castle",
+  "lat": 51.0267,
+  "lon": 15.3017,
+  "cc": "PL",
+  "projects": [
+   {
+    "slug": "college-of-extraordinary-experiences",
+    "name": "The College of Extraordinary Experiences",
+    "year": "",
+    "thumb": "/img/coee/hero.webp"
+   }
+  ],
+  "votes": 1,
+  "likes": 1,
+  "dislikes": 0,
+  "images": [
+   {
+    "thumb": "/img/coee/hero.webp",
+    "label": "The College of Extraordinary Experiences"
+   }
+  ]
+ },
+ {
+  "key": "vaduz",
+  "name": "Vaduz",
+  "lat": 47.141,
+  "lon": 9.5209,
+  "cc": "LI",
+  "projects": [
+   {
+    "slug": "dstoq",
+    "name": "DSTOQ",
+    "year": "2018",
+    "thumb": "/img/dstoq.webp"
+   },
+   {
+    "slug": "liechtenstein-life",
+    "name": "Liechtenstein Life",
+    "year": "2022",
+    "thumb": "/case-studies/liechtenstein-life/website-2021.jpg"
+   }
+  ],
+  "votes": 2,
+  "likes": 2,
+  "dislikes": 0,
+  "images": [
+   {
+    "thumb": "/img/dstoq.webp",
+    "label": "DSTOQ"
+   },
+   {
+    "thumb": "/case-studies/liechtenstein-life/website-2021.jpg",
+    "label": "Liechtenstein Life"
+   }
+  ]
+ },
+ {
   "key": "zurich",
   "name": "Zurich",
   "lat": 47.377,
@@ -174,14 +286,26 @@ export const CITIES = [
     "thumb": "/img/givrs/home-page-url-box.webp"
    },
    {
+    "slug": "metabolic",
+    "name": "Metabolic",
+    "year": "2012",
+    "thumb": "/img/metabolic.jpg"
+   },
+   {
+    "slug": "tedx-amsterdam",
+    "name": "TEDx Amsterdam",
+    "year": "2012",
+    "thumb": "/img/tedx/new-tedx.webp"
+   },
+   {
     "slug": "tiptrace",
     "name": "TipTrace",
     "year": "2011",
     "thumb": "/img/tiptrace/hero.webp"
    }
   ],
-  "votes": 2,
-  "likes": 2,
+  "votes": 4,
+  "likes": 4,
   "dislikes": 0,
   "images": [
    {
@@ -189,32 +313,16 @@ export const CITIES = [
     "label": "Giv.rs"
    },
    {
+    "thumb": "/img/metabolic.jpg",
+    "label": "Metabolic"
+   },
+   {
+    "thumb": "/img/tedx/new-tedx.webp",
+    "label": "TEDx Amsterdam"
+   },
+   {
     "thumb": "/img/tiptrace/hero.webp",
     "label": "TipTrace"
-   }
-  ]
- },
- {
-  "key": "hamburg",
-  "name": "Hamburg",
-  "lat": 53.551,
-  "lon": 9.994,
-  "cc": "DE",
-  "projects": [
-   {
-    "slug": "hamburg-stream",
-    "name": "Hamburg Stream",
-    "year": "2020",
-    "thumb": "/img/hamburg-stream/cover.webp"
-   }
-  ],
-  "votes": 1,
-  "likes": 1,
-  "dislikes": 0,
-  "images": [
-   {
-    "thumb": "/img/hamburg-stream/cover.webp",
-    "label": "Hamburg Stream"
    }
   ]
  },
@@ -230,39 +338,25 @@ export const CITIES = [
     "name": "Iehana Cosmetics",
     "year": "2019",
     "thumb": "/img/iehana.webp"
+   },
+   {
+    "slug": "transsylvania-phoenix",
+    "name": "Transsylvania Phoenix",
+    "year": "2024",
+    "thumb": "/case-studies/thumbs/transsylvania-phoenix.jpg"
    }
   ],
-  "votes": 1,
-  "likes": 1,
+  "votes": 2,
+  "likes": 2,
   "dislikes": 0,
   "images": [
    {
     "thumb": "/img/iehana.webp",
     "label": "Iehana Cosmetics"
-   }
-  ]
- },
- {
-  "key": "liechtenstein",
-  "name": "Vaduz",
-  "lat": 47.141,
-  "lon": 9.5209,
-  "cc": "LI",
-  "projects": [
+   },
    {
-    "slug": "liechtenstein-life",
-    "name": "Liechtenstein Life",
-    "year": "2022",
-    "thumb": "/case-studies/liechtenstein-life/website-2021.jpg"
-   }
-  ],
-  "votes": 1,
-  "likes": 1,
-  "dislikes": 0,
-  "images": [
-   {
-    "thumb": "/case-studies/liechtenstein-life/website-2021.jpg",
-    "label": "Liechtenstein Life"
+    "thumb": "/case-studies/thumbs/transsylvania-phoenix.jpg",
+    "label": "Transsylvania Phoenix"
    }
   ]
  },
