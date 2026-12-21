@@ -1669,11 +1669,21 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       function isCmp(u) { return typeof u === 'string' && u.indexOf('compare:') === 0; }
       function cmpParts(u) { var p = u.slice(8).split('|'); return { b: absUrl(p[0]), a: absUrl(p[1] || p[0]) }; }
       function curCmp() { return zoom.active && !zoom.isVideo && !!zoom.layer && isCmp(zoom.slides[zoom.i]); }
+      // The line follows the pointer with a springy lag (the case pages do the same).
+      var cmpS = { p: 50, t: 50, v: 0, raf: 0 };
+      function cmpTick() {
+        cmpS.raf = 0;
+        if (!zoom.layer) return;
+        cmpS.v += (cmpS.t - cmpS.p) * 0.085; cmpS.v *= 0.78; cmpS.p += cmpS.v;
+        cmpS.p = Math.max(0, Math.min(100, cmpS.p));
+        zoom.layer.style.setProperty('--p', cmpS.p.toFixed(2) + '%');
+        if (Math.abs(cmpS.t - cmpS.p) > 0.05 || Math.abs(cmpS.v) > 0.05) cmpS.raf = requestAnimationFrame(cmpTick);
+      }
       function setCmpX(x) {
         if (!zoom.layer) return;
         var b = zoom.layer.getBoundingClientRect(); if (!b.width) return;
-        var p = Math.max(0, Math.min(100, (x - b.left) / b.width * 100));
-        zoom.layer.style.setProperty('--p', p.toFixed(2) + '%');
+        cmpS.t = Math.max(0, Math.min(100, (x - b.left) / b.width * 100));
+        if (!cmpS.raf) cmpS.raf = requestAnimationFrame(cmpTick);
       }
       function nearCmpLine(x) {
         if (!zoom.layer) return false;
@@ -1692,7 +1702,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
           }
           c.querySelector('.cmp-before').src = p.b;
           zoom.img.src = p.a;
-          L.style.setProperty('--p', '50%');
+          L.style.setProperty('--p', '50%'); cmpS.p = cmpS.t = 50; cmpS.v = 0;
           L.classList.add('is-cmp');
         } else {
           if (L) L.classList.remove('is-cmp');
@@ -2290,6 +2300,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         // Off the card (and not locked / pinched-in): show the × + countdown ring
         // instead of closing straight away. Re-entering the card cancels it.
         var over = overImage(e.clientX, e.clientY);
+        if (over && curCmp()) setCmpX(e.clientX); // before / after: the line chases the cursor
         cur.classList.toggle('next', over && canNext());
         cur.classList.toggle('prev', over && canNext() && leftHalf(e.clientX));
         if (storyFor(zoom.key) && !zoom.isVideo && !MOBILE()) {
