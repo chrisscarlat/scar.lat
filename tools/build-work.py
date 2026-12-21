@@ -214,7 +214,7 @@ GRID_ICON = ('<svg class="wk-grid" viewBox="0 0 18 18" width="18" height="18" ar
 
 
 def top(current, fancy=False):
-    nav = [('/', 'Work'), ('/work/', GRID_ICON), ('/logos/', 'Logo design'), ('/gallery/', 'Gallery')]
+    nav = [('/', 'Work'), ('/work/', GRID_ICON), ('/logos/', 'Logo design'), ('/gallery/', 'Gallery'), ('/music/', 'Music')]
     if fancy:
         links = ''.join(lk(h, t, (' aria-current="page"' if h == current else '') + (' aria-label="All case studies" title="All case studies"' if h == '/work/' else '')) for h, t in nav)
         return ('<a class="skip" href="#main">Skip to content</a>\n<header class="wk-top">%s'
