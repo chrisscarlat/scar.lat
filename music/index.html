@@ -384,9 +384,11 @@
         facts: [['Artist', 'Cristi Dumitrașcu'], ['Work', 'Album design']] },
       { slug: 'cirese-amare', artist: 'Horia Stoicanu', title: 'Cireșe amare', kind: 'Album design', year: '2011',
         listen: 'https://www.youtube.com/playlist?list=PLooz6puzcI6Bib9IU7fnXZybKOhEPeXxu', youtube: 'PLooz6puzcI6Bib9IU7fnXZybKOhEPeXxu',
-        bg: '#6e0c1c', ink: '#f6d5da',
-        text: 'Album design for Horia Stoicanu.',
-        facts: [['Artist', 'Horia Stoicanu'], ['Work', 'Album design']] },
+        bg: '#6e0c1c', ink: '#f6d5da', vinyl: '#161616',
+        cover: './img/cirese-amare-front.webp', back: './img/cirese-amare-back.webp', spine: './img/cirese-amare-spine.webp',
+        labelA: './img/cirese-amare-label-a.webp', labelB: './img/cirese-amare-label-b.webp',
+        text: 'Album design for Horia Stoicanu. A portrait with hair blown wide across the whole sleeve, wrapping from front to back, and a serif title in white. The labels carry a close-up of bitter cherries, side A and side B.',
+        facts: [['Artist', 'Horia Stoicanu'], ['Vinyl', 'Black, cherry picture labels'], ['Work', 'Cover, back, spine, label and vinyl design']] },
       { slug: 'stegreif', artist: 'Stegreif Orchestra', title: 'Free Brahms', kind: 'Gatefold · Red vinyl', year: '2018',
         bg: '#100f0d', ink: '#fff', cover: './img/stegreif-front.webp', coverWide: './img/stegreif-front-wide.webp', aspect: 810 / 720, back: './img/stegreif-back.webp', spine: './img/stegreif-spine.webp', vinyl: '#d0101e',
         gate: ['./img/stegreif-inner-left.webp', './img/stegreif-inner-right.webp'],
@@ -418,12 +420,7 @@
         labelA: './img/take-control-label-a.webp', labelB: './img/take-control-label-b.webp',
         listen: 'https://mischablanos.bandcamp.com/album/take-control', bandcamp: '919380506',
         text: 'Album design for Mischa Blanos, on Longcut Records. A painted, built-up landscape on the front; on the label, a tiny figure sits at the edge of a pool, a detail lifted from the cover.',
-        facts: [['Artist', 'Mischa Blanos'], ['Label', 'Longcut Records, 2025'], ['Vinyl', 'Clear white, picture label'], ['Artwork', 'Marius Bercea, Pack-up the Modern Sun, 2019 (courtesy Jecza Gallery)'], ['Recorded', 'Longcut Records Studio, Bucharest'], ['Work', 'Cover, label and vinyl design']] },
-      { slug: 'cirese-amare', artist: 'Horia Stoicanu', title: 'Cirese Amare', kind: 'Album design · Vinyl',
-        bg: '#2b2622', ink: '#ece5d8', cover: './img/cirese-amare-front.webp', back: './img/cirese-amare-back.webp', vinyl: '#161616',
-        labelA: './img/cirese-amare-label-a.webp', labelB: './img/cirese-amare-label-b.webp',
-        text: 'Album design for Horia Stoicanu. A portrait with hair blown wide across the whole sleeve, wrapping from front to back, and a serif title in white. The labels carry a close-up of bitter cherries, side A and side B.',
-        facts: [['Artist', 'Horia Stoicanu'], ['Vinyl', 'Black, cherry picture labels'], ['Work', 'Cover, back, label and vinyl design']] }
+        facts: [['Artist', 'Mischa Blanos'], ['Label', 'Longcut Records, 2025'], ['Vinyl', 'Clear white, picture label'], ['Artwork', 'Marius Bercea, Pack-up the Modern Sun, 2019 (courtesy Jecza Gallery)'], ['Recorded', 'Longcut Records Studio, Bucharest'], ['Work', 'Cover, label and vinyl design']] }
     ];
 
     var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
