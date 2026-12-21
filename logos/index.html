@@ -438,6 +438,8 @@
         desc: 'The word card above Amazon\'s smile, for the Amazon credit card app in Germany.' },
       { slug: 'amazoncard-debit', name: 'Amazon Card', industry: 'Fintech · E-commerce', location: 'Munich\nGermany', year: '2018',
         desc: 'Made for the Amazon credit card app in Germany, in the step from credit to debit: a card mark that works for both.' },
+      { slug: 'appsterdam', name: 'Appsterdam', industry: 'Tech community', location: 'Amsterdam\nNetherlands', year: '2012',
+        desc: 'A wax seal for Amsterdam\'s app community: a pencil and a wrench crossed, design and code, with the three crosses of the city above and a ribbon with the name.' },
       { slug: 'thiagolima', name: 'Thiago Lima Training', industry: 'Personal training', location: 'Sydney\nAustralia', year: '2018',
         desc: 'A row of peaks that rise and fall like a workout: effort, rest, effort.' },
       { slug: 'healthquotient', name: 'Health Quotient', industry: 'Health', location: 'Melbourne\nAustralia', year: '2018',
@@ -449,7 +451,7 @@
     var MOBILE = function () { return window.innerWidth <= 768; };
     var $ = function (s, r) { return (r || document).querySelector(s); };
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-    var SV = '?v=20261221a'; // bump when logo files change, so browsers fetch the new ones
+    var SV = '?v=20261221b'; // bump when logo files change, so browsers fetch the new ones
     var src = function (l) { return './svg/' + l.slug + '.svg' + SV; };
     var id = function (l) { return '/logos/svg/' + l.slug + '.svg'; };
 
