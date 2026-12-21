@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Chris Scarlat — Projects on the globe</title>
+  <meta name="description" content="Design projects by Chris Scarlat on a globe: the cities where a project was made, from Berlin and Amsterdam to Seoul.">
+  <meta name="theme-color" content="#030304">
+  <link rel="icon" href="../fav/fav.ico" sizes="any">
+  <link rel="icon" href="../fav/fav.svg">
+  <link rel="canonical" href="https://scar.lat/globe/">
+  <link rel="stylesheet" href="/assets/geist.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { background: #030304; color: #f0f0f2; font-family: 'Geist', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .gl-wrap { position: relative; height: 100vh; height: 100dvh; overflow: hidden; }
+    #globe { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .g-canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+    .g-canvas:active { cursor: grabbing; }
+    .g-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .g-thumb { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 0; border: 0; background: none; color: #fff;
+      opacity: 0; pointer-events: none; transition: opacity .45s ease; cursor: pointer; font: inherit; }
+    .g-thumb .im { display: block; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.92); border-radius: 3px; overflow: hidden; background: #3a3a42; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+    .g-thumb.on { opacity: 1; pointer-events: auto; }
+    .g-thumb .imw { position: relative; display: block; }
+    .g-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .g-thumb.broken img { display: none; }
+    .g-thumb .ct { display: flex; align-items: center; white-space: nowrap; font-size: 9.5px; font-weight: 600; line-height: 1; background: rgba(12,12,16,.82); border: 1px solid rgba(255,255,255,.14); border-radius: 3px; padding: 3px 4px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+    .g-cap { position: absolute; left: 0; top: 0; display: flex; align-items: baseline; gap: 4px; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .25s ease;
+      font-size: 9px; line-height: 1; letter-spacing: .06em; font-weight: 600; color: #fff; text-shadow: 0 0 5px #000, 0 0 2px #000; will-change: transform; }
+    .g-cap sup { font-size: 7px; font-weight: 500; letter-spacing: .02em; color: #7a7a84; vertical-align: baseline; position: relative; top: -.95em; line-height: 1; }
+    .g-cap i { font-style: normal; font-size: 8.5px; font-weight: 700; color: #fff; background: #e8222b; border-radius: 6px; padding: 2px 5px; letter-spacing: 0; text-shadow: none; align-self: center; margin-left: 2px; }
+    .gl-top { position: absolute; left: 0; right: 0; top: 0; z-index: 5; padding: 84px 28px 0; pointer-events: none; }
+    .gl-top h1 { font-size: clamp(34px, 6vw, 76px); line-height: .95; letter-spacing: -.03em; text-transform: uppercase; font-weight: 600; }
+    .gl-top p { margin-top: 12px; font-size: 13px; color: #a3a39e; max-width: 360px; }
+    .gl-hint { position: absolute; left: 28px; bottom: 22px; z-index: 5; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #8c8c96; pointer-events: none; }
+    .gcard { position: fixed; z-index: 30; width: min(300px, calc(100vw - 24px)); background: #fff; color: #16161a; border-radius: 16px; padding: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.4);
+      opacity: 0; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+    .gcard.on { opacity: 1; transform: none; pointer-events: auto; }
+    .gcard h2 { font-size: 20px; letter-spacing: -.01em; line-height: 1.2; }
+    .gcard .sub { color: #6b6b66; font-size: 12px; margin-top: 2px; }
+    .gcard ul { list-style: none; margin-top: 12px; border-top: 1px solid #e6e4df; max-height: 240px; overflow: auto; }
+    .gcard li a { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #e6e4df; font-size: 14px; font-weight: 600; }
+    .gcard li a:hover b { text-decoration: underline; }
+    .gcard li img { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: #eee; }
+    .gcard li span { display: block; color: #6b6b66; font-size: 11px; font-weight: 400; }
+    .gcard .x { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; font-size: 18px; line-height: 1; border-radius: 50%; }
+    .gl-list { max-width: 1100px; margin: 0 auto; padding: 72px 28px 96px; }
+    .gl-list h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8c8c96; font-weight: 600; margin-bottom: 18px; }
+    .gl-list ul { list-style: none; border-top: 1px solid #222; }
+    .gl-list > ul > li { display: grid; grid-template-columns: 220px 1fr; gap: 12px 24px; padding: 18px 0; border-bottom: 1px solid #222; }
+    .gl-list .city { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+    .gl-list .city small { display: block; font-size: 12px; font-weight: 400; color: #8c8c96; margin-top: 4px; }
+    .gl-list li li { padding: 3px 0; font-size: 15px; }
+    .gl-list li li a:hover { text-decoration: underline; }
+    .gl-list li li span { color: #8c8c96; font-size: 12px; margin-left: 8px; }
+    @media (max-width: 640px) { .gl-top { padding: 76px 16px 0; } .gl-hint { left: 16px; } .gl-list { padding: 48px 16px 72px; } .gl-list > ul > li { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="gl-wrap" aria-labelledby="gl-h">
+      <div id="globe" aria-describedby="gl-d"></div>
+      <div class="gl-top"><h1 id="gl-h">Projects<br>on the globe</h1><p id="gl-d">Only cities where I have made a project. Drag to turn, tap a city to see what was made there.</p></div>
+      <p class="gl-hint">Drag · scroll to zoom</p>
+    </section>
+    <section class="gl-list" aria-label="Cities and projects"><h2>Cities</h2><ul id="gl-ul"></ul></section>
+  </main>
+  <div class="gcard" id="gcard" role="dialog" aria-label="Projects in this city"></div>
+  <script src="/assets/site-menu.js?v=20261214a" defer></script>
+  <script type="module">
+    import { createGlobe } from './globe.js';
+    import { CITIES } from './data.js';
+    const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const card = document.getElementById('gcard');
+    let cardCity = null, pinned = false;
+    const byKey = {}; CITIES.forEach(c => byKey[c.key] = c);
+    function show(city, x, y, pin) {
+      cardCity = city; pinned = !!pin;
+      card.innerHTML = '<button class="x" aria-label="Close">×</button><h2>' + esc(city.name) + '</h2><div class="sub">' + city.projects.length + (city.projects.length === 1 ? ' project' : ' projects') + '</div><ul>' +
+        city.projects.map(p => '<li><a href="/work/' + p.slug + '/">' + (p.thumb ? '<img alt="" src="' + esc(p.thumb) + '" loading="lazy">' : '<span></span>') + '<div><b>' + esc(p.name) + '</b><span>' + esc(p.year) + '</span></div></a></li>').join('') + '</ul>';
+      const w = Math.min(300, innerWidth - 24);
+      card.style.left = Math.max(12, Math.min(innerWidth - w - 12, x + 16)) + 'px';
+      card.style.top = Math.max(12, Math.min(innerHeight - 340, y - 20)) + 'px';
+      card.classList.add('on');
+    }
+    function hide() { card.classList.remove('on'); cardCity = null; pinned = false; }
+    card.addEventListener('click', e => { if (e.target.classList.contains('x')) hide(); });
+    card.addEventListener('pointerleave', () => { if (!pinned) hide(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+    const globe = createGlobe(document.getElementById('globe'), {
+      capitals: false,
+      onHover(p, x, y) { if (pinned) return; if (p) { if (p.members.length === 1) show(p.city, x, y, false); } else if (!card.matches(':hover')) hide(); },
+      onTap(p, type, kind, x, y) {
+        if (!p) { hide(); return; }
+        if (p.members.length > 1) { hide(); globe.zoomInto(p); return; }
+        show(p.city, x, y, true);
+      }
+    });
+    globe.setData(CITIES);
+    setTimeout(() => globe.flyTo('berlin'), 300);
+    document.getElementById('gl-ul').innerHTML = CITIES.slice().sort((a, b) => a.name.localeCompare(b.name)).map(c =>
+      '<li><div class="city">' + esc(c.name) + '<small>' + c.projects.length + (c.projects.length === 1 ? ' project' : ' projects') + '</small></div><ul>' +
+      c.projects.map(p => '<li><a href="/work/' + p.slug + '/">' + esc(p.name) + '</a><span>' + esc(p.year) + '</span></li>').join('') + '</ul></li>').join('');
+  </script>
+</body>
+</html>
