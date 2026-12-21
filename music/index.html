@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Chris Scarlat — Music &amp; Vinyl Design</title>
+  <meta name="description" content="Album covers, vinyl and band identities designed by Chris Scarlat: Transsylvania Phoenix, Stegreif Orchestra, Mischa Blanos and more.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="../fav/fav.ico" sizes="any">
+  <link rel="icon" href="../fav/fav.svg">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://scar.lat/music/">
+  <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/geist.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: #000; }
+    body { background: #000; color: #fff; font-family: 'Geist', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; min-height: 100vh; overflow-x: hidden; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+    /* ---- head ---- */
+    .mu-head { padding: 120px 28px 10px; display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+    .mu-head h1 { font-size: clamp(44px, 7vw, 104px); line-height: .92; font-weight: 700; letter-spacing: -.035em; text-transform: uppercase; }
+    .mu-head p { max-width: 420px; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.62); }
+    .mu-head p b { color: #fff; font-weight: 600; }
+
+    /* ---- shelf ---- */
+    .shelf { position: relative; height: calc(var(--S) + 170px); overflow: hidden; perspective: 1150px; perspective-origin: 50% 40%;
+      touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+    .shelf.drag { cursor: grabbing; }
+    .stage { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: flat;
+      perspective: 1150px; perspective-origin: 0 calc((var(--S) + 170px) * -.1); }
+    .rec { position: absolute; left: 0; top: 0; width: var(--S); height: var(--S); transform-style: preserve-3d; transform-origin: 0 50%;
+      will-change: transform; padding: 0; text-align: left; }
+    .rec .front, .rec .backf, .rec .spine { position: absolute; top: 0; height: 100%; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rec .front, .rec .backf { left: 0; width: 100%; }
+    /* soft vector shading, driven per record from its angle (--fs faces, --es edges); darker toward the fold */
+    .rec .front::after, .rec .backf::after, .rec .spine::after, .rec .edge::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+    .rec .front::after, .rec .backf::after { background: rgba(0,0,0,var(--fs,0)); }
+    .rec .spine::after, .rec .edge::after { background: rgba(0,0,0,var(--es,0)); }
+    .rec .backf { transform: translateZ(calc(var(--T) * -1)) rotateY(180deg); }
+    .rec .edge { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rec .e-r { left: calc(100% - .6px); top: 0; width: calc(var(--T) + .6px); height: 100%; transform-origin: 0 50%; transform: rotateY(90deg); }
+    .rec .e-t { left: 0; top: calc(var(--T) * -1); width: 100%; height: var(--T); transform-origin: 50% 100%; transform: rotateX(90deg); }
+    .rec .e-b { left: 0; top: 100%; width: 100%; height: var(--T); transform-origin: 50% 0; transform: rotateX(-90deg); }
+    .rec .spine { left: calc(var(--T) * -1 - .6px); width: calc(var(--T) + .6px); transform-origin: 100% 50%; transform: rotateY(-90deg);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 12px 0 10px; }
+    .spine .sp-t { writing-mode: vertical-rl; font-size: max(5px, calc(var(--T) * .45)); font-weight: 700; letter-spacing: .01em; white-space: nowrap; overflow: hidden; max-height: 82%; }
+    .shelf.thin .spine > span { display: none; }
+    .spine .sp-t i { font-style: normal; font-weight: 400; opacity: .8; }
+    .spine .sp-n { writing-mode: vertical-rl; font-size: max(6px, calc(var(--T) * .5)); font-variant-numeric: tabular-nums; opacity: .7; }
+    .rec:focus-visible { outline: none; }
+    .rec:focus-visible .front, .rec:focus-visible .spine { outline: 2px solid #fff; outline-offset: -2px; }
+
+    /* placeholder sleeve: colour + type, until the real cover is in */
+    .sleeve { position: absolute; inset: 0; padding: 9% 9% 8%; display: flex; flex-direction: column; justify-content: space-between; }
+    .sleeve .sl-a { font-size: calc(var(--s, var(--S)) * .052); font-weight: 600; letter-spacing: .02em; text-transform: uppercase; opacity: .85; }
+    .sleeve .sl-t { font-size: calc(var(--s, var(--S)) * .118); font-weight: 700; line-height: .95; letter-spacing: -.03em; }
+    .sleeve .sl-y { font-size: calc(var(--s, var(--S)) * .04); font-variant-numeric: tabular-nums; opacity: .7; display: flex; justify-content: space-between; }
+    .rec .sleeve .sl-a { font-size: calc(var(--S) * .036); }
+    .rec .sleeve .sl-t { font-size: calc(var(--S) * .075); }
+    .rec .sleeve .sl-y, .rec .sleeve.back .sl-t { font-size: calc(var(--S) * .03); }
+    .shelf img, .shelf video, .dt-hero img, .dt-hero video, .dt-card, .dt-cover, .dt-vinyl { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .sleeve video.cv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .sleeve img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    /* ---- controls ---- */
+    .mu-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 28px 70px; font-size: 13px; color: rgba(255,255,255,.55); }
+    .mu-view { display: inline-flex; padding: 3px; border-radius: 99px; background: rgba(255,255,255,.08); }
+    .mu-view button { padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.6); transition: background .25s, color .25s; }
+    .mu-view button[aria-pressed="true"] { background: #fff; color: #000; }
+    .mu-hint kbd { font: inherit; padding: 1px 6px; border-radius: 5px; background: rgba(255,255,255,.1); color: #fff; }
+
+    /* ---- detail: the sleeve turns, the vinyl slides out, scroll for the story ---- */
+    .dt { position: fixed; inset: 0; z-index: 100005; visibility: hidden; }
+    .dt.on { visibility: visible; }
+    .dt-bg { position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity .45s ease; }
+    .dt.on .dt-bg { opacity: 1; }
+    .dt.closing .dt-bg { opacity: 0; }
+    .dt.closing .dt-scan, .dt.closing .dt-body, .dt.closing .dt-close, .dt.closing .dt-esc, .dt.closing .dt-scrollhint, .dt.closing .dt-card { opacity: 0; transition: opacity .25s; pointer-events: none; }
+    .dt-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    .dt-hero { position: sticky; top: 0; z-index: 4; height: 100vh; height: 100svh; display: flex; align-items: center; justify-content: center; perspective: 1600px; pointer-events: none; }
+    .dt-pack { position: relative; width: calc(var(--D) * var(--ar, 1)); height: var(--D); transform-style: flat; perspective: 1600px; transform-origin: 50% 0; will-change: transform; }
+    .dt-cover { position: absolute; inset: 0; z-index: 2; --s: var(--D); transform-origin: 0 50%; transform-style: preserve-3d;
+      transition: transform .9s cubic-bezier(.2,.9,.25,1); }
+    .dt-flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3,.9,.3,1); }
+    .dt.back .dt-flip { transform: rotateY(180deg); }
+    .dt-band { position: absolute; left: 0; right: 0; top: 0; height: var(--band, 0px); opacity: 0; pointer-events: none;
+      background: linear-gradient(#000 calc(100% - 28px), rgba(0,0,0,0)); }
+    /* the vinyl taken all the way out: centred, on top of the sleeve */
+    .dt.vout .dt-vinyl { z-index: 3; }
+    .dt-flip .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.6); overflow: hidden; }
+    .dt-flip .face.b { transform: rotateY(180deg); }
+    /* AR layer: the video plays on the sleeve, the way it looks through the phone */
+    .ar-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; pointer-events: none; z-index: 2; }
+    .dt.ar .ar-v { opacity: 1; }
+    .ar-scan { position: absolute; inset: -6%; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .4s;
+      background: linear-gradient(#fff,#fff) 0 0/18px 2px, linear-gradient(#fff,#fff) 0 0/2px 18px, linear-gradient(#fff,#fff) 100% 0/18px 2px, linear-gradient(#fff,#fff) 100% 0/2px 18px,
+        linear-gradient(#fff,#fff) 0 100%/18px 2px, linear-gradient(#fff,#fff) 0 100%/2px 18px, linear-gradient(#fff,#fff) 100% 100%/18px 2px, linear-gradient(#fff,#fff) 100% 100%/2px 18px; background-repeat: no-repeat; }
+    .dt.ar .ar-scan { opacity: .9; }
+    .ar-tag { position: absolute; top: 8px; right: 8px; z-index: 1; padding: 3px 7px; border-radius: 99px; background: #fff; color: #000; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+    .dt-acts .ar-btn[aria-pressed="true"] { background: #fff; color: #000; }
+    .sleeve.back .sl-t { font-size: calc(var(--s) * .05); font-weight: 600; letter-spacing: 0; line-height: 1.5; opacity: .85; }
+    /* the record rolls out from behind the sleeve: slides and turns together */
+    .dt-vinyl { position: absolute; top: 2%; bottom: 2%; right: calc(var(--D) * .02); width: calc(var(--D) * .96); z-index: 1; border-radius: 50%; transition: transform 1.15s cubic-bezier(.22,.8,.24,1) .3s; }
+    .dt-disc { position: absolute; inset: 0; border-radius: 50%;
+      background: repeating-radial-gradient(circle at 50% 50%, transparent 0 1.6px, rgba(255,255,255,.045) 1.6px 3.2px), var(--vc, #0b0b0b);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+    .dt-vinyl::before { content: ''; position: absolute; left: -6%; right: -6%; top: 6%; bottom: -14%; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,.25) 60%, rgba(0,0,0,0)); transform: translateZ(-2px); }
+    .dt.lite .dt-vinyl::before { background: radial-gradient(closest-side, rgba(0,0,0,.28), rgba(0,0,0,.1) 60%, rgba(0,0,0,0)); }
+    .dt-disc::before { content: ''; position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(from 30deg, transparent 0 14%, rgba(255,255,255,.09) 18%, transparent 24% 64%, rgba(255,255,255,.07) 68%, transparent 74%); }
+    .dt-disc.photo { background: var(--disc) center / 119% no-repeat, #000; }
+    .dt-disc.photo::before, .dt-disc.photo .dt-label { display: none; }
+    .dt-label { position: absolute; inset: 33%; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6%;
+      font-size: calc(var(--D) * .026); font-weight: 600; line-height: 1.2; background-size: cover; background-position: center; }
+    .dt-label { overflow: hidden; }
+    .dt-label video.lv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform: scale(1.55); transform-origin: 50% 45%; }
+    .dt-label::after { z-index: 1; }
+    .dt-disc.sideb .dt-label:has(video)::after { display: block; }
+    .dt-label::after { content: ''; position: absolute; left: 50%; top: 50%; width: 7%; height: 7%; margin: -3.5% 0 0 -3.5%; border-radius: 50%; background: #000; }
+    .dt-label b { font-size: 1.15em; }
+
+    /* a light page for dark sleeves: the record and the sleeve stand out */
+    .dt.lite { --pg: var(--stage, #e6e5e2); color: #141414; }
+    .dt.lite .dt-bg { background: var(--pg); }
+    .dt.lite .dt-band { background: linear-gradient(var(--pg) calc(100% - 28px), transparent); }
+    .dt.lite .dt-flip .face, .dt.lite .gate-r::before { box-shadow: 0 30px 70px rgba(0,0,0,.28); }
+    .dt.lite.gate .dt-flip .face { box-shadow: none; }
+
+    .dt.lite .dt-body, .dt.lite .dt-body h2 { color: #141414; }
+    .dt.lite .dt-body .k, .dt.lite .dt-body dt, .dt.lite .dt-about h3, .dt.lite .dt-film h3, .dt.lite .dt-inside h3,
+    .dt.lite .dt-about figcaption, .dt.lite .dt-inside figcaption, .dt.lite .dt-film .cap, .dt.lite .dt-scrollhint { color: rgba(0,0,0,.5); }
+    .dt.lite .dt-body .who, .dt.lite .dt-body p.txt, .dt.lite .dt-about p, .dt.lite .dt-arnote { color: rgba(0,0,0,.78); }
+    .dt.lite .dt-about { border-top-color: rgba(0,0,0,.14); }
+    .dt.lite .dt-arnote { border-color: rgba(0,0,0,.2); }
+    .dt.lite .dt-arnote b, .dt.lite .dt-arnote a, .dt.lite .dt-arnote .ar-ic { color: #000; }
+    .dt.lite .dt-acts .listen { background: #111; color: #fff; }
+    .dt.lite .dt-acts .ghost { background: rgba(0,0,0,.07); color: #111; } .dt.lite .dt-acts .ghost:hover { background: rgba(0,0,0,.13); }
+    .dt.lite .dt-acts .ar-btn[aria-pressed="true"] { background: #111; color: #fff; }
+    .dt.lite .dt-close { background: rgba(0,0,0,.08); color: #111; } .dt.lite .dt-close:hover { background: rgba(0,0,0,.15); }
+    .dt.lite .dt-esc { color: rgba(0,0,0,.6); border-color: rgba(0,0,0,.25); }
+    .dt-scan, .dt.lite .dt-scan { background: #111; border-color: #111; color: #fff; } .dt-scan:hover, .dt.lite .dt-scan:hover { background: #000; }
+    .dt-scan .scan-qr { display: block; width: 46px; height: 46px; border-radius: 6px; margin: -3px 0 -3px -4px; }
+    .dt-scan:has(.scan-qr) { padding: 7px 18px 7px 9px; border-radius: 14px; }
+    .dt.lite .dt-vinyl:focus-visible, .dt.lite .dt-cover:focus-visible { outline-color: #111; }
+    .dt-body { position: relative; z-index: 3; margin: 0 auto; max-width: 640px; padding: 34px 28px 120px; }
+    .dt-body .k { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: rgba(255,255,255,.55); }
+    .dt-body h2 { margin: 10px 0 4px; font-size: clamp(34px, 5vw, 56px); line-height: 1; letter-spacing: -.03em; }
+    .dt-body .who { font-size: 18px; color: rgba(255,255,255,.75); }
+    .dt-body p.txt { margin-top: 26px; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.82); }
+    .dt-body dl { margin-top: 26px; display: grid; grid-template-columns: max-content 1fr; gap: 8px 22px; font-size: 14px; }
+    .dt-body dt { color: rgba(255,255,255,.5); }
+    .dt-about { margin-top: 56px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,.14); }
+    .dt-about h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: rgba(255,255,255,.55); margin-bottom: 14px; }
+    .dt-about p { font-size: 16px; line-height: 1.65; color: rgba(255,255,255,.8); margin-bottom: 14px; }
+    .dt-about figure { margin: 26px 0; }
+    .dt-about img { width: 100%; display: block; border-radius: 4px; filter: grayscale(.15); }
+    .dt-about figcaption { margin-top: 8px; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,.5); }
+    .dt-about figcaption a { color: inherit; }
+    /* insert card: 6.5 x 13.5 cm in a 31.5 cm sleeve; it peeks out of the top, tap to turn it */
+    /* the card slides out from behind the sleeve after the record and rests beside it, on the right */
+    .dt-card { position: absolute; z-index: 0; left: 0; top: 28.5%; width: 20.6%; height: 42.9%; pointer-events: auto; cursor: pointer;
+      transform: translateX(0); transition: transform 1s cubic-bezier(.2,.9,.25,1) 1.45s; border: 0; padding: 0; background: none; }
+    .dt.out .dt-card { transform: translateX(calc(var(--D) * 1.36)) rotate(3deg); }
+    .dt.has-card .dt-pack { margin-left: calc(var(--D) * -.34); }
+    /* gatefold: the front swings open to the left like a book; the record sits in the right-hand panel */
+    .dt.gate .dt-pack { margin-left: 0; transition: margin-left 1s cubic-bezier(.45,.05,.25,1); }
+    .dt.gate.gopen .dt-pack { margin-left: calc(var(--D) * var(--ar, 1)); }
+    .gate-r { position: absolute; inset: 0 0 0 -2px; transform: translateZ(-1px); background: #fff center/cover no-repeat; display: none; }
+    .gate-r::before { content: ''; position: absolute; top: 0; bottom: 0; right: 0; left: 0; box-shadow: 0 40px 90px rgba(0,0,0,.6); transition: left 1s cubic-bezier(.45,.05,.25,1); }
+    .dt.gate.gopen .gate-r::before { left: -100%; }
+    .dt.gate .dt-flip .face { box-shadow: none; }
+    .dt.gate .gate-r { display: block; }
+    .dt.gate .dt-flip { transform-origin: 0 50%; transition: transform 1s cubic-bezier(.45,.05,.25,1); }
+    .dt.gate.gopen .dt-flip { transform: rotateY(-180deg); }
+    .dt.gate.cflip .dt-flip { transform-origin: 50% 50%; transition: transform .8s cubic-bezier(.3,.9,.3,1); }
+    .dt.gate.cflip .gate-r { visibility: hidden; }
+    .dt.gate.cflip .dt-flip .face { box-shadow: 0 40px 90px rgba(0,0,0,.45); }
+    .dt.gate.out .dt-vinyl { transition-delay: 1.75s, 1.75s; }
+    .dt-card i { position: absolute; inset: 0; border-radius: 5%/2.4%; background: center/100% 100% no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      transition: transform .7s cubic-bezier(.3,.9,.3,1); box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+    .dt-card .cb { transform: rotateY(180deg); }
+    .dt-card .cf.uv::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.75) 46%, rgba(190,225,255,.35) 52%, rgba(255,255,255,0) 66%) 0 0 / 300% 100% no-repeat;
+      -webkit-mask: var(--uv) center / 100% 100% no-repeat; mask: var(--uv) center / 100% 100% no-repeat; mask-mode: luminance; -webkit-mask-source-type: luminance;
+      mix-blend-mode: screen; animation: uvshine 4.5s ease-in-out infinite; }
+    @keyframes uvshine { 0% { background-position: 110% 0; } 60%, 100% { background-position: -10% 0; } }
+    @media (prefers-reduced-motion: reduce) { .dt-card .cf.uv::after { animation: none; background-position: 50% 0; } }
+    .dt.gate.gopen.has-card .dt-pack { margin-left: calc(var(--D) * .74); }
+    .dt-card.turned .cf { transform: rotateY(-180deg); } .dt-card.turned .cb { transform: rotateY(0); }
+    .dt-disc.light, .dt-disc.light.sideb { background: repeating-radial-gradient(circle at 50% 50%, transparent 0 1.6px, rgba(0,0,0,.035) 1.6px 3.2px), var(--vc); }
+    .dt-disc.sideb { background: repeating-radial-gradient(circle at 50% 50%, transparent 0 1.6px, rgba(255,255,255,.06) 1.6px 3.2px), var(--vc, #0b0b0b); }
+    .dt-disc.sideb .dt-label { display: flex; background-size: 100% 100%; }
+    .dt-disc.sideb .dt-label::after { display: none; }
+    .dt-disc.sideb::before { display: block; }
+    .dt-vinyl { transform-style: preserve-3d; }
+    .dt.out .dt-vinyl, .dt.out .dt-cover { pointer-events: auto; cursor: pointer; }
+    .dt-vinyl:focus-visible, .dt-cover:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
+    .dt-vinyl:focus-visible { border-radius: 50%; }
+    .dt-inside { margin-top: 48px; }
+    .dt-film h3, .dt-inside h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: rgba(255,255,255,.55); margin-bottom: 14px; }
+    .dt-inside .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: end; }
+    .dt-inside figure { margin: 0; }
+    .dt-inside img { width: 100%; display: block; }
+    .dt-inside .round { border-radius: 50%; }
+    .dt-inside .tall { border-radius: 5%/2.4%; width: 58%; margin: 0 auto; }
+    .dt-inside figure.first { grid-column: span 2; }
+    .dt-inside figcaption { margin-top: 8px; font-size: 12px; color: rgba(255,255,255,.55); }
+    .dt-inside .wide { grid-column: 1 / -1; }
+    @media (max-width: 720px) { .dt-inside .grid { grid-template-columns: repeat(2, 1fr); } }
+    .dt-player { margin-top: 28px; }
+    .dt-film { margin-top: 30px; }
+    .dt-scan { position: absolute; z-index: 5; top: calc(100% + 22px); left: 50%; transform: translateX(-50%); white-space: nowrap; display: inline-flex; align-items: center; gap: 10px;
+      padding: 9px 16px 9px 12px; border-radius: 99px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff; font-size: 13px; text-decoration: none;
+      pointer-events: auto; opacity: 0; transition: opacity .5s ease 1.6s, background .2s; }
+    .dt.out .dt-scan { opacity: 1; } .dt.out.scrolled .dt-scan { opacity: 0; pointer-events: none; transition: opacity .2s; } .dt-scan:hover { background: rgba(255,255,255,.2); }
+    .dt.gopen .dt-scan, .dt.back .dt-scan { opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .dt-scan .ar-ic { font-size: 16px; line-height: 1; } .dt-scan u { text-underline-offset: 3px; }
+    .dt-scan[hidden], .dt-arplay[hidden] { display: none; }
+    .dt-arplay { position: absolute; z-index: 5; top: calc(100% + 96px); left: 50%; transform: translateX(-50%); white-space: nowrap; display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px 7px 11px; border-radius: 99px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: inherit; font: inherit; font-size: 12px; cursor: pointer;
+      pointer-events: auto; opacity: 0; transition: opacity .5s ease 1.8s, background .2s; }
+    .dt.lite .dt-arplay { border-color: rgba(0,0,0,.22); background: rgba(0,0,0,.05); color: #111; }
+    .dt-arplay .pl { font-size: 9px; } .dt.out .dt-arplay { opacity: 1; }
+    .dt-arplay:hover, .dt.lite .dt-arplay:hover { background: rgba(0,0,0,.1); }
+    .dt.out.scrolled .dt-arplay, .dt.gopen .dt-arplay, .dt.back .dt-arplay, .dt.closing .dt-arplay { opacity: 0; pointer-events: none; transition: opacity .2s; }
+    /* while the AR layer plays, the sleeve sways like a phone moving around it: the video stays locked to the cover */
+    .dt.ar .dt-flip { transform-origin: 50% 50%; animation: arSway 7.5s ease-in-out .5s 2; }
+    .dt.ar .gate-r { visibility: hidden; }
+    .dt.ar .dt-flip .face.f { box-shadow: 0 30px 70px rgba(0,0,0,.3); }
+    @keyframes arSway {
+      0%, 100% { transform: none; }
+      18% { transform: rotateY(18deg); }
+      42% { transform: rotateY(-18deg); }
+      64% { transform: rotateY(11deg); }
+      84% { transform: rotateY(-7deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { .dt.ar .dt-flip { animation: none; } }
+    .dt .ar-tag { display: none; }   /* nothing on top of the artwork: the AR app has to recognise the clean cover */
+    .dt-arcover { margin: 40px 0 0; } .dt-arcover img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; box-shadow: 0 30px 70px rgba(0,0,0,.28); }
+    .dt-arcover[hidden] { display: none; }
+    .dt-arnote { display: flex; gap: 14px; align-items: flex-start; margin-top: 26px; padding: 16px 18px; border: 1px solid rgba(255,255,255,.22); border-radius: 12px; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.8); }
+    .dt-arnote b { color: #fff; } .dt-arnote a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .dt-arnote .arn-qr { flex: none; width: 88px; height: 88px; border-radius: 8px; background: #fff; }
+    .dt-arnote .ar-ic { font-size: 22px; line-height: 1; color: #fff; }
+    .dt-film video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; border-radius: 6px; }
+    .dt-film .cap { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,.55); }
+    .dt-player.yt iframe { height: auto; aspect-ratio: 16 / 9; }
+    .dt-player iframe { display: block; width: 100%; height: 330px; border: 0; border-radius: 6px; background: #111; }
+    .dt-acts { margin-top: 32px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .dt-acts a, .dt-acts button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 99px; font-size: 14px; font-weight: 600; text-decoration: none; }
+    .dt-acts .listen { background: #fff; color: #000; }
+    .dt-acts .ghost { background: rgba(255,255,255,.1); }
+    .dt-acts .ghost:hover { background: rgba(255,255,255,.18); }
+    .dt-close { position: fixed; z-index: 4; top: 22px; right: 22px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; }
+    .dt-close:hover { background: rgba(255,255,255,.22); }
+    .dt-close { width: auto !important; padding: 0 12px 0 13px; gap: 8px; border-radius: 22px !important; }
+    .dt-esc { font: 600 10px/1 var(--font, system-ui), system-ui, sans-serif; letter-spacing: .08em;
+      color: rgba(255,255,255,.75); border: 1px solid rgba(255,255,255,.3); border-radius: 5px; padding: 4px 5px 3px; }
+    @media (hover: none) { .dt-esc { display: none; } }
+    /* the vinyl stays hidden inside the sleeve while the sleeve travels from the shelf */
+    .dt-vinyl { opacity: 0; }
+    .dt.out .dt-vinyl { opacity: 1; transition: transform 1.15s cubic-bezier(.22,.8,.24,1) .95s, opacity .01s linear .95s; }
+    .dt-scrollhint { position: absolute; white-space: nowrap; left: 50%; bottom: 26px; transform: translateX(-50%); font-size: 12px; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .08em; transition: opacity .3s; }
+    body.dt-open { overflow: hidden; }
+    body.dt-open .sm-frame { display: none !important; }
+
+    @media (max-width: 720px) {
+      .mu-head { padding: 78px 16px 0; }
+      .mu-bar { padding: 0 16px 50px; flex-direction: column; align-items: flex-start; }
+      .dt-body { padding: 28px 20px 100px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dt-cover, .dt-vinyl { transition-duration: .01s; }
+    }
+  </style>
+</head>
+<body>
+  <script src="/assets/site-menu.js?v=20261214a" defer></script>
+
+  <section class="mu-head">
+    <h1>Music &amp;<br>Vinyl Design</h1>
+    <p>Sleeves, vinyl and band identities <b>designed by Chris Scarlat</b>. Scroll the shelf, tap a record to take it out.</p>
+  </section>
+
+  <section class="shelf" aria-label="Record shelf. Use the arrow keys to browse, Enter to open a record.">
+    <div class="stage" role="list"></div>
+  </section>
+
+  <div class="mu-bar">
+    <div class="mu-view" role="group" aria-label="View">
+      <button type="button" data-open="0" aria-pressed="true">Spines</button>
+      <button type="button" data-open="1" aria-pressed="false">Covers</button>
+    </div>
+    <span class="mu-hint">Scroll or drag to flip through · pinch to keep it open · <kbd>←</kbd> <kbd>→</kbd></span>
+  </div>
+
+  <div class="dt" role="dialog" aria-modal="true" aria-labelledby="dt-title">
+    <div class="dt-bg"></div>
+    <div class="dt-scroll">
+      <div class="dt-hero">
+        <div class="dt-band" aria-hidden="true"></div>
+        <div class="dt-pack">
+          <a class="dt-scan" hidden target="_blank" rel="noopener"></a>
+          <button type="button" class="dt-arplay" hidden aria-pressed="false"><span class="pl" aria-hidden="true">▶</span><span class="t">No phone? Play the AR layer here</span></button>
+          <div class="dt-vinyl" role="button" tabindex="0" aria-label="Flip the record"><div class="dt-disc"><div class="dt-label"></div></div></div>
+          <button type="button" class="dt-card" aria-label="Turn the download card" hidden><i class="cf"></i><i class="cb"></i></button>
+          <div class="dt-cover" role="button" tabindex="0" aria-label="Flip the sleeve"><div class="gate-r"></div><div class="dt-flip"><div class="face f"></div><div class="face b"></div></div></div>
+        </div>
+        <div class="dt-scrollhint" aria-hidden="true">Tap the sleeve to turn it · double-tap the record for side B · scroll ↓</div>
+      </div>
+      <div class="dt-body">
+        <div class="k"></div>
+        <h2 id="dt-title"></h2>
+        <div class="who"></div>
+        <p class="txt"></p>
+        <dl></dl>
+        <section class="dt-inside" hidden></section>
+        <figure class="dt-arcover" hidden></figure>
+        <aside class="dt-arnote" hidden></aside>
+        <section class="dt-film" hidden></section>
+        <div class="dt-player" hidden></div>
+        <div class="dt-acts"></div>
+        <section class="dt-about" hidden></section>
+      </div>
+    </div>
+    <button type="button" class="dt-close" aria-label="Put the record back (Esc)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <span class="dt-esc" aria-hidden="true">ESC</span>
+    </button>
+  </div>
+
+  <script>
+  (function () {
+    // Placeholder sleeves: colour + type. Real artwork, when it comes, per album:
+    //   cover: './covers/<slug>.jpg'        front of the sleeve
+    //   back:  './covers/<slug>-back.jpg'   back of the sleeve
+    //   spine: './covers/<slug>-spine.jpg'  side of the sleeve, on the shelf
+    //   label: './covers/<slug>-label.png'  centre label of the record
+    //   vinyl: '#c8102e'                    colour of the record itself
+    //   disc:  './img/<slug>-vinyl.jpg'     photo of the whole record (square, on black): replaces colour + label
+    //   ar:    './covers/<slug>-ar.mp4'     AR layer video, played on top of the sleeve
+    //   labelA / labelB: label artwork per side (square, circle inside)   card: { front, back }: insert card, 6.5 x 13.5 cm
+    // listen: a Bandcamp / Spotify / YouTube link. Without one, "Listen" searches YouTube for the album.
+    // Band history, shown under the albums that belong to the band. Text written from Wikipedia;
+    // photos from Wikimedia Commons, credited as their licence asks.
+    var PHOENIX = { title: 'About Phoenix',
+      paras: [
+        'Phoenix is a legend of Romanian rock. Nicu Covaci and B\u00e9la Kamocsa started the band as schoolboys in Timi\u0219oara in 1962, first as Sfin\u021bii, \u201cThe Saints\u201d. The authorities objected to the religious name, so the band rose again as Phoenix.',
+        'They became pioneers of ethno-rock: rock music woven with Romanian folklore, myths and old instruments. Cei ce ne-au dat nume (1972), Mugur de fluier (1974) and the double album Cantofabule (1975) are classics, made under heavy communist censorship.',
+        'In 1977 the band escaped Romania hidden inside their own Marshall speaker cabinets, driven across the border into Yugoslavia. In exile they played on as Transsylvania Phoenix, and after the 1989 revolution they came home: their first concert back in Bucharest was in 1990.',
+        'In 2007 they celebrated 45 years on stage at the National Theatre in Bucharest, with their first singer, Moni Bordeianu.'
+      ],
+      photos: [
+        { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Phoenix_in_the_golden_age_1972-73.jpg/960px-Phoenix_in_the_golden_age_1972-73.jpg',
+          cap: 'Phoenix in their golden age, 1972.', credit: 'MAGICSIGN1947', lic: 'CC BY-SA 4.0',
+          href: 'https://commons.wikimedia.org/wiki/File:Phoenix_in_the_golden_age_1972-73.jpg', licHref: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+        { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Phoenix%2C_concert_45_de_ani%2C_2007_%281%29.jpg/960px-Phoenix%2C_concert_45_de_ani%2C_2007_%281%29.jpg',
+          cap: 'Phoenix 45: the anniversary concert, National Theatre Bucharest, 19 November 2007.', credit: 'Alex:D', lic: 'CC BY-SA 3.0',
+          href: 'https://commons.wikimedia.org/wiki/File:Phoenix,_concert_45_de_ani,_2007_(1).jpg', licHref: 'https://creativecommons.org/licenses/by-sa/3.0/' }
+      ],
+      more: 'https://en.wikipedia.org/wiki/Phoenix_(Romanian_band)' };
+
+    var ALBUMS = [
+      { slug: 'phoenix-50', about: PHOENIX, artist: 'Transsylvania Phoenix', title: 'Phoenix 50', kind: 'Band identity · Logo redesign', year: '2005–2010',
+        bg: '#d3202a', ink: '#fff',
+        text: 'I designed the brand for Transsylvania Phoenix, Romania’s legendary rock band, from 2005 to 2010. Then, in Moraira, Spain, I sat down with the founder and we redesigned the logo for Phoenix turning 50: the bird now faces the future, and the P carries a feather.',
+        facts: [['Client', 'Transsylvania Phoenix'], ['Work', 'Brand, logo redesign for the 50th anniversary'], ['Where', 'Moraira, Spain · with the founder']] },
+      { slug: 'phoenix-45', about: PHOENIX, artist: 'Transsylvania Phoenix', title: 'Phoenix 45', kind: 'Album design', year: '',
+        bg: '#141414', ink: '#e8322f',
+        text: 'Album design for Phoenix 45, the band’s anniversary album.',
+        facts: [['Artist', 'Transsylvania Phoenix'], ['Work', 'Album design']] },
+      { slug: 'one', about: PHOENIX, artist: 'Phoenix · Moni Bordeianu', title: 'One', kind: 'Special edition', year: '',
+        bg: '#efe5cf', ink: '#1d1a16',
+        text: 'A special edition album with Moni Bordeianu.',
+        facts: [['Artist', 'Moni Bordeianu'], ['Work', 'Special edition album design']] },
+      { slug: 'goala-prin-casa', artist: 'Cristi Dumitrașcu', title: 'Goală prin casă', kind: 'Album design', year: '',
+        bg: '#e7c3b8', ink: '#2b1612',
+        text: 'Album design for Cristi Dumitrașcu.',
+        facts: [['Artist', 'Cristi Dumitrașcu'], ['Work', 'Album design']] },
+      { slug: 'cirese-amare', artist: 'Horia Stoicanu', title: 'Cireșe amare', kind: 'Album design', year: '2011',
+        listen: 'https://www.youtube.com/playlist?list=PLooz6puzcI6Bib9IU7fnXZybKOhEPeXxu', youtube: 'PLooz6puzcI6Bib9IU7fnXZybKOhEPeXxu',
+        bg: '#6e0c1c', ink: '#f6d5da',
+        text: 'Album design for Horia Stoicanu.',
+        facts: [['Artist', 'Horia Stoicanu'], ['Work', 'Album design']] },
+      { slug: 'stegreif', artist: 'Stegreif Orchestra', title: 'Free Brahms', kind: 'Gatefold · Red vinyl', year: '2018',
+        bg: '#100f0d', ink: '#fff', cover: './img/stegreif-front.webp', coverWide: './img/stegreif-front-wide.webp', aspect: 810 / 720, back: './img/stegreif-back.webp', spine: './img/stegreif-spine.webp', vinyl: '#d0101e',
+        gate: ['./img/stegreif-inner-left.webp', './img/stegreif-inner-right.webp'],
+        stage: '#e6e5e2', ar: './img/stegreif-ar.mp4', arScan: 'https://ar.front.style', arQr: './img/stegreif-ar-qr.svg', arQrInv: './img/stegreif-ar-qr-inv.svg',
+        extras: [['./img/stegreif-inner-left.webp', 'Gatefold inside, left'], ['./img/stegreif-inner-right.webp', 'Gatefold inside, right']],
+        text: 'Improvising with Brahms\u2019 3rd Symphony: the Stegreif Orchestra, Berlin\u2019s improvising symphony orchestra, takes the classical symphony as a starting point and takes it apart. Black and white concert photography, wide-spaced type, Brahms\u2019 profile on a white tag, and a red record inside.',
+        facts: [['Artist', 'Stegreif Orchestra'], ['Release', 'Free Brahms (#freebrahms), preview of the 1st movement, 2018'], ['Artistic director', 'Juri de Marco'], ['Venue', 'Radialsystem, Berlin'], ['Vinyl', 'Red'], ['Work', 'Gatefold sleeve, front, back and inside; part of the Stegreif identity']] },
+      { slug: 'omg-schubert', artist: 'OMG Schubert', title: 'du hast es so gewollt', kind: 'Vinyl album · Gatefold', year: '2019',
+        bg: '#ffffff', ink: '#111', cover: './img/omg-schubert-front.webp', back: './img/omg-schubert-back.webp', vinyl: '#f3f2ee',
+        label: './img/omg-schubert-label-a.webp', labelA: './img/omg-schubert-label-a.webp', labelB: './img/omg-schubert-label-b.webp',
+        gate: ['./img/omg-schubert-inner-a.webp', './img/omg-schubert-inner-b.webp'],
+        card: { label: 'Tour flyer', front: './img/omg-schubert-flyer-front.webp', back: './img/omg-schubert-flyer-back.webp', uv: './img/omg-schubert-flyer-uv.png', uvView: './img/omg-schubert-flyer-uv.webp' },
+        film: { title: 'Atlas, live', src: './img/omg-schubert-atlas.mp4', poster: './img/omg-schubert-atlas.webp', cap: 'OMG Schubert performing Atlas live, with projections on stage.' },
+        extras: [['./img/omg-schubert-inner-a.webp', 'Gatefold inside, left: credits'], ['./img/omg-schubert-inner-b.webp', 'Gatefold inside, right: the band'], ['./img/omg-schubert-tshirt.webp', 'Band T-shirt']],
+        text: 'Schubert\u2019s songs, recomposed by Konstantin Dupelius and Justus Wilcken. A white sleeve with a single photograph of a tree at night, a white record, and labels cut from the same pictures: the tree inside the sky on side A, the sky inside the tree on side B.',
+        facts: [['Artist', 'OMG Schubert'], ['Music', 'Justus Wilcken (voice, guitar), Konstantin Dupelius (piano, electronics)'], ['Artwork', 'Concept and photography by Wilhelm Rinke'], ['Recorded', 'Adventskirche Kassel & Studios Espenau'], ['Vinyl', 'White'], ['Flyer', '6.5 × 13.5 cm, spot UV lacquer on the front'], ['Tour', 'Rostock, Hamburg, Kassel, Stuttgart, München, Berlin, April 2019'], ['Work', 'Layout: gatefold sleeve, labels, tour flyer and T-shirt']] },
+      { slug: 'newfound-land', artist: 'Amorf', title: 'Newfound Land', kind: 'Album design · Vinyl', year: '2023',
+        bg: '#918e94', ink: '#fff', vinyl: '#6d10b9', cover: './img/newfound-land-front.webp', back: './img/newfound-land-back.webp', coverVideo: './img/newfound-land-cover.mp4', labelVideo: './img/newfound-land-cover.mp4',
+        listen: 'https://longcutrecords.bandcamp.com/album/newfound-land', bandcamp: '1852096396',
+        text: 'Album design for Amorf, on Longcut Records. A purple triangle rising out of a stormy sea, the record pressed in purple to match.',
+        facts: [['Artist', 'Amorf'], ['Label', 'Longcut Records, 2023'], ['Vinyl', 'Purple'], ['Cover', 'Animated: the sea moves around the triangle'], ['Work', 'Cover, label and vinyl design']] },
+      { slug: 'titans', artist: 'Mischa Blanos', title: 'Titans', kind: 'Album design · Vinyl', year: '2024',
+        bg: '#f52c2c', ink: '#c4c4c4', cover: './img/titans-front.webp', back: './img/titans-back.webp', spine: './img/titans-spine.webp', disc: './img/titans-vinyl-red.jpg', vinyl: '#ed423d',
+        labelA: './img/titans-label-a.webp', labelB: './img/titans-label-b.webp', card: { front: './img/titans-card-front.webp', back: './img/titans-card-back.webp' }, listen: 'https://mischablanos.bandcamp.com/album/titans-2', bandcamp: '2583201583',
+        text: 'Album design for the neoclassical and electronic pianist Mischa Blanos, on Longcut Records.',
+        facts: [['Artist', 'Mischa Blanos'], ['Label', 'Longcut Records, 2024'], ['Vinyl', 'Red-orange, black label'], ['Recorded', 'Golden Retriever Studios, Berlin'], ['Work', 'Cover, label and vinyl design']] },
+      { slug: 'take-control', artist: 'Mischa Blanos', title: 'Take Control', kind: 'Album design · Vinyl', year: '2025',
+        bg: '#e8e6e1', ink: '#111', cover: './img/take-control-front.webp', back: './img/take-control-back.webp', spine: './img/take-control-spine.webp', disc: './img/take-control-vinyl.jpg', vinyl: '#dcdcdc',
+        labelA: './img/take-control-label-a.webp', labelB: './img/take-control-label-b.webp',
+        listen: 'https://mischablanos.bandcamp.com/album/take-control', bandcamp: '919380506',
+        text: 'Album design for Mischa Blanos, on Longcut Records. A painted, built-up landscape on the front; on the label, a tiny figure sits at the edge of a pool, a detail lifted from the cover.',
+        facts: [['Artist', 'Mischa Blanos'], ['Label', 'Longcut Records, 2025'], ['Vinyl', 'Clear white, picture label'], ['Artwork', 'Marius Bercea, Pack-up the Modern Sun, 2019 (courtesy Jecza Gallery)'], ['Recorded', 'Longcut Records Studio, Bucharest'], ['Work', 'Cover, label and vinyl design']] }
+    ];
+
+    var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var shelf = document.querySelector('.shelf'), stage = document.querySelector('.stage');
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var num = function (i) { return (i + 1 < 10 ? '0' : '') + (i + 1); };
+
+    function sleeve(a, i) {
+      return '<div class="sleeve" style="background:' + a.bg + ';color:' + a.ink + '">' +
+        '<div class="sl-a">' + esc(a.artist) + '</div>' +
+        '<div class="sl-t">' + esc(a.title) + '</div>' +
+        '<div class="sl-y"><span>' + esc(a.kind) + '</span><span>CS·' + num(i) + '</span></div>' +
+        (a.cover ? '<img src="' + esc(a.cover) + '" alt="" onerror="this.remove()">' : '') +
+        (a.ar ? '<span class="ar-tag">AR</span>' : '') + '</div>';
+    }
+
+    function backSleeve(a, i) {
+      return '<div class="sleeve back" style="background:' + a.bg + ';color:' + a.ink + '">' +
+        '<div class="sl-a">' + esc(a.artist) + ' \u2022 ' + esc(a.title) + '</div>' +
+        '<div class="sl-t">' + esc(a.kind) + (a.year ? '<br>' + esc(a.year) : '') + '<br>Design: Chris Scarlat</div>' +
+        '<div class="sl-y"><span>Back cover</span><span>CS\u00b7' + num(i) + '</span></div>' +
+        (a.back ? '<img src="' + esc(a.back) + '" alt="" decoding="async" onerror="this.remove()">' : '') + '</div>';
+    }
+
+    var recs = ALBUMS.map(function (a, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'rec'; b.setAttribute('role', 'listitem');
+      b.setAttribute('aria-label', a.artist + ', ' + a.title + '. ' + a.kind);
+      b.innerHTML = '<div class="spine" style="background:' + (a.spine ? 'center/100% 100% url(' + esc(a.spine) + ') ' : '') + a.bg + ';color:' + a.ink + '">' +
+        (a.spine ? '' : '<span class="sp-t">' + esc(a.artist) + ' <i>• ' + esc(a.title) + '</i></span><span class="sp-n">CS·' + num(i) + '</span>') + '</div>' +
+        '<div class="front">' + sleeve(a, i) + '</div><div class="backf">' + backSleeve(a, i) + '</div>' +
+        '<i class="edge e-r" style="background:' + (a.spine ? 'center/100% 100% url(' + esc(a.spine) + ') ' : '') + a.bg + '"></i><i class="edge e-t" style="background:' + a.bg + '"></i><i class="edge e-b" style="background:' + a.bg + '"></i>';
+      b.addEventListener('click', function () { if (!moved) openRec(i); });
+      b.addEventListener('focus', function () { target = clampScroll(xOf(i)); touchIn(); });
+      stage.appendChild(b);
+      return { el: b };
+    });
+
+    // ---- shelf geometry, all driven from one frame loop ----
+    var S, T, open = .22, openTo = .22, pin = 0, lastIn = -1e9, scroll = 0, target = 0, vel = 0, raf = 0;
+    function size() {
+      S = Math.round(Math.max(220, Math.min(innerHeight * .62, innerWidth * .72, 540)));
+      T = Math.max(2, Math.round(S * .0121));               // spine / face, measured on the Titans sleeve file
+      shelf.classList.toggle('thin', T < 10);                // too thin to print on: plain coloured edge
+      document.documentElement.style.setProperty('--S', S + 'px');
+      document.documentElement.style.setProperty('--T', T + 'px');
+      kick();
+    }
+    // One position per record along the row. The record in the centre stands spine-on; the rows open
+    // apart around it. Left of centre you see the fronts (turned to the right), right of centre the
+    // backs (turned to the left): a record turns over as it passes the centre.
+    var N = ALBUMS.length;
+    function U() { return S * .12; }                       // scroll distance per record
+    function xOf(i) { return (i - (N - 1) / 2) * U(); }
+    function clampScroll(v) { var m = ((N - 1) / 2 + 1.6) * U(); return Math.max(-m, Math.min(m, v)); }
+    function snap() { target = clampScroll(Math.round(target / U()) * U()); kick(); }
+    var snapT = 0; function snapSoon() { clearTimeout(snapT); snapT = setTimeout(snap, 280); }
+
+    // At rest the records stand packed, spines out, like a real shelf. While you scroll or drag they
+    // open apart and show their sleeves; when you stop they close up again. "Covers" (or a pinch) keeps them open.
+    var HOLD = 420, REST = .22;   // REST: how far the row stays open when you stop
+    function touchIn() { lastIn = performance.now(); kick(); }
+    function frame() {
+      raf = 0;
+      var prev = scroll, active = performance.now() - lastIn < HOLD;
+      openTo = Math.max(pin, active ? 1 : REST);
+      open += (openTo - open) * (RM ? 1 : openTo > open ? .14 : .06);
+      scroll += (target - scroll) * (RM ? 1 : .12);
+      vel = vel * .8 + (scroll - prev) * .2;
+      var tilt = RM ? 0 : Math.max(-5, Math.min(5, vel * .35));
+      var c = (N - 1) / 2 + scroll / U(), R = 2600;
+      var L = Math.max(S * .6, shelf.clientWidth / 2 - Math.max(18, T * 3));
+      recs.forEach(function (r, i) {
+        var k = i - c, th = Math.tanh(k * 1.6);
+        var x = k * (T + open * S * .5) + open * S * .3 * Math.tanh(k * 1.5);
+        var ax = Math.abs(x), A = L * .72;                    // ease only the ends in, so the first and last record stay on screen
+        if (ax > A) x = Math.sign(x) * (A + (L - A) * Math.tanh((ax - A) / (L - A)));
+        var z = -(x * x) / (2 * R) + open * 50 * (1 - Math.abs(th));
+        var rot = 90 + open * 36 * th + tilt;
+        r.rot = rot; var cr = Math.abs(Math.cos(rot * Math.PI / 180));
+        r.el.style.setProperty('--fs', ((1 - cr) * .22).toFixed(3));   // gentle, even: no dark band at the fold
+        r.el.style.setProperty('--es', (cr * .22).toFixed(3));
+        r.el.style.zIndex = 1000 - Math.round(Math.abs(k) * 10);
+        r.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (-S / 2).toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateY(' + rot.toFixed(2) + 'deg)';
+      });
+      var settled = !active && Math.abs(target - scroll) < .3 && Math.abs(openTo - open) < .002 && Math.abs(vel) < .05;
+      if (!settled) kick();
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+    function setOpen(v) {
+      pin = Math.max(0, Math.min(1, v));
+      document.querySelectorAll('.mu-view button').forEach(function (b) { b.setAttribute('aria-pressed', String((+b.dataset.open) === Math.round(pin))); });
+      target = clampScroll(target); kick();
+    }
+    document.querySelectorAll('.mu-view button').forEach(function (b) { b.addEventListener('click', function () { setOpen(+b.dataset.open); }); });
+
+    // wheel: scroll pans; ctrl+wheel (trackpad pinch) opens / closes the shelf
+    shelf.addEventListener('wheel', function (e) {
+      if (e.ctrlKey) { e.preventDefault(); setOpen(pin - e.deltaY * .01); return; }
+      var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      var t = clampScroll(target + Math.max(-60, Math.min(60, d)) * .28);   // calmer: about one record per wheel notch
+      if (t !== target) { e.preventDefault(); target = t; touchIn(); snapSoon(); }
+    }, { passive: false });
+
+    // drag (mouse or one finger) pans; two fingers pinch
+    var pts = new Map(), startX = 0, startT = 0, moved = false, pinch0 = 0, open0 = 1;
+    shelf.addEventListener('pointerdown', function (e) {
+      pts.set(e.pointerId, e.clientX + ',' + e.clientY);
+      if (pts.size === 1) { startX = e.clientX; startT = target; moved = false; }
+      if (pts.size === 2) { pinch0 = dist(); open0 = pin; }
+    });
+    addEventListener('pointermove', function (e) {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, e.clientX + ',' + e.clientY);
+      if (pts.size === 2 && pinch0) { setOpen(open0 + (dist() - pinch0) / 220); moved = true; return; }
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) { moved = true; shelf.classList.add('drag'); }
+      if (moved) { target = clampScroll(startT - dx * .5); touchIn(); }
+    });
+    function up(e) {
+      pts.delete(e.pointerId);
+      if (pts.size < 2) pinch0 = 0;
+      if (!pts.size) { shelf.classList.remove('drag'); if (moved) snap(); setTimeout(function () { moved = false; }, 0); }
+    }
+    addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    // no ghost images while dragging the shelf or the record
+    [shelf, document.querySelector('.dt')].forEach(function (el) { el.addEventListener('dragstart', function (e) { e.preventDefault(); }); });
+    // Spines are only a few pixels wide: a click that misses every record opens the one whose edge is nearest.
+    shelf.addEventListener('click', function (e) {
+      if (moved || e.target.closest('.rec') || e.target.closest('button:not(.rec), a')) return;
+      var best = -1, bd = 1e9;
+      recs.forEach(function (r, i) {
+        var b = r.el.querySelector('.spine').getBoundingClientRect();
+        if (e.clientY < b.top - 10 || e.clientY > b.bottom + 10) return;
+        var d = Math.abs(e.clientX - (b.left + b.width / 2));
+        if (d < bd) { bd = d; best = i; }
+      });
+      if (best > -1 && bd < Math.max(24, U() * .45)) openRec(best);
+    });
+    function dist() { var p = Array.from(pts.values()).map(function (s) { return s.split(',').map(Number); }); return Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); }
+
+    shelf.addEventListener('keydown', function (e) {
+      var i = recs.findIndex(function (r) { return r.el === document.activeElement; });
+      if (i < 0) return;
+      if (e.key === 'ArrowRight' && i < recs.length - 1) { e.preventDefault(); recs[i + 1].el.focus(); }
+      if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); recs[i - 1].el.focus(); }
+    });
+
+    // ---- detail ----
+    var dt = document.querySelector('.dt'), sc = dt.querySelector('.dt-scroll'), pack = dt.querySelector('.dt-pack'),
+        cov = dt.querySelector('.dt-cover'), vin = dt.querySelector('.dt-vinyl'), hint = dt.querySelector('.dt-scrollhint'), cur = -1, opener = null;
+    function D(a) { return Math.round(Math.max(160, Math.min(innerWidth * (a && a.gate ? (a.card ? .31 : .34) : a && a.card ? .5 : .56), innerHeight * .5, 460))); } // sleeve + rolled-out vinyl stay on screen
+    function openRec(i) {
+      var a = ALBUMS[i]; cur = i; opener = recs[i].el;
+      var d = D(a); if (a.aspect) d = Math.round(d / Math.sqrt(a.aspect));
+      dt.style.setProperty('--D', d + 'px'); dt.style.setProperty('--ar', a.aspect || 1);
+      cov.querySelector('.f').innerHTML = sleeve(a, i);
+      if (a.coverWide) { var fi = cov.querySelector('.f img'); if (fi) fi.src = a.coverWide; }
+      // an animated cover plays (silent, looping) on the sleeve once the record is out; the still stays on the shelf
+      if (a.coverVideo) cov.querySelector('.f .sleeve').insertAdjacentHTML('beforeend',
+        '<video class="cv" src="' + esc(a.coverVideo) + '"' + (a.cover ? ' poster="' + esc(a.cover) + '"' : '') + ' muted loop playsinline' + (RM ? '' : ' autoplay') + ' preload="auto" aria-hidden="true"></video>');
+      cov.querySelector('.b').innerHTML = backSleeve(a, i);
+      dt.classList.toggle('lite', !!a.stage); dt.style.setProperty('--stage', a.stage || '');
+      dt.classList.toggle('gate', !!a.gate); dt.classList.remove('gopen', 'cflip');
+      if (a.gate) {
+        gateIn = '<div class="sleeve" style="background:' + a.bg + '"><img src="' + esc(a.gate[0]) + '" alt=""></div>'; gateBack = backSleeve(a, i);
+        cov.querySelector('.b').innerHTML = gateIn;
+        cov.querySelector('.gate-r').style.background = a.bg + ' url("' + a.gate[1] + '") right center / calc(100% - 2px) 100% no-repeat';
+      }
+      dt.classList.remove('back', 'ar');
+      var card = dt.querySelector('.dt-card'); dt.classList.toggle('has-card', !!a.card);
+      card.hidden = !a.card; card.classList.remove('turned');
+      if (a.card) { card.querySelector('.cf').style.backgroundImage = 'url("' + a.card.front + '")'; card.querySelector('.cb').style.backgroundImage = 'url("' + a.card.back + '")'; }
+      var cf = card.querySelector('.cf'); cf.classList.toggle('uv', !!(a.card && a.card.uv));
+      if (a.card && a.card.uv) cf.style.setProperty('--uv', 'url("' + a.card.uv + '")');
+      card.setAttribute('aria-label', a.card && a.card.label ? 'Turn the ' + a.card.label.toLowerCase() : 'Turn the download card');
+      var ins = dt.querySelector('.dt-inside'), fig = function (src, cls, cap) { return '<figure><img class="' + cls + '" src="' + esc(src) + '" alt="' + esc(cap) + '" loading="lazy"><figcaption>' + esc(cap) + '</figcaption></figure>'; };
+      var parts = (a.back ? fig(a.back, '', 'Back cover').replace('<figure>', '<figure class="first">') : '') + (a.labelA ? fig(a.labelA, 'round', 'Label, side A') : '') + (a.labelB ? fig(a.labelB, 'round', 'Label, side B') : '') +
+        (a.card ? fig(a.card.front, 'tall', (a.card.label || 'Download card') + ', front') + fig(a.card.back, 'tall', (a.card.label || 'Download card') + ', back') +
+          (a.card.uvView ? fig(a.card.uvView, 'tall', (a.card.label || 'Card') + ', UV lacquer layer (blue)') : '') : '') +
+        (a.extras || []).map(function (x) { return fig(x[0], '', x[1]); }).join('');
+      ins.hidden = !parts; ins.innerHTML = parts ? '<h3>Inside the sleeve</h3><div class="grid">' + parts + '</div>' : '';
+      if (a.ar) cov.querySelector('.f').insertAdjacentHTML('beforeend',
+        '<video class="ar-v" src="' + esc(a.ar) + '" muted loop playsinline preload="metadata"></video><span class="ar-scan"></span>');
+      vin.style.setProperty('--vc', a.vinyl || '#0b0b0b');
+      var vh = (a.vinyl || '#000').replace('#', ''); // light vinyl: dark grooves instead of light ones
+      vin.querySelector('.dt-disc').classList.toggle('light', parseInt(vh.slice(0, 2), 16) + parseInt(vh.slice(2, 4), 16) + parseInt(vh.slice(4, 6), 16) > 600);
+      var disc = vin.querySelector('.dt-disc');
+      disc.classList.toggle('photo', !!a.disc); disc.classList.remove('sideb'); sideB = false;
+      disc.style.setProperty('--disc', a.disc ? 'url("' + a.disc + '")' : 'none');
+      dt.querySelector('.dt-label').innerHTML = '<b>' + esc(a.title) + '</b><span>' + esc(a.artist) + '</span>';
+      dt.querySelector('.dt-label').style.cssText = 'background:' + (a.label ? 'center/cover url(' + esc(a.label) + ') ' : '') + a.bg + ';color:' + a.ink;
+      if (a.label) dt.querySelector('.dt-label').innerHTML = '';
+      if (a.labelVideo) dt.querySelector('.dt-label').innerHTML = labelVid(a);
+      dt.querySelector('.k').textContent = a.kind + (a.year ? ' · ' + a.year : '');
+      dt.querySelector('#dt-title').textContent = a.title;
+      dt.querySelector('.who').textContent = a.artist;
+      dt.querySelector('.txt').textContent = a.text;
+      dt.querySelector('dl').innerHTML = (a.facts || []).map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>'; }).join('') + '<dt>Design</dt><dd>Chris Scarlat</dd>';
+      // a film for the album (a live video): loads only when you press play
+      var fm = dt.querySelector('.dt-film');
+      var arn = dt.querySelector('.dt-arnote'); arn.hidden = !a.arScan;
+      var arc = dt.querySelector('.dt-arcover'); arc.hidden = !a.arScan;   // the cover, big, to point the phone at
+      arc.innerHTML = a.arScan ? '<img style="aspect-ratio:' + (a.aspect || 1) + '" src="' + esc(a.coverWide || a.cover) + '" alt="' + esc(a.artist + ', ' + a.title) + ', front cover" decoding="async">' : '';
+      var scn = dt.querySelector('.dt-scan'); scn.hidden = !a.arScan;
+      dt.querySelector('.dt-arplay').hidden = !(a.ar && a.arScan);
+      if (a.arScan) { scn.href = a.arScan; scn.innerHTML = (a.arQrInv ? '<img class="scan-qr" src="' + esc(a.arQrInv) + '" alt="QR code to ' + esc(a.arScan.replace(/^https?:\/\//, '')) + '" width="46" height="46">' : '<span class="ar-ic" aria-hidden="true">\u25C9</span>') + '<span>Scan this cover at <u>' + esc(a.arScan.replace(/^https?:\/\//, '')) + '</u> to see the AR layer</span>'; }
+      if (a.arScan) arn.innerHTML = (a.arQr ? '<img class="arn-qr" src="' + esc(a.arQr) + '" alt="QR code to ' + esc(a.arScan.replace(/^https?:\/\//, '')) + '" width="88" height="88">' : '<span class="ar-ic" aria-hidden="true">\u25C9</span>') + '<div><b>This cover comes alive.</b> Hold the sleeve up to your phone camera at <a href="' + esc(a.arScan) + '" target="_blank" rel="noopener">' + esc(a.arScan.replace(/^https?:\/\//, '')) + '</a> and the concert plays on top of the artwork. No app to install. Or press <i>Play the AR layer</i> to see it here.</div>';
+      fm.hidden = !a.film;
+      fm.innerHTML = a.film ? '<h3>Watch · ' + esc(a.film.title) + '</h3><video controls playsinline preload="none" poster="' + esc(a.film.poster) + '" src="' + esc(a.film.src) + '"></video>' +
+        (a.film.cap ? '<p class="cap">' + esc(a.film.cap) + '</p>' : '') : '';
+      // Bandcamp player: built only while the record is out, removed on close so the music stops
+      var pl = dt.querySelector('.dt-player');
+      pl.hidden = !a.bandcamp && !a.youtube;
+      pl.classList.toggle('yt', !a.bandcamp && !!a.youtube);
+      pl.innerHTML = a.youtube && !a.bandcamp ? '<iframe title="Listen to ' + esc(a.title) + ' on YouTube" loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=' +
+        encodeURIComponent(a.youtube) + '" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>' : a.bandcamp ? '<iframe title="Listen to ' + esc(a.title) + ' on Bandcamp" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=' +
+        esc(a.bandcamp) + '/size=large/bgcol=111111/linkcol=ffffff/artwork=none/tracklist=true/transparent=true/" seamless></iframe>' : '';
+      var ab = dt.querySelector('.dt-about');
+      ab.hidden = !a.about;
+      ab.innerHTML = a.about ? '<h3>' + esc(a.about.title) + '</h3>' +
+        a.about.paras.map(function (t, k) {
+          var ph = a.about.photos[k - 1];
+          return (ph ? '<figure><img src="' + esc(ph.src) + '" alt="' + esc(ph.cap) + '" loading="lazy"><figcaption>' + esc(ph.cap) +
+            ' Photo: <a href="' + esc(ph.href) + '" target="_blank" rel="noopener">' + esc(ph.credit) + '</a>, <a href="' + esc(ph.licHref) + '" target="_blank" rel="noopener">' + esc(ph.lic) + '</a>, via Wikimedia Commons.</figcaption></figure>' : '') +
+            '<p>' + esc(t) + '</p>';
+        }).join('') +
+        '<p><a href="' + esc(a.about.more) + '" target="_blank" rel="noopener">More on Wikipedia \u2192</a></p>' : '';
+      var listen = a.listen || 'https://www.youtube.com/results?search_query=' + encodeURIComponent(a.artist + ' ' + a.title);
+      dt.querySelector('.dt-acts').innerHTML =
+        (a.slug === 'phoenix-50' && !a.listen ? '' :
+        '<a class="listen" href="' + esc(listen) + '" target="_blank" rel="noopener">▶ Listen</a>') +
+        (a.ar ? '<button type="button" class="ghost ar-btn" data-ar aria-pressed="false">\u25C9 Play the AR layer</button>' : '') +
+        '<button type="button" class="ghost" data-go="-1"' + (i ? '' : ' disabled') + '>← Previous</button>' +
+        '<button type="button" class="ghost" data-go="1"' + (i < ALBUMS.length - 1 ? '' : ' disabled') + '>Next →</button>' +
+        '<a class="ghost" href="#chat" data-open-chat>Get your album designed and pressed →</a>';
+      // start exactly where the record stands on the shelf, at its angle, and fly it out
+      clearTimeout(closeT); recs.forEach(function (r) { r.el.style.visibility = ''; });
+      dt.classList.remove('out');
+      cov.style.transition = vin.style.transition = 'none';
+      sc.scrollTop = 0; onScroll();
+      dt.classList.add('on'); document.body.classList.add('dt-open');
+      cov.style.transform = shelfPose(i);
+      vin.style.transform = 'translateX(0) rotate(-160deg)';
+      recs[i].el.style.visibility = 'hidden';
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        cov.style.transition = RM ? '' : 'transform .95s cubic-bezier(.3,.85,.25,1)'; vin.style.transition = '';
+        cov.style.transform = covBase(); vout = false; dt.classList.remove('vout');
+        if (ALBUMS[cur] && ALBUMS[cur].gate && !ALBUMS[cur].ar) setTimeout(function () { if (cur >= 0) dt.classList.add('gopen'); }, RM ? 0 : 950);
+        vin.style.transform = 'translateX(30%) rotate(0deg)';
+        dt.classList.add('out');
+        dt.querySelector('.dt-close').focus({ preventScroll: true });
+      }); });
+    }
+    // an animated label: the cover film, framed on its motif, playing on both sides of the record
+    function labelVid(a) {
+      return '<video class="lv" src="' + esc(a.labelVideo) + '" muted loop playsinline' + (RM ? '' : ' autoplay') + ' aria-hidden="true"></video>';
+    }
+    // side A is the photo of the record; side B is the record's colour with the side B label
+    var sideB = false;
+    function turnRecord() {
+      if (cur < 0) return;
+      var a = ALBUMS[cur], disc = vin.querySelector('.dt-disc'), lab = disc.querySelector('.dt-label');
+      disc.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(90deg)' }], { duration: RM ? 1 : 260, easing: 'ease-in' }).onfinish = function () {
+        sideB = !sideB;
+        disc.classList.toggle('sideb', sideB); disc.classList.toggle('photo', !sideB && !!a.disc);
+        lab.innerHTML = a.labelVideo ? labelVid(a) : sideB ? '' : '<b>' + esc(a.title) + '</b><span>' + esc(a.artist) + '</span>';
+        lab.style.backgroundImage = sideB ? (a.labelB ? 'url("' + a.labelB + '")' : 'none') : (a.label ? 'url("' + a.label + '")' : 'none');
+        lab.style.backgroundSize = '100% 100%'; lab.style.backgroundPosition = 'center';
+        disc.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0)' }], { duration: RM ? 1 : 320, easing: 'ease-out' });
+      };
+    }
+    function setAr(on) {
+      var v = dt.querySelector('.ar-v'), b = dt.querySelector('[data-ar]'); if (!v) return;
+      if (on) { dt.classList.remove('back', 'gopen'); v.currentTime = 0; v.muted = false; v.play().catch(function () { v.muted = true; v.play().catch(function () {}); }); } else v.pause();
+      if (on && dt.classList.contains('cflip')) setTimeout(function () { if (!dt.classList.contains('back')) dt.classList.remove('cflip'); }, 850);
+      dt.classList.toggle('ar', on); if (b) b.setAttribute('aria-pressed', String(on));
+      var pb = dt.querySelector('.dt-arplay'); pb.setAttribute('aria-pressed', String(on));
+      pb.querySelector('.t').textContent = on ? 'Stop the AR layer' : 'No phone? Play the AR layer here';
+      pb.querySelector('.pl').textContent = on ? '\u25A0' : '\u25B6';
+    }
+    // the sleeve's transform (origin: its left edge) that puts it where record i stands on the shelf
+    function shelfPose(i) {
+      var r = recs[i], sp = r.el.querySelector('.spine').getBoundingClientRect(), pk = pack.getBoundingClientRect();
+      var d = pk.height, s = sp.height / d;
+      var dx = sp.right - pk.left, dy = (sp.top + sp.height / 2) - (pk.top + d / 2);
+      return 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + s.toFixed(3) + ') rotateY(' + (r.rot || 90).toFixed(1) + 'deg)';
+    }
+    var closeT = 0;
+    // the record: out to the middle of the screen (the sleeve moves left, the record rolls on top), and back in
+    var vout = false, tapT = 0, flipping = false;
+    function vinylPose() {
+      var pr = pack.getBoundingClientRect(), sc1 = pr.width / (pack.offsetWidth || 1);
+      var dx = (innerWidth / 2 - pr.left) / sc1 - (vin.offsetLeft + vin.offsetWidth / 2);          // exactly the middle of the screen
+      vin.style.transform = vout ? 'translateX(' + dx.toFixed(1) + 'px) rotate(-34deg)' : 'translateX(30%) rotate(0deg)';
+    }
+    function setVout(on) {
+      if (on === vout) return; vout = on;
+      var T = RM ? 1 : 700;
+      vin.style.transition = cov.style.transition = RM ? 'none' : 'transform .7s cubic-bezier(.3,.85,.25,1)';
+      if (on) {
+        cov.style.transform = 'translateX(-56%)';                         // sleeve steps aside first
+        setTimeout(function () { dt.classList.add('vout'); vinylPose(); }, RM ? 0 : 260);
+      } else {
+        vinylPose();                                                        // record rolls back
+        setTimeout(function () { dt.classList.remove('vout'); if (!flipping) cov.style.transform = covBase(); }, RM ? 0 : T * .75);
+      }
+    }
+    function vinylTap() {
+      if (tapT) { clearTimeout(tapT); tapT = 0; turnRecord(); return; }   // double tap: flip the record
+      tapT = setTimeout(function () { tapT = 0; setVout(!vout); }, 240);
+    }
+    // the sleeve slides out to the left, turns over, and comes back
+    var gateIn = '', gateBack = '';
+    function gateTap() {
+      if (flipping) return; setAr(false);
+      var B = cov.querySelector('.b'), T = RM ? 0 : 1;
+      if (dt.classList.contains('back')) {                       // back -> front: turn it over again
+        flipping = true; dt.classList.remove('back');
+        setTimeout(function () { dt.classList.remove('cflip'); B.innerHTML = gateIn; flipping = false; }, 850 * T);
+      } else if (dt.classList.contains('gopen')) {               // inside -> back: fold it shut, then turn it over
+        flipping = true; dt.classList.remove('gopen');
+        setTimeout(function () {
+          B.innerHTML = gateBack; dt.classList.add('cflip');
+          requestAnimationFrame(function () { requestAnimationFrame(function () { dt.classList.add('back'); }); });
+          setTimeout(function () { flipping = false; }, 850 * T);
+        }, 1050 * T);
+      } else { B.innerHTML = gateIn; dt.classList.add('gopen'); } // front -> inside
+    }
+    function covBase() { return dt.classList.contains('gate') ? 'translateX(0)' : 'translateX(-22%)'; }
+    function flipSleeve() {
+      if (dt.classList.contains('gate')) { gateTap(); return; }   // gatefold: front -> inside -> back -> front
+      if (flipping) return; flipping = true; setAr(false);
+      cov.style.transition = RM ? 'none' : 'transform .45s cubic-bezier(.3,.85,.25,1)';
+      cov.style.transform = 'translateX(-56%)';
+      setTimeout(function () {
+        dt.classList.toggle('back');
+        setTimeout(function () {
+          if (!vout) cov.style.transform = covBase();
+          flipping = false;
+        }, RM ? 0 : 820);
+      }, RM ? 0 : 420);
+    }
+    function closeRec() {
+      vout = false; dt.classList.remove('vout', 'gopen'); clearTimeout(tapT); tapT = 0;
+      if (cur < 0) return;
+      var i = cur;
+      setAr(false);
+      dt.classList.remove('out', 'back', 'cflip');
+      dt.querySelector('.dt-player').innerHTML = '';
+      dt.querySelectorAll('video').forEach(function (v) { v.pause(); }); dt.querySelector('.dt-film').innerHTML = '';
+      cur = -1; if (opener) opener.focus({ preventScroll: true });
+      // the vinyl slides back in, then the sleeve flies back into its place on the shelf
+      sc.scrollTop = 0; onScroll();
+      vin.style.transition = RM ? 'none' : 'transform .45s ease-in, opacity .01s linear .45s';
+      vin.style.transform = 'translateX(0) rotate(-160deg)';
+      cov.style.transition = RM ? 'none' : 'transform .8s cubic-bezier(.5,0,.3,1) .3s';
+      cov.style.transform = shelfPose(i);
+      dt.querySelector('.dt-bg').style.transitionDelay = RM ? '0s' : '.35s';
+      dt.classList.add('closing');
+      document.body.classList.remove('dt-open');
+      closeT = setTimeout(function () {
+        dt.classList.remove('on', 'closing'); dt.querySelector('.dt-bg').style.transitionDelay = '';
+        recs[i].el.style.visibility = '';
+      }, RM ? 0 : 1100);
+    }
+    // scroll up: the sleeve and vinyl rise and shrink, the vinyl slides further out, the story comes up
+    // scroll: the sleeve and vinyl shrink up into a band at the top and stay there while the story scrolls under them
+    function onScroll() {
+      var p = Math.min(1, sc.scrollTop / (innerHeight * .45));
+      var d = pack.offsetHeight || 1, top0 = innerHeight / 2 - d / 2;
+      var sF = Math.min(1, Math.min(innerHeight * .3, 230) / d), s = 1 - p * (1 - sF);
+      pack.style.transform = 'translateY(' + (-p * (top0 - 18)).toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
+      pack.style.opacity = '';
+      var band = dt.querySelector('.dt-band');
+      band.style.setProperty('--band', Math.round(18 + d * sF + 46) + 'px'); band.style.opacity = p.toFixed(3);
+      hint.style.opacity = p > .05 ? 0 : 1;
+      dt.classList.toggle('scrolled', p > .05);
+    }
+    sc.addEventListener('scroll', onScroll, { passive: true });
+    dt.querySelector('.dt-close').addEventListener('click', closeRec);
+    dt.querySelector('.dt-bg').addEventListener('click', closeRec);
+    dt.querySelector('.dt-acts').addEventListener('click', function (e) {
+      if (e.target.closest('[data-flip]')) { setAr(false); dt.classList.toggle('back'); return; }
+      if (e.target.closest('[data-ar]')) { setAr(!dt.classList.contains('ar')); return; }
+      if (e.target.closest('[data-side]')) { turnRecord(); return; }
+      var g = e.target.closest('[data-go]'); if (g) { openRec(cur + (+g.dataset.go)); target = clampScroll(xOf(cur)); kick(); }
+      if (e.target.closest('[data-open-chat]')) closeRec();
+    });
+    sc.addEventListener('click', function (e) {
+      var c = e.target.closest('.dt-card'); if (c) { c.classList.toggle('turned'); return; }
+      if (e.target.closest('.dt-arplay')) { setAr(!dt.classList.contains('ar')); return; }
+      if (e.target.closest('.dt-vinyl')) { vinylTap(); return; }      // tap: take the record out / put it back; double tap: other side
+      if (e.target.closest('.dt-cover')) { flipSleeve(); return; }    // tap the sleeve: slide it out to the left, flip it
+      if (!e.target.closest('.dt-body')) closeRec();
+    });
+    addEventListener('keydown', function (e) {
+      if (cur < 0) return;
+      if (e.key === 'Escape') closeRec();
+      if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.matches('.dt-vinyl, .dt-cover')) {
+        e.preventDefault(); document.activeElement.click();
+      }
+      if (e.key === 'Tab') { // keep focus inside the dialog
+        var f = Array.from(dt.querySelectorAll('a,button:not([disabled])')); var k = f.indexOf(document.activeElement);
+        if (e.shiftKey && k <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && k === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+
+    addEventListener('resize', size);
+    size();
+  })();
+  </script>
+</body>
+</html>
