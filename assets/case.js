@@ -270,6 +270,27 @@
     window.addEventListener('pageshow', function () { go = false; el.classList.remove('go'); set(0); });
   }
 
+  // darken the backdrop of each screens carousel as it scrolls through the middle of the window
+  var cars = [], dkTick = false;
+  function dkUpdate() {
+    dkTick = false;
+    var vh = window.innerHeight;
+    cars.forEach(function (c) {
+      var r = c.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - vh / 2);
+      var k = Math.max(0, Math.min(1, 1 - d / (vh * 0.55 + r.height * 0.1)));
+      k = k * k * (3 - 2 * k);
+      c.style.setProperty('--dk', k.toFixed(3));
+      c.classList.toggle('dk', k > 0.5);
+    });
+  }
+  function dkInit() {
+    cars = [].slice.call(document.querySelectorAll('.cs-car.on'));
+    if (!cars.length) return;
+    var q = function () { if (!dkTick) { dkTick = true; requestAnimationFrame(dkUpdate); } };
+    window.addEventListener('scroll', q, { passive: true }); window.addEventListener('resize', q); dkUpdate();
+  }
+  setTimeout(dkInit, 0);
+
   window.ScarCase = { enhance: enhance };
   var pl = document.querySelector('[data-pull]'); if (pl) pullNext(pl);
   var page = document.querySelector('.wk-page article.cs');
