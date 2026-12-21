@@ -812,6 +812,38 @@ window.CASE_STUDIES = {
   ],
   "url": "https://www.cultural.design/portfolio/tedx-amsterdam/"
  },
+ "Giv.rs": {
+  "title": "Giv.rs",
+  "client": "Giv.rs",
+  "city": "Amsterdam",
+  "industry": "Non-profit, URL shortener",
+  "year": "2012",
+  "deliverables": "Branding, Web design, Interface design",
+  "brandColor": "#47A5F0",
+  "brandText": "#0B0B0B",
+  "hero": "./img/givrs/home-page-url-box.webp",
+  "story": [
+   {
+    "title": "A link shortener that gives",
+    "images": ["./img/givrs/home-page-url-box.webp"],
+    "text": "Giv.rs works like Bitly: you paste a long link and get a short one. The difference is the charity. Each short link sends readers through a short awareness message from a charity you choose, so you raise funds for a cause without paying anything yourself. A Studentify initiative, Amsterdam, 2012."
+   },
+   {
+    "title": "Donate your readers’ pixels",
+    "images": ["./img/givrs/how-it-works-charity-banners.webp"],
+    "text": "The page explains the idea in one line: donate your reader’s pixels to charity. You pick a charity, then one of three ways it shows up: a simple elegant banner, a two-second booster, or no commercial at all."
+   },
+   {
+    "title": "Every link counts",
+    "images": ["./img/givrs/link-list-visitor-counts.webp"],
+    "text": "Once signed in, your short links sit in a list with the original address and the number of unique visitors, and the charity you sustain shows at the top right."
+   }
+  ],
+  "images": ["./img/givrs/home-page-url-box.webp", "./img/givrs/how-it-works-charity-banners.webp", "./img/givrs/link-list-visitor-counts.webp"],
+  "paras": [
+   "Giv.rs works like Bitly: you paste a long link and get a short one. The difference is the charity. Each short link sends readers through a short awareness message from a charity you choose, so you raise funds for a cause without paying anything yourself. A Studentify initiative, Amsterdam, 2012."
+  ]
+ },
  "ADAC Credit Card App": {
   "title": "ADAC Credit Card App",
   "client": "ADAC",
