@@ -52,6 +52,7 @@
   function enhance(root, scroller) {
     if (!root || root.dataset.enhanced) return;
     root.dataset.enhanced = '1';
+    [].forEach.call(root.querySelectorAll('.cs-cmp'), compare);
     var holder = root.closest('.cs-sheet') || document.documentElement;
     holder.classList.add('cs-js');
     var reveal = [].slice.call(root.querySelectorAll('[data-rev]'));
@@ -97,6 +98,46 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && document.body.classList.contains('wk-page') && !e.defaultPrevented) window.location.href = '/';
   });
+
+  // before / after: the line follows the cursor with a springy lag, springs back to the middle when you leave;
+  // touch and pen drag it, arrow keys move it
+  function compare(fig) {
+    if (fig.dataset.cmpOn) return; fig.dataset.cmpOn = '1';
+    var imgs = fig.querySelectorAll('img'); if (imgs.length < 2) return;
+    fig.classList.add('on');
+    fig.setAttribute('role', 'slider'); fig.tabIndex = 0;
+    fig.setAttribute('aria-label', 'Before and after: move the line to compare');
+    fig.setAttribute('aria-valuemin', '0'); fig.setAttribute('aria-valuemax', '100');
+    var ui = document.createElement('span'); ui.className = 'cmp-ui'; ui.setAttribute('aria-hidden', 'true');
+    ui.innerHTML = '<i class="cmp-tag b">Before</i><i class="cmp-tag a">After</i><i class="cmp-line"></i><i class="cmp-knob"><b>\u2039</b><b>\u203a</b></i>';
+    fig.appendChild(ui);
+    var p = 50, t = 50, v = 0, raf = 0, down = false;
+    function paint() {
+      fig.style.setProperty('--p', p.toFixed(2) + '%');
+      fig.classList.toggle('lo', p < 14); fig.classList.toggle('hi', p > 86);
+      fig.setAttribute('aria-valuenow', String(Math.round(p)));
+    }
+    function tick() {
+      raf = 0;
+      v += (t - p) * 0.085; v *= 0.78; p += v;
+      if (p < 0) { p = 0; v = 0; } else if (p > 100) { p = 100; v = 0; }
+      paint();
+      if (Math.abs(t - p) > 0.05 || Math.abs(v) > 0.05) raf = requestAnimationFrame(tick); else { p = t; paint(); }
+    }
+    function go(x) { t = Math.max(0, Math.min(100, x)); if (reduce) { p = t; paint(); } else if (!raf) raf = requestAnimationFrame(tick); }
+    function at(e) { var b = fig.getBoundingClientRect(); return (e.clientX - b.left) / b.width * 100; }
+    fig.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { fig.classList.add('hot'); go(at(e)); } });
+    fig.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || down) go(at(e)); });
+    fig.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { fig.classList.remove('hot'); go(50); } });
+    fig.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') return; down = true; try { fig.setPointerCapture(e.pointerId); } catch (_) {} go(at(e)); });
+    var up = function () { down = false; };
+    fig.addEventListener('pointerup', up); fig.addEventListener('pointercancel', up);
+    fig.addEventListener('keydown', function (e) {
+      var k = e.key === 'ArrowLeft' ? -8 : e.key === 'ArrowRight' ? 8 : e.key === 'Home' ? -100 : e.key === 'End' ? 100 : 0;
+      if (k) { e.preventDefault(); go(t + k); }
+    });
+    paint();
+  }
 
   window.ScarCase = { enhance: enhance };
   var page = document.querySelector('.wk-page article.cs');

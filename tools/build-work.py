@@ -85,9 +85,10 @@ def figure(case, u, section=None, n=0):
     if u.startswith('compare:'):  # before / after slider in the viewer: both images on the page
         parts = u[8:].split('|')
         before, after = parts[0], parts[-1]
-        return ''.join('<figure data-rev><img src="%s" alt="%s" loading="lazy" decoding="async"></figure>' % (
+        imgs = ''.join('<img src="%s" alt="%s" loading="lazy" decoding="async" draggable="false">' % (
             e(absu(x)), e('%s (%s)' % (img_alt(case, x, section).replace(' before', ''), label)))
             for x, label in ((before, 'before'), (after, 'after')))
+        return '<figure class="cs-cmp" data-cmp>%s</figure>' % imgs
     alt = img_alt(case, u, section)
     if alt is None:
         TODO.append((case['slug'], 'Alt text for image %s (file name says nothing about it).' % u))
@@ -366,7 +367,7 @@ def build_case(c, prev, nxt):
     ld["isPartOf"] = {"@type": "CollectionPage", "@id": SITE + "/work/#page", "url": SITE + "/work/"}
 
     title = '%s case study · Chris Scarlat' % c['name']
-    extra = '  <link rel="stylesheet" href="/assets/case.css?v=20261221f">\n  <script src="/assets/case.js?v=20261221f" defer></script>\n'
+    extra = '  <link rel="stylesheet" href="/assets/case.css?v=20261221g">\n  <script src="/assets/case.js?v=20261221g" defer></script>\n'
     page = head(title, desc or ('%s, a case study by Chris Scarlat.' % c['name']), url, og, ld_script(ld), extra)
     page += '<body class="wk-page">\n' + top(None, True)
     page += '<a class="wk-x" href="/" aria-label="Close and go back to the work (Esc)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></a>\n'
