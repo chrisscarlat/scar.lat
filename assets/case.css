@@ -172,3 +172,10 @@ html.dark .cs-curs { background: #f0f0f2; } html.dark .cs-curs.l, html.dark .cs-
 .cs-pull-bar u { display: block; height: 100%; width: calc(var(--pp, 0) * 100%); background: #fff; }
 .cs-pull.go { transition: height .5s var(--cs-ease); height: 100vh; }
 .cs-pull.back { transition: height .6s cubic-bezier(.34,1.56,.64,1); }
+
+/* the screens carousel darkens the page behind it while it is in view */
+.cs-car.on { position: relative; isolation: isolate; margin-top: 64px; margin-bottom: 64px; }
+.cs-car.on::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -64px; bottom: -64px; background: #2b2b2d; opacity: var(--dk, 0); pointer-events: none; }
+.wk-page .cs-car.on::before { left: calc(50% - 50vw); right: calc(50% - 50vw); }
+.cs-car.on.dk .cs-bar { color: #fff; }
+.cs-car.on.dk .cs-segs { color: #fff; }
