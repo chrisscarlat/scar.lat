@@ -226,6 +226,16 @@ def ld_script(obj):
     return '  <script type="application/ld+json">%s</script>\n' % json.dumps(obj, ensure_ascii=False)
 
 
+def figs_html(figs):
+    # one image: shown at its own size. Two or more: a side-scrolling carousel, never squeezed into a grid.
+    if len(figs) < 2:
+        return '<div class="cs-figs">%s</div>' % ''.join(figs)
+    figs = [f.replace(' data-rev', '') for f in figs]  # sideways images must not wait for the vertical reveal
+    return ('<div class="cs-car" data-car><div class="cs-track" tabindex="0" aria-label="Images, scroll sideways">%s</div>'
+            '<button type="button" class="cs-nav prev" aria-label="Previous image">&#8592;</button>'
+            '<button type="button" class="cs-nav next" aria-label="Next image">&#8594;</button></div>') % ''.join(figs)
+
+
 def build_case(c, prev, nxt):
     d = DATA[c['key']]
     url = '%s/work/%s/' % (SITE, c['slug'])
@@ -262,7 +272,7 @@ def build_case(c, prev, nxt):
             hid = 's%d' % (i + 1)
             body.append('<section class="cs-sec" aria-labelledby="%s" data-rev><span class="cs-ln"></span><h2 id="%s" data-lines>%s</h2><p data-lines>%s</p>%s</section>' % (
                 hid, hid, e(plain(s.get('title'))), e(plain(s.get('text'))),
-                ('<div class="cs-figs">%s</div>' % ''.join(figs)) if figs else ''))
+                figs_html(figs) if figs else ''))
         rest = [u for u in d.get('images') or [] if u not in seen]
     else:
         paras = ''.join('<p>%s</p>' % e(plain(p)) for p in d.get('paras') or [])
@@ -279,7 +289,7 @@ def build_case(c, prev, nxt):
         n += 1
         figs.append(figure(c, u, None, n))
     if figs:
-        body.append('<section class="cs-sec" aria-labelledby="s-img" data-rev><span class="cs-ln"></span><h2 id="s-img" data-lines>More images</h2><div class="cs-figs">%s</div></section>' % ''.join(figs))
+        body.append('<section class="cs-sec" aria-labelledby="s-img" data-rev><span class="cs-ln"></span><h2 id="s-img" data-lines>More images</h2>%s</section>' % figs_html(figs))
     if any(u.startswith('http') for u in seen):
         TODO.append((c['slug'], 'Some images load from cultural.design. Copy them into the repo so the page does not depend on that site.'))
     if d.get('url'):

@@ -98,6 +98,18 @@
     if (e.key === 'Escape' && document.body.classList.contains('wk-page') && !e.defaultPrevented) window.location.href = '/';
   });
 
+  // carousels: arrows scroll one image, and hide at the ends
+  document.querySelectorAll('[data-car]').forEach(function (car) {
+    var tr = car.querySelector('.cs-track'), pv = car.querySelector('.prev'), nx = car.querySelector('.next');
+    function step(d) { var f = tr.querySelector('figure'); tr.scrollBy({ left: d * ((f ? f.offsetWidth : tr.clientWidth) + 12), behavior: 'smooth' }); }
+    function sync() { pv.hidden = tr.scrollLeft < 8; nx.hidden = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 8; }
+    pv.addEventListener('click', function () { step(-1); });
+    nx.addEventListener('click', function () { step(1); });
+    tr.addEventListener('scroll', sync, { passive: true });
+    tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } });
+    window.addEventListener('resize', sync); sync();
+  });
+
   window.ScarCase = { enhance: enhance };
   var page = document.querySelector('.wk-page article.cs');
   if (page) enhance(page, null);
