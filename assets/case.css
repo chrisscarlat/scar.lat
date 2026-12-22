@@ -43,7 +43,7 @@
 .cs-card small { font-size: 11px; letter-spacing: .06em; opacity: .85; }
 .cs-card b { font-size: clamp(18px, 2.2vw, 28px); font-weight: 600; line-height: 1.1; text-transform: none; letter-spacing: -.02em; }
 .cs-card:hover b { text-decoration: underline; text-underline-offset: 4px; }
-.cs-all { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; border: 1px solid currentColor; color: inherit; transition: transform .4s var(--cs-ease); }
+.cs-all { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border: 0; border-radius: 0; color: inherit; transition: transform .4s var(--cs-ease); }
 .cs-all .cs-grid { fill: currentColor; display: block; }
 .cs-all:hover { transform: scale(1.08); }
 @media (max-width: 640px) { .cs-more { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 8px; } .cs .cs-card { aspect-ratio: 3 / 4; } .cs-card-t { padding: 0 10px; } .cs-card b { font-size: 15px; } .cs-card small { font-size: 9px; } .cs-all { width: 44px; height: 44px; } .cs-all svg { width: 18px; height: 18px; } }
