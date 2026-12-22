@@ -21,8 +21,7 @@
 .rv-icon>.rv-mark,.rv-ish{position:absolute;inset:0;margin:auto}
 .rv-icon .rv-mark{height:62%;width:auto;position:absolute;inset:0;margin:auto}
 .rv-ish{display:grid;place-items:center}
-.rv-icon .rv-mark path,.rv-ish .rv-mark path{fill:currentColor;stroke:none}
-.rv-icon svg path{fill:inherit}
+.rv-icon .rv-mark path,.rv-ish .rv-mark path{fill:inherit;stroke:none}
 .rv-big{position:absolute;inset:0;display:flex;align-items:center;padding:0 7cqw;font-size:8.4cqw;line-height:.95;font-weight:700;letter-spacing:-.04em;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
 .rv-tg,.rv-tl{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
 @media (max-width:640px){.rv-big{font-size:14cqw}}
@@ -124,3 +123,5 @@
 .rv-in .rv-big{font-size:11cqw}
 .rv-in .rv-fname{font-size:19cqw}
 .rv-in .rv-fin .rv-mark{height:56cqmin}
+
+.rv-in .rv-mk .rv-mark{translate:var(--ox,0) var(--oy,0)}
