@@ -1083,9 +1083,9 @@ window.CASE_STUDIES = {
  "Iehana Cosmetics": {
   "title": "Iehana Cosmetics",
   "client": "Iehana Cosmetics",
-  "city": "Bucharest",
+  "city": "Breaza",
   "industry": "Organic Cosmetics",
-  "year": "2019",
+  "year": "2018",
   "deliverables": "Rebranding, Packaging Redesign",
   "brandColor": "#111111",
   "brandText": "#F4EFEA",
