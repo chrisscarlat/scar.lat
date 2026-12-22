@@ -11,7 +11,8 @@ export const CITIES = [
     "slug": "1618-jewelry",
     "name": "1618™JEWELRY",
     "year": "2016",
-    "thumb": "/img/1618-jewelry/1618.design-2200991160239463-1.webp"
+    "thumb": "/img/1618-jewelry/1618.design-2200991160239463-1.webp",
+    "desc": ""
    }
   ],
   "votes": 1,
@@ -35,43 +36,50 @@ export const CITIES = [
     "slug": "adac-credit-card-app",
     "name": "ADAC Credit Card App",
     "year": "2019",
-    "thumb": "/case-studies/adac/flow-map.jpg"
+    "thumb": "/case-studies/adac/flow-map.jpg",
+    "desc": ""
    },
    {
     "slug": "detect-classic-festival",
     "name": "Detect Classic Festival",
     "year": "2018",
-    "thumb": "/img/detect/new-detect-classic-festival.webp"
+    "thumb": "/img/detect/new-detect-classic-festival.webp",
+    "desc": ""
    },
    {
     "slug": "district-berlin",
     "name": "DISTRICT BERLIN",
     "year": "2025",
-    "thumb": "/img/district-home.jpg"
+    "thumb": "/img/district-home.jpg",
+    "desc": ""
    },
    {
     "slug": "grover",
     "name": "Grover",
     "year": "2016",
-    "thumb": "/img/grover.jpg"
+    "thumb": "/img/grover.jpg",
+    "desc": ""
    },
    {
     "slug": "moonbase-social",
     "name": "Moonbase Social",
     "year": "2021",
-    "thumb": "/case-studies/thumbs/moonbase-social.jpg"
+    "thumb": "/case-studies/thumbs/moonbase-social.jpg",
+    "desc": ""
    },
    {
     "slug": "mozilla",
     "name": "Mozilla",
     "year": "2017",
-    "thumb": "/img/mozilla.webp"
+    "thumb": "/img/mozilla.webp",
+    "desc": ""
    },
    {
     "slug": "stegreif-orchestra",
     "name": "Stegreif Orchestra",
     "year": "2017",
-    "thumb": "/img/stegreif/hero.webp"
+    "thumb": "/img/stegreif/hero.webp",
+    "desc": ""
    },
    {
     "slug": null,
@@ -211,6 +219,14 @@ export const CITIES = [
    },
    {
     "slug": null,
+    "name": "Friend Session",
+    "year": "2017",
+    "thumb": null,
+    "logo": null,
+    "desc": "Brand and series of music events"
+   },
+   {
+    "slug": null,
     "name": "Remi",
     "year": "2021",
     "thumb": null,
@@ -242,8 +258,8 @@ export const CITIES = [
     "desc": "Food delivery app for quality products, with recipes"
    }
   ],
-  "votes": 28,
-  "likes": 28,
+  "votes": 29,
+  "likes": 29,
   "dislikes": 0,
   "images": [
    {
@@ -347,7 +363,8 @@ export const CITIES = [
     "slug": "aleph-alpha",
     "name": "Aleph Alpha AI",
     "year": "2021",
-    "thumb": "/case-studies/aleph-alpha/logo-symbol.jpg"
+    "thumb": "/case-studies/aleph-alpha/logo-symbol.jpg",
+    "desc": ""
    }
   ],
   "votes": 1,
@@ -371,7 +388,8 @@ export const CITIES = [
     "slug": "amazon-credit-card-app",
     "name": "Amazon Germany Credit Card App",
     "year": "2018",
-    "thumb": "/img/amazon-app-poster.webp"
+    "thumb": "/img/amazon-app-poster.webp",
+    "desc": ""
    },
    {
     "slug": null,
@@ -429,13 +447,15 @@ export const CITIES = [
     "slug": "amorf",
     "name": "amorf",
     "year": "2024",
-    "thumb": "/case-studies/thumbs/amorf.jpg"
+    "thumb": "/case-studies/thumbs/amorf.jpg",
+    "desc": ""
    },
    {
     "slug": "hamburg-stream",
     "name": "Hamburg Stream",
     "year": "2020",
-    "thumb": "/img/hamburg-stream/cover.webp"
+    "thumb": "/img/hamburg-stream/cover.webp",
+    "desc": ""
    },
    {
     "slug": null,
@@ -505,7 +525,8 @@ export const CITIES = [
     "slug": "college-of-extraordinary-experiences",
     "name": "The College of Extraordinary Experiences",
     "year": "",
-    "thumb": "/img/coee/hero.webp"
+    "thumb": "/img/coee/hero.webp",
+    "desc": ""
    }
   ],
   "votes": 1,
@@ -529,13 +550,15 @@ export const CITIES = [
     "slug": "dstoq",
     "name": "DSTOQ",
     "year": "2018",
-    "thumb": "/img/dstoq.webp"
+    "thumb": "/img/dstoq.webp",
+    "desc": ""
    },
    {
     "slug": "liechtenstein-life",
     "name": "Liechtenstein Life",
     "year": "2022",
-    "thumb": "/case-studies/liechtenstein-life/website-2021.jpg"
+    "thumb": "/case-studies/liechtenstein-life/website-2021.jpg",
+    "desc": ""
    }
   ],
   "votes": 2,
@@ -563,7 +586,8 @@ export const CITIES = [
     "slug": "financefox",
     "name": "FinanceFox (wefox)",
     "year": "2015",
-    "thumb": "/img/financefox.webp"
+    "thumb": "/img/financefox.webp",
+    "desc": ""
    },
    {
     "slug": null,
@@ -600,29 +624,41 @@ export const CITIES = [
     "slug": "givrs",
     "name": "Giv.rs",
     "year": "2012",
-    "thumb": "/img/givrs/home-page-url-box.webp"
+    "thumb": "/img/givrs/home-page-url-box.webp",
+    "desc": ""
    },
    {
     "slug": "metabolic",
     "name": "Metabolic",
     "year": "2012",
-    "thumb": "/img/metabolic.jpg"
+    "thumb": "/img/metabolic.jpg",
+    "desc": ""
    },
    {
     "slug": "tedx-amsterdam",
     "name": "TEDx Amsterdam",
     "year": "2012",
-    "thumb": "/img/tedx/new-tedx.webp"
+    "thumb": "/img/tedx/new-tedx.webp",
+    "desc": ""
    },
    {
     "slug": "tiptrace",
     "name": "TipTrace",
     "year": "2011",
-    "thumb": "/img/tiptrace/hero.webp"
+    "thumb": "/img/tiptrace/hero.webp",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Friend Session",
+    "year": "2012",
+    "thumb": null,
+    "logo": null,
+    "desc": "Brand and series of music events"
    }
   ],
-  "votes": 4,
-  "likes": 4,
+  "votes": 5,
+  "likes": 5,
   "dislikes": 0,
   "images": [
    {
@@ -654,13 +690,23 @@ export const CITIES = [
     "slug": "iehana",
     "name": "Iehana Cosmetics",
     "year": "2019",
-    "thumb": "/img/iehana.webp"
+    "thumb": "/img/iehana.webp",
+    "desc": ""
    },
    {
     "slug": "transsylvania-phoenix",
     "name": "Transsylvania Phoenix",
     "year": "2024",
-    "thumb": "/case-studies/thumbs/transsylvania-phoenix.jpg"
+    "thumb": "/case-studies/thumbs/transsylvania-phoenix.jpg",
+    "desc": "Rebranding for the 50th anniversary, plus 4 albums and merch, 2007 to 2012"
+   },
+   {
+    "slug": null,
+    "name": "Longcut Records",
+    "year": "2024",
+    "thumb": null,
+    "logo": "/logos/svg/longcutrecords.svg",
+    "desc": "Record label logo"
    },
    {
     "slug": null,
@@ -669,6 +715,14 @@ export const CITIES = [
     "thumb": null,
     "logo": "/logos/svg/infotop.svg",
     "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Mischa Blanos",
+    "year": "2023",
+    "thumb": null,
+    "logo": "/logos/svg/mischablanos.svg",
+    "desc": "Neoclassical pianist: his logo and the vinyl albums Titans, Amorf and Take Control"
    },
    {
     "slug": null,
@@ -717,10 +771,26 @@ export const CITIES = [
     "thumb": null,
     "logo": "/cv/assets/logos/cv/client-impact-hub.svg",
     "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Castrol Oil Romania",
+    "year": "2009",
+    "thumb": null,
+    "logo": null,
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Friend Session",
+    "year": "2007",
+    "thumb": null,
+    "logo": null,
+    "desc": "Brand and series of music events, 2007 to 2012"
    }
   ],
-  "votes": 9,
-  "likes": 9,
+  "votes": 13,
+  "likes": 13,
   "dislikes": 0,
   "images": [
    {
@@ -732,9 +802,19 @@ export const CITIES = [
     "label": "Transsylvania Phoenix"
    },
    {
+    "thumb": "/logos/svg/longcutrecords.svg",
+    "logo": true,
+    "label": "Longcut Records"
+   },
+   {
     "thumb": "/logos/svg/infotop.svg",
     "logo": true,
     "label": "Infotop"
+   },
+   {
+    "thumb": "/logos/svg/mischablanos.svg",
+    "logo": true,
+    "label": "Mischa Blanos"
    },
    {
     "thumb": "/cv/assets/logos/cv/client-bitdefender.svg",
@@ -779,7 +859,8 @@ export const CITIES = [
     "slug": "real-farm-game",
     "name": "Real Farm Game",
     "year": "2012",
-    "thumb": "/img/realfarm/intro.webp"
+    "thumb": "/img/realfarm/intro.webp",
+    "desc": ""
    },
    {
     "slug": null,
@@ -804,6 +885,14 @@ export const CITIES = [
     "thumb": null,
     "logo": null,
     "desc": "Website and material design"
+   },
+   {
+    "slug": null,
+    "name": "Friend Session",
+    "year": "2013",
+    "thumb": null,
+    "logo": null,
+    "desc": "Brand and series of music events"
    },
    {
     "slug": null,
@@ -838,8 +927,8 @@ export const CITIES = [
     "desc": "DJ"
    }
   ],
-  "votes": 8,
-  "likes": 8,
+  "votes": 9,
+  "likes": 9,
   "dislikes": 0,
   "images": [
    {
@@ -869,7 +958,8 @@ export const CITIES = [
     "slug": "roa",
     "name": "ROA",
     "year": "2024",
-    "thumb": "/case-studies/roa/hero.jpg"
+    "thumb": "/case-studies/roa/hero.jpg",
+    "desc": ""
    }
   ],
   "votes": 1,
@@ -932,6 +1022,41 @@ export const CITIES = [
     "thumb": "/logos/svg/spellbound.svg",
     "logo": true,
     "label": "Spellbound"
+   }
+  ]
+ },
+ {
+  "key": "copenhagen",
+  "name": "Copenhagen",
+  "lat": 55.6761,
+  "lon": 12.5683,
+  "cc": "DK",
+  "projects": [
+   {
+    "slug": null,
+    "name": "Novo Nordisk",
+    "year": "2011",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-novo-nordisk.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Friend Session",
+    "year": "2012",
+    "thumb": null,
+    "logo": null,
+    "desc": "Brand and series of music events"
+   }
+  ],
+  "votes": 2,
+  "likes": 2,
+  "dislikes": 0,
+  "images": [
+   {
+    "thumb": "/cv/assets/logos/cv/client-novo-nordisk.svg",
+    "logo": true,
+    "label": "Novo Nordisk"
    }
   ]
  }

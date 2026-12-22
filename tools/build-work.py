@@ -589,7 +589,7 @@ def build_work_index():
 
 CITY_GEO = {'Berlin': (52.52, 13.405, 'DE'), 'Amsterdam': (52.3676, 4.9041, 'NL'), 'Heidelberg': (49.3988, 8.6724, 'DE'),
             'Munich': (48.137, 11.575, 'DE'), 'Zurich': (47.377, 8.541, 'CH'), 'Bucharest': (44.4268, 26.1025, 'RO'),
-            'Wrocław': (51.1079, 17.0385, 'PL'), 'Liechtenstein': (47.141, 9.5209, 'LI'), 'Vaduz': (47.141, 9.5209, 'LI'), 'Seoul': (37.5665, 126.978, 'KR'), 'Los Angeles': (34.0522, -118.2437, 'US'),
+            'Wrocław': (51.1079, 17.0385, 'PL'), 'Liechtenstein': (47.141, 9.5209, 'LI'), 'Vaduz': (47.141, 9.5209, 'LI'), 'Seoul': (37.5665, 126.978, 'KR'), 'Los Angeles': (34.0522, -118.2437, 'US'), 'Copenhagen': (55.6761, 12.5683, 'DK'),
             'Cluj-Napoca': (46.77, 23.59, 'RO'), 'Hamburg': (53.551, 9.994, 'DE'), 'Czocha Castle, Poland': (51.0267, 15.3017, 'PL')}
 
 
@@ -608,7 +608,7 @@ def build_globe_data():
             city = 'Vaduz'
         name = 'Vaduz' if city == 'Liechtenstein' else city.split(',')[0]
         e_ = cities.setdefault(city, {'key': city.lower().replace(' ', '-'), 'name': name, 'lat': la, 'lon': lo, 'cc': cc, 'projects': []})
-        e_['projects'].append({'slug': c['slug'], 'name': c['name'], 'year': c.get('year') or '', 'thumb': case_thumb(c)})
+        e_['projects'].append({'slug': c['slug'], 'name': c['name'], 'year': c.get('year') or '', 'thumb': case_thumb(c), 'desc': c.get('globeDesc') or ''})
     # brands without a case study that have a city: they sit on the globe with their logo, no link
     edits = META.get('brands', {}); merge = META['logoPage'].get('_merge', {})
     extra = []

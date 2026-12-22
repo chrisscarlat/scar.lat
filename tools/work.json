@@ -276,6 +276,7 @@
   },
   {
    "slug": "transsylvania-phoenix",
+   "globeDesc": "Rebranding for the 50th anniversary, plus 4 albums and merch, 2007 to 2012",
    "key": "Transsylvania Phoenix Rock Band",
    "name": "Transsylvania Phoenix",
    "group": "Music",
@@ -569,6 +570,61 @@
    "year": "2013",
    "start": "2013",
    "desc": "Website and material design"
+  },
+  "new:castrol": {
+   "name": "Castrol Oil Romania",
+   "group": "Other clients",
+   "city": "Bucharest",
+   "year": "2009",
+   "start": "2009"
+  },
+  "logo:mischablanos": {
+   "city": "Bucharest",
+   "desc": "Neoclassical pianist: his logo and the vinyl albums Titans, Amorf and Take Control"
+  },
+  "logo:longcutrecords": {
+   "city": "Bucharest",
+   "desc": "Record label logo"
+  },
+  "new:friendsession-bucharest": {
+   "name": "Friend Session",
+   "group": "Music",
+   "city": "Bucharest",
+   "year": "2007",
+   "start": "2007",
+   "desc": "Brand and series of music events, 2007 to 2012"
+  },
+  "new:friendsession-amsterdam": {
+   "name": "Friend Session",
+   "group": "Music",
+   "city": "Amsterdam",
+   "year": "2012",
+   "start": "2012",
+   "desc": "Brand and series of music events"
+  },
+  "new:friendsession-copenhagen": {
+   "name": "Friend Session",
+   "group": "Music",
+   "city": "Copenhagen",
+   "year": "2012",
+   "start": "2012",
+   "desc": "Brand and series of music events"
+  },
+  "new:friendsession-seoul": {
+   "name": "Friend Session",
+   "group": "Music",
+   "city": "Seoul",
+   "year": "2013",
+   "start": "2013",
+   "desc": "Brand and series of music events"
+  },
+  "new:friendsession-berlin": {
+   "name": "Friend Session",
+   "group": "Music",
+   "city": "Berlin",
+   "year": "2017",
+   "start": "2017",
+   "desc": "Brand and series of music events"
   },
   "new:itaewoninn": {
    "name": "Itaewon Inn",
