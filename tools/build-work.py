@@ -218,7 +218,7 @@ GLOBE_ICON = ('<svg class="wk-grid wk-globe" viewBox="0 0 18 18" width="18" heig
 
 
 def top(current, fancy=False):
-    nav = [('/', 'Work'), ('/work/', GRID_ICON), ('/logos/', 'Logo design'), ('/gallery/', 'Gallery'), ('/music/', 'Music'), ('/globe/', GLOBE_ICON)]
+    nav = [('/', 'Home'), ('/work/', GRID_ICON), ('/logos/', 'Logo design'), ('/gallery/', 'Gallery'), ('/music/', 'Music'), ('/globe/', GLOBE_ICON)]
     if fancy:
         links = ''.join(lk(h, t, (' aria-current="page"' if h == current else '') + (' aria-label="All case studies" title="All case studies"' if h == '/work/' else (' aria-label="Projects on the globe" title="Projects on the globe"' if h == '/globe/' else ''))) for h, t in nav)
         return ('<a class="skip" href="#main">Skip to content</a>\n<header class="wk-top">%s'
