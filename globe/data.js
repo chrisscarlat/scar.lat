@@ -119,7 +119,7 @@ export const CITIES = [
     "slug": "aleph-alpha",
     "name": "Aleph Alpha AI",
     "year": "2021",
-    "thumb": "/case-studies/aleph-alpha/old-vs-new.jpg"
+    "thumb": "/case-studies/aleph-alpha/logo-symbol.jpg"
    }
   ],
   "votes": 1,
@@ -127,7 +127,7 @@ export const CITIES = [
   "dislikes": 0,
   "images": [
    {
-    "thumb": "/case-studies/aleph-alpha/old-vs-new.jpg",
+    "thumb": "/case-studies/aleph-alpha/logo-symbol.jpg",
     "label": "Aleph Alpha AI"
    }
   ]

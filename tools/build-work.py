@@ -687,7 +687,7 @@ PF = {
         'contribution': 'First designer, October 2021 to February 2022. Logo, brand, website and product interfaces.',
         'constraints': 'Most AI websites of 2021 and 2022 looked alike, dark and technical or soft and abstract. ALEPH ALPHA had to look European, serious and its own.',
         'shipped': 'A mark of rounded strokes that reads as both aleph and alpha, an icon family, black and white with one lime signal colour, keynote templates, and a rebuilt website with a component set the team could use without a designer in the loop.',
-        'images': [('case-studies/aleph-alpha/old-vs-new.jpg', None, 'cover'), ('case-studies/aleph-alpha/new-website-2021.jpg', None, 'cover'), ('case-studies/aleph-alpha/brand-mockups.jpg', None, 'cover')]},
+        'images': [('case-studies/aleph-alpha/logo-symbol.jpg', None, 'cover'), ('case-studies/aleph-alpha/new-website-2021.jpg', None, 'cover'), ('case-studies/aleph-alpha/brand-mockups.jpg', None, 'cover')]},
     'Grover': {
         'lede': 'Rents out tech by the month: 1, 3, 6 or 12 month plans, 1500+ products, no contract, no deposit.',
         'problem': 'The shop and website were full of conflicts and bugs, with over 16,000 lines of CSS in the front end.',

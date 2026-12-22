@@ -1644,7 +1644,7 @@ window.CASE_STUDIES = {
   "deliverables": "Brand strategy, Logo design, Visual identity, Iconography, Website, Product UI",
   "brandColor": "#DCEB7A",
   "brandText": "#111111",
-  "hero": "./case-studies/aleph-alpha/old-vs-new.jpg",
+  "hero": "./case-studies/aleph-alpha/logo-symbol.jpg",
   "story": [
    {
     "title": "An AI lab with a borrowed look",
@@ -1709,7 +1709,8 @@ window.CASE_STUDIES = {
    {
     "title": "Old and new",
     "images": [
-     "./case-studies/aleph-alpha/old-vs-new.jpg"
+     "compare:./case-studies/aleph-alpha/logo-symbol-before.webp|./case-studies/aleph-alpha/logo-symbol-after.webp",
+     "compare:./case-studies/aleph-alpha/logo-lockup-before.webp|./case-studies/aleph-alpha/logo-lockup-after.webp"
     ],
     "text": "The result: a mark of rounded strokes that reads as both א and α, with the name set in uppercase beside it. ALEPH ALPHA stays in uppercase wherever it is written."
    },
@@ -1776,7 +1777,7 @@ window.CASE_STUDIES = {
    "./case-studies/aleph-alpha/shaping-the-logo-8.jpg",
    "./case-studies/aleph-alpha/shaping-the-logo-9.jpg",
    "./case-studies/aleph-alpha/shaping-the-logo-10.jpg",
-   "./case-studies/aleph-alpha/old-vs-new.jpg",
+   "./case-studies/aleph-alpha/logo-symbol.jpg",
    "./case-studies/aleph-alpha/iconography-1.jpg",
    "./case-studies/aleph-alpha/iconography-2.jpg",
    "./case-studies/aleph-alpha/iconography-use-cases.jpg",
