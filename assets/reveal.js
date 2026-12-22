@@ -124,6 +124,7 @@
         svg.style.transformOrigin = ox + '% ' + oy + '%';
         var pxu = svg.getBoundingClientRect().height / vb[3], diag_ = Math.hypot(stage.clientWidth, stage.clientHeight) / 2;
         var sc = Math.max(8, diag_ / (pt.r * pxu)) * 1.12;
+        s.style.overflow = 'hidden'; // the zoom stays inside the frame
         ps.forEach(function (p) { p.style.fill = P; });
         await Promise.all(ps.map(function (p) { return A(p, [{ fillOpacity: +getComputedStyle(p).fillOpacity || 0 }, { fillOpacity: 1 }], { duration: T(350) }); }));
         await A(svg, [{ transform: 'scale(1)', filter: 'blur(0)' }, { transform: 'scale(' + sc + ')', filter: 'blur(2px)' }], { duration: T(1100), easing: IN });
@@ -386,7 +387,11 @@
       dim(true); // the other logos soften a little while this one plays
       timer = setTimeout(function () {
         if (ov) return;
-        ov = $('div', 'rv-in'); target.appendChild(ov);
+        // a big transparent stage centred on the logo, fixed over the page: the animation flows over the website
+        var r = target.getBoundingClientRect(), S = Math.max(innerWidth, innerHeight);
+        ov = $('div', 'rv-in');
+        ov.style.cssText = 'left:' + (r.left + r.width / 2 - S / 2) + 'px;top:' + (r.top + r.height / 2 - S / 2) + 'px;width:' + S + 'px;height:' + S + 'px;--mk:' + (r.width * .62) + 'px';
+        document.body.appendChild(ov);
         rv = mount(ov, url, { short: true, inplace: true, full: true, speed: .42 });
       }, 120);
     });
