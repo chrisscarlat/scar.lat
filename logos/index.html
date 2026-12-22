@@ -37,7 +37,7 @@
     /* ---- grid ---- */
     .lg-grid {
       list-style: none; display: grid; grid-template-columns: repeat(5, 1fr);
-      column-gap: 32px; row-gap: 76px; padding: 0 28px 120px; max-width: 1500px; margin-left: auto;
+      column-gap: 14px; row-gap: 34px; padding: 0 20px 100px; max-width: 1500px; margin-left: auto;
     }
     @media (max-width: 1200px) { .lg-grid { grid-template-columns: repeat(4, 1fr); } }
     @media (max-width: 960px)  { .lg-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -45,11 +45,11 @@
     .lg-tile { display: block; width: 100%; text-align: left; }
     .lg-mark { position: relative; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
     .lg-mark img {
-      width: 62%; height: 62%; object-fit: contain; filter: brightness(0) invert(1);
+      width: 84%; height: 84%; object-fit: contain; filter: brightness(0) invert(1);
       transition: transform .45s cubic-bezier(.2,.8,.2,1);
     }
     .lg-item:hover .lg-mark img { transform: scale(1.06); }
-    .lg-cap { margin-top: 26px; font-size: 14px; line-height: 1.3; }
+    .lg-cap { margin-top: 6px; font-size: 14px; line-height: 1.3; }
     .lg-cap b { display: block; font-weight: 500; }
     .lg-cap span { display: block; font-size: 12.5px; font-weight: 300; opacity: .85; }
     .lg-cap i { display: block; font-style: normal; font-weight: 300; opacity: .85; }
@@ -293,11 +293,12 @@
 	<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "url": "https://scar.lat/logos/", "name": "Logo Design", "isPartOf": {"@id": "https://scar.lat/#website"}, "author": {"@id": "https://scar.lat/#person"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Chris Scarlat", "item": "https://scar.lat/"}, {"@type": "ListItem", "position": 2, "name": "Logo Design", "item": "https://scar.lat/logos/"}]}]}</script>
   <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/geist.css">
+<link rel="stylesheet" href="/assets/titles.css?v=20261223a">
 </head>
 <body class="mode-cards">
   <script src="/assets/site-menu.js?v=20261222m" defer></script>
   <link rel="stylesheet" href="/assets/reveal.css?v=20261222k">
-  <script src="/assets/reveal.js?v=20261222zz" defer></script>
+  <script src="/assets/reveal.js?v=20261223a" defer></script>
 
   <main id="main">
   <section class="lg-head">
