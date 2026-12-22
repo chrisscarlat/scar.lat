@@ -1,5 +1,5 @@
 /* Brand reveal (assets/reveal.js). Flat stage, all sizes in container units so it scales from phone to desktop. */
-.rv{--rv-p:#DCEB7A;--rv-d:#111;margin:0 0 72px}
+.rv{--rv-p:#E8FE53;--rv-d:#242529;margin:0 0 72px}
 .rv-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 0 12px}
 .rv-h{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .rv-ctl{display:flex;gap:8px}
@@ -107,3 +107,12 @@
 /* short reveal as the opening of the project viewer on the home page */
 .rv-ov{position:fixed;inset:0;z-index:2147483000;margin:0;background:#111}
 .rv-ov .rv-stage{position:absolute;inset:0;height:100%;width:100%;margin:0;aspect-ratio:auto;border-radius:0}
+
+/* logos page hover: the reveal plays right on the logo's own tile */
+.rv-in{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;border-radius:inherit}
+.rv-in.rv{margin:0}
+.rv-in .rv-stage{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto;border-radius:0;background:transparent}
+
+/* the other logos soften while one plays */
+.lg-item{transition:filter .35s ease,opacity .35s ease}
+.rv-dim .lg-item:not(.rv-me){filter:blur(3px);opacity:.5}
