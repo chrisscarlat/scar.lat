@@ -15,10 +15,11 @@
   function prim(cfg) { return (cfg.colors.filter(function (c) { return c.role === 'primary'; })[0] || cfg.colors[0]).hex; }
   // a lighter, more delicate version of a colour, leaning towards white (hover on the logos page)
   function tint(hex, k) { var n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(function (v) { return Math.round(v + (255 - v) * k); }); return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join(''); }
-  function dark(cfg) { var c = cfg.colors.filter(function (c) { return c.role === 'dark'; })[0]; return c ? c.hex : '#111'; }
+  function dark(cfg) { if (cfg.dark) return cfg.dark; var c = cfg.colors.filter(function (c) { return c.role === 'dark'; })[0]; return c ? c.hex : '#111'; }
   function markSVG(cfg, cls, extra) {
     var m = cfg.mark;
-    return '<svg class="' + cls + '" viewBox="' + m.viewBox + '" aria-hidden="true" focusable="false">' +
+    var defs = cfg.gradient ? '<defs><linearGradient id="rv-gr" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="' + cfg.gradient.from + '"/><stop offset="1" stop-color="' + cfg.gradient.to + '"/></linearGradient></defs>' : '';
+    return '<svg class="' + cls + '" viewBox="' + m.viewBox + '" aria-hidden="true" focusable="false">' + defs +
       m.paths.map(function (d, i) { return '<path data-i="' + i + '" pathLength="1" d="' + d + '"/>'; }).join('') + (extra || '') + '</svg>';
   }
 
@@ -26,6 +27,7 @@
   function Reveal(host, cfg, opts) {
     opts = opts || {};
     var short = !!opts.short, K = opts.speed || (short ? 0.34 : 1), IP = !!opts.inplace, P = IP ? tint(prim(cfg), .55) : prim(cfg), D = IP ? '#000' : dark(cfg);
+    var G = cfg.gradient, PB = G ? 'linear-gradient(' + (G.angle || '45deg') + ',' + G.from + ',' + G.to + ')' : P, FILL = G ? 'url(#rv-gr)' : P, INK = cfg.iconInk || D;
     var stage = host.querySelector('.rv-stage');
     var tok = 0, paused = false, cur = null, started = false;
     var steps = (opts.steps || (short && !opts.full ? cfg.short : cfg.steps)).slice();
@@ -78,7 +80,7 @@
       construction: async function () {
         var s = markScene(D); stage.appendChild(s); if (cur) cur.remove(); cur = s;
         var svg = s.querySelector('.rv-mark'), g = s.querySelector('.rv-anc'), ps = ordered(s);
-        ps.forEach(function (p) { p.style.fill = P; p.style.fillOpacity = 0; p.style.stroke = 'rgba(255,255,255,.55)'; });
+        ps.forEach(function (p) { p.style.fill = FILL; p.style.fillOpacity = 0; p.style.stroke = 'rgba(255,255,255,.55)'; });
         paths(s).forEach(function (p) {
           var L = p.getTotalLength();
           for (var j = 0; j < 8; j++) { var pt = p.getPointAtLength(L * j / 8), c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('r', 1.15); g.appendChild(c); }
@@ -125,15 +127,15 @@
         var pxu = svg.getBoundingClientRect().height / vb[3], diag_ = Math.hypot(stage.clientWidth, stage.clientHeight) / 2;
         var sc = Math.max(8, diag_ / (pt.r * pxu)) * 1.12;
         s.style.overflow = 'hidden'; // the zoom stays inside the frame
-        ps.forEach(function (p) { p.style.fill = P; });
+        ps.forEach(function (p) { p.style.fill = FILL; });
         await Promise.all(ps.map(function (p) { return A(p, [{ fillOpacity: +getComputedStyle(p).fillOpacity || 0 }, { fillOpacity: 1 }], { duration: T(350) }); }));
         await A(svg, [{ transform: 'scale(1)', filter: 'blur(0)' }, { transform: 'scale(' + sc + ')', filter: 'blur(2px)' }], { duration: T(1100), easing: IN });
-        s.style.background = P; // the frame is now the primary colour
+        s.style.background = PB; // the frame is now the primary colour
       },
       /* 4 icon: the mark settles in a rounded app-icon square with a soft overshoot, a shadow copy snaps clean */
       icon: async function () {
         var s = scene(D, 'rv-ic');
-        s.innerHTML = '<div class="rv-grid" style="opacity:.25"></div><div class="rv-icon" style="background:' + P + (IP ? ';box-shadow:0 0 60px ' + P + '55' : '') + '"><div class="rv-ish">' + markSVG(cfg, 'rv-mark', '').replace('<svg', '<svg style="fill:' + D + '"') + '</div>' + markSVG(cfg, 'rv-mark', '').replace('<svg', '<svg style="fill:' + D + '"') + '</div>';
+        s.innerHTML = '<div class="rv-grid" style="opacity:.25"></div><div class="rv-icon" style="background:' + PB + (IP ? ';box-shadow:0 0 60px ' + P + '55' : '') + '"><div class="rv-ish">' + markSVG(cfg, 'rv-mark', '').replace('<svg', '<svg style="fill:' + INK + '"') + '</div>' + markSVG(cfg, 'rv-mark', '').replace('<svg', '<svg style="fill:' + INK + '"') + '</div>';
         var icon = s.querySelector('.rv-icon'), sh = s.querySelector('.rv-ish');
         sh.querySelector('svg').style.fill = 'rgba(36,37,41,.35)';
         var big = Math.max(stage.clientWidth, stage.clientHeight) / (stage.clientHeight * .3) * 1.4;
@@ -221,10 +223,10 @@
       },
       /* 16 pattern: fast zoom with blur into the mark repeated in two rows, the top row in negative */
       pattern: async function () {
-        var s = scene(P, 'rv-pt'), n = 7;
+        var s = scene(PB, 'rv-pt'), n = 7;
         function row(neg) {
-          var r = '<div class="rv-row ' + (neg ? 'neg' : '') + '" style="background:' + (neg ? D : P) + '"><div class="rv-rt">';
-          for (var i = 0; i < n * 2; i++) r += markSVG(cfg, 'rv-pm', '').replace('<svg', '<svg style="fill:' + (neg ? P : D) + '"');
+          var r = '<div class="rv-row ' + (neg ? 'neg' : '') + '" style="background:' + (neg ? D : PB) + '"><div class="rv-rt">';
+          for (var i = 0; i < n * 2; i++) r += markSVG(cfg, 'rv-pm', '').replace('<svg', '<svg style="fill:' + (neg ? FILL : D) + '"');
           return r + '</div></div>';
         }
         s.innerHTML = row(true) + row(false);
@@ -257,9 +259,9 @@
       },
       /* 19 mark: dark on the primary colour; a light sweep turns it to the primary colour on dark, with a little depth */
       mark: async function () {
-        var s = scene(P, 'rv-fin');
+        var s = scene(PB, 'rv-fin');
         function lay(bg, fg) { return '<div class="rv-lay" style="background:' + bg + '">' + markSVG(cfg, 'rv-mark rv-3d', '').replace('<svg', '<svg style="fill:' + fg + '"') + '</div>'; }
-        s.innerHTML = lay(P, D) + lay(D, P);
+        s.innerHTML = lay(PB, INK) + lay(D, FILL);
         var top = s.lastChild; top.style.clipPath = 'polygon(0 0,-12% 0,-24% 100%,0 100%)';
         var old = cur; stage.appendChild(s); cur = s;
         await A(s, [{ transform: 'scale(1.6)', filter: 'blur(8px)' }, { transform: 'none', filter: 'blur(0)' }], { duration: T(700), easing: OUT });

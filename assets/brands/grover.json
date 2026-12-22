@@ -1,0 +1,181 @@
+{
+ "slug": "grover",
+ "name": "Grover",
+ "fullName": "Grover",
+ "city": "Berlin",
+ "tagline": "Start Something.",
+ "url": "getgrover.com",
+ "mark": {
+  "viewBox": "23.55 35.42 938.21 938.13",
+  "paths": [
+   "M561.79,62.29c87.99-2.89,239.43,12.69,301.72,81.69,68.95,76.38,78.13,244.73,68.48,342.51-14.08,142.73-60.31,232.09-172.54,320.46-99.19,78.11-242.29,156.9-372.8,136.88-160.14-24.56-322.05-191.87-335.65-354.35-10.26-122.58,68.63-263.24,143.02-355.96,100.87-125.73,207.64-165.98,367.77-171.23ZM487.79,216.29c-183.82,11.65-300.55,208.46-229.26,377.67,81.84,194.25,346.92,225.18,471.28,54.35,137.82-189.32-9.84-446.74-242.02-432.02Z"
+  ],
+  "draw": {
+   "order": [
+    0
+   ],
+   "note": "One ring (outer blob and inner blob in one path). Outline starts at the top and runs round the outer edge."
+  },
+  "focus": [
+   0.5,
+   0.12
+  ],
+  "wipePath": 0
+ },
+ "gradient": {
+  "from": "#451FFB",
+  "to": "#FC0A53",
+  "angle": "45deg",
+  "note": "Measured from the 2018 logo in img/grover/logo-evolution.webp: bottom-left violet to top-right magenta."
+ },
+ "dark": "#111111",
+ "iconInk": "#FFFFFF",
+ "colors": [
+  {
+   "name": "Purple",
+   "role": "primary",
+   "hex": "#5B1FA6",
+   "rgb": "91, 31, 166",
+   "cmyk": "45, 81, 0, 35"
+  },
+  {
+   "name": "Extra Blue",
+   "role": "secondary",
+   "hex": "#007EFF",
+   "rgb": "0, 126, 255",
+   "cmyk": "100, 51, 0, 0"
+  },
+  {
+   "name": "Magenta Magma",
+   "role": "secondary",
+   "hex": "#C62A41",
+   "rgb": "198, 42, 65",
+   "cmyk": "0, 79, 67, 22"
+  }
+ ],
+ "colorsNote": "Purple is the brand colour chosen for the first brand library; Extra Blue and Magenta Magma are the simplified brand colours named in the case study. The logo gradient (violet #451FFB to magenta #FC0A53) is measured from the logo. CMYK is a plain conversion from RGB, not a press-checked match.",
+ "font": {
+  "name": "Lato",
+  "stack": "Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+  "weights": [
+   [
+    "Light",
+    300
+   ],
+   [
+    "Regular",
+    400
+   ],
+   [
+    "Bold",
+    700
+   ],
+   [
+    "Black",
+    900
+   ]
+  ],
+  "note": "Read from the printed poster (looks like Lato); confirm against the brand manual. Lato is free (SIL Open Font License) and self-hosted."
+ },
+ "lines": [
+  "Rent tech by the month."
+ ],
+ "hero": {
+  "image": "/img/grover/dashboard-dark.webp",
+  "alt": "Grover customer dashboard, dark"
+ },
+ "phone": {
+  "screens": [
+   "/img/grover/shop-mobile.webp"
+  ]
+ },
+ "board": [
+  {
+   "src": "/img/grover/logo-evolution.webp",
+   "alt": "Logo, 2016 to 2018"
+  },
+  {
+   "src": "/img/grover/dashboard-light.webp",
+   "alt": "Dashboard, light"
+  },
+  {
+   "src": "/img/grover/dashboard-dark.webp",
+   "alt": "Dashboard, dark"
+  },
+  {
+   "src": "/img/grover/home-after.webp",
+   "alt": "Home page"
+  },
+  {
+   "src": "/img/grover/signin-after.webp",
+   "alt": "Sign in"
+  },
+  {
+   "src": "/img/grover/register-after.webp",
+   "alt": "Register"
+  },
+  {
+   "src": "/img/grover/checkout-steps.webp",
+   "alt": "Checkout steps"
+  },
+  {
+   "src": "/img/grover/dashboard-products.webp",
+   "alt": "Dashboard, products"
+  },
+  {
+   "src": "/img/grover/dashboard-orders.webp",
+   "alt": "Dashboard, orders"
+  },
+  {
+   "src": "/img/grover/customer-journey.webp",
+   "alt": "Customer journey"
+  },
+  {
+   "src": "/img/grover/dashboard-mobile.webp",
+   "alt": "Dashboard, mobile"
+  },
+  {
+   "src": "/img/grover/vision-1.webp",
+   "alt": "Vision"
+  },
+  {
+   "src": "/img/grover/categories-after.webp",
+   "alt": "Categories"
+  },
+  {
+   "src": "/img/grover/dashboard-flow-1.webp",
+   "alt": "Order states"
+  },
+  {
+   "src": "/img/grover/dashboard-detail.webp",
+   "alt": "Product detail"
+  },
+  {
+   "src": "/img/grover/shop-mobile.webp",
+   "alt": "Shop, mobile"
+  }
+ ],
+ "steps": [
+  "construction",
+  "outline",
+  "closeup",
+  "icon",
+  "wipe",
+  "palette",
+  "paletteExit",
+  "type",
+  "tagline",
+  "phone",
+  "pattern",
+  "board",
+  "hero",
+  "mark",
+  "end"
+ ],
+ "short": [
+  "construction",
+  "outline",
+  "icon",
+  "end"
+ ]
+}

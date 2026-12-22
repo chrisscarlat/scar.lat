@@ -2945,7 +2945,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       document.body.classList.add('cs-open'); sheet.classList.add('open');
       setTimeout(function () { try { sheet.focus({ preventScroll: true }); } catch (x) {} }, 60);
     }
-    var cur = null, ov = null, RV = { 'Aleph Alpha AI': '/assets/brands/aleph-alpha.json' };
+    var cur = null, ov = null, RV = { 'Aleph Alpha AI': '/assets/brands/aleph-alpha.json', 'Grover': '/assets/brands/grover.json' };
     window.ScarSheet = { open: openSheet, close: closeSheet, has: function () { return !!(cur && W[cur]) && document.body.classList.contains('zoom-mode'); } };
     function showCue(on) {
       if (!cue) {
