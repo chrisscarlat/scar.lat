@@ -116,3 +116,8 @@
 /* the other logos soften while one plays */
 .lg-item{transition:filter .35s ease,opacity .35s ease}
 .rv-dim .lg-item:not(.rv-me){filter:blur(3px);opacity:.5}
+
+/* the original logo steps aside while the reveal plays on its tile */
+.rv-me .lg-mark>img{opacity:0;transition:opacity .15s}
+.rv-in .rv-big{font-size:11cqw}
+.rv-in .rv-fname{font-size:19cqw}
