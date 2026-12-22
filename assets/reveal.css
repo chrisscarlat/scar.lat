@@ -129,3 +129,4 @@
 @font-face{font-family:'Lato';font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/lato-400.woff2) format('woff2')}
 @font-face{font-family:'Lato';font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/lato-700.woff2) format('woff2')}
 @font-face{font-family:'Lato';font-weight:900;font-style:normal;font-display:swap;src:url(/assets/fonts/lato-900.woff2) format('woff2')}
+.rv-in .rv-ic .rv-icon{translate:var(--ox,0) var(--oy,0)}
