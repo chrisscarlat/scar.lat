@@ -65,7 +65,7 @@
 <script src="/assets/case.js" defer></script>
   <link rel="stylesheet" href="/assets/reveal.css?v=20261222l">
   <script src="/assets/reveal.js?v=20261223a" defer></script>
-<link rel="stylesheet" href="/assets/titles.css?v=20261223h">
+<link rel="stylesheet" href="/assets/titles.css?v=20261223k">
 </head>
 <body>
 	<header class="frame">
@@ -1474,6 +1474,17 @@
     body.zoom-mode .why.on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
     body:not(.zoom-mode) .why { display: none; }
     html.dark .why { background: #1b1b20; color: #f0f0f2; }
+    .why-th { display: block; width: 100%; height: 120px; margin-bottom: 10px; background: rgba(128,128,128,.12); overflow: hidden; }
+    .why-th img, .why-th video { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .why-th:empty { display: none; }
+    .vote-hint { position: fixed; z-index: 100031; left: 50%; top: 64px; translate: -50% 0; width: 280px; padding: 14px 16px 14px; background: #fff; color: #16161a; border: 1px solid #16161a; font: 400 13px/1.4 Geist, Helvetica, Arial, sans-serif; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+    .vote-hint.on { opacity: 1; pointer-events: auto; }
+    .vote-hint b { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+    .vote-hint p { margin: 0 0 10px; }
+    .vote-hint .vh-x { position: absolute; right: 8px; top: 4px; border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer; color: inherit; }
+    .vote-hint .vh-ic { display: flex; gap: 14px; } .vote-hint .vh-ic svg { width: 16px; height: 16px; }
+    html.dark .vote-hint { background: #1b1b20; color: #f0f0f2; border-color: #f0f0f2; }
+    @media (max-width: 768px) { .vote-hint { display: none; } }
     .why-l { display: block; font-weight: 600; font-size: 12px; margin-bottom: 6px; }
     .why-t { display: block; width: 100%; resize: none; font: 400 15px/1.35 Geist, Helvetica, Arial, sans-serif; color: inherit; background: transparent;
       border: 1px solid rgba(128,128,128,.4); border-radius: 10px; padding: 8px 10px; }
@@ -1918,7 +1929,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       var SID = Math.random().toString(36).slice(2) + Date.now().toString(36); // this page visit only, kept in memory (rate limit on the server)
       var why = document.createElement('div');
       why.className = 'why notranslate'; why.setAttribute('translate', 'no'); why.setAttribute('role', 'group'); why.setAttribute('aria-label', 'Optional comment');
-      why.innerHTML = '<label class="why-l" for="why-t">Why? (optional)</label>' +
+      why.innerHTML = '<div class="why-th" aria-hidden="true"></div><label class="why-l" for="why-t">Why? (optional)</label>' +
         '<textarea id="why-t" class="why-t" rows="2" maxlength="280" placeholder="One line is plenty" autocomplete="off"></textarea>' +
         '<input class="why-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
         '<div class="why-r"><button type="button" class="why-send">Send</button><button type="button" class="why-skip">Skip</button><span class="why-n" aria-hidden="true">0/280</span></div>' +
@@ -1930,6 +1941,8 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       function askWhy(id, project, v) {
         if (window.scarConsent && window.scarConsent() === 'no') return; // nothing is kept or sent, so do not ask
         whyRec = { image: id, project: project, vote: v };
+        var th = why.querySelector('.why-th'), isV = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(id);
+        th.innerHTML = isV ? '<video muted playsinline preload="metadata" src="' + id + '#t=0.5"></video>' : '<img alt="" src="' + id + '">';
         whyTa.value = ''; whyN.textContent = '0/280'; why.classList.remove('sent');
         why.querySelector('.why-l').textContent = (v === 'like' ? 'Why do you like it? ' : 'Why not? ') + '(optional)';
         why.classList.add('on'); whyIdle();
@@ -1951,6 +1964,20 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); whyHide(); }
       });
       document.addEventListener('scar:zoom', function (e) { if (!(e.detail && e.detail.open)) whyHide(); });
+
+      // ---- a small closable note, once: you can like / dislike each design item and tell me why ----
+      var hint = document.createElement('div');
+      hint.className = 'vote-hint notranslate'; hint.setAttribute('translate', 'no'); hint.setAttribute('role', 'note');
+      hint.innerHTML = '<button type="button" class="vh-x" aria-label="Close note">×</button><b>Like or dislike</b><p>Every design item can be liked or disliked with the two buttons on the right. Then tell me why, in one line. It helps me a lot.</p><div class="vh-ic">' + DOWN + UP + '</div>';
+      document.body.appendChild(hint);
+      function hintHide() { hint.classList.remove('on'); try { localStorage.setItem('scar-vote-hint', '1'); } catch (e) {} }
+      hint.querySelector('.vh-x').addEventListener('click', function (e) { e.stopPropagation(); hintHide(); });
+      document.addEventListener('scar:zoom', function (e) {
+        if (!(e.detail && e.detail.open)) { hint.classList.remove('on'); return; }
+        var seen = false; try { seen = localStorage.getItem('scar-vote-hint') === '1'; } catch (er) {}
+        if (!seen && window.innerWidth > 768) setTimeout(function () { if (zoom.active) hint.classList.add('on'); }, 1400);
+      });
+      vbar.addEventListener('click', function () { if (hint.classList.contains('on')) hintHide(); });
 
       // Custom zoom-out cursor + info tooltip
       var cur = document.createElement('div');

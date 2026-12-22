@@ -71,3 +71,26 @@
 .gravity-btn, .cd-cta-btn { border: 1px solid #fff !important; }
 .zoom-prog { border-top: 1px solid currentColor; padding: 9px 0 0 !important; }
 .mu-view button.on, .mu-view button[aria-pressed="true"], .lg-switch button.on, .lg-switch button[aria-pressed="true"] { background: transparent !important; text-decoration: underline; text-underline-offset: 4px; }
+
+/* the name in the top-left is always just SCARLAT */
+.sm-first, .nm-f { display: none !important; }
+.nm-first { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* desktop menu: a compact rounded card under the menu button, centred text, not a tall panel over the page */
+@media (min-width: 1025px) {
+  .sm-panel { top: 64px !important; bottom: auto !important; right: 20px !important; width: 280px !important; border-radius: 18px !important; align-items: center !important; text-align: center; gap: 10px !important; padding: 26px 24px 20px !important; box-shadow: 0 18px 50px rgba(0,0,0,.18) !important; transform: translateY(-10px) !important; opacity: 0; pointer-events: none; transition: transform .35s cubic-bezier(.33,1,.68,1), opacity .25s ease !important; }
+  .sm-open .sm-panel { transform: none !important; opacity: 1; pointer-events: auto; }
+  .sm-panel > a { font-size: 18px !important; font-weight: 600 !important; letter-spacing: .06em !important; }
+  .sm-panel > a:first-child { margin-top: 0 !important; }
+  .sm-theme { position: relative !important; left: auto !important; top: auto !important; transform: none !important; margin: 4px 0; }
+  .sm-theme:hover { transform: scale(1.2) rotate(-14deg) !important; }
+  .sm-foot { margin-top: 10px !important; padding-top: 14px; border-top: 1px solid rgba(0,0,0,.2); align-items: center !important; width: 100%; }
+  .sm-foot a { font-size: 11px !important; letter-spacing: .06em; }
+  .sm-overlay { background: rgba(0,0,0,.12) !important; }
+}
+.vote-hint { border-radius: 16px !important; }
+
+/* subpages: a back chevron instead of the name; case pages end with a home icon */
+.sm-back, .wk-bk { font-size: 34px !important; font-weight: 300 !important; line-height: .8; letter-spacing: 0 !important; text-decoration: none; padding: 0 12px 6px 0; }
+.wk-bk { color: inherit; }
+.rv-ctl button, .rv-ctl, .rv-chip, .rv-pill { border-radius: 0 !important; }
