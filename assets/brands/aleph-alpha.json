@@ -28,15 +28,34 @@
    0.62,
    0.33
   ],
-  "wipePath": 2
+  "wipePath": 2,
+  "circles": {
+   "centers": [
+    [
+     22,
+     75.1
+    ],
+    [
+     128,
+     75.1
+    ]
+   ],
+   "radii": [
+    19.5,
+    34,
+    45.7,
+    60.2
+   ],
+   "note": "Fitted from the mark: two sets of concentric circles, centred left and right; the five shapes are where their rings overlap."
+  }
  },
  "colors": [
   {
-   "name": "Electric lime",
+   "name": "Soft lime",
    "role": "primary",
-   "hex": "#E8FE53",
-   "rgb": "232, 254, 83",
-   "cmyk": "9, 0, 67, 0"
+   "hex": "#DCEB7A",
+   "rgb": "220, 235, 122",
+   "cmyk": "6, 0, 48, 8"
   },
   {
    "name": "Black",
@@ -53,7 +72,7 @@
    "cmyk": "0, 0, 0, 0"
   }
  ],
- "colorsNote": "CMYK is a plain conversion from the RGB value, not a press-checked match.",
+ "colorsNote": "Soft lime is a softened version of the brand's electric lime (#E8FE53). CMYK is a plain conversion from RGB, not a press-checked match.",
  "font": {
   "name": "Helvetica",
   "stack": "'Helvetica Neue', Helvetica, Arial, sans-serif",

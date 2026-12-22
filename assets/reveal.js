@@ -81,11 +81,23 @@
           var L = p.getTotalLength();
           for (var j = 0; j < 8; j++) { var pt = p.getPointAtLength(L * j / 8), c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('r', 1.15); g.appendChild(c); }
         });
-        var grid = s.querySelector('.rv-grid');
-        await Promise.all([A(grid, [{ opacity: 0, transform: 'scale(1.15)' }, { opacity: 1, transform: 'none' }], { duration: T(900), easing: OUT }),
+        var grid = s.querySelector('.rv-grid'), cir = null, cc = cfg.mark.circles;
+        if (cc) { // construction on two sets of concentric circles, drawn all over; the shapes are where the rings overlap
+          grid.style.display = 'none';
+          cir = document.createElementNS(NS, 'g'); cir.setAttribute('class', 'rv-cir');
+          cc.centers.forEach(function (c, k) { cc.radii.forEach(function (r) {
+            var e = document.createElementNS(NS, 'circle'); e.setAttribute('cx', c[0]); e.setAttribute('cy', c[1]); e.setAttribute('r', r); e.setAttribute('pathLength', 1);
+            e.style.stroke = k ? P : 'rgba(255,255,255,.7)'; e.style.strokeDasharray = 1; e.style.strokeDashoffset = 1; cir.appendChild(e); }); });
+          svg.insertBefore(cir, svg.firstChild); s.__cir = cir;
+          await A(svg, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+          await Promise.all([].slice.call(cir.children).map(function (e, i) { return A(e, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: T(1300), delay: (i % 4) * T(170), easing: 'cubic-bezier(.5,0,.2,1)' }); }));
+          await wait(T(250));
+        }
+        if (!cc) await Promise.all([A(grid, [{ opacity: 0, transform: 'scale(1.15)' }, { opacity: 1, transform: 'none' }], { duration: T(900), easing: OUT }),
           A(svg, [{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: T(900), easing: OUT })]);
         await Promise.all([].slice.call(g.children).map(function (c, i) { return A(c, [{ opacity: 0, transform: 'scale(0)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 260, delay: i * T(14), easing: SPR }); }));
         await wait(T(150));
+        if (cir) A(cir, [{ opacity: 1 }, { opacity: .35 }], { duration: T(600) });
         for (var i = 0; i < ps.length - 1; i++) await A(ps[i], [{ fillOpacity: 0 }, { fillOpacity: 1 }], { duration: T(380), easing: OUT });
         ps[ps.length - 1].style.filter = 'drop-shadow(0 0 1.4px ' + P + ')'; ps[ps.length - 1].style.stroke = P;
         await wait(T(350));
@@ -93,7 +105,7 @@
       /* 2 outline: the mark becomes a single glowing stroke drawn along its contour, each shape from its own start */
       outline: async function () {
         var s = ensureMark(), ps = ordered(s);
-        s.querySelector('.rv-grid').style.opacity = .35;
+        s.querySelector('.rv-grid').style.opacity = .35; if (s.__cir) A(s.__cir, [{ opacity: .35 }, { opacity: 0 }], { duration: T(500) });
         ps.forEach(function (p) { p.style.stroke = P; p.style.strokeWidth = 2.4; p.style.filter = 'drop-shadow(0 0 3px ' + P + ')'; });
         var a = s.querySelector('.rv-anc'); if (a) A(a, [{ opacity: 1 }, { opacity: 0 }], { duration: T(300) });
         await Promise.all(ps.map(function (p) { return A(p, [{ fillOpacity: +getComputedStyle(p).fillOpacity || 0 }, { fillOpacity: 0 }], { duration: T(320) }); }));
@@ -222,7 +234,7 @@
       /* 17 brand board: pull back to a wide grid of tiles showing the work, drifting slowly sideways */
       board: async function () {
         if (!cfg.board || !cfg.board.length) return;
-        var s = scene('#0c0c0c', 'rv-bd');
+        var s = scene('#fff', 'rv-bd');
         s.innerHTML = '<div class="rv-strip">' + cfg.board.concat(cfg.board).map(function (b, i) { return '<div class="rv-tile"><img loading="lazy" src="' + esc(b.src) + '" alt="' + esc(b.alt) + '"></div>'; }).join('') + '</div>';
         var old = cur; stage.appendChild(s); cur = s;
         await A(s, [{ transform: 'scale(2.6)', filter: 'blur(10px)' }, { transform: 'scale(1)', filter: 'blur(0)' }], { duration: T(1000), easing: OUT });
@@ -233,7 +245,7 @@
       /* 18 hero: zoom into one tile until it fills the screen */
       hero: async function () {
         if (!cfg.hero) return;
-        var s = scene('#0c0c0c', 'rv-hr');
+        var s = scene('#fff', 'rv-hr');
         s.innerHTML = '<img src="' + esc(cfg.hero.image) + '" alt="' + esc(cfg.hero.alt || '') + '">';
         var old = cur; stage.appendChild(s); cur = s;
         await A(s.firstChild, [{ clipPath: 'inset(32% 36% 32% 36%)', transform: 'scale(1.5)' }, { clipPath: 'inset(0)', transform: 'scale(1)' }], { duration: T(1200), easing: OUT });

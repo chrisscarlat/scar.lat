@@ -1642,7 +1642,7 @@ window.CASE_STUDIES = {
   "industry": "Artificial intelligence, Sovereign LLMs",
   "year": "2021–2022",
   "deliverables": "Brand strategy, Logo design, Visual identity, Iconography, Website, Product UI",
-  "brandColor": "#E8FE53",
+  "brandColor": "#DCEB7A",
   "brandText": "#111111",
   "hero": "./case-studies/aleph-alpha/old-vs-new.jpg",
   "story": [

@@ -1,5 +1,5 @@
 /* Brand reveal (assets/reveal.js). Flat stage, all sizes in container units so it scales from phone to desktop. */
-.rv{--rv-p:#E8FE53;--rv-d:#111;margin:0 0 72px}
+.rv{--rv-p:#DCEB7A;--rv-d:#111;margin:0 0 72px}
 .rv-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 0 12px}
 .rv-h{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .rv-ctl{display:flex;gap:8px}
@@ -51,9 +51,9 @@
 .rv-pm path{stroke:none}
 .rv-bd{display:flex;align-items:center}
 .rv-strip{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,26cqh);gap:2cqh;padding:0 2cqh;width:max-content}
-.rv-tile{width:36cqh;border:0;padding:0;border-radius:4px;overflow:hidden;background:#222;cursor:zoom-in}
-.rv-tile img{width:100%;height:100%;object-fit:cover;display:block}
-.rv-hr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv-tile{width:36cqh;border:1px solid rgba(0,0,0,.1);padding:0;border-radius:4px;overflow:hidden;background:#fff;cursor:zoom-in}
+.rv-tile img{width:100%;height:100%;object-fit:contain;display:block}
+.rv-hr img{position:absolute;inset:3cqh 3cqw;width:calc(100% - 6cqw);height:calc(100% - 6cqh);object-fit:contain}
 .rv-lay{position:absolute;inset:0;display:grid;place-items:center}
 .rv-3d{filter:drop-shadow(.4cqmin .4cqmin 0 rgba(0,0,0,.28)) drop-shadow(.9cqmin .9cqmin 0 rgba(0,0,0,.16))}
 .rv-3d path{stroke:none}
@@ -77,8 +77,8 @@
 .rv-note,.rv-cap{font-size:12px;opacity:.65;margin-top:10px}
 .rv-h3{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:40px 0 12px}
 .rv-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.rv-gt{border:0;padding:0;background:#f3f2ef;border-radius:4px;overflow:hidden;aspect-ratio:4/3;cursor:zoom-in}
-.rv-gt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.rv-gt{border:1px solid rgba(0,0,0,.1);padding:0;background:#fff;border-radius:4px;overflow:hidden;aspect-ratio:4/3;cursor:zoom-in}
+.rv-gt img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .rv-gt:hover img{transform:scale(1.05)}
 .rv-lb{position:fixed;inset:0;z-index:100;background:rgba(12,12,12,.94);display:grid;place-items:center;padding:4vmin;cursor:zoom-out}
 .rv-lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
@@ -89,3 +89,4 @@
 .rv-tr{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center}
 .rv-trm{width:62%;height:62%;overflow:visible}
 .rv-trm path{fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px currentColor)}
+.rv-cir circle{fill:none;stroke-width:1;vector-effect:non-scaling-stroke}
