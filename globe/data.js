@@ -782,6 +782,14 @@ export const CITIES = [
    },
    {
     "slug": null,
+    "name": "VICEVERSA",
+    "year": "",
+    "thumb": null,
+    "logo": null,
+    "desc": "Non-profit architectural project, brand for Laurian Ghinitoiu"
+   },
+   {
+    "slug": null,
     "name": "Castrol Oil Romania",
     "year": "2009",
     "thumb": null,
@@ -797,8 +805,8 @@ export const CITIES = [
     "desc": "Brand and series of music events, 2007 to 2012"
    }
   ],
-  "votes": 14,
-  "likes": 14,
+  "votes": 15,
+  "likes": 15,
   "dislikes": 0,
   "images": [
    {
