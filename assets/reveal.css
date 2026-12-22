@@ -53,7 +53,7 @@
 .rv-row{flex:1;overflow:hidden;display:flex;align-items:center}
 .rv-rt{display:flex;gap:7cqw;width:max-content;padding:0 3cqw}
 .rv-pm{height:34cqh;width:auto;flex:none}
-.rv-pm path{stroke:none}
+.rv-pm path{fill:inherit;stroke:none}
 .rv-bd{display:flex;align-items:center}
 .rv-strip{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,26cqh);gap:2cqh;padding:0 2cqh;width:max-content}
 .rv-tile{width:36cqh;border:1px solid rgba(0,0,0,.1);padding:0;border-radius:4px;overflow:hidden;background:#fff;cursor:zoom-in}
@@ -61,7 +61,7 @@
 .rv-hr img{position:absolute;inset:3cqh 3cqw;width:calc(100% - 6cqw);height:calc(100% - 6cqh);object-fit:contain}
 .rv-lay{position:absolute;inset:0;display:grid;place-items:center}
 .rv-3d{filter:drop-shadow(.4cqmin .4cqmin 0 rgba(0,0,0,.28)) drop-shadow(.9cqmin .9cqmin 0 rgba(0,0,0,.16))}
-.rv-3d path{stroke:none}
+.rv-3d path{fill:inherit;stroke:none}
 .rv-end{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 7cqw}
 .rv-wm,.rv-static-in .rv-wm{font-size:9cqw;font-weight:700;letter-spacing:-.04em;line-height:1}
 .rv-sub{font-size:1.5cqw;color:#fff;margin:2cqw 0 0;letter-spacing:.02em}
@@ -125,3 +125,7 @@
 .rv-in .rv-fin .rv-mark{height:56cqmin}
 
 .rv-in .rv-mk .rv-mark{translate:var(--ox,0) var(--oy,0)}
+@font-face{font-family:'Lato';font-weight:300;font-style:normal;font-display:swap;src:url(/assets/fonts/lato-300.woff2) format('woff2')}
+@font-face{font-family:'Lato';font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/lato-400.woff2) format('woff2')}
+@font-face{font-family:'Lato';font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/lato-700.woff2) format('woff2')}
+@font-face{font-family:'Lato';font-weight:900;font-style:normal;font-display:swap;src:url(/assets/fonts/lato-900.woff2) format('woff2')}
