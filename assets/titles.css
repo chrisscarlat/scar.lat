@@ -94,3 +94,5 @@
 .sm-back, .wk-bk { font-size: 34px !important; font-weight: 300 !important; line-height: .8; letter-spacing: 0 !important; text-decoration: none; padding: 0 12px 6px 0; }
 .wk-bk { color: inherit; }
 .rv-ctl button, .rv-ctl, .rv-chip, .rv-pill { border-radius: 0 !important; }
+
+@media (min-width: 1025px) { .sm-panel { width: 400px !important; padding: 36px 32px 28px !important; gap: 14px !important; } .sm-panel > a { font-size: 26px !important; } .sm-foot a { font-size: 13px !important; } .sm-foot { gap: 12px !important; } }
