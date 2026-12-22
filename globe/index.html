@@ -66,6 +66,8 @@
     .gcard li a { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 14px; font-weight: 600; }
     .gcard li:last-child a { border-bottom: 0; }
     .gcard li a:hover b { text-decoration: underline; }
+    .gcard li a.nolink { cursor: default; } .gcard li img.lgi { background: none; object-fit: contain; padding: 6px; filter: brightness(0) invert(1); }
+    .gl-list .nl { font-weight: 400; }
     .gcard li img { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: #222; }
     .gcard li span { display: block; color: #8c8c96; font-size: 11px; font-weight: 400; }
     .gcard .x { position: sticky; float: right; top: 0; margin: -6px -8px 0 0; width: 32px; height: 32px; font-size: 20px; line-height: 1; border-radius: 50%; color: #c9c9c4; }
@@ -94,8 +96,8 @@
   <div class="gcard" id="gcard" role="dialog" aria-label="Projects in this city"></div>
   <script src="/assets/site-menu.js?v=20261222m" defer></script>
   <script type="module">
-    import { createGlobe } from './globe.js?v=20261223d';
-    import { CITIES } from './data.js';
+    import { createGlobe } from './globe.js?v=20261223g';
+    import { CITIES } from './data.js?v=20261223g';
     const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const card = document.getElementById('gcard');
     let cardCity = null, pinned = false;
@@ -103,7 +105,7 @@
     function show(city, x, y, pin) {
       cardCity = city; pinned = !!pin;
       card.innerHTML = '<button class="x" aria-label="Close">×</button><h2>' + esc(city.name) + '</h2><div class="sub">' + city.projects.length + (city.projects.length === 1 ? ' project' : ' projects') + '</div><ul>' +
-        city.projects.map(p => '<li><a href="/work/' + p.slug + '/">' + (p.thumb ? '<img alt="" src="' + esc(p.thumb) + '" loading="lazy">' : '<span></span>') + '<div><b>' + esc(p.name) + '</b><span>' + esc(p.year) + '</span></div></a></li>').join('') + '</ul>';
+        city.projects.map(p => { const inner = (p.thumb ? '<img alt="" src="' + esc(p.thumb) + '" loading="lazy">' : (p.logo ? '<img class="lgi" alt="" src="' + esc(p.logo) + '" loading="lazy">' : '<span></span>')) + '<div><b>' + esc(p.name) + '</b><span>' + esc(p.year) + (p.desc ? ' · ' + esc(p.desc) : '') + '</span></div>'; return p.slug ? '<li><a href="/work/' + p.slug + '/">' + inner + '</a></li>' : '<li><a class="nolink" role="text">' + inner + '</a></li>'; }).join('') + '</ul>';
       const w = Math.min(300, innerWidth - 24);
       card.style.left = Math.max(12, Math.min(innerWidth - w - 12, x + 16)) + 'px';
       card.style.top = Math.max(12, Math.min(innerHeight - 450, y - 20)) + 'px';
@@ -152,7 +154,7 @@
     setTimeout(() => globe.flyTo('berlin'), 300);
     document.getElementById('gl-ul').innerHTML = CITIES.slice().sort((a, b) => a.name.localeCompare(b.name)).map(c =>
       '<li><div class="city">' + esc(c.name) + '<small>' + c.projects.length + (c.projects.length === 1 ? ' project' : ' projects') + '</small></div><ul>' +
-      c.projects.map(p => '<li><a href="/work/' + p.slug + '/">' + esc(p.name) + '</a><span>' + esc(p.year) + '</span></li>').join('') + '</ul></li>').join('');
+      c.projects.map(p => '<li>' + (p.slug ? '<a href="/work/' + p.slug + '/">' + esc(p.name) + '</a>' : '<b class="nl">' + esc(p.name) + '</b>') + '<span>' + esc(p.year) + (p.desc ? ' · ' + esc(p.desc) : '') + '</span></li>').join('') + '</ul></li>').join('');
   </script>
 </body>
 </html>

@@ -72,10 +72,178 @@ export const CITIES = [
     "name": "Stegreif Orchestra",
     "year": "2017",
     "thumb": "/img/stegreif/hero.webp"
+   },
+   {
+    "slug": null,
+    "name": "North Andes Coffee",
+    "year": "2022",
+    "thumb": null,
+    "logo": "/logos/svg/northandes.svg",
+    "desc": "Rebrand, packaging and all design"
+   },
+   {
+    "slug": null,
+    "name": "CERTIL",
+    "year": "2026",
+    "thumb": null,
+    "logo": "/logos/svg/certil.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Berlin Blockchain Week",
+    "year": "2018",
+    "thumb": null,
+    "logo": "/logos/svg/berlinblockchainweek.svg",
+    "desc": "Logo from 2018, still in use. A 2020 rebrand went another way; they went back to the 2018 logo."
+   },
+   {
+    "slug": null,
+    "name": "Cavalry VC",
+    "year": "2020",
+    "thumb": null,
+    "logo": "/logos/svg/cavalryvc.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Vara AI",
+    "year": "2022",
+    "thumb": null,
+    "logo": "/logos/svg/vara.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Amnesty International",
+    "year": "2016",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-amnesty-international.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "LBB Bank",
+    "year": "2018",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-lbb.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Roland Berger",
+    "year": "2020",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-roland-berger.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Verimi",
+    "year": "2019",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-verimi.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Neuköllner Oper",
+    "year": "2022",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-neukoellner-oper.svg",
+    "desc": "Project: Oper Digital"
+   },
+   {
+    "slug": null,
+    "name": "Senacor",
+    "year": "2018",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-senacor.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Universität der Künste Berlin",
+    "year": "2020 to 2022",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-udk-full.svg",
+    "desc": "Videos in 2020, the bus project in 2021 and 2022"
+   },
+   {
+    "slug": null,
+    "name": "CleanHub",
+    "year": "2020",
+    "thumb": null,
+    "logo": null,
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Critique Day",
+    "year": "2023",
+    "thumb": null,
+    "logo": null,
+    "desc": "critique.day, a design audit consulting project"
+   },
+   {
+    "slug": null,
+    "name": "Empion",
+    "year": "2024",
+    "thumb": null,
+    "logo": null,
+    "desc": "A recruiting app"
+   },
+   {
+    "slug": null,
+    "name": "Kinderphilharmonie",
+    "year": "2020",
+    "thumb": null,
+    "logo": null,
+    "desc": "The brand and everything around it"
+   },
+   {
+    "slug": null,
+    "name": "KulturSystem",
+    "year": "2019",
+    "thumb": null,
+    "logo": null,
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Remi",
+    "year": "2021",
+    "thumb": null,
+    "logo": null,
+    "desc": "Employee happiness and management app, built around Slack"
+   },
+   {
+    "slug": null,
+    "name": "shiftmove",
+    "year": "2023",
+    "thumb": null,
+    "logo": null,
+    "desc": "The umbrella brand bringing Vimcar and Avrios together"
+   },
+   {
+    "slug": null,
+    "name": "Trikestra",
+    "year": "2022",
+    "thumb": null,
+    "logo": null,
+    "desc": "Made for the Kulturstiftung des Bundes"
+   },
+   {
+    "slug": null,
+    "name": "WYDLR",
+    "year": "2022",
+    "thumb": null,
+    "logo": null,
+    "desc": "Food delivery app for quality products, with recipes"
    }
   ],
-  "votes": 7,
-  "likes": 7,
+  "votes": 28,
+  "likes": 28,
   "dislikes": 0,
   "images": [
    {
@@ -105,6 +273,66 @@ export const CITIES = [
    {
     "thumb": "/img/stegreif/hero.webp",
     "label": "Stegreif Orchestra"
+   },
+   {
+    "thumb": "/logos/svg/northandes.svg",
+    "logo": true,
+    "label": "North Andes Coffee"
+   },
+   {
+    "thumb": "/logos/svg/certil.svg",
+    "logo": true,
+    "label": "CERTIL"
+   },
+   {
+    "thumb": "/logos/svg/berlinblockchainweek.svg",
+    "logo": true,
+    "label": "Berlin Blockchain Week"
+   },
+   {
+    "thumb": "/logos/svg/cavalryvc.svg",
+    "logo": true,
+    "label": "Cavalry VC"
+   },
+   {
+    "thumb": "/logos/svg/vara.svg",
+    "logo": true,
+    "label": "Vara AI"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-amnesty-international.svg",
+    "logo": true,
+    "label": "Amnesty International"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-lbb.svg",
+    "logo": true,
+    "label": "LBB Bank"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-roland-berger.svg",
+    "logo": true,
+    "label": "Roland Berger"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-verimi.svg",
+    "logo": true,
+    "label": "Verimi"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-neukoellner-oper.svg",
+    "logo": true,
+    "label": "Neuköllner Oper"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-senacor.svg",
+    "logo": true,
+    "label": "Senacor"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-udk-full.svg",
+    "logo": true,
+    "label": "Universität der Künste Berlin"
    }
   ]
  },
@@ -144,15 +372,49 @@ export const CITIES = [
     "name": "Amazon Germany Credit Card App",
     "year": "2018",
     "thumb": "/img/amazon-app-poster.webp"
+   },
+   {
+    "slug": null,
+    "name": "KNAUF",
+    "year": "2019",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-knauf.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "VKKO",
+    "year": "2022",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-vkko.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Bayston",
+    "year": "2022 to 2024",
+    "thumb": null,
+    "logo": null,
+    "desc": "A LinkedIn-like app"
    }
   ],
-  "votes": 1,
-  "likes": 1,
+  "votes": 4,
+  "likes": 4,
   "dislikes": 0,
   "images": [
    {
     "thumb": "/img/amazon-app-poster.webp",
     "label": "Amazon Germany Credit Card App"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-knauf.svg",
+    "logo": true,
+    "label": "KNAUF"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-vkko.svg",
+    "logo": true,
+    "label": "VKKO"
    }
   ]
  },
@@ -174,10 +436,42 @@ export const CITIES = [
     "name": "Hamburg Stream",
     "year": "2020",
     "thumb": "/img/hamburg-stream/cover.webp"
+   },
+   {
+    "slug": null,
+    "name": "Hamburg Stream",
+    "year": "2020",
+    "thumb": null,
+    "logo": "/logos/svg/hamburgstream.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Heinemann",
+    "year": "2026",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-heinemann.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "neuroflash",
+    "year": "2022",
+    "thumb": null,
+    "logo": null,
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Particle Soup",
+    "year": "2023",
+    "thumb": null,
+    "logo": null,
+    "desc": "A series of microtonal concert events"
    }
   ],
-  "votes": 2,
-  "likes": 2,
+  "votes": 6,
+  "likes": 6,
   "dislikes": 0,
   "images": [
    {
@@ -187,6 +481,16 @@ export const CITIES = [
    {
     "thumb": "/img/hamburg-stream/cover.webp",
     "label": "Hamburg Stream"
+   },
+   {
+    "thumb": "/logos/svg/hamburgstream.svg",
+    "logo": true,
+    "label": "Hamburg Stream"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-heinemann.svg",
+    "logo": true,
+    "label": "Heinemann"
    }
   ]
  },
@@ -260,15 +564,28 @@ export const CITIES = [
     "name": "FinanceFox (wefox)",
     "year": "2015",
     "thumb": "/img/financefox.webp"
+   },
+   {
+    "slug": null,
+    "name": "Credit Suisse",
+    "year": "2016",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-credit-suisse.svg",
+    "desc": ""
    }
   ],
-  "votes": 1,
-  "likes": 1,
+  "votes": 2,
+  "likes": 2,
   "dislikes": 0,
   "images": [
    {
     "thumb": "/img/financefox.webp",
     "label": "FinanceFox (wefox)"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-credit-suisse.svg",
+    "logo": true,
+    "label": "Credit Suisse"
    }
   ]
  },
@@ -344,10 +661,66 @@ export const CITIES = [
     "name": "Transsylvania Phoenix",
     "year": "2024",
     "thumb": "/case-studies/thumbs/transsylvania-phoenix.jpg"
+   },
+   {
+    "slug": null,
+    "name": "Infotop",
+    "year": "2004",
+    "thumb": null,
+    "logo": "/logos/svg/infotop.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Bitdefender",
+    "year": "2007",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-bitdefender.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Cartoon Network",
+    "year": "2008",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-cn.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "ICR",
+    "year": "2009",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-icr.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Leica Geosystems",
+    "year": "2005",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-leica.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "MENSA",
+    "year": "2009",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-mensa.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Impact Hub",
+    "year": "2021",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-impact-hub.svg",
+    "desc": ""
    }
   ],
-  "votes": 2,
-  "likes": 2,
+  "votes": 9,
+  "likes": 9,
   "dislikes": 0,
   "images": [
    {
@@ -357,6 +730,41 @@ export const CITIES = [
    {
     "thumb": "/case-studies/thumbs/transsylvania-phoenix.jpg",
     "label": "Transsylvania Phoenix"
+   },
+   {
+    "thumb": "/logos/svg/infotop.svg",
+    "logo": true,
+    "label": "Infotop"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-bitdefender.svg",
+    "logo": true,
+    "label": "Bitdefender"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-cn.svg",
+    "logo": true,
+    "label": "Cartoon Network"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-icr.svg",
+    "logo": true,
+    "label": "ICR"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-leica.svg",
+    "logo": true,
+    "label": "Leica Geosystems"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-mensa.svg",
+    "logo": true,
+    "label": "MENSA"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-impact-hub.svg",
+    "logo": true,
+    "label": "Impact Hub"
    }
   ]
  },
@@ -372,15 +780,81 @@ export const CITIES = [
     "name": "Real Farm Game",
     "year": "2012",
     "thumb": "/img/realfarm/intro.webp"
+   },
+   {
+    "slug": null,
+    "name": "Octagon Club",
+    "year": "2013",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-octagon.svg",
+    "desc": "Club, ranked 5th in the world"
+   },
+   {
+    "slug": null,
+    "name": "Seoul Blocks",
+    "year": "2018",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-seoul-blocks.svg",
+    "desc": "Event in Seoul, 2018. I designed the app for Luna Dating Blockchain, New York"
+   },
+   {
+    "slug": null,
+    "name": "Mutated Nation",
+    "year": "2013",
+    "thumb": null,
+    "logo": null,
+    "desc": "Website and material design"
+   },
+   {
+    "slug": null,
+    "name": "Itaewon Inn",
+    "year": "",
+    "thumb": null,
+    "logo": null,
+    "desc": "Logo, Itaewon"
+   },
+   {
+    "slug": null,
+    "name": "Belgrade Grill",
+    "year": "",
+    "thumb": null,
+    "logo": null,
+    "desc": "Logo, Itaewon"
+   },
+   {
+    "slug": null,
+    "name": "Fly to the Sky",
+    "year": "2012",
+    "thumb": null,
+    "logo": null,
+    "desc": "Album, 15 years reunion"
+   },
+   {
+    "slug": null,
+    "name": "Peter Holman",
+    "year": "2013",
+    "thumb": null,
+    "logo": null,
+    "desc": "DJ"
    }
   ],
-  "votes": 1,
-  "likes": 1,
+  "votes": 8,
+  "likes": 8,
   "dislikes": 0,
   "images": [
    {
     "thumb": "/img/realfarm/intro.webp",
     "label": "Real Farm Game"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-octagon.svg",
+    "logo": true,
+    "label": "Octagon Club"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-seoul-blocks.svg",
+    "logo": true,
+    "label": "Seoul Blocks"
    }
   ]
  },
@@ -405,6 +879,59 @@ export const CITIES = [
    {
     "thumb": "/case-studies/roa/hero.jpg",
     "label": "ROA"
+   }
+  ]
+ },
+ {
+  "key": "los-angeles",
+  "name": "Los Angeles",
+  "lat": 34.0522,
+  "lon": -118.2437,
+  "cc": "US",
+  "projects": [
+   {
+    "slug": null,
+    "name": "Fascination Street Partners",
+    "year": "2026",
+    "thumb": null,
+    "logo": "/logos/svg/fascinationstreetpartners.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "The Living Album Experience",
+    "year": "2022",
+    "thumb": null,
+    "logo": "/logos/svg/livingalbumexperience.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Spellbound",
+    "year": "2024",
+    "thumb": null,
+    "logo": "/logos/svg/spellbound.svg",
+    "desc": ""
+   }
+  ],
+  "votes": 3,
+  "likes": 3,
+  "dislikes": 0,
+  "images": [
+   {
+    "thumb": "/logos/svg/fascinationstreetpartners.svg",
+    "logo": true,
+    "label": "Fascination Street Partners"
+   },
+   {
+    "thumb": "/logos/svg/livingalbumexperience.svg",
+    "logo": true,
+    "label": "The Living Album Experience"
+   },
+   {
+    "thumb": "/logos/svg/spellbound.svg",
+    "logo": true,
+    "label": "Spellbound"
    }
   ]
  }
