@@ -2072,7 +2072,9 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         var dir = idx >= zoom.i ? 1 : -1;
         zoom.i = ((idx % zoom.slides.length) + zoom.slides.length) % zoom.slides.length;
         applySlide(zoom.slides[zoom.i]);
-        if (zoom.img.animate) zoom.img.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+        if (zoom.img.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) { /* fake physics: the new image arrives leaning into the move and settles with a spring */
+          zoom.img.animate([{ opacity: .3, transform: 'translateX(' + (dir * 9) + 'vw) skewX(' + (dir * -14) + 'deg) scale(.96)' }, { opacity: 1, transform: 'translateX(0) skewX(0) scale(1)' }], { duration: 640, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+        } else if (zoom.img.animate) zoom.img.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
         if (cur.animate) cur.animate([{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: 'translate(-50%,-50%) scale(.82)' }, { transform: 'translate(-50%,-50%) scale(1)' }], { duration: 220, easing: 'ease-out' });
         updateCount();
         renderStory(); voteUI();
