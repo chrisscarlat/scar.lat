@@ -680,187 +680,27 @@ export const CITIES = [
   ]
  },
  {
-  "key": "bucharest",
-  "name": "Bucharest",
-  "lat": 44.4268,
-  "lon": 26.1025,
+  "key": "breaza",
+  "name": "Breaza",
+  "lat": 45.1833,
+  "lon": 25.6667,
   "cc": "RO",
   "projects": [
    {
     "slug": "iehana",
     "name": "Iehana Cosmetics",
-    "year": "2019",
+    "year": "2018",
     "thumb": "/img/iehana.webp",
     "desc": ""
-   },
-   {
-    "slug": "transsylvania-phoenix",
-    "name": "Transsylvania Phoenix",
-    "year": "2024",
-    "thumb": "/case-studies/thumbs/transsylvania-phoenix.jpg",
-    "desc": "Rebranding for the 50th anniversary, plus 4 albums and merch, 2007 to 2012"
-   },
-   {
-    "slug": null,
-    "name": "Longcut Records",
-    "year": "2024",
-    "thumb": null,
-    "logo": "/logos/svg/longcutrecords.svg",
-    "desc": "Record label logo"
-   },
-   {
-    "slug": null,
-    "name": "Infotop",
-    "year": "2004",
-    "thumb": null,
-    "logo": "/logos/svg/infotop.svg",
-    "desc": ""
-   },
-   {
-    "slug": null,
-    "name": "Mischa Blanos",
-    "year": "2023",
-    "thumb": null,
-    "logo": "/logos/svg/mischablanos.svg",
-    "desc": "Neoclassical pianist: his logo and the vinyl albums Titans, Amorf and Take Control"
-   },
-   {
-    "slug": null,
-    "name": "Bitdefender",
-    "year": "2007",
-    "thumb": null,
-    "logo": "/cv/assets/logos/cv/client-bitdefender.svg",
-    "desc": ""
-   },
-   {
-    "slug": null,
-    "name": "Cartoon Network",
-    "year": "2008",
-    "thumb": null,
-    "logo": "/cv/assets/logos/cv/client-cn.svg",
-    "desc": ""
-   },
-   {
-    "slug": null,
-    "name": "ICR",
-    "year": "2009",
-    "thumb": null,
-    "logo": "/cv/assets/logos/cv/client-icr.svg",
-    "desc": ""
-   },
-   {
-    "slug": null,
-    "name": "Leica Geosystems",
-    "year": "2005",
-    "thumb": null,
-    "logo": "/cv/assets/logos/cv/client-leica.svg",
-    "desc": ""
-   },
-   {
-    "slug": null,
-    "name": "MENSA",
-    "year": "2009",
-    "thumb": null,
-    "logo": "/cv/assets/logos/cv/client-mensa.svg",
-    "desc": ""
-   },
-   {
-    "slug": null,
-    "name": "Impact Hub",
-    "year": "2021",
-    "thumb": null,
-    "logo": "/cv/assets/logos/cv/client-impact-hub.svg",
-    "desc": ""
-   },
-   {
-    "slug": null,
-    "name": "UNATC University",
-    "year": "2009",
-    "thumb": null,
-    "logo": null,
-    "desc": "Film festival brand and materials, Premiile Gopo 2009"
-   },
-   {
-    "slug": null,
-    "name": "VICEVERSA",
-    "year": "",
-    "thumb": null,
-    "logo": null,
-    "desc": "Non-profit architectural project, brand for Laurian Ghinitoiu"
-   },
-   {
-    "slug": null,
-    "name": "Castrol Oil Romania",
-    "year": "2009",
-    "thumb": null,
-    "logo": null,
-    "desc": ""
-   },
-   {
-    "slug": null,
-    "name": "Friend Session",
-    "year": "2007",
-    "thumb": null,
-    "logo": null,
-    "desc": "Brand and series of music events, 2007 to 2012"
    }
   ],
-  "votes": 15,
-  "likes": 15,
+  "votes": 1,
+  "likes": 1,
   "dislikes": 0,
   "images": [
    {
     "thumb": "/img/iehana.webp",
     "label": "Iehana Cosmetics"
-   },
-   {
-    "thumb": "/case-studies/thumbs/transsylvania-phoenix.jpg",
-    "label": "Transsylvania Phoenix"
-   },
-   {
-    "thumb": "/logos/svg/longcutrecords.svg",
-    "logo": true,
-    "label": "Longcut Records"
-   },
-   {
-    "thumb": "/logos/svg/infotop.svg",
-    "logo": true,
-    "label": "Infotop"
-   },
-   {
-    "thumb": "/logos/svg/mischablanos.svg",
-    "logo": true,
-    "label": "Mischa Blanos"
-   },
-   {
-    "thumb": "/cv/assets/logos/cv/client-bitdefender.svg",
-    "logo": true,
-    "label": "Bitdefender"
-   },
-   {
-    "thumb": "/cv/assets/logos/cv/client-cn.svg",
-    "logo": true,
-    "label": "Cartoon Network"
-   },
-   {
-    "thumb": "/cv/assets/logos/cv/client-icr.svg",
-    "logo": true,
-    "label": "ICR"
-   },
-   {
-    "thumb": "/cv/assets/logos/cv/client-leica.svg",
-    "logo": true,
-    "label": "Leica Geosystems"
-   },
-   {
-    "thumb": "/cv/assets/logos/cv/client-mensa.svg",
-    "logo": true,
-    "label": "MENSA"
-   },
-   {
-    "thumb": "/cv/assets/logos/cv/client-impact-hub.svg",
-    "logo": true,
-    "label": "Impact Hub"
    }
   ]
  },
@@ -985,6 +825,180 @@ export const CITIES = [
    {
     "thumb": "/case-studies/roa/hero.jpg",
     "label": "ROA"
+   }
+  ]
+ },
+ {
+  "key": "bucharest",
+  "name": "Bucharest",
+  "lat": 44.4268,
+  "lon": 26.1025,
+  "cc": "RO",
+  "projects": [
+   {
+    "slug": "transsylvania-phoenix",
+    "name": "Transsylvania Phoenix",
+    "year": "2024",
+    "thumb": "/case-studies/thumbs/transsylvania-phoenix.jpg",
+    "desc": "Rebranding for the 50th anniversary, plus 4 albums and merch, 2007 to 2012"
+   },
+   {
+    "slug": null,
+    "name": "Longcut Records",
+    "year": "2024",
+    "thumb": null,
+    "logo": "/logos/svg/longcutrecords.svg",
+    "desc": "Record label logo"
+   },
+   {
+    "slug": null,
+    "name": "Infotop",
+    "year": "2004",
+    "thumb": null,
+    "logo": "/logos/svg/infotop.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Mischa Blanos",
+    "year": "2023",
+    "thumb": null,
+    "logo": "/logos/svg/mischablanos.svg",
+    "desc": "Neoclassical pianist: his logo and the vinyl albums Titans, Amorf and Take Control"
+   },
+   {
+    "slug": null,
+    "name": "Bitdefender",
+    "year": "2007",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-bitdefender.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Cartoon Network",
+    "year": "2008",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-cn.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "ICR",
+    "year": "2009",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-icr.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Leica Geosystems",
+    "year": "2005",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-leica.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "MENSA",
+    "year": "2009",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-mensa.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Impact Hub",
+    "year": "2021",
+    "thumb": null,
+    "logo": "/cv/assets/logos/cv/client-impact-hub.svg",
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "UNATC University",
+    "year": "2009",
+    "thumb": null,
+    "logo": null,
+    "desc": "Film festival brand and materials, Premiile Gopo 2009"
+   },
+   {
+    "slug": null,
+    "name": "VICEVERSA",
+    "year": "",
+    "thumb": null,
+    "logo": null,
+    "desc": "Non-profit architectural project, brand for Laurian Ghinitoiu"
+   },
+   {
+    "slug": null,
+    "name": "Castrol Oil Romania",
+    "year": "2009",
+    "thumb": null,
+    "logo": null,
+    "desc": ""
+   },
+   {
+    "slug": null,
+    "name": "Friend Session",
+    "year": "2007",
+    "thumb": null,
+    "logo": null,
+    "desc": "Brand and series of music events, 2007 to 2012"
+   }
+  ],
+  "votes": 14,
+  "likes": 14,
+  "dislikes": 0,
+  "images": [
+   {
+    "thumb": "/case-studies/thumbs/transsylvania-phoenix.jpg",
+    "label": "Transsylvania Phoenix"
+   },
+   {
+    "thumb": "/logos/svg/longcutrecords.svg",
+    "logo": true,
+    "label": "Longcut Records"
+   },
+   {
+    "thumb": "/logos/svg/infotop.svg",
+    "logo": true,
+    "label": "Infotop"
+   },
+   {
+    "thumb": "/logos/svg/mischablanos.svg",
+    "logo": true,
+    "label": "Mischa Blanos"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-bitdefender.svg",
+    "logo": true,
+    "label": "Bitdefender"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-cn.svg",
+    "logo": true,
+    "label": "Cartoon Network"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-icr.svg",
+    "logo": true,
+    "label": "ICR"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-leica.svg",
+    "logo": true,
+    "label": "Leica Geosystems"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-mensa.svg",
+    "logo": true,
+    "label": "MENSA"
+   },
+   {
+    "thumb": "/cv/assets/logos/cv/client-impact-hub.svg",
+    "logo": true,
+    "label": "Impact Hub"
    }
   ]
  },
