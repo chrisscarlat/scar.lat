@@ -499,6 +499,7 @@ export function createGlobe(host, opts = {}) {
   return {
     setData,
     flyTo(key, closer) { const p = points.find(q => q.city.key === key); if (p) flyTo(p, closer); },
+    codeOf(c) { return codeFor(c); },
     pointFor(key) { return points.find(q => q.city.key === key) || null; },
     zoomInto(p) { flyTo(p, true); },
     spin(deg) { earth.rotation.y = (deg * Math.PI) / 180; rotating = false; }, // for tests: turn the earth to a set angle

@@ -38,6 +38,12 @@
     .gl-top { position: absolute; left: 0; right: 0; top: 0; z-index: 5; padding: 84px 28px 0; pointer-events: none; }
     .gl-top h1 { font-size: clamp(26px, 6vw, 76px); line-height: .95; letter-spacing: -.03em; text-transform: uppercase; font-weight: 600; }
     .gl-top p { margin-top: 12px; font-size: 13px; color: #a3a39e; max-width: 360px; }
+    .g-rail { position: absolute; right: 0; top: 50%; transform: translateY(-50%); z-index: 6; display: flex; flex-direction: column; gap: 2px; padding: 8px 0; max-height: 80vh; overflow-y: auto; scrollbar-width: none; }
+    .g-rail::-webkit-scrollbar { display: none; }
+    .g-rail button { display: block; padding: 7px 14px 7px 12px; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: #8c8c96; text-align: right; border-right: 2px solid transparent; transition: color .2s, border-color .2s, padding .2s; }
+    .g-rail button:hover, .g-rail button.on { color: #fff; border-right-color: #fff; padding-right: 18px; }
+    .g-rail button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+    @media (max-width: 640px) { .g-rail button { padding: 6px 10px 6px 8px; font-size: 10px; } }
     .gl-hint { position: absolute; left: 28px; bottom: 22px; z-index: 5; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #8c8c96; pointer-events: none; }
     .gcard { position: fixed; z-index: 30; width: min(300px, calc(100vw - 24px)); max-height: min(430px, calc(100vh - 24px)); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
       background: #000; color: #f0f0f2; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; padding: 18px 20px 8px; box-shadow: 0 18px 50px rgba(0,0,0,.6);
@@ -86,7 +92,7 @@
   <div class="gcard" id="gcard" role="dialog" aria-label="Projects in this city"></div>
   <script src="/assets/site-menu.js?v=20261222m" defer></script>
   <script type="module">
-    import { createGlobe } from './globe.js';
+    import { createGlobe } from './globe.js?v=20261223c';
     import { CITIES } from './data.js';
     const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const card = document.getElementById('gcard');
@@ -131,6 +137,16 @@
       }
     });
     globe.setData(CITIES);
+    /* city initials stuck to the right edge of the screen: tap one and the globe turns to that city */
+    const rail = document.createElement('nav'); rail.className = 'g-rail'; rail.setAttribute('aria-label', 'Jump to a city');
+    rail.innerHTML = CITIES.slice().sort((a, b) => b.projects.length - a.projects.length || a.name.localeCompare(b.name)).map(c =>
+      '<button type="button" data-k="' + esc(c.key) + '" title="' + esc(c.name) + ' · ' + c.projects.length + (c.projects.length === 1 ? ' project' : ' projects') + '"><b>' + esc(globe.codeOf(c)) + '</b></button>').join('');
+    document.querySelector('.gl-wrap').appendChild(rail);
+    rail.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      hide(); rail.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
+      globe.flyTo(b.dataset.k, false);
+    });
     setTimeout(() => globe.flyTo('berlin'), 300);
     document.getElementById('gl-ul').innerHTML = CITIES.slice().sort((a, b) => a.name.localeCompare(b.name)).map(c =>
       '<li><div class="city">' + esc(c.name) + '<small>' + c.projects.length + (c.projects.length === 1 ? ' project' : ' projects') + '</small></div><ul>' +
