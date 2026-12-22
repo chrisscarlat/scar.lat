@@ -33,6 +33,7 @@ export function createGlobe(host, opts = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x030304);
+  let starPts = null, dotMat = null;
   renderer.domElement.setAttribute('aria-hidden', 'true');
   renderer.domElement.className = 'g-canvas';
   host.appendChild(renderer.domElement);
@@ -67,7 +68,8 @@ export function createGlobe(host, opts = {}) {
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
-    scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.8 })));
+    starPts = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.8 }));
+    scene.add(starPts);
   }
 
   // globe body: dark, painted from a canvas so voted countries can be tinted and hatched
@@ -136,7 +138,8 @@ export function createGlobe(host, opts = {}) {
     hatchMesh = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ vertexColors: true }));
     earth.add(hatchMesh);
   }
-  earth.add(new THREE.Mesh(new THREE.SphereGeometry(R, 128, 96), new THREE.MeshBasicMaterial({ map: bodyTex })));
+  const bodyMat = new THREE.MeshBasicMaterial({ map: bodyTex });
+  earth.add(new THREE.Mesh(new THREE.SphereGeometry(R, 128, 96), bodyMat));
   const glow = new THREE.Mesh(new THREE.SphereGeometry(R * 1.035, 64, 64), new THREE.MeshBasicMaterial({ color: 0xff2b2b, transparent: true, opacity: 0.05, side: THREE.BackSide }));
   scene.add(glow);
 
@@ -170,7 +173,7 @@ export function createGlobe(host, opts = {}) {
   let capDots = null, capF = 1;
   const escH = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   {
-    const dot = new THREE.InstancedMesh(new THREE.SphereGeometry(7, 10, 10), new THREE.MeshBasicMaterial({ color: 0xd8d8dc }), CAPS.length);
+    const dot = new THREE.InstancedMesh(new THREE.SphereGeometry(7, 10, 10), (dotMat = new THREE.MeshBasicMaterial({ color: 0xd8d8dc })), CAPS.length);
     const m = new THREE.Matrix4();
     CAPS.forEach(([code, name, lat, lon], i) => {
       m.makeTranslation(latLonToVector3(lat, lon, R + 10));
@@ -537,6 +540,14 @@ export function createGlobe(host, opts = {}) {
     codeOf(c) { return codeFor(c); },
     pointFor(key) { return points.find(q => q.city.key === key) || null; },
     zoomInto(p) { flyTo(p, true); },
+    setTheme(light) {
+      renderer.setClearColor(light ? 0xffffff : 0x030304);
+      if (starPts) starPts.visible = !light;
+      gridMat.color.set(light ? 0x000000 : 0xffffff); majorMat.color.set(light ? 0x000000 : 0xffffff);
+      bodyMat.map = light ? null : bodyTex; bodyMat.color.set(light ? 0xffffff : 0xffffff); bodyMat.needsUpdate = true;
+      if (dotMat) dotMat.color.set(light ? 0x333338 : 0xd8d8dc);
+      document.documentElement.classList.toggle('g-light', !!light);
+    },
     spin(deg) { earth.rotation.y = (deg * Math.PI) / 180; rotating = false; }, // for tests: turn the earth to a set angle
   };
 }
