@@ -147,6 +147,13 @@
     .dt-scan:has(.scan-qr) { padding: 7px 18px 7px 9px; border-radius: 14px; }
     .dt.lite .dt-vinyl:focus-visible, .dt.lite .dt-cover:focus-visible { outline-color: #111; }
     .dt-body { position: relative; z-index: 3; margin: 0 auto; max-width: 640px; padding: 34px 28px 120px; }
+    /* same pattern as the case studies: small uppercase centred title, label / value rows between thin lines */
+    .dt-body .k, .dt-body .who { text-align: center; font-size: 12px !important; letter-spacing: .06em; text-transform: uppercase; }
+    .dt-body h2 { text-align: center; font-size: clamp(18px, 1.9vw, 26px) !important; font-weight: 600; text-transform: uppercase; letter-spacing: .06em !important; line-height: 1.15 !important; }
+    .dt-body p.txt { font-size: 15px !important; line-height: 1.6 !important; }
+    .dt-body dl { display: grid !important; grid-template-columns: 38% 1fr !important; gap: 0 !important; border-top: 1px solid currentColor; font-size: 12px !important; text-transform: uppercase; letter-spacing: .01em; line-height: 1.35; }
+    .dt-body dt, .dt-body dd { padding: 11px 0 12px; border-bottom: 1px solid currentColor; margin: 0; }
+    .dt-body dd { text-align: right; } .dt-body dt { opacity: .6; }
     .dt-body .k { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: rgba(255,255,255,.55); }
     .dt-body h2 { margin: 10px 0 4px; font-size: clamp(34px, 5vw, 56px); line-height: 1; letter-spacing: -.03em; }
     .dt-body .who { font-size: 18px; color: rgba(255,255,255,.75); }
@@ -284,6 +291,7 @@
       .dt-cover, .dt-vinyl { transition-duration: .01s; }
     }
   </style>
+<link rel="stylesheet" href="/assets/titles.css?v=20261223a">
 </head>
 <body>
   <script src="/assets/site-menu.js?v=20261222m" defer></script>

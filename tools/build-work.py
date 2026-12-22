@@ -200,6 +200,7 @@ def head(title, desc, canon, image, ld, extra=''):
   <meta name="twitter:description" content="%(d)s">
   <meta name="twitter:image" content="%(i)s">
   <style>%(css)s</style>
+<link rel="stylesheet" href="/assets/titles.css?v=20261223a">
 %(x)s%(ld)s</head>
 ''' % {'t': e(title), 'd': e(desc), 'c': e(canon), 'i': e(image), 'css': CSS, 'ld': ld, 'x': extra}
 
@@ -379,7 +380,7 @@ def build_case(c, prev, nxt):
     extra = '  <link rel="stylesheet" href="/assets/case.css?v=20261222m">\n  <script src="/assets/case.js?v=20261221l" defer></script>\n'
     has_rv = os.path.exists(os.path.join(ROOT, 'assets/brands/%s.json' % c['slug']))
     if has_rv:
-        extra += '  <link rel="stylesheet" href="/assets/reveal.css?v=20261222k">\n  <script src="/assets/reveal.js?v=20261222zz" defer></script>\n'
+        extra += '  <link rel="stylesheet" href="/assets/reveal.css?v=20261222k">\n  <script src="/assets/reveal.js?v=20261223a" defer></script>\n'
     page = head(title, desc or ('%s, a case study by Chris Scarlat.' % c['name']), url, og, ld_script(ld), extra)
     page += '<body class="wk-page">\n' + top(None, True)
     page += '<a class="wk-x" href="/" aria-label="Close and go back to the work (Esc)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></a>\n'

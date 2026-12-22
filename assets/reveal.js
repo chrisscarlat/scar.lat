@@ -393,7 +393,7 @@
         var r = target.getBoundingClientRect(), S = Math.min(innerWidth, innerHeight) * .46, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         var L = Math.max(6, Math.min(cx - S / 2, innerWidth - S - 6)), T = Math.max(6, Math.min(cy - S / 2, innerHeight - S - 6));
         ov = $('div', 'rv-in');
-        ov.style.cssText = 'left:' + L + 'px;top:' + T + 'px;width:' + S + 'px;height:' + S + 'px;--mk:' + (r.width * .62) + 'px;--ox:' + (cx - (L + S / 2)) + 'px;--oy:' + (cy - (T + S / 2)) + 'px';
+        ov.style.cssText = 'left:' + L + 'px;top:' + T + 'px;width:' + S + 'px;height:' + S + 'px;--mk:' + (r.width * .84) + 'px;--ox:' + (cx - (L + S / 2)) + 'px;--oy:' + (cy - (T + S / 2)) + 'px';
         document.body.appendChild(ov);
         rv = mount(ov, url, { short: true, inplace: true, full: true, speed: .42 });
       }, 120);

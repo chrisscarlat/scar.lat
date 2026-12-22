@@ -315,7 +315,7 @@ window.CASE_STUDIES = {
      "./img/grover.jpg",
      "./img/grover/film.webp"
     ],
-    "text": "Grover rents out tech by the month: 1, 3, 6 or 12 month plans, 1500+ products, no contract, no deposit, no full price payment and 90% insurance coverage. As Founding Designer, I led design and shaped both the brand and the product from 2016 to 2018."
+    "text": "Grover rents out tech by the month: 1, 3, 6 or 12 month plans, 1500+ products, no contract, no deposit, no full price payment and 90% insurance coverage. Today Grover is one of Germany\u2019s unicorns: a $330 million round in 2022 took it past a $1 billion valuation, and it rents in five markets: Germany, Austria, Spain, the Netherlands and the USA. As Founding Designer, I led design and shaped both the brand and the product from 2016 to 2018."
    },
    {
     "title": "One logo, four years",
