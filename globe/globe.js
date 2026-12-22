@@ -262,7 +262,7 @@ export function createGlobe(host, opts = {}) {
         el.setAttribute('aria-hidden', 'true');
         el.innerHTML = '<span class="imw"><span class="im"><img alt="" decoding="async" loading="lazy"></span>' + (im.notes ? '<span class="cb" title="' + im.notes + (im.notes === 1 ? ' comment' : ' comments') + '">' + im.notes + '</span>' : '') + '</span>' + (im.label ? '<span class="ct"><span>' + escH(im.label) + '</span></span>' : '');
         const img = el.querySelector('img'), lg = LOGO[(im.label || '').toLowerCase()];
-        if (lg) { el.querySelector('.im').classList.add('lg'); img.src = '/cv/assets/logos/cv/' + lg; } else img.src = im.thumb;
+        if (lg) { el.classList.add('lgw'); el.querySelector('.im').classList.add('lg'); img.src = '/cv/assets/logos/cv/' + lg; } else img.src = im.thumb;
         img.onerror = () => { el.classList.add('broken'); };
         el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') onHover(solo(p), e.clientX, e.clientY, 'thumb'); });
         el.addEventListener('pointerdown', e => { lastPointerType = e.pointerType; });
