@@ -170,7 +170,7 @@ abbr[title]{text-decoration:none;cursor:help}
 .wk-index li a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(22,22,26,.3)}
 .wk-index li a:hover{text-decoration-color:currentColor}
 .sw-on .sw-view h2:first-child{margin-top:32px}
-@media (max-width:640px){body{font-size:16px}.wk-top{padding:16px;font-size:13px;flex-direction:column;align-items:flex-start}.wk-head{padding:48px 16px 40px}.wk-body{padding:40px 16px 32px}.wk-sec{margin-top:48px}}
+@media (max-width:640px){.nm-f{display:none}h1{font-size:clamp(28px,9vw,40px)!important}body{font-size:16px}.wk-top{padding:16px;font-size:13px;flex-direction:column;align-items:flex-start}.wk-head{padding:48px 16px 40px}.wk-body{padding:40px 16px 32px}.wk-sec{margin-top:48px}}
 """
 
 
@@ -221,9 +221,9 @@ def top(current, fancy=False):
     if fancy:
         links = ''.join(lk(h, t, (' aria-current="page"' if h == current else '') + (' aria-label="All case studies" title="All case studies"' if h == '/work/' else (' aria-label="Projects on the globe" title="Projects on the globe"' if h == '/globe/' else ''))) for h, t in nav)
         return ('<a class="skip" href="#main">Skip to content</a>\n<header class="wk-top">%s'
-                '<nav aria-label="Site">%s</nav></header>\n' % (lk('/', 'Chris Scarlat'), links))
+                '<nav aria-label="Site">%s</nav></header>\n' % (lk('/', '<span class="nm-f">Chris </span>Scarlat'), links))
     links = ''.join('<a href="%s"%s%s>%s</a>' % (h, ' aria-current="page"' if h == current else '', ' aria-label="All case studies" title="All case studies"' if h == '/work/' else (' aria-label="Projects on the globe" title="Projects on the globe"' if h == '/globe/' else ''), t) for h, t in nav)
-    return ('<a class="skip" href="#main">Skip to content</a>\n<header class="wk-top"><a href="/">Chris Scarlat</a>'
+    return ('<a class="skip" href="#main">Skip to content</a>\n<header class="wk-top"><a href="/"><span class="nm-f">Chris </span>Scarlat</a>'
             '<nav aria-label="Site">%s</nav></header>\n' % links)
 
 
@@ -376,7 +376,7 @@ def build_case(c, prev, nxt):
     ld["isPartOf"] = {"@type": "CollectionPage", "@id": SITE + "/work/#page", "url": SITE + "/work/"}
 
     title = '%s case study · Chris Scarlat' % c['name']
-    extra = '  <link rel="stylesheet" href="/assets/case.css?v=20261221l">\n  <script src="/assets/case.js?v=20261221l" defer></script>\n'
+    extra = '  <link rel="stylesheet" href="/assets/case.css?v=20261222m">\n  <script src="/assets/case.js?v=20261221l" defer></script>\n'
     has_rv = os.path.exists(os.path.join(ROOT, 'assets/brands/%s.json' % c['slug']))
     if has_rv:
         extra += '  <link rel="stylesheet" href="/assets/reveal.css?v=20261222k">\n  <script src="/assets/reveal.js?v=20261222zz" defer></script>\n'
