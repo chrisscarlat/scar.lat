@@ -200,7 +200,7 @@ def head(title, desc, canon, image, ld, extra=''):
   <meta name="twitter:description" content="%(d)s">
   <meta name="twitter:image" content="%(i)s">
   <style>%(css)s</style>
-<link rel="stylesheet" href="/assets/titles.css?v=20261223g">
+<link rel="stylesheet" href="/assets/titles.css?v=20261223h">
 %(x)s%(ld)s</head>
 ''' % {'t': e(title), 'd': e(desc), 'c': e(canon), 'i': e(image), 'css': CSS, 'ld': ld, 'x': extra}
 

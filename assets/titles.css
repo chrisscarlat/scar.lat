@@ -22,8 +22,6 @@
 .gl-top, .gl-top h1, .gl-top p { text-align: left !important; margin-left: 0 !important; margin-right: auto !important; }
 .gl-top h1 { text-align: left !important; }
 /* the case-study cue in the project viewer: a clear pill with a bouncing arrow */
-.cs-cue { background: #fff !important; color: #16161a !important; border-radius: 99px !important; padding: 11px 18px 11px 20px !important; font-size: 12px !important; box-shadow: 0 8px 28px rgba(0,0,0,.28); }
-.cs-cue svg { width: 16px !important; height: 16px !important; stroke-width: 1.8 !important; }
 /* globe city window and list: the same label / value rows between thin lines as everywhere else */
 .gcard { font-size: 11px; text-transform: uppercase; letter-spacing: .02em; padding: 16px 20px 6px !important; }
 .gcard h2 { font-size: 17px !important; font-weight: 600; letter-spacing: .06em !important; line-height: 1.2; padding-right: 30px; }
@@ -57,3 +55,19 @@
 /* brand names always uppercase; city emblems black and white */
 .brand-name, .lg-cap b, .lg-cap b * { text-transform: uppercase; }
 .gcard .gh .em { filter: grayscale(1) contrast(1.15); }
+
+/* no pills, no filled bubbles anywhere: text, hairlines and square edges only */
+.cs-cue { background: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; flex-direction: column !important; gap: 7px !important; font-size: 10px !important; letter-spacing: .18em !important; color: #16161a !important; mix-blend-mode: difference; color: #fff !important; }
+.cs-cue svg { width: 12px !important; height: 22px !important; animation: none !important; overflow: visible; }
+.cs-cue svg path { opacity: 0; animation: cs-chev 1.6s ease-in-out infinite; }
+.cs-cue svg .c2 { animation-delay: .2s; } .cs-cue svg .c3 { animation-delay: .4s; }
+@keyframes cs-chev { 0% { opacity: 0; transform: translateY(-4px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(5px); } }
+.zoom-cursor .zc-count, .zoom-prog, .gravity-btn, .cmp .cmp-tag, .cs-cmp .cmp-tag, .why-r button, .lg-tier a, .why .w-claim, .lg-switch, .lg-switch button,
+.deck-done button, .mu-view, .mu-view button, .ar-tag, .dt-scan, .dt-arplay, .dt-acts a, .dt-acts button, .cd-cta-btn,
+.zoom-close, .dt-close, .wk-x, .round, .lg-vote button, .why .w-x, .cs-all, .cmp-knob, .cs-cmp .cmp-knob,
+[style*="border-radius:20px"], [style*="border-radius: 20px"] { border-radius: 0 !important; box-shadow: none !important; }
+.zoom-cursor .zc-count, .zoom-prog, .gravity-btn, .cmp .cmp-tag, .cs-cmp .cmp-tag, .why .w-claim, .mu-view, .mu-view button, .ar-tag, .dt-scan, .dt-arplay, .dt-close, .zoom-close, .wk-x, .cd-cta-btn { background: transparent !important; }
+.zoom-cursor .zc-count, .gravity-btn, .cmp .cmp-tag, .cs-cmp .cmp-tag, .why .w-claim, .ar-tag, .cd-cta-btn { color: #fff !important; mix-blend-mode: difference; }
+.gravity-btn, .cd-cta-btn { border: 1px solid #fff !important; }
+.zoom-prog { border-top: 1px solid currentColor; padding: 9px 0 0 !important; }
+.mu-view button.on, .mu-view button[aria-pressed="true"], .lg-switch button.on, .lg-switch button[aria-pressed="true"] { background: transparent !important; text-decoration: underline; text-underline-offset: 4px; }
