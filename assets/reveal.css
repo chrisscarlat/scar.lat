@@ -12,7 +12,7 @@
 .rv-grid{position:absolute;inset:-20%;opacity:.5;background:
  repeating-linear-gradient(-20deg,transparent 0 5.6cqmin,rgba(255,255,255,.13) 5.6cqmin calc(5.6cqmin + 1px)),
  repeating-linear-gradient(70deg,transparent 0 5.6cqmin,rgba(255,255,255,.13) 5.6cqmin calc(5.6cqmin + 1px))}
-.rv-mark{height:62cqmin;width:auto;aspect-ratio:97.82/102.94;position:relative;overflow:visible}
+.rv-mark{height:var(--mk,62cqmin);width:auto;aspect-ratio:97.82/102.94;position:relative;overflow:visible}
 .rv-mark path{fill:none;stroke:none;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .rv-mk .rv-mark path{stroke-width:1.2}
 .rv-anc circle{fill:var(--rv-p);transform-box:fill-box;transform-origin:center}
@@ -109,9 +109,11 @@
 .rv-ov .rv-stage{position:absolute;inset:0;height:100%;width:100%;margin:0;aspect-ratio:auto;border-radius:0}
 
 /* logos page hover: the reveal plays right on the logo's own tile */
-.rv-in{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;border-radius:inherit}
+.rv-in{position:fixed;z-index:2147482000;overflow:visible;pointer-events:none}
 .rv-in.rv{margin:0}
-.rv-in .rv-stage{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto;border-radius:0;background:transparent}
+.rv-in .rv-stage{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto;border-radius:0;background:transparent;overflow:visible}
+.rv-in .rv-sc{overflow:visible}
+.rv-in .rv-sc.rv-bd,.rv-in .rv-sc.rv-pal,.rv-in .rv-sc.rv-hr,.rv-in .rv-sc.rv-pt{overflow:hidden}
 
 /* the other logos soften while one plays */
 .lg-item{transition:filter .35s ease,opacity .35s ease}
@@ -121,3 +123,4 @@
 .rv-me .lg-mark>img{opacity:0;transition:opacity .15s}
 .rv-in .rv-big{font-size:11cqw}
 .rv-in .rv-fname{font-size:19cqw}
+.rv-in .rv-fin .rv-mark{height:56cqmin}
