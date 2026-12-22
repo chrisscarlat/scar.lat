@@ -24,7 +24,8 @@
     .g-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
     .g-thumb { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 0; border: 0; background: none; color: #fff;
       opacity: 0; pointer-events: none; transition: opacity .45s ease; cursor: pointer; font: inherit; }
-    .g-thumb .im { display: block; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.92); border-radius: 3px; overflow: hidden; background: #3a3a42; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+    .g-thumb .im.lg { background: #000; } .g-thumb .im.lg img { object-fit: contain; padding: 9px; filter: brightness(0) invert(1); }
+    .g-thumb .im { display: block; width: 48px; height: 48px; border: 1px solid rgba(255,255,255,.92); border-radius: 3px; overflow: hidden; background: #3a3a42; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
     .g-thumb.on { opacity: 1; pointer-events: auto; }
     .g-thumb .imw { position: relative; display: block; }
     .g-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -71,13 +72,13 @@
     .gl-list li li span { color: #8c8c96; font-size: 12px; margin-left: 8px; }
     @media (max-width: 640px) { .gl-top { padding: 76px 16px 0; } .gl-hint { left: 16px; } .gl-list { padding: 48px 16px 72px; } .gl-list > ul > li { grid-template-columns: 1fr; } }
   </style>
-<link rel="stylesheet" href="/assets/titles.css?v=20261223a">
+<link rel="stylesheet" href="/assets/titles.css?v=20261223b">
 </head>
 <body>
   <main>
     <section class="gl-wrap" aria-labelledby="gl-h">
       <div id="globe" aria-describedby="gl-d"></div>
-      <div class="gl-top"><h1 id="gl-h">Projects<br>on the globe</h1><p id="gl-d">Only cities where I have made a project. Drag to turn, tap a city to see what was made there.</p></div>
+      <div class="gl-top"><h1 id="gl-h">Projects on the globe</h1><p id="gl-d">Only cities where I have made a project. Drag to turn, tap a city to see what was made there.</p></div>
       <p class="gl-hint">Drag · scroll to zoom</p>
     </section>
     <section class="gl-list" aria-label="Cities and projects"><h2>Cities</h2><ul id="gl-ul"></ul></section>
