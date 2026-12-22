@@ -97,15 +97,15 @@
   <div class="gcard" id="gcard" role="dialog" aria-label="Projects in this city"></div>
   <script src="/assets/site-menu.js?v=20261222m" defer></script>
   <script type="module">
-    import { createGlobe } from './globe.js?v=20261223q';
-    import { CITIES } from './data.js?v=20261223q';
+    import { createGlobe } from './globe.js?v=20261223s';
+    import { CITIES } from './data.js?v=20261223s';
     const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const card = document.getElementById('gcard');
     let cardCity = null, pinned = false;
     const byKey = {}; CITIES.forEach(c => byKey[c.key] = c);
     function show(city, x, y, pin) {
       cardCity = city; pinned = !!pin;
-      card.innerHTML = '<div class="gh"><button class="x" aria-label="Close (Esc)"><kbd>ESC</kbd><span>×</span></button><img class="em" alt="" src="/globe/emblems/' + esc(String(city.key).normalize('NFD').replace(/[\u0300-\u036f]/g, '')) + '.svg" onerror="this.hidden=true"><h2>' + esc(city.name) + '</h2></div><ul>' +
+      card.innerHTML = '<div class="gh"><button class="x" aria-label="Close (Esc)"><kbd>ESC</kbd><span>×</span></button><img class="em" alt="" src="/globe/emblems/' + esc(String(city.key).replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '')) + '.svg" onerror="if(!this.dataset.p){this.dataset.p=1;this.src=this.src.replace(\'.svg\',\'.png\')}else this.hidden=true"><h2>' + esc(city.name) + '</h2></div><ul>' +
         city.projects.map(p => { const inner = (p.thumb ? '<img alt="" src="' + esc(p.thumb) + '" loading="lazy">' : (p.logo ? '<img class="lgi" alt="" src="' + esc(p.logo) + '" loading="lazy">' : '<span></span>')) + '<div><b>' + esc(p.name) + '</b><span>' + esc([p.group, p.desc, p.year].filter(Boolean).join(' · ')) + '</span></div>'; return p.slug ? '<li><a href="/work/' + p.slug + '/">' + inner + '</a></li>' : '<li><a class="nolink" role="text">' + inner + '</a></li>'; }).join('') + '</ul>';
       const w = Math.min(300, innerWidth - 24);
       card.style.left = Math.max(12, Math.min(innerWidth - w - 12, x + 16)) + 'px';
