@@ -261,6 +261,13 @@
     .dt-esc { font: 600 10px/1 var(--font, system-ui), system-ui, sans-serif; letter-spacing: .08em;
       color: rgba(255,255,255,.75); border: 1px solid rgba(255,255,255,.3); border-radius: 5px; padding: 4px 5px 3px; }
     @media (hover: none) { .dt-esc { display: none; } }
+    /* on a phone you cannot scan your own screen: no QR codes, just the link and the play button, both inside the screen */
+    @media (hover: none), (max-width: 720px) {
+      .scan-qr, .arn-qr, .dt-scan .ar-ic, .dt-scan .sc-t { display: none !important; }
+      .dt-scan:has(.scan-qr), .dt-scan { padding: 8px 16px; border-radius: 99px; top: calc(100% + 18px); font-size: 13px; }
+      .dt-arplay { top: calc(100% + 62px); }
+      .dt-arnote .ar-ic { display: none; }
+    }
     /* the vinyl stays hidden inside the sleeve while the sleeve travels from the shelf */
     .dt-vinyl { opacity: 0; }
     .dt.out .dt-vinyl { opacity: 1; transition: transform 1.15s cubic-bezier(.22,.8,.24,1) .95s, opacity .01s linear .95s; }
@@ -305,7 +312,7 @@
         <div class="dt-band" aria-hidden="true"></div>
         <div class="dt-pack">
           <a class="dt-scan" hidden target="_blank" rel="noopener"></a>
-          <button type="button" class="dt-arplay" hidden aria-pressed="false"><span class="pl" aria-hidden="true">▶</span><span class="t">No phone? Play the AR layer here</span></button>
+          <button type="button" class="dt-arplay" hidden aria-pressed="false"><span class="pl" aria-hidden="true">▶</span><span class="t">Play the AR layer</span></button>
           <div class="dt-vinyl" role="button" tabindex="0" aria-label="Flip the record"><div class="dt-disc"><div class="dt-label"></div></div></div>
           <button type="button" class="dt-card" aria-label="Turn the download card" hidden><i class="cf"></i><i class="cb"></i></button>
           <div class="dt-cover" role="button" tabindex="0" aria-label="Flip the sleeve"><div class="gate-r"></div><div class="dt-flip"><div class="face f"></div><div class="face b"></div></div></div>
@@ -617,7 +624,7 @@
       arc.innerHTML = a.arScan ? '<img style="aspect-ratio:' + (a.aspect || 1) + '" src="' + esc(a.coverWide || a.cover) + '" alt="' + esc(a.artist + ', ' + a.title) + ', front cover" decoding="async">' : '';
       var scn = dt.querySelector('.dt-scan'); scn.hidden = !a.arScan;
       dt.querySelector('.dt-arplay').hidden = !(a.ar && a.arScan);
-      if (a.arScan) { scn.href = a.arScan; scn.innerHTML = (a.arQrInv ? '<img class="scan-qr" src="' + esc(a.arQrInv) + '" alt="QR code to ' + esc(a.arScan.replace(/^https?:\/\//, '')) + '" width="46" height="46">' : '<span class="ar-ic" aria-hidden="true">\u25C9</span>') + '<span>Scan this cover at <u>' + esc(a.arScan.replace(/^https?:\/\//, '')) + '</u> to see the AR layer</span>'; }
+      if (a.arScan) { scn.href = a.arScan; scn.innerHTML = (a.arQrInv ? '<img class="scan-qr" src="' + esc(a.arQrInv) + '" alt="QR code to ' + esc(a.arScan.replace(/^https?:\/\//, '')) + '" width="46" height="46">' : '<span class="ar-ic" aria-hidden="true">\u25C9</span>') + '<span><span class="sc-t">Scan this cover at </span><u>' + esc(a.arScan.replace(/^https?:\/\//, '')) + '</u><span class="sc-t"> to see the AR layer</span></span>'; }
       if (a.arScan) arn.innerHTML = (a.arQr ? '<img class="arn-qr" src="' + esc(a.arQr) + '" alt="QR code to ' + esc(a.arScan.replace(/^https?:\/\//, '')) + '" width="88" height="88">' : '<span class="ar-ic" aria-hidden="true">\u25C9</span>') + '<div><b>This cover comes alive.</b> Hold the sleeve up to your phone camera at <a href="' + esc(a.arScan) + '" target="_blank" rel="noopener">' + esc(a.arScan.replace(/^https?:\/\//, '')) + '</a> and the concert plays on top of the artwork. No app to install. Or press <i>Play the AR layer</i> to see it here.</div>';
       fm.hidden = !a.film;
       fm.innerHTML = a.film ? '<h3>Watch · ' + esc(a.film.title) + '</h3><video controls playsinline preload="none" poster="' + esc(a.film.poster) + '" src="' + esc(a.film.src) + '"></video>' +
@@ -689,7 +696,7 @@
       if (on && dt.classList.contains('cflip')) setTimeout(function () { if (!dt.classList.contains('back')) dt.classList.remove('cflip'); }, 850);
       dt.classList.toggle('ar', on); if (b) b.setAttribute('aria-pressed', String(on));
       var pb = dt.querySelector('.dt-arplay'); pb.setAttribute('aria-pressed', String(on));
-      pb.querySelector('.t').textContent = on ? 'Stop the AR layer' : 'No phone? Play the AR layer here';
+      pb.querySelector('.t').textContent = on ? 'Stop the AR layer' : 'Play the AR layer';
       pb.querySelector('.pl').textContent = on ? '\u25A0' : '\u25B6';
     }
     // the sleeve's transform (origin: its left edge) that puts it where record i stands on the shelf
