@@ -405,6 +405,39 @@ export function createGlobe(host, opts = {}) {
     });
   }
 
+  // ---- tap a country: slowly zoom in on it ----
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), ball = new THREE.Sphere(new THREE.Vector3(), R);
+  function inRing(lat, lon, ring) {
+    let c = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [y1, x1] = ring[i], [y2, x2] = ring[j];
+      if ((y1 > lat) !== (y2 > lat) && lon < ((x2 - x1) * (lat - y1)) / (y2 - y1) + x1) c = !c;
+    }
+    return c;
+  }
+  function countryAt(x, y) {
+    ndc.set((x / W) * 2 - 1, -(y / H) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hit = new THREE.Vector3();
+    if (!ray.ray.intersectSphere(ball, hit)) return null;
+    earth.worldToLocal(hit);
+    const lat = 90 - Math.acos(Math.max(-1, Math.min(1, hit.y / R))) * 180 / Math.PI;
+    let lon = Math.atan2(hit.z, -hit.x) * 180 / Math.PI - 180; if (lon < -180) lon += 360;
+    for (const cc in COUNTRIES) if (COUNTRIES[cc].r.some(r => inRing(lat, lon, r))) return cc;
+    return null;
+  }
+  function zoomToCountry(cc) {
+    const rings = COUNTRIES[cc].r, big = rings.reduce((a, r) => (r.length > a.length ? r : a), rings[0]);
+    let la0 = 90, la1 = -90, lo0 = 180, lo1 = -180;
+    big.forEach(([la, lo]) => { la0 = Math.min(la0, la); la1 = Math.max(la1, la); lo0 = Math.min(lo0, lo); lo1 = Math.max(lo1, lo); });
+    const clat = (la0 + la1) / 2, clon = (lo0 + lo1) / 2, span = Math.max(la1 - la0, (lo1 - lo0) * Math.cos(clat * Math.PI / 180));
+    const target = earth.localToWorld(latLonToVector3(clat, clon, R)).normalize();
+    const d0 = camera.position.length(), d1 = THREE.MathUtils.clamp(R * (1.12 + span / 55), controls.minDistance * 1.05, R * 2.6);
+    pause(); zTarget = null;
+    if (reduced()) { camera.position.copy(target.multiplyScalar(d1)); controls.update(); resumeLater(); return; }
+    const from = camera.position.clone().normalize();
+    flight = { t0: performance.now(), dur: 2800, from, q0: new THREE.Quaternion(), q1: new THREE.Quaternion().setFromUnitVectors(from, target), d0, d1 };
+  }
   // ---- picking: nearest visible point on screen, generous radius for fingers ----
   function pick(x, y, finger) {
     let best = null, bd = finger ? 34 : 22;
@@ -421,6 +454,7 @@ export function createGlobe(host, opts = {}) {
     if (moved > 7) return;
     const r = el.getBoundingClientRect();
     const p = pick(e.clientX - r.left, e.clientY - r.top, e.pointerType !== 'mouse');
+    if (!p) { const cc = countryAt(e.clientX - r.left, e.clientY - r.top); if (cc) { onTap(null, e.pointerType, 'point', e.clientX, e.clientY); zoomToCountry(cc); return; } }
     onTap(p, e.pointerType, 'point', e.clientX, e.clientY);
   });
   el.addEventListener('pointermove', e => {

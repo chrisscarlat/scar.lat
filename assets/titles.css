@@ -26,11 +26,11 @@
 .cs-cue svg { width: 16px !important; height: 16px !important; stroke-width: 1.8 !important; }
 /* globe city window and list: the same label / value rows between thin lines as everywhere else */
 .gcard { font-size: 11px; text-transform: uppercase; letter-spacing: .02em; padding: 16px 20px 6px !important; }
-.gcard h2 { font-size: 12px !important; font-weight: 600; letter-spacing: .06em !important; line-height: 1.2; padding-right: 30px; }
+.gcard h2 { font-size: 17px !important; font-weight: 600; letter-spacing: .06em !important; line-height: 1.2; padding-right: 30px; }
 .gcard .sub { font-size: 11px !important; letter-spacing: .02em; margin-top: 3px; }
 .gcard ul { margin-top: 12px !important; border-top: 1px solid rgba(255,255,255,.5) !important; }
 .gcard li a { display: block !important; padding: 10px 0 !important; border-bottom: 1px solid rgba(255,255,255,.5) !important; font-size: 11px !important; font-weight: 500 !important; }
-.gcard li:last-child a { border-bottom: 1px solid rgba(255,255,255,.5) !important; }
+.gcard li:last-child a { border-bottom: 0 !important; }
 .gcard li img { display: none !important; }
 .gcard li a > div { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
 .gcard li a b { font-weight: 500; flex: 0 1 auto; }
@@ -42,3 +42,15 @@
 .gl-list .city small { font-size: 11px !important; text-transform: uppercase; letter-spacing: .02em; }
 .gl-list li li { padding: 4px 0 !important; font-size: 11px !important; text-transform: uppercase; letter-spacing: .02em; display: flex; justify-content: space-between; gap: 18px; }
 .gl-list li li span { margin-left: 0 !important; font-size: 11px !important; text-align: right; }
+/* the city window: title stays on top while the list scrolls; close button with ESC */
+.gcard .gh { position: sticky; top: 0; z-index: 3; margin: -16px -20px 0; padding: 16px 20px 10px; background: #000; }
+.gcard .x { position: absolute !important; float: none !important; top: 10px; right: 12px; margin: 0 !important; width: auto !important; height: 26px !important; display: flex; align-items: center; gap: 8px; border-radius: 99px !important; padding: 0 6px 0 8px; font-size: 18px; line-height: 1; color: #c9c9c4; }
+.gcard .x kbd { font: 600 9px/1 Geist, Helvetica, Arial, sans-serif; letter-spacing: .06em; padding: 3px 5px; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; color: #8c8c96; }
+.gcard .x:hover { color: #fff; } .gcard .x:hover kbd { color: #fff; border-color: #fff; }
+.gcard h2 { padding-right: 70px !important; }
+.gcard .gh { display: flex; align-items: center; gap: 12px; min-height: 34px; }
+.gcard .gh .em { width: 30px; height: 34px; object-fit: contain; flex: none; }
+.gcard .gh .em[hidden] { display: none; }
+.gcard .gh h2 { text-transform: uppercase; letter-spacing: .06em !important; }
+.gcard .gh .sub { display: none; }
+.gcard ul { margin-top: 6px !important; }

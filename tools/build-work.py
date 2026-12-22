@@ -608,7 +608,7 @@ def build_globe_data():
             city = 'Vaduz'
         name = 'Vaduz' if city == 'Liechtenstein' else city.split(',')[0]
         e_ = cities.setdefault(city, {'key': city.lower().replace(' ', '-'), 'name': name, 'lat': la, 'lon': lo, 'cc': cc, 'projects': []})
-        e_['projects'].append({'slug': c['slug'], 'name': c['name'], 'year': c.get('year') or '', 'thumb': case_thumb(c), 'desc': c.get('globeDesc') or ''})
+        e_['projects'].append({'slug': c['slug'], 'name': c['name'], 'year': c.get('year') or '', 'thumb': case_thumb(c), 'desc': c.get('globeDesc') or '', 'group': c.get('group') or ''})
     # brands without a case study that have a city: they sit on the globe with their logo, no link
     edits = META.get('brands', {}); merge = META['logoPage'].get('_merge', {})
     extra = []
@@ -616,21 +616,21 @@ def build_globe_data():
         e_ = edits.get('logo:' + b['slug'], {})
         if e_.get('city') and b['slug'] not in merge and not e_.get('remove'):
             y = re.match(r'\d{4}', e_.get('year') or b['year'] or '')
-            extra.append((e_['city'], b['name'], y.group(0) if y else '', '/logos/svg/%s.svg' % b['slug'], e_.get('desc') or ''))
+            extra.append((e_['city'], b['name'], y.group(0) if y else '', '/logos/svg/%s.svg' % b['slug'], e_.get('desc') or '', e_.get('group') or META['logoPage'].get(b['slug']) or 'Other clients'))
     for f, v in META['clientLogos'].items():
         e_ = edits.get('client:' + f, {})
         if not f.startswith('_') and not v.get('case') and e_.get('city'):
-            extra.append((e_['city'], e_.get('name') or v['name'], e_.get('year') or '', '/cv/assets/logos/cv/' + f.lower(), e_.get('desc') or ''))
+            extra.append((e_['city'], e_.get('name') or v['name'], e_.get('year') or '', '/cv/assets/logos/cv/' + f.lower(), e_.get('desc') or '', e_.get('group') or 'Other clients'))
     for k, e_ in edits.items():
         if k.startswith('new:') and e_.get('city') and not e_.get('remove'):
-            extra.append((e_['city'], e_['name'], e_.get('year') or '', None, e_.get('desc') or ''))
-    for city, name, year, logo, desc in extra:
+            extra.append((e_['city'], e_['name'], e_.get('year') or '', None, e_.get('desc') or '', e_.get('group') or 'Other clients'))
+    for city, name, year, logo, desc, group in extra:
         if city not in CITY_GEO:
             TODO.append((name, 'No coordinates for "%s" in CITY_GEO, so it is not on the globe.' % city))
             continue
         la, lo, cc = CITY_GEO[city]
         e_ = cities.setdefault(city, {'key': city.lower().replace(' ', '-'), 'name': city.split(',')[0], 'lat': la, 'lon': lo, 'cc': cc, 'projects': []})
-        e_['projects'].append({'slug': None, 'name': name, 'year': year, 'thumb': None, 'logo': logo, 'desc': desc})
+        e_['projects'].append({'slug': None, 'name': name, 'year': year, 'thumb': None, 'logo': logo, 'desc': desc, 'group': group})
     out = []
     for v in cities.values():
         v['votes'] = len(v['projects'])
