@@ -298,9 +298,9 @@ export function createGlobe(host, opts = {}) {
     return cap ? cap[0] : (plain(c.name).replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || '···');
   }
   function labelHTML(p) {
-    if (p.members.length > 1) return '<b>' + p.members.length + '</b><sup>cities</sup><i>' + p.total + '</i>';
+    if (p.members.length > 1) return '<b>' + p.members.length + '<span class="n"> CITIES</span></b><sup>' + p.total + '</sup>';
     const c = p.city;
-    return '<b>' + escH(codeFor(c)) + '</b><sup>' + escH(c.name) + '</sup><i>' + c.votes + '</i>';
+    return '<b><span class="c">' + escH(codeFor(c)) + '</span><span class="n">' + escH(c.name.toUpperCase()) + '</span></b><sup>' + c.votes + '</sup>';
   }
 
   // ---- projection, clusters, thumbnails ----
@@ -337,7 +337,7 @@ export function createGlobe(host, opts = {}) {
       p.group.visible = !p.hidden;
       p.size = (16 + 9 * Math.sqrt(p.total)) * k;
       if (!p.hidden) {
-        const key = p.members.length + ':' + p.total;
+        const near = dist < R * 1.6; p.label.classList.toggle('near', near); const key = p.members.length + ':' + p.total + ':' + near;
         if (p.labelKey !== key) { p.label.innerHTML = labelHTML(p); p.labelKey = key; p.w = 0; }
       }
       p.dot.scale.setScalar(p.size);

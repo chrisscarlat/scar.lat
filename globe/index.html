@@ -35,7 +35,8 @@
     .g-thumb .ct { display: flex; align-items: center; white-space: nowrap; font-size: 9.5px; font-weight: 600; line-height: 1; background: rgba(12,12,16,.82); border: 1px solid rgba(255,255,255,.14); border-radius: 3px; padding: 3px 4px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
     .g-cap { position: absolute; left: 0; top: 0; display: flex; align-items: baseline; gap: 4px; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .25s ease;
       font-size: 9px; line-height: 1; letter-spacing: .06em; font-weight: 600; color: #fff; text-shadow: 0 0 5px #000, 0 0 2px #000; will-change: transform; }
-    .g-cap sup { font-size: 7px; font-weight: 500; letter-spacing: .02em; color: #7a7a84; vertical-align: baseline; position: relative; top: -.95em; line-height: 1; }
+    .g-cap sup { font-size: 8px; font-weight: 600; letter-spacing: 0; color: #c9c9c4; vertical-align: baseline; position: relative; top: -.7em; line-height: 1; margin-left: -2px; }
+    .g-cap b .n { display: none; } .g-cap.near b .c { display: none; } .g-cap.near b .n { display: inline; letter-spacing: .06em; }
     .g-cap i { font-style: normal; font-size: 8.5px; font-weight: 700; color: #fff; background: #e8222b; border-radius: 6px; padding: 2px 5px; letter-spacing: 0; text-shadow: none; align-self: center; margin-left: 2px; }
     .gl-top { position: absolute; left: 0; right: 0; top: 0; z-index: 5; padding: 84px 28px 0; pointer-events: none; }
     .gl-top h1 { font-size: clamp(26px, 6vw, 76px); line-height: .95; letter-spacing: -.03em; text-transform: uppercase; font-weight: 600; }
@@ -96,8 +97,8 @@
   <div class="gcard" id="gcard" role="dialog" aria-label="Projects in this city"></div>
   <script src="/assets/site-menu.js?v=20261222m" defer></script>
   <script type="module">
-    import { createGlobe } from './globe.js?v=20261223p';
-    import { CITIES } from './data.js?v=20261223p';
+    import { createGlobe } from './globe.js?v=20261223q';
+    import { CITIES } from './data.js?v=20261223q';
     const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const card = document.getElementById('gcard');
     let cardCity = null, pinned = false;
