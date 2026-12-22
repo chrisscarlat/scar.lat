@@ -1642,8 +1642,8 @@ window.CASE_STUDIES = {
   "industry": "Artificial intelligence, Sovereign LLMs",
   "year": "2021–2022",
   "deliverables": "Brand strategy, Logo design, Visual identity, Iconography, Website, Product UI",
-  "brandColor": "#DCEB7A",
-  "brandText": "#111111",
+  "brandColor": "#E8FE53",
+  "brandText": "#242529",
   "hero": "./case-studies/aleph-alpha/logo-symbol.jpg",
   "story": [
    {

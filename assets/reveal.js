@@ -13,7 +13,9 @@
   function $(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function load(url) { return cache[url] || (cache[url] = fetch(url).then(function (r) { return r.json(); })); }
   function prim(cfg) { return (cfg.colors.filter(function (c) { return c.role === 'primary'; })[0] || cfg.colors[0]).hex; }
-  function dark(cfg) { var c = cfg.colors.filter(function (c) { return c.name === 'Black'; })[0]; return c ? c.hex : '#111'; }
+  // a lighter, more delicate version of a colour, leaning towards white (hover on the logos page)
+  function tint(hex, k) { var n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(function (v) { return Math.round(v + (255 - v) * k); }); return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join(''); }
+  function dark(cfg) { var c = cfg.colors.filter(function (c) { return c.role === 'dark'; })[0]; return c ? c.hex : '#111'; }
   function markSVG(cfg, cls, extra) {
     var m = cfg.mark;
     return '<svg class="' + cls + '" viewBox="' + m.viewBox + '" aria-hidden="true" focusable="false">' +
@@ -23,10 +25,10 @@
   /* ---------- the sequence ---------- */
   function Reveal(host, cfg, opts) {
     opts = opts || {};
-    var short = !!opts.short, K = short ? 0.34 : 1, P = prim(cfg), D = dark(cfg);
+    var short = !!opts.short, K = short ? 0.34 : 1, P = opts.inplace ? tint(prim(cfg), .55) : prim(cfg), D = dark(cfg);
     var stage = host.querySelector('.rv-stage');
     var tok = 0, paused = false, cur = null, started = false;
-    var steps = (short ? cfg.short : cfg.steps).slice();
+    var steps = (opts.steps || (short ? cfg.short : cfg.steps)).slice();
     var T = function (ms) { return Math.max(40, ms * K); };
 
     function A(e, kf, o) {
@@ -52,7 +54,7 @@
       }
       return Promise.all(p);
     }
-    function markScene(bg) { var s = scene(bg, 'rv-mk'); s.innerHTML = '<div class="rv-grid"></div>' + markSVG(cfg, 'rv-mark', '<g class="rv-anc"></g>'); return s; }
+    function markScene(bg) { var s = scene(opts.inplace ? 'transparent' : bg, 'rv-mk'); s.innerHTML = '<div class="rv-grid"></div>' + markSVG(cfg, 'rv-mark', '<g class="rv-anc"></g>'); return s; }
     function paths(s) { return [].slice.call(s.querySelectorAll('.rv-mark > path')); }
     function ordered(s) { var p = paths(s); return (cfg.mark.draw.order || p.map(function (_, i) { return i; })).map(function (i) { return p[i]; }); }
     function ensureMark() { if (!cur || !cur.classList.contains('rv-mk')) { var s = markScene(D); stage.appendChild(s); if (cur) cur.remove(); cur = s; } return cur; }
@@ -105,7 +107,7 @@
       /* 2 outline: the mark becomes a single glowing stroke drawn along its contour, each shape from its own start */
       outline: async function () {
         var s = ensureMark(), ps = ordered(s);
-        s.querySelector('.rv-grid').style.opacity = .35; if (s.__cir) A(s.__cir, [{ opacity: .35 }, { opacity: 0 }], { duration: T(500) });
+        s.querySelector('.rv-grid').style.opacity = opts.inplace ? 0 : .35; if (s.__cir) A(s.__cir, [{ opacity: .35 }, { opacity: 0 }], { duration: T(500) });
         ps.forEach(function (p) { p.style.stroke = P; p.style.strokeWidth = 2.4; p.style.filter = 'drop-shadow(0 0 3px ' + P + ')'; });
         var a = s.querySelector('.rv-anc'); if (a) A(a, [{ opacity: 1 }, { opacity: 0 }], { duration: T(300) });
         await Promise.all(ps.map(function (p) { return A(p, [{ fillOpacity: +getComputedStyle(p).fillOpacity || 0 }, { fillOpacity: 0 }], { duration: T(320) }); }));
@@ -132,7 +134,7 @@
         var s = scene(D, 'rv-ic');
         s.innerHTML = '<div class="rv-grid" style="opacity:.25"></div><div class="rv-icon" style="background:' + P + '"><div class="rv-ish">' + markSVG(cfg, 'rv-mark', '').replace('<svg', '<svg style="fill:' + D + '"') + '</div>' + markSVG(cfg, 'rv-mark', '').replace('<svg', '<svg style="fill:' + D + '"') + '</div>';
         var icon = s.querySelector('.rv-icon'), sh = s.querySelector('.rv-ish');
-        sh.querySelector('svg').style.fill = 'rgba(17,17,17,.35)';
+        sh.querySelector('svg').style.fill = 'rgba(36,37,41,.35)';
         var big = Math.max(stage.clientWidth, stage.clientHeight) / (stage.clientHeight * .3) * 1.4;
         icon.style.transform = 'scale(' + big + ')'; icon.style.borderRadius = '0';
         var old = cur; stage.appendChild(s); cur = s;
@@ -366,6 +368,31 @@
     target.addEventListener('mouseleave', function () { if (on) { var o = on; on = null; o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160 }).finished.then(function () { o.remove(); }); } });
   }
 
+
+  /* logos page: hovering a logo plays the short reveal right on the logo: the outline traces the logo's own edge
+     in place, then the tile carries on with the icon and end card. Leaves when the mouse leaves. */
+  function hoverCard(target, url) {
+    if (RM || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    var ov = null, rv = null, timer = 0;
+    var item = target.closest('.lg-item');
+    function dim(on) { document.body.classList.toggle('rv-dim', on); if (item) item.classList.toggle('rv-me', on); }
+    function kill() {
+      clearTimeout(timer); timer = 0; dim(false);
+      if (!ov) return; var o = ov, r = rv; ov = null; rv = null;
+      if (r && r.then) r.then(function (x) { if (x) x.stop(); });
+      o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'both' }).finished.then(function () { o.remove(); }, function () { o.remove(); });
+    }
+    target.addEventListener('mouseenter', function () {
+      dim(true); // the other logos soften a little while this one plays
+      timer = setTimeout(function () {
+        if (ov) return;
+        ov = $('div', 'rv-in'); target.appendChild(ov);
+        rv = mount(ov, url, { short: true, inplace: true, steps: ['outline', 'icon', 'end'] });
+      }, 120);
+    });
+    target.addEventListener('mouseleave', kill);
+  }
+
   /* section transitions: one stroke of the logo draws across the page between sections, in the brand colours */
   function wipes(root, url) {
     if (RM) return;
@@ -386,5 +413,5 @@
     });
   }
 
-  window.ScarReveal = { mount: mount, trace: trace, wipes: wipes, load: load };
+  window.ScarReveal = { mount: mount, trace: trace, hoverCard: hoverCard, wipes: wipes, load: load };
 })();

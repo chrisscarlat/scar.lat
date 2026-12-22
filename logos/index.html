@@ -515,7 +515,7 @@
     addEventListener('DOMContentLoaded', function () {
       Object.keys(REVEALS).forEach(function (k) {
         var m = grid.querySelector('.lg-item[data-slug="' + k + '"] .lg-mark');
-        if (m && window.ScarReveal) { m.style.position = 'relative'; ScarReveal.trace(m, REVEALS[k]); }
+        if (m && window.ScarReveal) { m.style.position = 'relative'; ScarReveal.hoverCard(m, REVEALS[k]); }
       });
     });
     var CAN_HOVER = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches; // phones: drag only

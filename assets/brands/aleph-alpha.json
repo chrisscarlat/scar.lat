@@ -51,18 +51,18 @@
  },
  "colors": [
   {
-   "name": "Soft lime",
+   "name": "Electric lime",
    "role": "primary",
-   "hex": "#DCEB7A",
-   "rgb": "220, 235, 122",
-   "cmyk": "6, 0, 48, 8"
+   "hex": "#E8FE53",
+   "rgb": "232, 254, 83",
+   "cmyk": "9, 0, 67, 0"
   },
   {
-   "name": "Black",
-   "role": "secondary",
-   "hex": "#111111",
-   "rgb": "17, 17, 17",
-   "cmyk": "0, 0, 0, 93"
+   "name": "Charcoal",
+   "role": "dark",
+   "hex": "#242529",
+   "rgb": "36, 37, 41",
+   "cmyk": "12, 10, 0, 84"
   },
   {
    "name": "White",
@@ -72,7 +72,7 @@
    "cmyk": "0, 0, 0, 0"
   }
  ],
- "colorsNote": "Soft lime is a softened version of the brand's electric lime (#E8FE53). CMYK is a plain conversion from RGB, not a press-checked match.",
+ "colorsNote": "Colours measured from the brand's own colour swatches (case-studies/aleph-alpha/colour-testing-1.jpg). CMYK is a plain conversion from RGB, not a press-checked match.",
  "font": {
   "name": "Helvetica",
   "stack": "'Helvetica Neue', Helvetica, Arial, sans-serif",
