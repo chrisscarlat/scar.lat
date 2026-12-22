@@ -7,6 +7,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CAPITALS } from './globe-data.js';
 import { COUNTRIES } from './countries.js';
+const LOGO = { 'grover': 'client-grover.svg', 'aleph alpha ai': 'alephalpha.svg', 'district berlin': 'district.svg', 'metabolic': 'client-metabolic.svg', 'mozilla': 'client-mozilla.svg',
+  'tedx amsterdam': 'client-tedx-amsterdam.svg', 'financefox (wefox)': 'financefox-mark.svg', 'liechtenstein life': 'client-liechtenstein-life.svg', 'adac credit card app': 'client-adac.svg',
+  'amazon germany credit card app': 'client-amazon.svg', 'hamburg stream': 'hamburgstream.svg', 'the college of extraordinary experiences': 'coee-mark.svg' };
 
 const R = 3000;
 const RESUME_MS = 20000;
@@ -258,8 +261,8 @@ export function createGlobe(host, opts = {}) {
         el.tabIndex = -1; // the city list below is the keyboard path
         el.setAttribute('aria-hidden', 'true');
         el.innerHTML = '<span class="imw"><span class="im"><img alt="" decoding="async" loading="lazy"></span>' + (im.notes ? '<span class="cb" title="' + im.notes + (im.notes === 1 ? ' comment' : ' comments') + '">' + im.notes + '</span>' : '') + '</span>' + (im.label ? '<span class="ct"><span>' + escH(im.label) + '</span></span>' : '');
-        const img = el.querySelector('img');
-        img.src = im.thumb;
+        const img = el.querySelector('img'), lg = LOGO[(im.label || '').toLowerCase()];
+        if (lg) { el.querySelector('.im').classList.add('lg'); img.src = '/cv/assets/logos/cv/' + lg; } else img.src = im.thumb;
         img.onerror = () => { el.classList.add('broken'); };
         el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') onHover(solo(p), e.clientX, e.clientY, 'thumb'); });
         el.addEventListener('pointerdown', e => { lastPointerType = e.pointerType; });
