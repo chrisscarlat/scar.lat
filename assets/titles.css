@@ -54,3 +54,6 @@
 .gcard .gh h2 { text-transform: uppercase; letter-spacing: .06em !important; }
 .gcard .gh .sub { display: none; }
 .gcard ul { margin-top: 6px !important; }
+/* brand names always uppercase; city emblems black and white */
+.brand-name, .lg-cap b, .lg-cap b * { text-transform: uppercase; }
+.gcard .gh .em { filter: grayscale(1) contrast(1.15); }
