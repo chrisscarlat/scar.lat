@@ -25,10 +25,10 @@
   /* ---------- the sequence ---------- */
   function Reveal(host, cfg, opts) {
     opts = opts || {};
-    var short = !!opts.short, K = short ? 0.34 : 1, P = opts.inplace ? tint(prim(cfg), .55) : prim(cfg), D = dark(cfg);
+    var short = !!opts.short, K = opts.speed || (short ? 0.34 : 1), IP = !!opts.inplace, P = IP ? tint(prim(cfg), .55) : prim(cfg), D = IP ? '#000' : dark(cfg);
     var stage = host.querySelector('.rv-stage');
     var tok = 0, paused = false, cur = null, started = false;
-    var steps = (opts.steps || (short ? cfg.short : cfg.steps)).slice();
+    var steps = (opts.steps || (short && !opts.full ? cfg.short : cfg.steps)).slice();
     var T = function (ms) { return Math.max(40, ms * K); };
 
     function A(e, kf, o) {
@@ -37,7 +37,7 @@
       return a.finished;
     }
     function wait(ms) { var a = stage.animate([{ opacity: 1 }, { opacity: 1 }], { duration: ms }); if (paused) a.pause(); return a.finished; }
-    function scene(bg, cls) { var s = $('div', 'rv-sc ' + (cls || '')); s.style.background = bg; return s; }
+    function scene(bg, cls) { var s = $('div', 'rv-sc ' + (cls || '')); s.style.background = IP ? 'transparent' : bg; return s; }
     // put a new scene on top, run its entry motion, then drop the old one (a cut on motion, never a fade)
     async function enter(s, kf, o) {
       var old = cur; stage.appendChild(s); cur = s;
@@ -54,7 +54,7 @@
       }
       return Promise.all(p);
     }
-    function markScene(bg) { var s = scene(opts.inplace ? 'transparent' : bg, 'rv-mk'); s.innerHTML = '<div class="rv-grid"></div>' + markSVG(cfg, 'rv-mark', '<g class="rv-anc"></g>'); return s; }
+    function markScene(bg) { var s = scene(bg, 'rv-mk'); s.innerHTML = '<div class="rv-grid"></div>' + markSVG(cfg, 'rv-mark', '<g class="rv-anc"></g>'); return s; }
     function paths(s) { return [].slice.call(s.querySelectorAll('.rv-mark > path')); }
     function ordered(s) { var p = paths(s); return (cfg.mark.draw.order || p.map(function (_, i) { return i; })).map(function (i) { return p[i]; }); }
     function ensureMark() { if (!cur || !cur.classList.contains('rv-mk')) { var s = markScene(D); stage.appendChild(s); if (cur) cur.remove(); cur = s; } return cur; }
@@ -183,7 +183,7 @@
       /* 11 typography: font name rises letter by letter from a masked baseline, then the weight specimen */
       type: async function () {
         var s = scene('#fff', 'rv-ty'), f = cfg.font;
-        s.style.color = D; s.style.fontFamily = f.stack;
+        s.style.color = IP ? '#fff' : D; s.style.fontFamily = f.stack;
         s.innerHTML = '<div class="rv-fname" aria-hidden="false">' + f.name.split('').map(function (c) { return '<span class="rv-m"><i>' + esc(c) + '</i></span>'; }).join('') + '</div>' +
           '<ul class="rv-wts">' + f.weights.map(function (w) { return '<li><span style="font-weight:' + w[1] + '">Aa European Sovereign AI</span><small>' + esc(w[0]) + '</small></li>'; }).join('') + '</ul>';
         var old = cur; if (old && old.parentNode) { s.style.opacity = 1; } stage.appendChild(s); cur = s; if (old) old.remove();
@@ -197,7 +197,7 @@
       tagline: async function () {
         var s = scene('#fff', 'rv-tl'), f = cfg.font;
         s.style.fontFamily = f.stack;
-        s.innerHTML = '<div class="rv-big" style="color:' + D + '">' + esc(cfg.tagline) + '</div><div class="rv-inv" style="background:' + D + '"><div class="rv-big" style="color:#fff">' + esc(cfg.tagline) + '</div></div>';
+        s.innerHTML = '<div class="rv-big" style="color:' + (IP ? '#fff' : D) + '">' + esc(cfg.tagline) + '</div><div class="rv-inv" style="background:' + (IP ? P : D) + '"><div class="rv-big" style="color:' + (IP ? '#000' : '#fff') + '">' + esc(cfg.tagline) + '</div></div>';
         var inv = s.querySelector('.rv-inv'); inv.style.clipPath = 'polygon(0 0,-12% 0,-24% 100%,0 100%)';
         var old = cur; stage.appendChild(s); cur = s;
         await A(s, [{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: T(700), easing: OUT });
@@ -387,7 +387,7 @@
       timer = setTimeout(function () {
         if (ov) return;
         ov = $('div', 'rv-in'); target.appendChild(ov);
-        rv = mount(ov, url, { short: true, inplace: true, steps: ['outline', 'icon', 'end'] });
+        rv = mount(ov, url, { short: true, inplace: true, full: true, speed: .42 });
       }, 120);
     });
     target.addEventListener('mouseleave', kill);
