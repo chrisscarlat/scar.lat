@@ -774,6 +774,14 @@ export const CITIES = [
    },
    {
     "slug": null,
+    "name": "UNATC University",
+    "year": "2009",
+    "thumb": null,
+    "logo": null,
+    "desc": "Film festival brand and materials, Premiile Gopo 2009"
+   },
+   {
+    "slug": null,
     "name": "Castrol Oil Romania",
     "year": "2009",
     "thumb": null,
@@ -789,8 +797,8 @@ export const CITIES = [
     "desc": "Brand and series of music events, 2007 to 2012"
    }
   ],
-  "votes": 13,
-  "likes": 13,
+  "votes": 14,
+  "likes": 14,
   "dislikes": 0,
   "images": [
    {
