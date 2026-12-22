@@ -54,7 +54,7 @@
     .gcard.on { opacity: 1; transform: none; pointer-events: auto; }
     .gcard.rs { scrollbar-width: none; } .gcard.rs::-webkit-scrollbar { display: none; }
     .gbar { position: fixed; z-index: 31; pointer-events: none; overflow: visible; opacity: 0; transition: opacity .2s; }
-    .gbar.on { opacity: 1; } .gbar path { fill: none; stroke-linecap: round; stroke-width: 3; }
+    .gbar.on { opacity: 1; } .gbar path { fill: none; stroke-linecap: round; stroke-width: 2.5; }
     .gbar .tr { stroke: rgba(255,255,255,.12); } .gbar .th { stroke: rgba(255,255,255,.7); }
     /* the scroll bar runs along the card's own edge, inside the rounded contour */
     .gcard::-webkit-scrollbar { width: 6px; }
@@ -82,7 +82,7 @@
     .gl-list li li span { color: #8c8c96; font-size: 12px; margin-left: 8px; }
     @media (max-width: 640px) { .gl-top { padding: 76px 16px 0; } .gl-hint { left: 16px; } .gl-list { padding: 48px 16px 72px; } .gl-list > ul > li { grid-template-columns: 1fr; } }
   </style>
-<link rel="stylesheet" href="/assets/titles.css?v=20261223c">
+<link rel="stylesheet" href="/assets/titles.css?v=20261223e">
 </head>
 <body>
   <main>
@@ -96,16 +96,16 @@
   <div class="gcard" id="gcard" role="dialog" aria-label="Projects in this city"></div>
   <script src="/assets/site-menu.js?v=20261222m" defer></script>
   <script type="module">
-    import { createGlobe } from './globe.js?v=20261223k';
-    import { CITIES } from './data.js?v=20261223k';
+    import { createGlobe } from './globe.js?v=20261223p';
+    import { CITIES } from './data.js?v=20261223p';
     const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const card = document.getElementById('gcard');
     let cardCity = null, pinned = false;
     const byKey = {}; CITIES.forEach(c => byKey[c.key] = c);
     function show(city, x, y, pin) {
       cardCity = city; pinned = !!pin;
-      card.innerHTML = '<button class="x" aria-label="Close">×</button><h2>' + esc(city.name) + '</h2><div class="sub">' + city.projects.length + (city.projects.length === 1 ? ' project' : ' projects') + '</div><ul>' +
-        city.projects.map(p => { const inner = (p.thumb ? '<img alt="" src="' + esc(p.thumb) + '" loading="lazy">' : (p.logo ? '<img class="lgi" alt="" src="' + esc(p.logo) + '" loading="lazy">' : '<span></span>')) + '<div><b>' + esc(p.name) + '</b><span>' + esc(p.year) + (p.desc ? ' · ' + esc(p.desc) : '') + '</span></div>'; return p.slug ? '<li><a href="/work/' + p.slug + '/">' + inner + '</a></li>' : '<li><a class="nolink" role="text">' + inner + '</a></li>'; }).join('') + '</ul>';
+      card.innerHTML = '<div class="gh"><button class="x" aria-label="Close (Esc)"><kbd>ESC</kbd><span>×</span></button><img class="em" alt="" src="/globe/emblems/' + esc(String(city.key).normalize('NFD').replace(/[\u0300-\u036f]/g, '')) + '.svg" onerror="this.hidden=true"><h2>' + esc(city.name) + '</h2></div><ul>' +
+        city.projects.map(p => { const inner = (p.thumb ? '<img alt="" src="' + esc(p.thumb) + '" loading="lazy">' : (p.logo ? '<img class="lgi" alt="" src="' + esc(p.logo) + '" loading="lazy">' : '<span></span>')) + '<div><b>' + esc(p.name) + '</b><span>' + esc([p.group, p.desc, p.year].filter(Boolean).join(' · ')) + '</span></div>'; return p.slug ? '<li><a href="/work/' + p.slug + '/">' + inner + '</a></li>' : '<li><a class="nolink" role="text">' + inner + '</a></li>'; }).join('') + '</ul>';
       const w = Math.min(300, innerWidth - 24);
       card.style.left = Math.max(12, Math.min(innerWidth - w - 12, x + 16)) + 'px';
       card.style.top = Math.max(12, Math.min(innerHeight - 450, y - 20)) + 'px';
@@ -120,7 +120,7 @@
       const over = card.scrollHeight > card.clientHeight + 2;
       card.classList.toggle('rs', over); bar.classList.toggle('on', over && card.classList.contains('on'));
       if (!over) return;
-      const r = card.getBoundingClientRect(), w = r.width, h = r.height, R = 18, i = 5;
+      const r = card.getBoundingClientRect(), w = r.width, h = r.height, R = 18, i = 0.5;
       bar.style.left = r.left + 'px'; bar.style.top = r.top + 'px'; bar.style.width = w + 'px'; bar.style.height = h + 'px';
       const d = 'M ' + (w - 34) + ' ' + i + ' H ' + (w - R) + ' A ' + (R - i) + ' ' + (R - i) + ' 0 0 1 ' + (w - i) + ' ' + R + ' V ' + (h - R) + ' A ' + (R - i) + ' ' + (R - i) + ' 0 0 1 ' + (w - R) + ' ' + (h - i) + ' H ' + (w - 34);
       tr.setAttribute('d', d); th.setAttribute('d', d);
@@ -128,7 +128,7 @@
       th.style.strokeDasharray = size + ' ' + L; th.style.strokeDashoffset = -(f * (L - size));
     }
     card.addEventListener('scroll', syncBar, { passive: true }); addEventListener('resize', syncBar);
-    card.addEventListener('click', e => { if (e.target.classList.contains('x')) hide(); });
+    card.addEventListener('click', e => { if (e.target.closest('.x')) hide(); });
     card.addEventListener('pointerleave', () => { if (!pinned) hide(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
     const globe = createGlobe(document.getElementById('globe'), {
@@ -154,7 +154,7 @@
     setTimeout(() => globe.flyTo('berlin'), 300);
     document.getElementById('gl-ul').innerHTML = CITIES.slice().sort((a, b) => a.name.localeCompare(b.name)).map(c =>
       '<li><div class="city">' + esc(c.name) + '<small>' + c.projects.length + (c.projects.length === 1 ? ' project' : ' projects') + '</small></div><ul>' +
-      c.projects.map(p => '<li>' + (p.slug ? '<a href="/work/' + p.slug + '/">' + esc(p.name) + '</a>' : '<b class="nl">' + esc(p.name) + '</b>') + '<span>' + esc(p.year) + (p.desc ? ' · ' + esc(p.desc) : '') + '</span></li>').join('') + '</ul></li>').join('');
+      c.projects.map(p => '<li>' + (p.slug ? '<a href="/work/' + p.slug + '/">' + esc(p.name) + '</a>' : '<b class="nl">' + esc(p.name) + '</b>') + '<span>' + esc([p.group, p.desc, p.year].filter(Boolean).join(' · ')) + '</span></li>').join('') + '</ul></li>').join('');
   </script>
 </body>
 </html>
