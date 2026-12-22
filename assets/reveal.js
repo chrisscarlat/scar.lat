@@ -133,7 +133,7 @@
       /* 4 icon: the mark settles in a rounded app-icon square with a soft overshoot, a shadow copy snaps clean */
       icon: async function () {
         var s = scene(D, 'rv-ic');
-        s.innerHTML = '<div class="rv-grid" style="opacity:.25"></div><div class="rv-icon" style="background:' + P + '"><div class="rv-ish">' + markSVG(cfg, 'rv-mark', '').replace('<svg', '<svg style="fill:' + D + '"') + '</div>' + markSVG(cfg, 'rv-mark', '').replace('<svg', '<svg style="fill:' + D + '"') + '</div>';
+        s.innerHTML = '<div class="rv-grid" style="opacity:.25"></div><div class="rv-icon" style="background:' + P + (IP ? ';box-shadow:0 0 60px ' + P + '55' : '') + '"><div class="rv-ish">' + markSVG(cfg, 'rv-mark', '').replace('<svg', '<svg style="fill:' + D + '"') + '</div>' + markSVG(cfg, 'rv-mark', '').replace('<svg', '<svg style="fill:' + D + '"') + '</div>';
         var icon = s.querySelector('.rv-icon'), sh = s.querySelector('.rv-ish');
         sh.querySelector('svg').style.fill = 'rgba(36,37,41,.35)';
         var big = Math.max(stage.clientWidth, stage.clientHeight) / (stage.clientHeight * .3) * 1.4;
@@ -387,10 +387,11 @@
       dim(true); // the other logos soften a little while this one plays
       timer = setTimeout(function () {
         if (ov) return;
-        // a big transparent stage centred on the logo, fixed over the page: the animation flows over the website
-        var r = target.getBoundingClientRect(), S = Math.max(innerWidth, innerHeight);
+        // a transparent stage over the page that always fits on screen; the first steps sit exactly on the logo
+        var r = target.getBoundingClientRect(), S = Math.min(innerWidth, innerHeight) * .52, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var L = Math.max(8, Math.min(cx - S / 2, innerWidth - S - 8)), T = Math.max(8, Math.min(cy - S / 2, innerHeight - S - 8));
         ov = $('div', 'rv-in');
-        ov.style.cssText = 'left:' + (r.left + r.width / 2 - S / 2) + 'px;top:' + (r.top + r.height / 2 - S / 2) + 'px;width:' + S + 'px;height:' + S + 'px;--mk:' + (r.width * .62) + 'px';
+        ov.style.cssText = 'left:' + L + 'px;top:' + T + 'px;width:' + S + 'px;height:' + S + 'px;--mk:' + (r.width * .62) + 'px;--ox:' + (cx - (L + S / 2)) + 'px;--oy:' + (cy - (T + S / 2)) + 'px';
         document.body.appendChild(ov);
         rv = mount(ov, url, { short: true, inplace: true, full: true, speed: .42 });
       }, 120);
