@@ -200,7 +200,7 @@ def head(title, desc, canon, image, ld, extra=''):
   <meta name="twitter:description" content="%(d)s">
   <meta name="twitter:image" content="%(i)s">
   <style>%(css)s</style>
-<link rel="stylesheet" href="/assets/titles.css?v=20261223h">
+<link rel="stylesheet" href="/assets/titles.css?v=20261223k">
 %(x)s%(ld)s</head>
 ''' % {'t': e(title), 'd': e(desc), 'c': e(canon), 'i': e(image), 'css': CSS, 'ld': ld, 'x': extra}
 
@@ -222,9 +222,9 @@ def top(current, fancy=False):
     if fancy:
         links = ''.join(lk(h, t, (' aria-current="page"' if h == current else '') + (' aria-label="All case studies" title="All case studies"' if h == '/work/' else (' aria-label="Projects on the globe" title="Projects on the globe"' if h == '/globe/' else ''))) for h, t in nav)
         return ('<a class="skip" href="#main">Skip to content</a>\n<header class="wk-top">%s'
-                '<nav aria-label="Site">%s</nav></header>\n' % (lk('/', '<span class="nm-f">Chris </span>Scarlat'), links))
+                '<nav aria-label="Site">%s</nav></header>\n' % ('<a class="wk-bk" href="/" aria-label="Back" onclick="if(history.length>1&&document.referrer.indexOf(location.host)>-1){history.back();return false}">&#8249;</a>', links))
     links = ''.join('<a href="%s"%s%s>%s</a>' % (h, ' aria-current="page"' if h == current else '', ' aria-label="All case studies" title="All case studies"' if h == '/work/' else (' aria-label="Projects on the globe" title="Projects on the globe"' if h == '/globe/' else ''), t) for h, t in nav)
-    return ('<a class="skip" href="#main">Skip to content</a>\n<header class="wk-top"><a href="/"><span class="nm-f">Chris </span>Scarlat</a>'
+    return ('<a class="skip" href="#main">Skip to content</a>\n<header class="wk-top"><a class="wk-bk" href="/" aria-label="Back" onclick="if(history.length>1&&document.referrer.indexOf(location.host)>-1){history.back();return false}">&#8249;</a>'
             '<nav aria-label="Site">%s</nav></header>\n' % links)
 
 
@@ -383,7 +383,7 @@ def build_case(c, prev, nxt):
         extra += '  <link rel="stylesheet" href="/assets/reveal.css?v=20261222k">\n  <script src="/assets/reveal.js?v=20261223a" defer></script>\n'
     page = head(title, desc or ('%s, a case study by Chris Scarlat.' % c['name']), url, og, ld_script(ld), extra)
     page += '<body class="wk-page">\n' + top(None, True)
-    page += '<a class="wk-x" href="/" aria-label="Close and go back to the work (Esc)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></a>\n'
+    page += '<a class="wk-x" href="/" aria-label="Home (Esc)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7.5L8 2.5l6 5M3.5 6.5V13.5h9V6.5M6.5 13.5v-4h3v4"/></svg></a>\n'
     page += ('<main id="main"><article class="cs">\n<div class="cs-hd"%s><header class="cs-head"><p class="cs-kicker">Case study</p>'
              '<h1 class="cs-title" data-chars data-rev>%s</h1><dl class="cs-facts" data-rev>%s</dl></header></div>\n') % (style, e(c['name']), dl)
     rv = ''

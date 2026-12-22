@@ -7,7 +7,7 @@
     ['/', 'WORK'], ['/logos/', 'LOGO DESIGN'], ['/gallery/', 'GALLERY'], ['/music/', 'MUSIC'], ['/globe/', 'GLOBE'],
     ['https://linkedin.com/in/scarlat', 'LinkedIn', true]
   ];
-  var FOOT = [['https://calendar.scar.lat', 'BOOK CALL'], ['tel:+491705958989', '+49 170 595 8989'], ['/imprint/', 'IMPRINT']];
+  var FOOT = [['https://calendar.scar.lat', 'BOOK CALL'], ['tel:+491705958989', '+49 170 595 8989'], ['https://linkedin.com/in/scarlat', 'LINKEDIN', true], ['/imprint/', 'IMPRINT']];
   function link(l) {
     var cur = l[0] === here ? ' aria-current="page"' : '';
     var ext = l[2] ? ' target="_blank" rel="noopener"' : '';
@@ -57,7 +57,8 @@
   var frame = document.createElement('header');
   frame.className = 'sm-frame notranslate';
   frame.setAttribute('translate', 'no');
-  frame.innerHTML = '<a class="sm-name" href="/"><span class="sm-first">CHRIS </span>SCARLAT</a>' +
+  var deep = here !== '/';
+  frame.innerHTML = (deep ? '<a class="sm-name sm-back" href="/" aria-label="Back">&#8249;</a>' : '<a class="sm-name" href="/"><span class="sm-first">CHRIS </span>SCARLAT</a>') +
     '<button type="button" class="sm-theme" aria-label="Toggle light / dark theme"></button>' +
     '<div class="sm-right"><button class="sm-book book-toggle" type="button" aria-label="Open the portfolio as a book" data-duofy-show="landscape-and-foldables">' +
       '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.2 5.1 7.6 4.5 4 4.5v13c3.6 0 6.2.6 8 2 1.8-1.4 4.4-2 8-2v-13c-3.6 0-6.2.6-8 2z"/><path d="M12 6.5v13"/></svg>' +
@@ -66,6 +67,8 @@
       '<svg class="sm-dots" viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="8" r="2" fill="currentColor"/><circle cx="12" cy="16" r="2" fill="currentColor"/></svg>' +
       '<svg class="sm-close" viewBox="0 0 24 24" width="24" height="24"><circle cx="8" cy="8" r="2" fill="currentColor"/><circle cx="16" cy="8" r="2" fill="currentColor"/><circle cx="8" cy="16" r="2" fill="currentColor"/><circle cx="16" cy="16" r="2" fill="currentColor"/></svg>' +
     '</button></div>';
+  var bk = frame.querySelector('.sm-back');
+  if (bk) bk.addEventListener('click', function (e) { if (history.length > 1 && document.referrer.indexOf(location.host) > -1) { e.preventDefault(); history.back(); } });
   var overlay = document.createElement('div');
   overlay.className = 'sm-overlay';
   var panel = document.createElement('nav');
