@@ -63,6 +63,8 @@
   <link rel="stylesheet" href="/assets/geist.css">
 <link rel="stylesheet" href="/assets/case.css">
 <script src="/assets/case.js" defer></script>
+  <link rel="stylesheet" href="/assets/reveal.css?v=20261222l">
+  <script src="/assets/reveal.js?v=20261222l" defer></script>
 </head>
 <body>
 	<header class="frame">
@@ -2943,7 +2945,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       document.body.classList.add('cs-open'); sheet.classList.add('open');
       setTimeout(function () { try { sheet.focus({ preventScroll: true }); } catch (x) {} }, 60);
     }
-    var cur = null;
+    var cur = null, ov = null, RV = { 'Aleph Alpha AI': '/assets/brands/aleph-alpha.json' };
     window.ScarSheet = { open: openSheet, close: closeSheet, has: function () { return !!(cur && W[cur]) && document.body.classList.contains('zoom-mode'); } };
     function showCue(on) {
       if (!cue) {
@@ -2958,6 +2960,19 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       cur = d.open && w ? d.key : null; showCue(!!cur);
       if (d.open && w) { fragment(w.slug); } // warm the case text so the sheet opens at once
       if (!d.open) { closeSheet(); if (sheet) { var s0 = sheet; sheet = null; sheetSlug = null; setTimeout(function () { s0.remove(); }, 1100); } }
+      // the brand's short reveal (about 4 s) plays first when its project opens, then the project shows
+      if (ov) { var o0 = ov; ov = null; o0.remove(); }
+      if (d.open && RV[d.key] && window.ScarReveal && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        ov = document.createElement('div'); ov.className = 'rv-ov'; ov.setAttribute('aria-hidden', 'true'); document.body.appendChild(ov);
+        var mine = ov;
+        ScarReveal.mount(ov, RV[d.key], { short: true, onDone: function () {
+          setTimeout(function () {
+            if (ov !== mine) return;
+            mine.animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }], { duration: 650, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'both' }).finished.then(function () { if (ov === mine) ov = null; mine.remove(); }, function () {});
+          }, 500);
+        } });
+        mine.addEventListener('click', function () { if (ov === mine) ov = null; mine.remove(); });
+      }
       if (d.open) {
         opener = d.item ? d.item.querySelector('.item-link') : null;
         if (cs && cs.brandColor) {

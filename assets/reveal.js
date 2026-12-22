@@ -284,7 +284,7 @@
       var my = ++tok; stage.innerHTML = ''; cur = null; setUI('playing');
       try {
         for (var i = 0; i < steps.length; i++) { if (my !== tok) return; var f = S[steps[i]]; if (f) await f(); }
-        if (my === tok) setUI('done');
+        if (my === tok) { setUI('done'); if (opts.onDone) opts.onDone(); }
       } catch (err) { /* cancelled by replay */ }
     }
     function setUI(st) {
