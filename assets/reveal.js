@@ -169,7 +169,7 @@
         ins.forEach(function (e) { e.style.opacity = 0; });
         await Promise.all(st.map(function (e, i) { return A(e, [{ transform: 'translateY(120%)' }, { transform: 'none' }], { duration: T(800), delay: i * T(140), easing: OUT }); }));
         if (old) old.remove();
-        await Promise.all(ins.map(function (e, i) { return A(e, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: T(500), delay: i * T(120), easing: OUT }); }));
+        await Promise.all(ins.map(function (e, i) { return A(e, [{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: T(500), delay: i * T(120), easing: OUT }); }));
         await wait(T(900));
       },
       /* 10 palette exit: the white stripe sweeps over the others until the screen is white */
