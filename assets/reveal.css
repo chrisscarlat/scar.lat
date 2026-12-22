@@ -103,3 +103,7 @@
  .rv-mark{height:min(62cqmin,70cqh)}
 }
 @media (max-width:640px){.rv-stripe:first-child .rv-sin{padding-top:16cqh}}
+
+/* short reveal as the opening of the project viewer on the home page */
+.rv-ov{position:fixed;inset:0;z-index:2147483000;margin:0;background:#111}
+.rv-ov .rv-stage{position:absolute;inset:0;height:100%;width:100%;margin:0;aspect-ratio:auto;border-radius:0}
