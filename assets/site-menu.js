@@ -45,6 +45,7 @@
     '.sm-theme .sm-moon{opacity:0;transform:rotate(-120deg) scale(.2)}html.dark .sm-theme .sm-sun{opacity:0;transform:rotate(120deg) scale(.2)}html.dark .sm-theme .sm-moon{opacity:1;transform:none}' +
     '.sm-theme:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:8px}' +
     '.sm-foot{margin-top:auto;display:flex;flex-direction:column;align-items:inherit;gap:10px}.sm-foot a{font-size:13px}' +
+    '@media (max-width:768px){.sm-first{display:none}}' +
     '@media (max-width:1024px){' +
       '.sm-frame{padding:20px;align-items:flex-start}.sm-name{font-size:18px}' +
       '.sm-panel>a{font-size:clamp(30px,9vw,44px)}' +
@@ -56,7 +57,7 @@
   var frame = document.createElement('header');
   frame.className = 'sm-frame notranslate';
   frame.setAttribute('translate', 'no');
-  frame.innerHTML = '<a class="sm-name" href="/">CHRIS SCARLAT</a>' +
+  frame.innerHTML = '<a class="sm-name" href="/"><span class="sm-first">CHRIS </span>SCARLAT</a>' +
     '<button type="button" class="sm-theme" aria-label="Toggle light / dark theme"></button>' +
     '<div class="sm-right"><button class="sm-book book-toggle" type="button" aria-label="Open the portfolio as a book" data-duofy-show="landscape-and-foldables">' +
       '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.2 5.1 7.6 4.5 4 4.5v13c3.6 0 6.2.6 8 2 1.8-1.4 4.4-2 8-2v-13c-3.6 0-6.2.6-8 2z"/><path d="M12 6.5v13"/></svg>' +

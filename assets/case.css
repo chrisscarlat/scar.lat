@@ -6,7 +6,7 @@
 .cs-hd { background: var(--bc, transparent); color: var(--bt, inherit); padding-bottom: 56px; }
 .cs-head { padding: 96px 28px 0; max-width: 1280px; margin: 0 auto; }
 .cs-kicker { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-.cs-title { font-size: clamp(44px, 9.5vw, 156px); line-height: .9; letter-spacing: -.045em; font-weight: 700; margin: 18px 0 56px; padding-bottom: .06em; overflow-wrap: anywhere; }
+.cs-title { font-size: clamp(30px, 9.5vw, 156px); line-height: .9; letter-spacing: -.045em; font-weight: 700; margin: 18px 0 56px; padding-bottom: .06em; overflow-wrap: anywhere; }
 .cs-facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
 .cs-row { position: relative; display: flex; justify-content: space-between; gap: 24px; padding: 11px 0 12px; font-size: 12px; line-height: 1.35; text-transform: uppercase; letter-spacing: .01em; }
 .cs-row dt { flex: 0 0 38%; }
@@ -87,6 +87,7 @@
   display: flex; align-items: center; justify-content: center; text-decoration: none; }
 button.wk-x { cursor: pointer; padding: 0; }
 .wk-x svg { width: 16px; height: 16px; }
+@media (max-width:640px){.cs-title{font-size:clamp(28px,9vw,38px);margin:14px 0 32px;letter-spacing:-.035em}.cs-sec h2{font-size:20px}}
 .wk-page .wk-top { padding-right: 76px; }
 
 /* the sheet inside the project viewer: slides up over the image when you scroll down */
