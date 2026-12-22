@@ -377,12 +377,20 @@ def build_case(c, prev, nxt):
 
     title = '%s case study · Chris Scarlat' % c['name']
     extra = '  <link rel="stylesheet" href="/assets/case.css?v=20261221l">\n  <script src="/assets/case.js?v=20261221l" defer></script>\n'
+    has_rv = os.path.exists(os.path.join(ROOT, 'assets/brands/%s.json' % c['slug']))
+    if has_rv:
+        extra += '  <link rel="stylesheet" href="/assets/reveal.css?v=20261222c">\n  <script src="/assets/reveal.js?v=20261222c" defer></script>\n'
     page = head(title, desc or ('%s, a case study by Chris Scarlat.' % c['name']), url, og, ld_script(ld), extra)
     page += '<body class="wk-page">\n' + top(None, True)
     page += '<a class="wk-x" href="/" aria-label="Close and go back to the work (Esc)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></a>\n'
     page += ('<main id="main"><article class="cs">\n<div class="cs-hd"%s><header class="cs-head"><p class="cs-kicker">Case study</p>'
              '<h1 class="cs-title" data-chars data-rev>%s</h1><dl class="cs-facts" data-rev>%s</dl></header></div>\n') % (style, e(c['name']), dl)
-    page += '<div class="cs-body">\n%s\n%s\n</div>\n</article></main>\n' % ('\n'.join(body), more)
+    rv = ''
+    if has_rv:
+        rv = ('<section class="rv" data-reveal="/assets/brands/%s.json" aria-label="Brand identity"></section>\n'
+              '<script>addEventListener("DOMContentLoaded",function(){var h=document.querySelector("[data-reveal]"),u=h.dataset.reveal;'
+              'ScarReveal.mount(h,u);ScarReveal.wipes(document.querySelector(".cs-body"),u)})</script>\n') % c['slug']
+    page += '<div class="cs-body">\n%s%s\n%s\n</div>\n</article></main>\n' % (rv, '\n'.join(body), more)
     page += FOOT + '</body>\n</html>\n'
     wr('work/%s/index.html' % c['slug'], page)
 

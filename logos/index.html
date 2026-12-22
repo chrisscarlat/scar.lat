@@ -296,6 +296,8 @@
 </head>
 <body class="mode-cards">
   <script src="/assets/site-menu.js?v=20261210b" defer></script>
+  <link rel="stylesheet" href="/assets/reveal.css?v=20261222c">
+  <script src="/assets/reveal.js?v=20261222c" defer></script>
 
   <main id="main">
   <section class="lg-head">
@@ -508,6 +510,14 @@
         '</div>' +
         '</div></div></li>';
     }).join('');
+    // light hover touch for brands that have a reveal config: the mark's outline draws in the brand colour
+    var REVEALS = { alephalpha: '/assets/brands/aleph-alpha.json' };
+    addEventListener('DOMContentLoaded', function () {
+      Object.keys(REVEALS).forEach(function (k) {
+        var m = grid.querySelector('.lg-item[data-slug="' + k + '"] .lg-mark');
+        if (m && window.ScarReveal) { m.style.position = 'relative'; ScarReveal.trace(m, REVEALS[k]); }
+      });
+    });
     var CAN_HOVER = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches; // phones: drag only
     // logos with several versions: change every second, but only while the mouse is really moving over them
     // (not when the page scrolls under a resting cursor); stay on the version reached when the mouse leaves
