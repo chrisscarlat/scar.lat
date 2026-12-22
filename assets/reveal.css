@@ -1,6 +1,6 @@
 /* Brand reveal (assets/reveal.js). Flat stage, all sizes in container units so it scales from phone to desktop. */
 .rv{--rv-p:#E8FE53;--rv-d:#242529;margin:0 0 72px}
-.rv-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 0 12px}
+.rv-bar{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 0 12px}
 .rv-h{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .rv-ctl{display:flex;gap:8px}
 .rv-ctl button{font:inherit;font-size:12px;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;background:none;color:inherit;border-radius:99px;padding:6px 14px;cursor:pointer}
@@ -130,3 +130,9 @@
 @font-face{font-family:'Lato';font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/lato-700.woff2) format('woff2')}
 @font-face{font-family:'Lato';font-weight:900;font-style:normal;font-display:swap;src:url(/assets/fonts/lato-900.woff2) format('woff2')}
 .rv-in .rv-ic .rv-icon{translate:var(--ox,0) var(--oy,0)}
+
+/* play / pause / replay: plain icons in the top right corner of the video */
+.rv-ctl{position:absolute;top:calc(100% + 12px);right:12px;z-index:6;gap:2px}
+.rv-ctl button{width:36px;height:36px;padding:0;border:0 !important;border-radius:0 !important;background:none !important;color:#fff !important;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6));opacity:.85}
+.rv-ctl button:hover,.rv-ctl button:focus-visible{opacity:1;background:none !important;color:#fff !important}
+.rv-ctl button svg{width:18px;height:18px}

@@ -1,3 +1,4 @@
+var RV_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>',RV_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>',RV_REPLAY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg>';
 /* Brand reveal: plays a brand's identity as a ~30 s sequence, flat and full width.
    Data-driven: one JSON config per brand (assets/brands/<slug>.json). Web Animations API only, no libraries.
    Usage: ScarReveal.mount(hostElement, '/assets/brands/aleph-alpha.json', { short: false })
@@ -294,7 +295,7 @@
     }
     function setUI(st) {
       host.setAttribute('data-state', st);
-      var b = host.querySelector('.rv-pp'); if (b) { b.textContent = st === 'playing' && !paused ? 'Pause' : 'Play'; b.setAttribute('aria-pressed', paused ? 'true' : 'false'); }
+      var b = host.querySelector('.rv-pp'); if (b) { var on = st === 'playing' && !paused; b.innerHTML = on ? RV_PAUSE : RV_PLAY; b.setAttribute('aria-label', on ? 'Pause' : 'Play'); b.setAttribute('aria-pressed', paused ? 'true' : 'false'); }
     }
     function allAnims() { return stage.getAnimations({ subtree: true }); }
     function pause() { paused = true; allAnims().forEach(function (a) { a.pause(); }); setUI(host.getAttribute('data-state')); }
@@ -333,7 +334,7 @@
     return load(url).then(function (cfg) {
       host.style.setProperty('--rv-p', prim(cfg)); host.style.setProperty('--rv-d', dark(cfg));
       var h = '';
-      if (!opts.short) h += '<div class="rv-bar"><h2 class="rv-h">Brand identity</h2><div class="rv-ctl"><button type="button" class="rv-pp">Pause</button><button type="button" class="rv-rp">Replay</button></div></div>';
+      if (!opts.short) h += '<div class="rv-bar"><h2 class="rv-h">Brand identity</h2><div class="rv-ctl"><button type="button" class="rv-pp" aria-label="Pause">' + RV_PAUSE + '</button><button type="button" class="rv-rp" aria-label="Replay">' + RV_REPLAY + '</button></div></div>';
       h += '<div class="rv-stage" aria-hidden="true"></div>';
       if (!opts.short) h += specHTML(cfg) + '<h3 class="rv-h3">Brand board</h3>' + board(cfg) + '<p class="rv-cap">Mockups shown here are concepts, not photographs of real client work.</p>';
       host.classList.add('rv'); host.innerHTML = h;
