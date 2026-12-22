@@ -496,14 +496,18 @@
    "start": "2022"
   },
   "client:client-octagon.svg": {
+   "name": "Octagon Club",
    "city": "Seoul",
    "year": "2013",
-   "start": "2013"
+   "start": "2013",
+   "desc": "Club, ranked 5th in the world"
   },
   "client:client-seoul-blocks.svg": {
+   "name": "Seoul Blocks",
    "city": "Seoul",
-   "year": "2019",
-   "start": "2019"
+   "year": "2018",
+   "start": "2018",
+   "desc": "Event in Seoul, 2018. I designed the app for Luna Dating Blockchain, New York"
   },
   "client:client-udk-full.svg": {
    "group": "Culture, events and education",
@@ -564,7 +568,35 @@
    "city": "Seoul",
    "year": "2013",
    "start": "2013",
-   "desc": "Fashion"
+   "desc": "Website and material design"
+  },
+  "new:itaewoninn": {
+   "name": "Itaewon Inn",
+   "group": "Other clients",
+   "city": "Seoul",
+   "desc": "Logo, Itaewon"
+  },
+  "new:belgradegrill": {
+   "name": "Belgrade Grill",
+   "group": "Other clients",
+   "city": "Seoul",
+   "desc": "Logo, Itaewon"
+  },
+  "new:flytothesky": {
+   "name": "Fly to the Sky",
+   "group": "Music",
+   "city": "Seoul",
+   "year": "2012",
+   "start": "2012",
+   "desc": "Album, 15 years reunion"
+  },
+  "new:peterholman": {
+   "name": "Peter Holman",
+   "group": "Music",
+   "city": "Seoul",
+   "year": "2013",
+   "start": "2013",
+   "desc": "DJ"
   },
   "new:neuroflash": {
    "name": "neuroflash",

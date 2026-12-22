@@ -261,8 +261,8 @@ export function createGlobe(host, opts = {}) {
         el.tabIndex = -1; // the city list below is the keyboard path
         el.setAttribute('aria-hidden', 'true');
         el.innerHTML = '<span class="imw"><span class="im"><img alt="" decoding="async" loading="lazy"></span>' + (im.notes ? '<span class="cb" title="' + im.notes + (im.notes === 1 ? ' comment' : ' comments') + '">' + im.notes + '</span>' : '') + '</span>' + (im.label ? '<span class="ct"><span>' + escH(im.label) + '</span></span>' : '');
-        const img = el.querySelector('img'), lg = LOGO[(im.label || '').toLowerCase()];
-        if (lg) { el.classList.add('lgw'); el.querySelector('.im').classList.add('lg'); img.src = '/cv/assets/logos/cv/' + lg; } else img.src = im.thumb;
+        const img = el.querySelector('img'), lg = im.logo ? im.thumb : LOGO[(im.label || '').toLowerCase()];
+        if (lg) { el.classList.add('lgw'); el.querySelector('.im').classList.add('lg'); img.src = im.logo ? lg : '/cv/assets/logos/cv/' + lg; } else img.src = im.thumb;
         img.onerror = () => { el.classList.add('broken'); };
         el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') onHover(solo(p), e.clientX, e.clientY, 'thumb'); });
         el.addEventListener('pointerdown', e => { lastPointerType = e.pointerType; });
@@ -293,6 +293,7 @@ export function createGlobe(host, opts = {}) {
   // short code for a city: the capital's own code when it is one, else the first three letters of its name
   const plain = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   function codeFor(c) {
+    if (c.name === 'Los Angeles') return 'LA';
     const cap = CAPITALS.find(k => Math.abs(k[2] - c.lat) < 0.6 && Math.abs(k[3] - c.lon) < 0.9);
     return cap ? cap[0] : (plain(c.name).replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || '···');
   }
