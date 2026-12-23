@@ -6,6 +6,19 @@
   'use strict';
   if (!window.gsap || !window.ScrollTrigger) return;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* arriving through a pull: the page rises from below over the colour of the panel and settles with an elastic curve */
+  var root = document.documentElement;
+  if (root.classList.contains('fx-arrive')) {
+    try { sessionStorage.removeItem('scar-arrive'); } catch (e) {}
+    var clear = function () { root.classList.remove('fx-arrive'); root.style.background = ''; };
+    if (reduce || !window.gsap) clear();
+    else {
+      var m = document.querySelector('main');
+      gsap.set(m, { y: innerHeight });
+      root.classList.remove('fx-arrive');
+      gsap.to(m, { y: 0, duration: 1.4, ease: 'elastic.out(1,0.6)', clearProps: 'transform', onComplete: function () { root.style.background = ''; } });
+    }
+  }
   if (reduce) return;                       /* static row of cards, plain Next case link */
   gsap.registerPlugin(ScrollTrigger);
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
@@ -51,30 +64,37 @@
     render(0);
   })();
 
-  /* ---------- 2. elastic pull to the next case ---------- */
+  /* ---------- 2. elastic pull: down the page to the next case, up the page back to where you came from ---------- */
   var end = document.querySelector('[data-end]');
-  if (end) (function () {
-    var panel = end.querySelector('.cs-panel'), path = panel.querySelector('path'), next = end.getAttribute('data-next');
-    end.classList.add('on'); document.body.classList.add('fx-end');
-    var W = 1000, E = { pull: 0, s: 0, v: 0 }, vh = innerHeight, THR = .3, busy = false, lastWheel = 0, timer = 0, touchY = null, loop = 0;
-    /* elastic-out with the curve of the reference: amplitude 1.2, period 0.3 */
-    var EA = 1.2, EP = .3, E3 = EP / (2 * Math.PI) * Math.asin(1 / EA), E2 = 2 * Math.PI / EP;
-    var elasticOut = function (t) { return t === 0 ? 0 : t === 1 ? 1 : EA * Math.pow(2, -10 * t) * Math.sin((t - E3) * E2) + 1; };
+  var FROM = null;
+  try { FROM = JSON.parse(sessionStorage.getItem('scar-from') || 'null'); } catch (e) {}
+  if (FROM && FROM.next !== location.pathname) FROM = null;
+
+  /* elastic-out with the curve of the reference: amplitude 1.2, period 0.3 */
+  var EA = 1.2, EP = .3, E3 = EP / (2 * Math.PI) * Math.asin(1 / EA), E2 = 2 * Math.PI / EP;
+  var elasticOut = function (t) { return t === 0 ? 0 : t === 1 ? 1 : EA * Math.pow(2, -10 * t) * Math.sin((t - E3) * E2) + 1; };
+  var vh = innerHeight; addEventListener('resize', function () { vh = innerHeight; });
+  var busy = false;
+  var atBottom = function () { return Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2; };
+  var atTop = function () { return scrollY <= 0; };
+
+  /* One pull. dir = 1: panel rises from the bottom (scroll down). dir = -1: panel drops from the top (scroll up). */
+  function makePull(panel, dir, atEdge, go) {
+    var path = panel.querySelector('path'), body = panel.querySelector('.cs-panel-body');
+    var E = { pull: 0, s: 0, v: 0 }, W = 1000, THR = .3, timer = 0, touchY = null, loop = 0;
     function draw() {
-      var rise = E.pull, s = E.s;                                  /* rise: px the panel covers; s: how far the middle runs ahead */
-      panel.style.transform = 'translate3d(0,' + (vh - rise) + 'px,0)';
-      var k = 160, y = k - 0;                                      /* svg is 160px tall, sides at its bottom */
-      var m = Math.min(k + 140, s);                                /* middle peak above the sides */
-      path.setAttribute('d', 'M0,' + k + ' L' + W + ',' + k + ' L' + W + ',' + k + ' C' + W + ',' + k + ' ' + (W * .78) + ',' + (k - m) + ' ' + (W / 2) + ',' + (k - m) + ' C' + (W * .22) + ',' + (k - m) + ' 0,' + k + ' 0,' + k + ' Z');
-      panel.querySelector('.cs-panel-body').style.pointerEvents = rise > vh * .6 ? 'auto' : 'none';
+      var rise = E.pull, s = E.s, k = 160, m = Math.min(k + 140, s);
+      panel.style.transform = 'translate3d(0,' + (dir * (vh - rise)) + 'px,0)';
+      /* dir 1: sides at the bottom of the svg, the middle runs up. dir -1: the svg is flipped, so the middle runs down. */
+      path.setAttribute('d', 'M0,' + k + ' L' + W + ',' + k + ' C' + W + ',' + k + ' ' + (W * .78) + ',' + (k - m) + ' ' + (W / 2) + ',' + (k - m) + ' C' + (W * .22) + ',' + (k - m) + ' 0,' + k + ' 0,' + k + ' Z');
+      body.style.pointerEvents = rise > vh * .6 ? 'auto' : 'none';
     }
-    function tick() {                                              /* the middle follows the pull with a spring, so it wobbles */
-      var target = E.pull > 0 ? Math.min(160 + 80, E.pull * .5 + 12) : 0;
+    function tick() {
+      var target = E.pull > 0 ? Math.min(240, E.pull * .5 + 12) : 0;
       E.v += (target - E.s) * .16; E.v *= .8; E.s += E.v; draw();
       if (E.pull > .5 || Math.abs(E.v) > .05 || Math.abs(E.s - target) > .5) loop = requestAnimationFrame(tick); else { loop = 0; E.s = 0; E.pull = 0; draw(); }
     }
     function run() { if (!loop) loop = requestAnimationFrame(tick); }
-    function atEnd() { return Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2; }
     function release() {
       if (busy) return;
       if (E.pull > vh * THR) return commit();
@@ -85,25 +105,50 @@
     function commit() {
       busy = true; gsap.killTweensOf(E);
       var from = E.pull, to = vh + 40, o = { t: 0 };
-      gsap.to(o, { t: 1, duration: .45, ease: 'power3.in', onUpdate: function () { E.pull = from + (to - from) * o.t; E.s = E.s * (1 - o.t); run(); },
-        onComplete: function () { E.s = 0; draw(); location.assign(next); } });
+      gsap.to(o, { t: 1, duration: .45, ease: 'power3.in', onUpdate: function () { E.pull = from + (to - from) * o.t; E.s = E.s * (1 - o.t); run(); }, onComplete: function () { E.s = 0; draw(); go(); } });
     }
     function add(d) { if (busy) return; gsap.killTweensOf(E); E.pull = clamp(E.pull + d, 0, vh * .95); run(); clearTimeout(timer); timer = setTimeout(release, 140); }
+    /* dir 1 wants deltaY > 0 at the bottom; dir -1 wants deltaY < 0 at the top */
     addEventListener('wheel', function (e) {
       if (busy) { e.preventDefault(); return; }
-      if (e.deltaY > 0 && atEnd()) { e.preventDefault(); add(e.deltaY * .55); }
-      else if (E.pull > 0 && e.deltaY < 0) { e.preventDefault(); add(e.deltaY * .9); }
+      var d = e.deltaY * dir;
+      if (d > 0 && atEdge()) { e.preventDefault(); add(d * .55); }
+      else if (E.pull > 0 && d < 0) { e.preventDefault(); add(d * .9); }
     }, { passive: false });
-    addEventListener('touchstart', function (e) { touchY = atEnd() ? e.touches[0].clientY : null; }, { passive: true });
+    addEventListener('touchstart', function (e) { touchY = atEdge() ? e.touches[0].clientY : null; }, { passive: true });
     addEventListener('touchmove', function (e) {
       var y = e.touches[0].clientY;
-      if (touchY === null) { if (atEnd()) touchY = y; return; }
-      var d = touchY - y; touchY = y;
+      if (touchY === null) { if (atEdge()) touchY = y; return; }
+      var d = (touchY - y) * dir; touchY = y;
       if (d > 0 || E.pull > 0) { if (e.cancelable) e.preventDefault(); add(d * 1.1); }
     }, { passive: false });
     addEventListener('touchend', function () { if (touchY !== null || E.pull > 0) { clearTimeout(timer); release(); } touchY = null; });
-    addEventListener('resize', function () { vh = innerHeight; draw(); });
     addEventListener('pageshow', function (e) { if (e.persisted) { busy = false; E.pull = 0; E.s = 0; draw(); } });
     draw();
-  })();
+  }
+
+  if (end) {
+    var panel = end.querySelector('.cs-panel'), next = end.getAttribute('data-next');
+    end.classList.add('on'); document.body.classList.add('fx-end');
+    makePull(panel, 1, atBottom, function () {
+      try {
+        sessionStorage.setItem('scar-from', JSON.stringify({ u: location.pathname, next: next, n: end.dataset.curName, c: end.dataset.curC, t: end.dataset.curT, f: end.dataset.curF }));
+        sessionStorage.setItem('scar-arrive', JSON.stringify({ p: next, c: end.dataset.nextC }));
+      } catch (e) {}
+      location.assign(next);
+    });
+  }
+  if (FROM) {
+    var top = document.createElement('div');
+    top.className = 'cs-panel cs-ptop'; top.setAttribute('aria-hidden', 'true');
+    top.style.cssText = '--nc:' + FROM.c + ';--nt:' + FROM.t + (FROM.f ? ';--nf:' + FROM.f : '');
+    top.innerHTML = '<svg class="cs-panel-edge" viewBox="0 0 1000 160" preserveAspectRatio="none"><path d=""/></svg><div class="cs-panel-body"><small>Previous case</small><b></b></div>';
+    top.querySelector('b').textContent = FROM.n;
+    document.body.appendChild(top);
+    document.body.classList.add('fx-end');
+    makePull(top, -1, atTop, function () {
+      try { sessionStorage.removeItem('scar-from'); sessionStorage.setItem('scar-arrive', JSON.stringify({ p: FROM.u, c: FROM.c })); } catch (e) {}
+      location.assign(FROM.u);
+    });
+  }
 })();

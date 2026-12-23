@@ -38,3 +38,14 @@
 .cs-panel-body a { flex: none; margin-top: 52px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: inherit; border-bottom: 1px solid currentColor; pointer-events: auto; }
 .cs-end.on ~ * { }
 body.fx-end { overscroll-behavior-y: none; }
+
+/* arriving through a pull: hidden until the script lets the page rise */
+html.fx-arrive body { opacity: 0; }
+/* the panel that drops from the top (previous case): same shape, flipped */
+.cs-ptop { top: 0; bottom: auto; transform: translate3d(0, -100%, 0); }
+.cs-end.on ~ .cs-ptop { }
+.cs-ptop .cs-panel-edge { top: auto; bottom: -160px; transform: scaleY(-1); }
+.cs-ptop .cs-panel-body { align-items: flex-end; padding: 0 28px 28px; }
+.cs-ptop .cs-panel-body small { top: auto; bottom: 28px; left: 28px; }
+.cs-ptop .cs-panel-body b { margin: 0 0 40px; }
+body > .cs-ptop { display: block; position: fixed; left: 0; right: 0; height: 100vh; height: 100svh; z-index: 60; pointer-events: none; will-change: transform; }
