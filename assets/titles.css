@@ -98,3 +98,9 @@
 .rv-ctl button, .rv-ctl, .rv-chip, .rv-pill { border-radius: 0 !important; }
 
 @media (min-width: 1025px) { .sm-panel { width: 400px !important; padding: 36px 32px 28px !important; gap: 14px !important; } .sm-panel > a { font-size: 26px !important; } .sm-foot a { font-size: 13px !important; } .sm-foot { gap: 12px !important; } }
+
+/* Aleph Alpha 3D tile */
+.a3d { position: absolute; z-index: 0; isolation: isolate; inset: 0; background: #000; overflow: hidden; display: grid; place-items: center; pointer-events: none; }
+.a3d-m { position: relative; width: 56%; aspect-ratio: 98 / 103; transform-style: preserve-3d; will-change: transform; }
+.a3d-l { position: absolute; inset: 0; backface-visibility: visible; }
+.a3d-l svg { width: 100%; height: 100%; display: block; }
