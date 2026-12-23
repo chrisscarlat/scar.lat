@@ -27,7 +27,7 @@ for n in range(1, 10):
         slug, (name, img) = pool[i % len(pool)]
         items.append('<figure class="grid__item" data-href="/work/%s/"><div class="grid__item-img" style="background-image: url(%s)"></div><figcaption class="grid__item-caption">%s</figcaption></figure>' % (slug, img, html.escape(name.upper())))
     s = re.sub(r'(<div class="grid">)[\s\S]*?(</div>\s*</main>)', lambda mm: mm.group(1) + '\n          ' + '\n          '.join(items) + '\n        ' + mm.group(2), s, count=1)
-    s = s.replace('</body>', '''<script src="/assets/site-menu.js?v=20261223d" defer></script>
+    s = s.replace('</body>', '''<script src="/assets/site-menu.js?v=20261223e" defer></script>
     <script>document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('.grid__item');if(f&&f.dataset.href)location.href=f.dataset.href});</script>
     <style>:root{font-size:14px}body{font-family:Geist,Helvetica,Arial,sans-serif}.grid__item{cursor:pointer}.grid__item-caption{text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:600}.demo-1 .grid,.demo-2 .grid,.demo-3 .grid,.demo-4 .grid,.demo-5 .grid{padding-top:76px}</style>
   </body>''', 1)
