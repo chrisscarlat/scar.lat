@@ -390,6 +390,7 @@ export function createGlobe(host, opts = {}) {
     let budget = W < 700 ? 14 : 30;
     const per = dist > R * 3.2 ? 1 : dist > R * 2.2 ? 2 : dist > R * 1.6 ? 3 : 5;
     const clear = W < 700 ? 34 : 26;
+    const placed = []; // thumbnails already put down this frame: they may only touch at a corner
     points.forEach(p => {
       const n = p.hidden ? 0 : Math.min(per, p.thumbs.length, budget);
       budget -= n;
@@ -400,7 +401,9 @@ export function createGlobe(host, opts = {}) {
           const a = (j / Math.max(n, 1)) * Math.PI * 2 + 0.6 - Math.PI / 2; // fixed places around the point: nothing moves
           x = p.sx + Math.cos(a) * rPx; y = p.sy + Math.sin(a) * rPx * 0.8;
           on = x > 0 && y > 0 && x < W && y < H && !shownPts.some(q => q !== p && Math.hypot(q.sx - x, q.sy - y) < clear) &&
-            !boxes.some(o => x + 22 > o.x0 && x - 22 < o.x1 && y + 38 > o.y0 && y - 20 < o.y1);
+            !boxes.some(o => x + 22 > o.x0 && x - 22 < o.x1 && y + 38 > o.y0 && y - 20 < o.y1) &&
+            !placed.some(o => (Math.min(x + 40, o.x + 40) - Math.max(x - 40, o.x - 40)) > 12 && (Math.min(y + 34, o.y + 34) - Math.max(y - 34, o.y - 34)) > 12);
+        if (on) placed.push({ x, y });
         }
         th.el.classList.toggle('on', on);
         if (on) th.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`;
