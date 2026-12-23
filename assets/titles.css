@@ -54,6 +54,8 @@
 .gcard ul { margin-top: 6px !important; }
 /* brand names always uppercase; city emblems black and white */
 .brand-name, .lg-cap b, .lg-cap b * { text-transform: uppercase; }
+/* every brand name in capitals: globe card, list, hover tags, case page, project viewer */
+.gcard li a b, .gl-list li li a, .gl-list li li b, .g-thumb .ct, .g-tip, .cs-card b, .cs-card strong, .cs-title, .wk-list .nm, .wk-name, .pv-title, #viewer h2 { text-transform: uppercase; }
 .gcard .gh .em { filter: grayscale(1) contrast(1.15); }
 
 /* no pills, no filled bubbles anywhere: text, hairlines and square edges only */

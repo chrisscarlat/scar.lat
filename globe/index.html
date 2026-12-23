@@ -100,7 +100,7 @@
     .gl-list li li span { color: #8c8c96; font-size: 12px; margin-left: 8px; }
     @media (max-width: 640px) { .gl-top { padding: 76px 16px 0; } .gl-hint { left: 16px; } .gl-list { padding: 48px 16px 72px; } .gl-list > ul > li { grid-template-columns: 1fr; } }
   </style>
-<link rel="stylesheet" href="/assets/titles.css?v=20261223l">
+<link rel="stylesheet" href="/assets/titles.css?v=20261223m">
 </head>
 <body>
   <main>
@@ -125,9 +125,12 @@
       cardCity = city; pinned = !!pin;
       card.innerHTML = '<div class="gh"><button class="x" aria-label="Close (Esc)"><kbd>ESC</kbd><span>×</span></button><img class="em" alt="" src="/globe/emblems/' + esc(String(city.key).replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '')) + '.svg" onerror="if(!this.dataset.p){this.dataset.p=1;this.src=this.src.replace(\'.svg\',\'.png\')}else this.hidden=true"><h2>' + esc(city.name) + '</h2></div><ul>' +
         city.projects.map(p => { const inner = (p.thumb ? '<img alt="" src="' + esc(p.thumb) + '" loading="lazy">' : (p.logo ? '<img class="lgi" alt="" src="' + esc(p.logo) + '" loading="lazy">' : '<span></span>')) + '<div><b>' + esc(p.name) + '</b><span>' + esc([p.group, p.desc, p.year].filter(Boolean).join(' · ')) + '</span></div>'; return p.slug ? '<li><a href="/work/' + p.slug + '/">' + inner + '</a></li>' : '<li><a class="nolink" role="text">' + inner + '</a></li>'; }).join('') + '</ul>';
-      const w = Math.min(300, innerWidth - 24);
-      card.style.left = Math.max(12, Math.min(innerWidth - w - 12, x + 16)) + 'px';
-      card.style.top = Math.max(12, Math.min(innerHeight - 450, y - 20)) + 'px';
+      const vw = document.documentElement.clientWidth || innerWidth, vh = window.visualViewport ? visualViewport.height : innerHeight;
+      card.style.maxHeight = Math.max(160, Math.min(430, vh - 24)) + 'px';
+      const w = card.offsetWidth || Math.min(300, vw - 24), h = card.offsetHeight || 430;
+      let L = x + 16; if (L + w > vw - 12) L = x - w - 16; // flip to the left of the point near the right edge
+      card.style.left = Math.max(12, Math.min(vw - w - 12, L)) + 'px';
+      card.style.top = Math.max(12, Math.min(vh - h - 12, y - 20)) + 'px';
       card.classList.add('on');
       requestAnimationFrame(syncBar);
     }
