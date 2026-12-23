@@ -200,7 +200,7 @@ def head(title, desc, canon, image, ld, extra=''):
   <meta name="twitter:description" content="%(d)s">
   <meta name="twitter:image" content="%(i)s">
   <style>%(css)s</style>
-<link rel="stylesheet" href="/assets/titles.css?v=20261223m">
+<link rel="stylesheet" href="/assets/titles.css?v=20261223l">
 %(x)s%(ld)s</head>
 ''' % {'t': e(title), 'd': e(desc), 'c': e(canon), 'i': e(image), 'css': CSS, 'ld': ld, 'x': extra}
 
@@ -283,6 +283,89 @@ def case_card(c, label):
             % (c['slug'], img, label, e(c['name'])))
 
 
+# --- brand theme, key-fact cards, elastic end panel ---------------------------
+def _lum(h):
+    h = h.lstrip('#')
+    if len(h) == 3:
+        h = ''.join(x * 2 for x in h)
+    r, g, b = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    f = lambda v: v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4
+    return .2126 * f(r) + .7152 * f(g) + .0722 * f(b)
+
+
+def _ink(bg):
+    return '#16161a' if _lum(bg) > .35 else '#ffffff'
+
+
+def brand_theme(c):
+    """Colours and font of a case: its brand config when it has one, else the colours in the case data."""
+    d = DATA[c['key']]
+    cols, font = [], None
+    p = os.path.join(ROOT, 'assets/brands/%s.json' % c['slug'])
+    if os.path.exists(p):
+        j = json.load(open(p))
+        cols = [x['hex'] for x in j.get('colors') or [] if re.fullmatch(r'#[0-9a-fA-F]{6}', x.get('hex') or '')]
+        font = (j.get('font') or {}).get('stack')
+    bc = d.get('brandColor')
+    if bc and re.fullmatch(r'#[0-9a-fA-F]{6}', bc) and bc.lower() not in [x.lower() for x in cols]:
+        cols.append(bc) if cols else cols.insert(0, bc)
+    if not cols:
+        cols = ['#16161a']
+    while len(cols) < 4:
+        cols.append(['#16161a', '#f4f1ec', '#ffffff'][len(cols) % 3] if cols[0].lower() not in ('#16161a',) else '#f4f1ec')
+    return {'cols': cols, 'font': font}
+
+
+def cards_html(c, d, fs):
+    """Cards from real quotes (work.json: "quotes") first, then key facts from the case data. Nothing is made up."""
+    th = brand_theme(c)
+    cards = []
+    for q in c.get('quotes') or []:
+        cards.append(('quote', q['text'], '%s, %s' % (q['name'], q['role']) if q.get('role') else q['name']))
+    fd = dict(fs)
+    if fd.get('Result'):
+        cards.append(('fact', 'Result', fd['Result']))
+    if fd.get('My role'):
+        cards.append(('fact', 'My role', fd['My role']))
+    if fd.get('What I did'):
+        cards.append(('fact', 'What I did', fd['What I did']))
+    where = ' · '.join(x for x in (fd.get('City'), fd.get('Year')) if x)
+    if where:
+        cards.append(('fact', 'Where and when', where))
+    cards = cards[:5]
+    if len(cards) < 2:
+        return ''
+    if not c.get('quotes'):
+        TODO.append((c['slug'], 'Quotes: no real client quote in the repo yet, so the cards show key facts. Send a quote, name and role to replace them.'))
+    items = []
+    for i, k in enumerate(cards):
+        rest = [x for x in th['cols'][1:] if x.lower() != th['cols'][0].lower()] or ['#16161a']
+        bg = rest[i % len(rest)]
+        if k[0] == 'quote':
+            inner = '<blockquote><p>%s</p><footer>%s</footer></blockquote>' % (e(k[1]), e(k[2]))
+        else:
+            inner = '<small>%s</small><p>%s</p>' % (e(k[1]), e(k[2]))
+        items.append('<li><div class="cs3-card cs3-back" style="--cb:%s;--ct:%s">%s</div></li>' % (bg, _ink(bg), inner))
+    p0 = th['cols'][0]
+    style = ' style="--c0:%s;--t0:%s%s"' % (p0, _ink(p0), (';--cf:%s' % e(th['font'])) if th['font'] else '')
+    return ('<section class="cs3" data-cards aria-labelledby="cs3-h"%s><div class="cs3-in"><h2 id="cs3-h" class="cs3-h">Key facts</h2>'
+            '<div class="cs3-stage"><div class="cs3-card cs3-front" aria-hidden="true"><span>%s</span></div><ol class="cs3-list">%s</ol></div></div></section>'
+            % (style, e(c['name']), ''.join(items)))
+
+
+def end_html(c, prv, nxt):
+    """Always a plain Next case link; JS adds the elastic pull panel on top of it."""
+    th = brand_theme(nxt)
+    bg = th['cols'][0]
+    st = '--nc:%s;--nt:%s%s' % (bg, _ink(bg), (';--nf:%s' % e(th['font'])) if th['font'] else '')
+    return ('<section class="cs-end" data-end data-next="/work/%s/" aria-label="Next case" style="%s">'
+            '<a class="cs-end-link" href="/work/%s/" rel="next">Next case: %s <span aria-hidden="true">&rarr;</span></a>'
+            '<div class="cs-panel" aria-hidden="true"><svg class="cs-panel-edge" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M0,200 L1000,200 L1000,160 C1000,160 800,160 500,160 C200,160 0,160 0,160 Z"/></svg>'
+            '<div class="cs-panel-body"><small>Next case</small><b>%s</b><a href="/work/%s/" tabindex="-1">Previous case</a></div></div></section>'
+            % (nxt['slug'], st, nxt['slug'], e(nxt['name']), e(nxt['name']), prv['slug']))
+
+
+
 def build_case(c, prev, nxt):
     d = DATA[c['key']]
     url = '%s/work/%s/' % (SITE, c['slug'])
@@ -347,9 +430,8 @@ def build_case(c, prev, nxt):
         '<a class="cs-all" href="/work/" aria-label="All case studies" title="All case studies">%s</a>%s' % (
             GRID_ICON.replace('wk-grid', 'wk-grid cs-grid').replace('width="18" height="18"', 'width="26" height="26"'),
             case_card(nxt, 'Next').replace('class="cs-card"', 'class="cs-card next"'))))
-    more += ('<a class="cs-pull" href="/work/%s/" data-pull aria-label="Next case study: %s"><span class="cs-pull-bg"></span>'
-             '<span class="cs-pull-t"><small>Keep scrolling to enter</small><b>%s</b><i class="cs-pull-bar"><u></u></i></span></a>'
-             % (nxt['slug'], e(nxt['name']), e(nxt['name'])))
+    more += end_html(c, prev, nxt)
+    cards = cards_html(c, d, fs)
 
     style = ''
     if d.get('brandColor'):
@@ -377,7 +459,7 @@ def build_case(c, prev, nxt):
     ld["isPartOf"] = {"@type": "CollectionPage", "@id": SITE + "/work/#page", "url": SITE + "/work/"}
 
     title = '%s case study · Chris Scarlat' % c['name']
-    extra = '  <link rel="stylesheet" href="/assets/case.css?v=20261223b">\n  <script src="/assets/case.js?v=20261221l" defer></script>\n'
+    extra = '  <link rel="stylesheet" href="/assets/case.css?v=20261223c">\n  <link rel="stylesheet" href="/assets/case-fx.css?v=1">\n  <script src="/assets/case.js?v=20261221l" defer></script>\n  <script src="/assets/vendor/gsap.min.js" defer></script>\n  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>\n  <script src="/assets/case-fx.js?v=1" defer></script>\n'
     has_rv = os.path.exists(os.path.join(ROOT, 'assets/brands/%s.json' % c['slug']))
     if has_rv:
         extra += '  <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">\n  <script src="/assets/reveal.js?v=20261223b" defer></script>\n'
@@ -391,7 +473,7 @@ def build_case(c, prev, nxt):
         rv = ('<section class="rv" data-reveal="/assets/brands/%s.json" aria-label="Brand identity"></section>\n'
               '<script>addEventListener("DOMContentLoaded",function(){var h=document.querySelector("[data-reveal]"),u=h.dataset.reveal;'
               'ScarReveal.mount(h,u);ScarReveal.wipes(document.querySelector(".cs-body"),u)})</script>\n') % c['slug']
-    page += '<div class="cs-body">\n%s%s\n%s\n</div>\n</article></main>\n' % (rv, '\n'.join(body), more)
+    page += '<div class="cs-body">\n%s%s\n%s\n%s\n</div>\n</article></main>\n' % (rv, '\n'.join(body), cards, more)
     page += FOOT + '</body>\n</html>\n'
     wr('work/%s/index.html' % c['slug'], page)
 
