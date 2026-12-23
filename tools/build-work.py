@@ -356,14 +356,16 @@ def cards_html(c, d, fs):
 def end_html(c, prv, nxt):
     """Always a plain Next case link; JS adds the elastic pull panel on top of it."""
     th = brand_theme(nxt)
+    cu = brand_theme(c)
     bg = th['cols'][0]
     st = '--nc:%s;--nt:%s%s' % (bg, _ink(bg), (';--nf:%s' % e(th['font'])) if th['font'] else '')
-    return ('<section class="cs-end" data-end data-next="/work/%s/" aria-label="Next case" style="%s">'
+    attrs = ('data-next="/work/%s/" data-cur-name="%s" data-cur-c="%s" data-cur-t="%s" data-cur-f="%s" data-next-c="%s"'
+             % (nxt['slug'], e(c['name']), cu['cols'][0], _ink(cu['cols'][0]), e(cu['font'] or ''), bg))
+    return ('<section class="cs-end" data-end %s aria-label="Next case" style="%s">'
             '<a class="cs-end-link" href="/work/%s/" rel="next">Next case: %s <span aria-hidden="true">&rarr;</span></a>'
-            '<div class="cs-panel" aria-hidden="true"><svg class="cs-panel-edge" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M0,200 L1000,200 L1000,160 C1000,160 800,160 500,160 C200,160 0,160 0,160 Z"/></svg>'
+            '<div class="cs-panel" aria-hidden="true"><svg class="cs-panel-edge" viewBox="0 0 1000 160" preserveAspectRatio="none"><path d="M0,160 L1000,160 L1000,160 C1000,160 780,160 500,160 C220,160 0,160 0,160 Z"/></svg>'
             '<div class="cs-panel-body"><small>Next case</small><b>%s</b><a href="/work/%s/" tabindex="-1">Previous case</a></div></div></section>'
-            % (nxt['slug'], st, nxt['slug'], e(nxt['name']), e(nxt['name']), prv['slug']))
-
+            % (attrs, st, nxt['slug'], e(nxt['name']), e(nxt['name']), prv['slug']))
 
 
 def build_case(c, prev, nxt):
@@ -459,7 +461,7 @@ def build_case(c, prev, nxt):
     ld["isPartOf"] = {"@type": "CollectionPage", "@id": SITE + "/work/#page", "url": SITE + "/work/"}
 
     title = '%s case study · Chris Scarlat' % c['name']
-    extra = '  <link rel="stylesheet" href="/assets/case.css?v=20261223c">\n  <link rel="stylesheet" href="/assets/case-fx.css?v=1">\n  <script src="/assets/case.js?v=20261221l" defer></script>\n  <script src="/assets/vendor/gsap.min.js" defer></script>\n  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>\n  <script src="/assets/case-fx.js?v=1" defer></script>\n'
+    extra = '  <script>try{var a=JSON.parse(sessionStorage.getItem("scar-arrive")||"null");if(a&&a.p===location.pathname){var h=document.documentElement;h.classList.add("fx-arrive");h.style.background=a.c;setTimeout(function(){h.classList.remove("fx-arrive")},4000)}}catch(e){}</script>\n  <link rel="stylesheet" href="/assets/case.css?v=20261223c">\n  <link rel="stylesheet" href="/assets/case-fx.css?v=2">\n  <script src="/assets/case.js?v=20261221l" defer></script>\n  <script src="/assets/vendor/gsap.min.js" defer></script>\n  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>\n  <script src="/assets/case-fx.js?v=2" defer></script>\n'
     has_rv = os.path.exists(os.path.join(ROOT, 'assets/brands/%s.json' % c['slug']))
     if has_rv:
         extra += '  <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">\n  <script src="/assets/reveal.js?v=20261223b" defer></script>\n'
