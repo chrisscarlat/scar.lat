@@ -1,0 +1,40 @@
+/* Case pages: key-fact cards (pinned, flip, fan, fly out) and the elastic pull to the next case.
+   Approach of both effects after the pens by Abir Biswas and Enrichr-Dev, see CREDITS.md. */
+
+/* --- cards: without script, or with reduced motion, a plain static row --- */
+.cs3 { padding: 72px 28px 56px; color: var(--t0, #16161a); background: var(--c0, #f4f1ec); font-family: var(--cf, inherit); }
+.cs3-in { max-width: 1100px; margin: 0 auto; }
+.cs3-h { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; margin: 0 0 22px; }
+.cs3-front { display: none; }
+.cs3-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
+.cs3-list > li { flex: 1 1 220px; }
+.cs3-card { position: relative; box-sizing: border-box; height: 100%; min-height: 150px; padding: 22px 22px 20px; border-radius: 18px; background: var(--cb); color: var(--ct); font-family: var(--cf, inherit); }
+.cs3-card small { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .65; margin-bottom: 12px; }
+.cs3-card p { margin: 0; font-size: 19px; line-height: 1.25; font-weight: 500; }
+.cs3-card blockquote { margin: 0; }
+.cs3-card blockquote footer { margin-top: 14px; font-size: 12px; letter-spacing: .04em; opacity: .7; }
+
+/* --- cards: pinned stage (class set by script) --- */
+.cs3.on { padding: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.cs3.on .cs3-in { position: relative; height: 100%; max-width: none; }
+.cs3.on .cs3-h { position: absolute; left: 28px; top: 84px; margin: 0; z-index: 2; }
+.cs3.on .cs3-stage { position: absolute; inset: 0; perspective: 1100px; display: grid; place-items: center; }
+.cs3.on .cs3-list { display: block; position: absolute; inset: 0; }
+.cs3.on .cs3-list > li, .cs3.on .cs3-front-w { position: absolute; left: 50%; top: 50%; width: min(78vw, 300px); height: min(104vw, 400px); margin: calc(min(104vw, 400px) / -2) 0 0 calc(min(78vw, 300px) / -2); transform-style: preserve-3d; flex: none; will-change: transform; }
+.cs3.on .cs3-card, .cs3.on .cs3-front { backface-visibility: hidden; -webkit-backface-visibility: hidden; position: absolute; inset: 0; height: auto; min-height: 0; box-shadow: 0 24px 60px rgba(0,0,0,.28); display: flex; flex-direction: column; justify-content: flex-end; }
+.cs3.on .cs3-front { display: flex; background: var(--t0); color: var(--c0); border-radius: 18px; padding: 22px; font-size: clamp(30px, 9vw, 44px); line-height: 1; letter-spacing: -.02em; text-transform: uppercase; font-weight: 700; }
+.cs3.on .cs3-card p { font-size: clamp(19px, 5.4vw, 24px); }
+
+/* --- end of case: next-case link and the elastic panel --- */
+.cs-end { position: relative; padding: 36px 28px 64px; text-align: center; }
+.cs-end-link { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.cs-panel { display: none; }
+.cs-end.on .cs-panel { display: block; position: fixed; left: 0; right: 0; bottom: 0; height: 100vh; height: 100svh; z-index: 60; pointer-events: none; transform: translate3d(0, 100%, 0); will-change: transform; }
+.cs-panel-edge { position: absolute; left: 0; width: 100%; top: -160px; height: 160px; overflow: visible; display: block; }
+.cs-panel-edge path { fill: var(--nc); }
+.cs-panel-body { position: absolute; inset: 0; background: var(--nc); color: var(--nt); font-family: var(--nf, inherit); display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 28px 28px 0; }
+.cs-panel-body small { position: absolute; left: 28px; top: 28px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.cs-panel-body b { display: block; margin-top: 52px; font-size: clamp(36px, 8vw, 120px); line-height: .94; text-align: left; letter-spacing: -.03em; text-transform: uppercase; font-weight: 700; }
+.cs-panel-body a { flex: none; margin-top: 52px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: inherit; border-bottom: 1px solid currentColor; pointer-events: auto; }
+.cs-end.on ~ * { }
+body.fx-end { overscroll-behavior-y: none; }
