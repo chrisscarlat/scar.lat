@@ -359,6 +359,28 @@
       box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 28px 56px rgba(0,0,0,.7), 0 6px 14px rgba(0,0,0,.5); }
     .card.back { transform: scale(.95) translateY(14px); opacity: .75; }
     .card.back2 { transform: scale(.9) translateY(26px); opacity: .45; }
+    /* bottom vote buttons: smaller and round */
+    .deck-btns .round { width: 48px !important; height: 48px !important; border-radius: 50% !important; }
+    .deck-btns .round svg { width: 20px; height: 20px; }
+    .deck-btns { gap: 22px; }
+    /* mobile "why?" strip: quick tap answers on the bottom, no card over the description */
+    .deck { position: relative; }
+    .deck-why { display: none; }
+    @media (max-width: 768px) {
+      .deck-why { display: block; position: absolute; left: 10px; right: 10px; bottom: 8px; z-index: 30; background: #fff; color: #000; border-radius: 18px; padding: 12px 12px 10px; box-shadow: 0 -8px 40px rgba(0,0,0,.5); transform: translateY(130%); opacity: 0; pointer-events: none; transition: transform .45s cubic-bezier(.22,1,.36,1), opacity .3s; }
+      .deck-why.show { transform: none; opacity: 1; pointer-events: auto; }
+      .deck-why .dw-q { font-size: 13px; font-weight: 700; padding-right: 30px; line-height: 1.25; }
+      .deck-why .dw-x { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; opacity: .55; }
+      .deck-why .dw-x svg { width: 14px; height: 14px; }
+      .deck-why .dw-c { display: flex; gap: 6px; overflow-x: auto; margin: 8px -2px 8px; padding: 0 2px 2px; scrollbar-width: none; }
+      .deck-why .dw-c::-webkit-scrollbar { display: none; }
+      .deck-why .dw-c button { flex: none; border: 1px solid rgba(0,0,0,.3); border-radius: 999px !important; padding: 7px 12px; font-size: 12px; font-weight: 600; color: #000; background: #fff !important; text-decoration: none !important; }
+      .deck-why .dw-c button:active { background: #000 !important; color: #fff; }
+      .deck-why form { display: flex; gap: 8px; border-top: 1px solid rgba(0,0,0,.15); padding-top: 6px; }
+      .deck-why input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 14px; padding: 6px 0; outline: none; color: #000; }
+      .deck-why form button { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #000; background: none !important; text-decoration: none !important; border-radius: 0 !important; }
+      .deck-why .dw-m { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; opacity: .45; margin-top: 4px; }
+    }
   </style>
 
 	<link rel="canonical" href="https://scar.lat/logos/">
@@ -404,6 +426,7 @@
       <div class="deck-done"><strong>That's all of them.</strong><span>Thanks for voting.</span><button type="button" data-mode="all">See all logos</button><a href="#chat" class="deck-cta" data-open-chat>Like what you see? Get your logo designed by me →</a></div>
     </div>
     <div class="deck-pts" aria-live="polite"><span class="lg-bar"><i></i></span><em></em></div>
+    <div class="deck-why" role="group" aria-label="Tell me why, optional"><button type="button" class="dw-x" aria-label="Skip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="dw-q"></div><div class="dw-c"></div><form><input type="text" maxlength="140" placeholder="or type a word" aria-label="Why? Optional"><button type="submit">Send</button></form><div class="dw-m">+5 pts per answer</div></div>
     <div class="deck-btns">
       <button type="button" class="round vote-no" aria-label="Dislike this logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V3h4v11h-4zM17 14l-4 8a3 3 0 0 1-3-3v-4H4.5a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 5.9 3H17"/></svg></button>
       <span class="deck-count"></span>
@@ -791,9 +814,37 @@
     });
     // ---- "why?" panel: asks about the latest vote, then any earlier unanswered ones; never blocks ----
     var why = $('.why'), wForm = $('form', why), wInp = $('input', why), asked = null, skipped = {}, hideT = 0;
+    // on phones the question is a strip of quick answers at the bottom (nothing covers the logo text)
+    var dw = $('.deck-why'), dwAsk = null, dwT = 0;
+    var CHIPS = { like: ['Simple', 'Memorable', 'Fits the brand', 'Great shape', 'Timeless'], dislike: ['Too plain', 'Hard to read', 'Doesn\u2019t fit', 'Too busy', 'Forgettable'] };
+    function chipsOn() { return MOBILE() && document.body.classList.contains('mode-cards'); }
+    function hideChips() { clearTimeout(dwT); dw.classList.remove('show'); dwAsk = null; }
+    function saveReason(l, v, txt) {
+      var k = id(l), first = !reasons[k];
+      reasons[k] = { r: txt, v: v, t: Date.now() };
+      try { localStorage.setItem(RKEY, JSON.stringify(reasons)); } catch (e2) {}
+      sendVote({ image: k, project: 'Logo: ' + l.name, vote: 'none', reason: txt, reason_vote: v, ts: new Date().toISOString(),
+        lang: document.documentElement.lang || 'en', device: MOBILE() ? 'mobile' : 'desktop' });
+      showPoints(first);
+    }
+    function showChips(l, v) {
+      dwAsk = { l: l, v: v };
+      $('.dw-q', dw).textContent = v === 'like' ? 'Why do you like ' + l.name + '?' : 'Why not ' + l.name + '?';
+      $('.dw-c', dw).innerHTML = CHIPS[v].map(function (c) { return '<button type="button">' + c + '</button>'; }).join('');
+      $('input', dw).value = '';
+      dw.classList.add('show'); clearTimeout(dwT); dwT = setTimeout(hideChips, 9000);
+    }
+    dw.addEventListener('click', function (e) {
+      var b = e.target.closest('.dw-c button'); if (!b || !dwAsk) return;
+      saveReason(dwAsk.l, dwAsk.v, b.textContent); hideChips();
+    });
+    $('.dw-x', dw).addEventListener('click', function () { if (dwAsk) skipped[dwAsk.l.slug] = 1; hideChips(); });
+    $('form', dw).addEventListener('submit', function (e) { e.preventDefault(); var t = $('input', dw).value.trim().slice(0, 140); if (!t || !dwAsk) return; saveReason(dwAsk.l, dwAsk.v, t); hideChips(); });
+    $('input', dw).addEventListener('focus', function () { clearTimeout(dwT); });
     function ask(l, v) {
       if (!l || !v || v === 'none') return;
       if (why.classList.contains('unlock') && why.classList.contains('show')) return; // let the reward be seen first
+      if (chipsOn()) { showChips(l, v); return; }
       why.classList.remove('unlock');
       asked = { l: l, v: v };
       $('.w-logo img', why).src = src(l);
@@ -819,7 +870,7 @@
     $('.w-later', why).addEventListener('click', function () { why.classList.remove('show'); setTimeout(function () { why.classList.remove('unlock'); }, 400); });
     why.addEventListener('click', function (e) { if (e.target.closest('.w-claim')) { setTimeout(function () { why.classList.remove('show'); why.classList.remove('unlock'); }, 300); } });
     function pending() { return LOGOS.filter(function (x) { var v = voteOf(x); return (v === 'like' || v === 'dislike') && !reasons[id(x)] && !skipped[x.slug]; }); }
-    function next() { var p = pending().filter(function (x) { return !asked || x.slug !== asked.l.slug; }); if (p.length) setTimeout(function () { ask(p[p.length - 1], voteOf(p[p.length - 1])); }, 350); else why.classList.remove('show'); }
+    function next() { if (chipsOn()) return; var p = pending().filter(function (x) { return !asked || x.slug !== asked.l.slug; }); if (p.length) setTimeout(function () { ask(p[p.length - 1], voteOf(p[p.length - 1])); }, 350); else why.classList.remove('show'); }
     wInp.addEventListener('focus', function () { clearTimeout(hideT); });
     $('.w-x', why).addEventListener('click', function () { if (asked) skipped[asked.l.slug] = 1; why.classList.remove('show'); });
     wForm.addEventListener('submit', function (e) {
