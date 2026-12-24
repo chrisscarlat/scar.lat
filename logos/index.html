@@ -382,7 +382,7 @@
 <link rel="stylesheet" href="/assets/titles.css?v=20261224a">
 </head>
 <body class="mode-cards">
-  <script src="/assets/site-menu.js?v=20261224b" defer></script>
+  <script src="/assets/site-menu.js?v=20261224c" defer></script>
   <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">
   <script src="/assets/reveal.js?v=20261223b" defer></script>
 
@@ -907,18 +907,25 @@
       castVote(LOGOS[order[pos]], v, false); showPoints(true); ask(LOGOS[order[pos]], v);
       var dir = v === 'like' ? 1 : -1;
       c.querySelector('.stamp.' + (v === 'like' ? 'like' : 'nope')).style.opacity = 1;
-      c.style.transition = 'transform .38s cubic-bezier(.3,.7,.4,1), opacity .38s';
-      c.style.transform = 'translate(' + dir * window.innerWidth * 1.2 + 'px, -30px) rotate(' + dir * 24 + 'deg)';
+      c.style.transition = 'transform .5s cubic-bezier(.22,1,.36,1), opacity .45s ease';
+      c.style.transform = 'translate(' + dir * window.innerWidth * 1.2 + 'px, -20px)';
       c.style.opacity = 0;
-      setTimeout(function () { pos++; renderDeck(); }, 300);
+      setTimeout(function () { pos++; renderDeck(); }, 380);
     }
     $('.deck-btns .vote-yes').addEventListener('click', function () { fling('like'); });
     $('.deck-btns .vote-no').addEventListener('click', function () { fling('dislike'); });
 
     var sx = 0, sy = 0, dx = 0, dragging = false, locked = null;
+    var dragT = 0, dragV = 0, dragC = null, dragRaf = 0;
+    function dragStep() {
+      dragRaf = 0; if (!dragging || !dragC) return;
+      dragV += (dragT - dragV) * .28;
+      dragC.style.transform = 'translateX(' + dragV.toFixed(1) + 'px)';
+      if (Math.abs(dragT - dragV) > .3) dragRaf = requestAnimationFrame(dragStep);
+    }
     stack.addEventListener('touchstart', function (e) {
       if (!topCard() || pos >= order.length) return;
-      var t = e.touches[0]; sx = t.clientX; sy = t.clientY; dx = 0; dragging = true; locked = null;
+      var t = e.touches[0]; sx = t.clientX; sy = t.clientY; dx = 0; dragV = 0; dragT = 0; dragging = true; locked = null;
       topCard().style.transition = 'none';
     }, { passive: true });
     stack.addEventListener('touchmove', function (e) {
@@ -929,7 +936,7 @@
       e.preventDefault();
       dx = mx;
       var c = topCard();
-      c.style.transform = 'translate(' + dx + 'px,' + my * 0.15 + 'px) rotate(' + dx / 18 + 'deg)';
+      dragT = dx; dragC = c; if (!dragRaf) dragRaf = requestAnimationFrame(dragStep);
       var p = Math.min(1, Math.abs(dx) / 90);
       c.querySelector('.stamp.like').style.opacity = dx > 0 ? p : 0;
       c.querySelector('.stamp.nope').style.opacity = dx < 0 ? p : 0;
@@ -938,7 +945,7 @@
       if (!dragging) return; dragging = false;
       var c = topCard(); if (!c) return;
       if (locked === 'x' && Math.abs(dx) > 90) { fling(dx > 0 ? 'like' : 'dislike'); return; }
-      c.style.transition = 'transform .3s cubic-bezier(.34,1.56,.64,1)';
+      c.style.transition = 'transform .6s cubic-bezier(.22,1,.36,1)';
       c.style.transform = '';
       c.querySelectorAll('.stamp').forEach(function (s) { s.style.opacity = 0; });
     }
