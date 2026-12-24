@@ -20,7 +20,7 @@
     '.sm-frame>*{pointer-events:auto}' +
     '.sm-name{font-size:14.4px;font-weight:600;color:inherit;text-decoration:none;letter-spacing:normal}' +
     '.sm-toggle{display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:8px;margin:-8px;border:0;background:none;color:inherit;cursor:pointer}' +
-    '.sm-toggle .sm-close{display:none}' +
+    '.tg { overflow: visible; transition: transform .8s cubic-bezier(.65,0,.25,1); } .tg circle { transform-box: fill-box; transform-origin: center; transition: transform .8s cubic-bezier(.65,0,.25,1); } button:hover > .tg { transform: rotate(90deg); } button:hover > .tg circle { transform: scale(1.35); } .menu-open .tg, .sm-open .tg { transform: rotate(180deg); } .menu-open button:hover > .tg, .sm-open button:hover > .tg { transform: rotate(270deg); } .menu-open .tg .d1, .sm-open .tg .d1 { transform: translate(-6px,-2px); } .menu-open .tg .d2, .sm-open .tg .d2 { transform: translate(6px,-2px); } .menu-open .tg .d3, .sm-open .tg .d3 { transform: translate(-6px,2px); } .menu-open .tg .d4, .sm-open .tg .d4 { transform: translate(6px,2px); } .menu-open button:hover > .tg .d1, .sm-open button:hover > .tg .d1 { transform: translate(-7.5px,-3.5px) scale(1.2); } .menu-open button:hover > .tg .d2, .sm-open button:hover > .tg .d2 { transform: translate(7.5px,-3.5px) scale(1.2); } .menu-open button:hover > .tg .d3, .sm-open button:hover > .tg .d3 { transform: translate(-7.5px,3.5px) scale(1.2); } .menu-open button:hover > .tg .d4, .sm-open button:hover > .tg .d4 { transform: translate(7.5px,3.5px) scale(1.2); } @media (prefers-reduced-motion: reduce) { .tg, .tg circle { transition: none; } } ' +
     '.sm-right{display:flex;align-items:center;gap:18px}' +
     // book icon: only where Duofy's showOn "landscape-and-foldables" holds (same rule as Duofy, so no flash before it runs)
     '.sm-book{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:10px;margin:-10px;border:0;background:none;color:inherit;cursor:pointer}' +
@@ -28,7 +28,7 @@
     '.sm-book:focus-visible,.sm-toggle:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:8px}' +
     '.sm-open .sm-frame{mix-blend-mode:normal;color:#16161a}' +
     '.sm-open .sm-book,.sm-open .sm-theme,.sm-open .sm-name{color:#16161a}' +
-    '.sm-open .sm-toggle{color:#16161a}.sm-open .sm-toggle .sm-dots{display:none}.sm-open .sm-toggle .sm-close{display:block}' +
+    '.sm-open .sm-toggle{color:#16161a}' +
     '.sm-overlay{position:fixed;inset:0;z-index:100008;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .4s ease}' +
     '.sm-open .sm-overlay{opacity:1;pointer-events:all}' +
     '.sm-panel{position:fixed;z-index:100009;top:20px;right:20px;bottom:20px;width:min(360px,calc(100vw - 40px));border-radius:20px;' +
@@ -63,8 +63,7 @@
       '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.2 5.1 7.6 4.5 4 4.5v13c3.6 0 6.2.6 8 2 1.8-1.4 4.4-2 8-2v-13c-3.6 0-6.2.6-8 2z"/><path d="M12 6.5v13"/></svg>' +
     '</button>' +
     '<button class="sm-toggle" type="button" aria-label="Open menu" aria-expanded="false">' +
-      '<svg class="sm-dots" viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="8" r="2" fill="currentColor"/><circle cx="12" cy="16" r="2" fill="currentColor"/></svg>' +
-      '<svg class="sm-close" viewBox="0 0 24 24" width="24" height="24"><circle cx="8" cy="8" r="2" fill="currentColor"/><circle cx="16" cy="8" r="2" fill="currentColor"/><circle cx="8" cy="16" r="2" fill="currentColor"/><circle cx="16" cy="16" r="2" fill="currentColor"/></svg>' +
+      '<svg class="tg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle class="d1" cx="12" cy="8" r="2" fill="currentColor"/><circle class="d2" cx="12" cy="8" r="2" fill="currentColor"/><circle class="d3" cx="12" cy="16" r="2" fill="currentColor"/><circle class="d4" cx="12" cy="16" r="2" fill="currentColor"/></svg>' +
     '</button></div>';
   var bk = frame.querySelector('.sm-back');
   if (bk) bk.addEventListener('click', function (e) { if (history.length > 1 && document.referrer.indexOf(location.host) > -1) { e.preventDefault(); history.back(); } });

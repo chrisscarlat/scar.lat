@@ -79,16 +79,7 @@
 					<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.2 5.1 7.6 4.5 4 4.5v13c3.6 0 6.2.6 8 2 1.8-1.4 4.4-2 8-2v-13c-3.6 0-6.2.6-8 2z"/><path d="M12 6.5v13"/></svg>
 				</button>
 				<button class="menu-toggle" aria-label="Toggle menu">
-				<svg class="menu-icon" viewBox="0 0 24 24" width="24" height="24">
-					<circle cx="12" cy="8" r="2" fill="currentColor"/>
-					<circle cx="12" cy="16" r="2" fill="currentColor"/>
-				</svg>
-				<svg class="close-icon" viewBox="0 0 24 24" width="24" height="24">
-					<circle cx="8" cy="8" r="2" fill="currentColor"/>
-					<circle cx="16" cy="8" r="2" fill="currentColor"/>
-					<circle cx="8" cy="16" r="2" fill="currentColor"/>
-					<circle cx="16" cy="16" r="2" fill="currentColor"/>
-				</svg>
+				<svg class="tg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle class="d1" cx="12" cy="8" r="2" fill="currentColor"/><circle class="d2" cx="12" cy="8" r="2" fill="currentColor"/><circle class="d3" cx="12" cy="16" r="2" fill="currentColor"/><circle class="d4" cx="12" cy="16" r="2" fill="currentColor"/></svg>
 			</button>
 				<div class="header-lang notranslate" translate="no" id="headerLang">
 					<button class="header-lang-current" type="button" aria-haspopup="true">English</button>
@@ -108,6 +99,7 @@
 				<a href="./gallery/" class="nav-gallery">GALLERY</a>
 				<a href="./music/" class="nav-music">MUSIC</a>
 				<a href="./globe/" class="nav-globe">GLOBE</a>
+				<div class="menu-lang notranslate" translate="no" role="group" aria-label="Language"><button type="button" data-lang="en" class="active">English</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="kr" lang="ko">한국어</button><button type="button" data-lang="jp" lang="ja">日本語</button></div>
 				<div class="menu-foot">
 					<a href="https://calendar.scar.lat" class="nav-book-call">CALENDAR</a>
 					<a href="tel:+491705958989" class="nav-phone">CALL +49</a>
@@ -1088,6 +1080,18 @@
     .frame .frame-right { display: flex; align-items: center; gap: 14px; }
     .frame .frame-right .header-lang { order: -1; }
     .frame .menu-toggle { color: inherit; }
+.tg { overflow: visible; transition: transform .8s cubic-bezier(.65,0,.25,1); }
+.tg circle { transform-box: fill-box; transform-origin: center; transition: transform .8s cubic-bezier(.65,0,.25,1); }
+button:hover > .tg { transform: rotate(90deg); }
+button:hover > .tg circle { transform: scale(1.35); }
+.menu-open .tg, .sm-open .tg { transform: rotate(180deg); }
+.menu-open button:hover > .tg, .sm-open button:hover > .tg { transform: rotate(270deg); }
+.menu-open .tg .d1, .sm-open .tg .d1 { transform: translate(-6px,-2px); } .menu-open .tg .d2, .sm-open .tg .d2 { transform: translate(6px,-2px); }
+.menu-open .tg .d3, .sm-open .tg .d3 { transform: translate(-6px,2px); } .menu-open .tg .d4, .sm-open .tg .d4 { transform: translate(6px,2px); }
+.menu-open button:hover > .tg .d1, .sm-open button:hover > .tg .d1 { transform: translate(-7.5px,-3.5px) scale(1.2); } .menu-open button:hover > .tg .d2, .sm-open button:hover > .tg .d2 { transform: translate(7.5px,-3.5px) scale(1.2); }
+.menu-open button:hover > .tg .d3, .sm-open button:hover > .tg .d3 { transform: translate(-7.5px,3.5px) scale(1.2); } .menu-open button:hover > .tg .d4, .sm-open button:hover > .tg .d4 { transform: translate(7.5px,3.5px) scale(1.2); }
+@media (prefers-reduced-motion: reduce) { .tg, .tg circle { transition: none; } }
+
     .frame .book-toggle { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 10px; margin: -10px; border: 0; background: none; color: inherit; cursor: pointer; }
     .frame .book-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 8px; }
     html.chat-only .book-toggle { display: none !important; }
@@ -1428,6 +1432,15 @@
     @media (max-width: 768px) { .chat-widget .chat-toggle { display: flex !important; width: 56px; height: 56px; } .chat-widget .chat-window { top: 68px !important; } }
     /* desktop menu card stops above the photo instead of covering it */
     @media (min-width: 1025px) { .frame .cdawrap { bottom: 112px !important; } }
+    /* language row inside the open menu (touch screens have no hover to open the header switcher) */
+    .frame .cdawrap .menu-lang { flex-direction: row; flex-wrap: wrap; justify-content: inherit; gap: 8px 16px; margin-top: 8px; padding-top: 14px; width: 100%; }
+    .frame .cdawrap .menu-lang button { font: 600 13px/1.2 Geist, Helvetica, Arial, sans-serif; text-transform: uppercase; letter-spacing: .04em; padding: 4px 0; background: none; border: 0; color: inherit; cursor: pointer; opacity: .5; max-width: none; margin: 0; }
+    .frame .cdawrap .menu-lang button.active { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+    .frame .cdawrap .menu-lang .lang-l1, .frame .cdawrap .menu-lang .lang-lr { display: inline !important; opacity: 1 !important; max-width: none !important; }
+    .frame .cdawrap .menu-lang button { color: #16161a !important; }
+    html.dark .frame .cdawrap .menu-lang button { color: #f0f0f2 !important; }
+    @media (max-width: 1024px) { .frame .cdawrap .menu-lang, .frame .cdawrap .menu-foot { width: 100%; box-sizing: border-box; padding-left: 20px; padding-right: 20px; justify-content: center; text-align: center; } .frame .cdawrap .menu-lang { border-top: 1px solid rgba(0,0,0,.14); } }
+    @media (min-width: 1025px) { .frame .cdawrap .menu-lang { display: none; } }
     .header-lang-list { gap: 12px; }
     .header-lang-list button { margin-left: -12px; max-width: 0; opacity: 0; }
     .header-lang-list button.active,
