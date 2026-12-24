@@ -1582,7 +1582,7 @@ window.CASE_STUDIES = {
    {
     "title": "A new brand: the R with a profile",
     "images": [
-     "./case-studies/roa/logo-before-after.jpg",
+     "compare:./case-studies/roa/logo-before.jpg|./case-studies/roa/logo-after.jpg",
      "./case-studies/roa/brand-mark.jpg",
      "./case-studies/roa/app-icon-splash.jpg"
     ],
@@ -1620,7 +1620,7 @@ window.CASE_STUDIES = {
    "./case-studies/roa/personal-universe.jpg",
    "./case-studies/roa/indicators.jpg",
    "./case-studies/roa/journey.jpg",
-   "./case-studies/roa/logo-before-after.jpg",
+   "compare:./case-studies/roa/logo-before.jpg|./case-studies/roa/logo-after.jpg",
    "./case-studies/roa/brand-mark.jpg",
    "./case-studies/roa/app-icon-splash.jpg",
    "./case-studies/roa/style-a-companion.jpg",
