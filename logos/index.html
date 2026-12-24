@@ -346,6 +346,19 @@
       .lg-switch button[aria-pressed="true"] { text-decoration: none; box-shadow: inset 0 -2px 0 #fff; }
       .lg-switch button[aria-pressed="false"] { opacity: .5; }
     }
+    /* mobile: title and toggle stay exactly in place when switching Cards / All logos */
+    @media (max-width: 768px) {
+      body .lg-head, body.mode-cards .lg-head { padding-top: 66px !important; }
+      body .lg-switch, body.mode-cards .lg-switch { top: 62px !important; }
+    }
+    /* cards: black, with a soft white glare behind the stack */
+    @media (max-width: 768px) { body.mode-cards .deck { overflow: hidden; } }
+    .deck-stack::before { content: ''; position: absolute; inset: -9% -20% -6%; z-index: 0; pointer-events: none; filter: blur(26px);
+      background: radial-gradient(ellipse 70% 60% at 50% 52%, rgba(255,255,255,.6), rgba(255,255,255,.2) 50%, rgba(255,255,255,0) 72%); }
+    .card { background: linear-gradient(168deg, #131316 0%, #040405 58%, #000 100%) !important; border-color: rgba(255,255,255,.16);
+      box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 28px 56px rgba(0,0,0,.7), 0 6px 14px rgba(0,0,0,.5); }
+    .card.back { transform: scale(.95) translateY(14px); opacity: .75; }
+    .card.back2 { transform: scale(.9) translateY(26px); opacity: .45; }
   </style>
 
 	<link rel="canonical" href="https://scar.lat/logos/">
@@ -929,6 +942,21 @@
       c.style.transform = '';
       c.querySelectorAll('.stamp').forEach(function (s) { s.style.opacity = 0; });
     }
+    // first card wiggles left and right once, to show pass / like
+    var nudgeAnims = [];
+    function stopNudge() { nudgeAnims.forEach(function (a) { try { a.cancel(); } catch (e) {} }); nudgeAnims = []; }
+    function nudge() {
+      var c = topCard(); if (!c || pos !== 0 || !c.animate || !document.body.classList.contains('mode-cards') || window.innerWidth > 768) return;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var like = c.querySelector('.stamp.like'), nope = c.querySelector('.stamp.nope'), o = { duration: 2800, easing: 'cubic-bezier(.45,0,.25,1)' };
+      nudgeAnims = [
+        c.animate([{ transform: 'none' }, { transform: 'translateX(-58px)', offset: .26 }, { transform: 'translateX(-58px)', offset: .4 }, { transform: 'translateX(58px)', offset: .74 }, { transform: 'translateX(58px)', offset: .84 }, { transform: 'none' }], o),
+        nope.animate([{ opacity: 0 }, { opacity: 0, offset: .08 }, { opacity: .95, offset: .26 }, { opacity: .95, offset: .4 }, { opacity: 0, offset: .52 }, { opacity: 0 }], o),
+        like.animate([{ opacity: 0 }, { opacity: 0, offset: .52 }, { opacity: .95, offset: .74 }, { opacity: .95, offset: .84 }, { opacity: 0, offset: .96 }, { opacity: 0 }], o)
+      ];
+    }
+    setTimeout(nudge, 1600);
+    stack.addEventListener('touchstart', stopNudge, { passive: true });
     stack.addEventListener('touchend', endDrag);
     stack.addEventListener('touchcancel', endDrag);
 
