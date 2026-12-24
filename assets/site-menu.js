@@ -130,6 +130,7 @@
       f.src = '/?chat';
       f.title = 'Chat with Chris';
       f.setAttribute('allowtransparency', 'true');
+      f.addEventListener('load', function () { f.setAttribute('data-ready', '1'); });
       chatPanel.appendChild(f);
     }
     document.documentElement.classList.toggle('sc-open', open);
@@ -137,6 +138,12 @@
     if (open) set(false);
   }
   window.openChat = function () { setChat(true); };
+  window.openChatClaim = function (claim) {
+    setChat(true);
+    var f = chatPanel.querySelector('iframe'); if (!f) return;
+    function go() { try { f.contentWindow.postMessage({ type: 'scar-chat-claim', subject: claim.subject, text: claim.text, label: claim.label }, location.origin); } catch (e) {} }
+    if (f.getAttribute('data-ready')) go(); else f.addEventListener('load', go, { once: true });
+  };
   chatBtn.addEventListener('click', function (e) { e.stopPropagation(); setChat(!document.documentElement.classList.contains('sc-open')); });
   window.addEventListener('message', function (e) { if (e.origin === location.origin && e.data && e.data.type === 'scar-chat-close') setChat(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setChat(false); });

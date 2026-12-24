@@ -200,7 +200,7 @@
       .lg-head p { font-size: 13px; }
       .lg-switch { display: flex; margin: 0 16px 18px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 3px; width: max-content; }
       .lg-switch button { padding: 7px 16px; border-radius: 999px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; opacity: .6; }
-      .lg-switch button[aria-pressed="true"] { background: #fff; color: #000; opacity: 1; }
+      .lg-switch button[aria-pressed="true"] { color: #fff; opacity: 1; }
       .lg-grid { grid-template-columns: repeat(2, 1fr); column-gap: 18px; row-gap: 40px; padding: 4px 16px 80px; }
       .lg-cap { margin-top: 12px; font-size: 13px; }
       body.mode-cards .lg-grid, body.mode-cards .lg-note { display: none; }
@@ -280,13 +280,15 @@
     .deck-done button { border: 1px solid #fff; border-radius: 999px; padding: 11px 22px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
 
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-  body .lg-head { display: block; text-align: left; padding: 104px 28px 34px; }
-    body .lg-head h1, body .lg-head p { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; }
-    body .lg-head p { max-width: 460px; margin-top: 26px; padding-bottom: 0; }
-    .lg-pts { display: flex; align-items: flex-end; justify-content: flex-start; flex-wrap: wrap; gap: 14px 26px; margin-top: 30px; text-align: left; }
-    .lg-pts .lg-points { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; width: 300px; max-width: 100%; margin: 0; padding: 0; border: 0; opacity: 1; font-size: 11px; justify-content: flex-start; }
+  body .lg-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: end; text-align: left; padding: 84px 28px 26px; }
+    body .lg-head h1, body .lg-head p { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; grid-column: 1; }
+    body .lg-head p { max-width: 460px; margin-top: 18px; padding-bottom: 0; }
+    .lg-pts { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 300px; margin: 0; text-align: left; align-self: end; }
+    .lg-pts .lg-points { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; width: 100%; margin: 0; padding: 0; border: 0; opacity: 1; font-size: 11px; justify-content: flex-start; }
     .lg-pts .lg-points b { font-size: 34px; line-height: 1; }
     .lg-pts .lg-next { text-align: left; margin-top: 10px; }
+    .lg-pts { position: relative; }
+    @media (min-width: 769px) { .lg-pts .lg-tiers { position: absolute; top: calc(100% + 10px); left: 0; right: 0; z-index: 6; background: #000; border: 1px solid rgba(255,255,255,.22); border-radius: 14px; padding: 6px 14px; margin: 0; } }
     .lg-how { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; opacity: .8; padding-bottom: 4px; }
     .lg-how:hover { opacity: 1; }
     @media (max-width: 768px) { body.mode-cards .lg-pts { display: none; } }
@@ -324,14 +326,26 @@
       .lg-item:not([data-vote]):hover .lg-vote { opacity: 1; }
     }
     @media (max-width: 768px) {
-      body .lg-head { padding: 78px 16px 22px; }
+      body .lg-head { display: block; padding: 78px 16px 22px; }
+      .lg-pts { width: auto; margin-top: 22px; }
       body.mode-cards .lg-head { padding: 66px 16px 12px; }
       body.mode-cards main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
       body.mode-cards .lg-switch { flex: none; }
     }
     @media (max-width: 768px) and (max-height: 760px) { body.mode-cards .lg-head { padding-top: 58px; padding-bottom: 8px; } }
-    .lg-switch button[aria-pressed="true"] { background: #fff !important; color: #000 !important; opacity: 1 !important; }
+    .lg-switch button { color: #fff; }
+    .lg-switch button[aria-pressed="true"] { opacity: 1; }
     @media (hover: none) { .esc-hint, .esc-hint.on { display: none !important; } }
+    .sw-ic { display: none; width: 18px; height: 18px; }
+    @media (max-width: 768px) {
+      .lg-switch { position: absolute; top: 74px; right: 16px; margin: 0 !important; width: auto !important; padding: 3px; gap: 2px; z-index: 5; }
+      body.mode-cards .lg-switch { top: 62px; margin: 0 !important; }
+      .lg-switch button { width: 36px; height: 32px; padding: 0 !important; display: flex; align-items: center; justify-content: center; }
+      .lg-switch button span { display: none; }
+      .sw-ic { display: block; }
+      .lg-switch button[aria-pressed="true"] { text-decoration: none; box-shadow: inset 0 -2px 0 #fff; }
+      .lg-switch button[aria-pressed="false"] { opacity: .5; }
+    }
   </style>
 
 	<link rel="canonical" href="https://scar.lat/logos/">
@@ -355,7 +369,7 @@
 <link rel="stylesheet" href="/assets/titles.css?v=20261224a">
 </head>
 <body class="mode-cards">
-  <script src="/assets/site-menu.js?v=20261224a" defer></script>
+  <script src="/assets/site-menu.js?v=20261224b" defer></script>
   <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">
   <script src="/assets/reveal.js?v=20261223b" defer></script>
 
@@ -367,8 +381,8 @@
   </section>
 
   <div class="lg-switch" role="group" aria-label="View">
-    <button type="button" data-mode="cards" aria-pressed="true">Cards</button>
-    <button type="button" data-mode="all" aria-pressed="false">All logos</button>
+    <button type="button" data-mode="cards" aria-pressed="true" aria-label="Cards"><svg class="sw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="2.5"/><path d="M3 7v10M21 7v10"/></svg><span>Cards</span></button>
+    <button type="button" data-mode="all" aria-pressed="false" aria-label="All logos"><svg class="sw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4"/></svg><span>All logos</span></button>
   </div>
 
   <section class="deck" aria-label="Logo cards: swipe right to like, left to pass">
@@ -696,15 +710,28 @@
                       : 'Hi Chris,\n\nI collected ' + n + ' points on scar.lat/logos and would like to claim: ' + t.name + '.\nCode: ' + (rew[t.p] && rew[t.p].code) + '\n\n';
       return 'mailto:chris@scar.lat?subject=' + encodeURIComponent((paid ? 'Booking: ' : 'Logo points reward: ') + t.name) + '&body=' + encodeURIComponent(body);
     }
+    function tierClaim(t, n, paid) {
+      var body = paid ? 'Hi Chris,\n\nI would like to book: ' + t.name + ' (' + t.what + ').\nPlease send me the price and how to pay.\n\n'
+                      : 'Hi Chris,\n\nI collected ' + n + ' points on scar.lat/logos and would like to claim: ' + t.name + '.\nCode: ' + (rew[t.p] && rew[t.p].code) + '\n\n';
+      return { subject: (paid ? 'Booking: ' : 'Logo points reward: ') + t.name, text: body,
+               label: paid ? 'I\u2019d like to book: ' + t.name : 'I want to claim my reward: ' + t.name + ' (' + n + ' points)' };
+    }
     function paintTiers(n) {
       var box = document.querySelector('.lg-tiers'); if (!box) return;
       box.innerHTML = TIERS.map(function (t) {
         var got = n >= t.p;
         if (got && !(rew[t.p] && rew[t.p].code)) { rew[t.p] = rew[t.p] || {}; rew[t.p].code = 'SCAR-' + t.p + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); saveRew(); }
         return '<span class="lg-tier' + (got ? ' got' : '') + '"><b>' + t.name + '</b><span>' + (got ? 'Unlocked \u00b7 ' : t.p + ' points \u00b7 or book it now \u00b7 ') + t.what + '</span>' +
-          '<a href="' + tierMail(t, n, !got) + '">' + (got ? 'Claim' : 'Book now') + '</a></span>';
+          '<a href="' + tierMail(t, n, !got) + '" data-claim="' + t.p + '" data-paid="' + (got ? 0 : 1) + '">' + (got ? 'Claim' : 'Book now') + '</a></span>';
       }).join('');
     }
+    // claims go through the chat: the visitor picks WhatsApp, email, Telegram or SMS there
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-claim]'); if (!a || !window.openChatClaim) return;
+      var t = TIERS.filter(function (x) { return x.p === +a.getAttribute('data-claim'); })[0]; if (!t) return;
+      e.preventDefault();
+      window.openChatClaim(tierClaim(t, points(), a.getAttribute('data-paid') === '1'));
+    });
     document.addEventListener('click', function (e) {
       var b = e.target.closest('.lg-rw-btn'); if (!b) return;
       var box = document.querySelector('.lg-tiers'), open = box.hidden;
@@ -773,7 +800,7 @@
       $('.w-logo img', why).src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>');
       $('.w-icon', why).innerHTML = '';
       $('.w-q', why).textContent = 'You unlocked: ' + t.name + ' \u2014 ' + t.what + '.';
-      $('.w-claim', why).href = tierMail(t, n, false);
+      $('.w-claim', why).href = tierMail(t, n, false); $('.w-claim', why).setAttribute('data-claim', t.p); $('.w-claim', why).setAttribute('data-paid', 0);
       why.classList.add('show');
     }
     $('.w-later', why).addEventListener('click', function () { why.classList.remove('show'); setTimeout(function () { why.classList.remove('unlock'); }, 400); });
