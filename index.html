@@ -37,6 +37,7 @@
 	</style>
 
   <script type="module" crossorigin src="./assets/index-v2.js?v=20261223g"></script>
+  <script src="./assets/glare.js?v=1" defer></script>
   <link rel="stylesheet" href="./assets/index-89f78340.css">
   <!-- Duofy (git submodule vendor/duofy, tag v1.0.0): the portfolio as a book, opened by the book icon. Same content as text on /book/. -->
   <link rel="stylesheet" href="/vendor/duofy/duofy.css?v=1.1.0">
@@ -2537,7 +2538,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         zoom.swiped = performance.now();
         var L = zoom.layer.style, s = zoom.Z * zoom.userScale;
         if (Math.abs(s0.dx) < SWIPE_PX) { // not far enough: spring back
-          L.transition = 'transform .25s ease-out'; L.transform = ''; stamp.style.opacity = 0;
+          L.transition = 'transform .55s cubic-bezier(.22,1,.36,1)'; L.transform = ''; stamp.style.opacity = 0;
           return;
         }
         var dir = s0.dx > 0 ? 1 : -1;
