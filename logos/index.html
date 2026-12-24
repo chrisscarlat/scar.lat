@@ -54,10 +54,17 @@
     .lg-cap span { display: block; font-size: 12.5px; font-weight: 300; opacity: .85; }
     .lg-cap i { display: block; font-style: normal; font-weight: 300; opacity: .85; }
     .lg-cta .lg-mark { padding: 6%; box-sizing: border-box; }
-    .cta-box { width: 100%; height: 100%; box-sizing: border-box; border-radius: 20px; background: #000; color: #fff; border: 1px solid rgba(255,255,255,.55);
+    .cta-box { width: 100%; height: 100%; box-sizing: border-box; border-radius: 20px; background: #000; color: #fff; border: 1px solid rgba(255,255,255,.2); position: relative; overflow: hidden;
       display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 12%; text-align: left;
-      transition: transform .45s cubic-bezier(.2,.8,.2,1); }
-    .lg-tile:hover .cta-box { transform: scale(1.04); border-color: #fff; }
+      transition: transform .45s cubic-bezier(.2,.8,.2,1), border-color .35s ease, background .35s ease; }
+    .cta-box::before { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.09) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+    .lg-tile:hover .cta-box::before { transform: translateX(120%); transition: transform 1s ease; }
+    .lg-tile:hover .cta-box { background: #0c0c0c; }
+    .cta-box span { transition: opacity .45s ease, transform .45s ease; min-height: 2.7em; }
+    .cta-box span.out { opacity: 0; transform: translateY(6px); }
+    .cta-box em { display: inline-block; transition: transform .3s ease, letter-spacing .3s ease; }
+    .lg-tile:hover .cta-box em { transform: translateX(6px); letter-spacing: .04em; }
+    .lg-tile:hover .cta-box { transform: scale(1.04); border-color: rgba(255,255,255,.55); }
     .cta-box strong { font-size: clamp(17px, 1.7vw, 24px); font-weight: 700; line-height: 1.1; letter-spacing: -.01em; }
     .cta-box span { font-size: clamp(12px, 1vw, 14px); font-weight: 400; line-height: 1.35; opacity: .75; }
     .cta-box em { font-style: normal; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin-top: 4px; }
@@ -303,7 +310,7 @@
 <link rel="stylesheet" href="/assets/titles.css?v=20261223m">
 </head>
 <body class="mode-cards">
-  <script src="/assets/site-menu.js?v=20261223f" defer></script>
+  <script src="/assets/site-menu.js?v=20261223h" defer></script>
   <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">
   <script src="/assets/reveal.js?v=20261223b" defer></script>
 
@@ -565,6 +572,14 @@
         '<div class="lg-mark"><div class="cta-box"><strong>Do you like what you see?</strong>' +
         '<span>Would you like your logo designed by me?</span><em>Let\u2019s talk \u2192</em></div></div>' +
         '<div class="lg-cap"><b>Your logo</b><span>Brand identity</span><i>' + new Date().getFullYear() + '</i></div></a></li>');
+
+    // the closing tile talks: the second line changes every few seconds
+    (function () {
+      var el = document.querySelector('.cta-box span'); if (!el) return;
+      var L = ['Would you like your logo designed by me?', 'No meetings needed. Just tell me in the chat.', 'Send a few words about your brand.', 'A logo that still works in 20 years.'], i = 0;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      setInterval(function () { el.classList.add('out'); setTimeout(function () { i = (i + 1) % L.length; el.textContent = L[i]; el.classList.remove('out'); }, 450); }, 3600);
+    })();
 
     // ---- detail view ----
     var det = $('.lg-detail'), cur = 0, lastFocus = null;
