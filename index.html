@@ -99,7 +99,6 @@
 				<a href="./gallery/" class="nav-gallery">GALLERY</a>
 				<a href="./music/" class="nav-music">MUSIC</a>
 				<a href="./globe/" class="nav-globe">GLOBE</a>
-				<div class="menu-lang notranslate" translate="no" role="group" aria-label="Language"><button type="button" data-lang="en" class="active">English</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="kr" lang="ko">한국어</button><button type="button" data-lang="jp" lang="ja">日本語</button></div>
 				<div class="menu-foot">
 					<a href="https://calendar.scar.lat" class="nav-book-call">CALENDAR</a>
 					<a href="tel:+491705958989" class="nav-phone">CALL +49</a>
@@ -1432,15 +1431,6 @@ button:hover > .tg circle { transform: scale(1.35); }
     @media (max-width: 768px) { .chat-widget .chat-toggle { display: flex !important; width: 56px; height: 56px; } .chat-widget .chat-window { top: 68px !important; } }
     /* desktop menu card stops above the photo instead of covering it */
     @media (min-width: 1025px) { .frame .cdawrap { bottom: 112px !important; } }
-    /* language row inside the open menu (touch screens have no hover to open the header switcher) */
-    .frame .cdawrap .menu-lang { flex-direction: row; flex-wrap: wrap; justify-content: inherit; gap: 8px 16px; margin-top: 8px; padding-top: 14px; width: 100%; }
-    .frame .cdawrap .menu-lang button { font: 600 13px/1.2 Geist, Helvetica, Arial, sans-serif; text-transform: uppercase; letter-spacing: .04em; padding: 4px 0; background: none; border: 0; color: inherit; cursor: pointer; opacity: .5; max-width: none; margin: 0; }
-    .frame .cdawrap .menu-lang button.active { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-    .frame .cdawrap .menu-lang .lang-l1, .frame .cdawrap .menu-lang .lang-lr { display: inline !important; opacity: 1 !important; max-width: none !important; }
-    .frame .cdawrap .menu-lang button { color: #16161a !important; }
-    html.dark .frame .cdawrap .menu-lang button { color: #f0f0f2 !important; }
-    @media (max-width: 1024px) { .frame .cdawrap .menu-lang, .frame .cdawrap .menu-foot { width: 100%; box-sizing: border-box; padding-left: 20px; padding-right: 20px; justify-content: center; text-align: center; } .frame .cdawrap .menu-lang { border-top: 1px solid rgba(0,0,0,.14); } }
-    @media (min-width: 1025px) { .frame .cdawrap .menu-lang { display: none; } }
     .header-lang-list { gap: 12px; }
     .header-lang-list button { margin-left: -12px; max-width: 0; opacity: 0; }
     .header-lang-list button.active,
