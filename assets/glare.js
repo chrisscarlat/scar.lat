@@ -2,7 +2,7 @@
    and drifts slowly on its own when nothing touches it. Opt in with [data-glare]. */
 (function () {
   if (window.ScarGlare) return; window.ScarGlare = true;
-  var SEL = '.card, .cs-card, .vh-card, .lg-info, .why, .lg-detail .d-mark, .sm-panel, .sc-panel, .chat-window, [data-glare]';
+  var SEL = '.card, .cs-card, .vh-card, .lg-info, .why, .lg-detail .d-mark, .sm-panel, .sc-panel, .chat-window, .rec .front, [data-glare]';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var css = document.createElement('style');
   css.textContent =
