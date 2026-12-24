@@ -294,7 +294,7 @@
 <link rel="stylesheet" href="/assets/titles.css?v=20261223m">
 </head>
 <body>
-  <script src="/assets/site-menu.js?v=20261224c" defer></script>
+  <script src="/assets/site-menu.js?v=20261224d" defer></script>
 
   <section class="mu-head">
     <h1>Music &amp; Vinyl Design</h1>
@@ -309,6 +309,7 @@
     <div class="mu-view" role="group" aria-label="View">
       <button type="button" data-open="0" aria-pressed="true">Spines</button>
       <button type="button" data-open="1" aria-pressed="false">Covers</button>
+      <button type="button" data-open="2" aria-pressed="false">Ring</button>
     </div>
     <span class="mu-hint">Scroll or drag to flip through · pinch to keep it open · <kbd>←</kbd> <kbd>→</kbd></span>
   </div>
@@ -457,7 +458,7 @@
         (a.spine ? '' : '<span class="sp-t">' + esc(a.artist) + ' <i>• ' + esc(a.title) + '</i></span><span class="sp-n">CS·' + num(i) + '</span>') + '</div>' +
         '<div class="front">' + sleeve(a, i) + '</div><div class="backf">' + backSleeve(a, i) + '</div>' +
         '<i class="edge e-r" style="background:' + (a.spine ? 'center/100% 100% url(' + esc(a.spine) + ') ' : '') + a.bg + '"></i><i class="edge e-t" style="background:' + a.bg + '"></i><i class="edge e-b" style="background:' + a.bg + '"></i>';
-      b.addEventListener('click', function () { if (!moved) openRec(i); });
+      b.addEventListener('click', function () { if (moved) return; if (RING) { var per0 = N * U(); setOpen(0); target = clampScroll(xOf(i)); setTimeout(function () { openRec(i); }, RM ? 0 : 900); } else openRec(i); });
       b.addEventListener('focus', function () { target = clampScroll(xOf(i)); touchIn(); });
       stage.appendChild(b);
       return { el: b };
@@ -479,8 +480,9 @@
     var N = ALBUMS.length;
     function U() { return S * .12; }                       // scroll distance per record
     function xOf(i) { return (i - (N - 1) / 2) * U(); }
-    function clampScroll(v) { var m = ((N - 1) / 2 + 1.6) * U(); return Math.max(-m, Math.min(m, v)); }
-    function snap() { target = clampScroll(Math.round(target / U()) * U()); kick(); }
+    var RING = false, ringV = 0;
+    function clampScroll(v) { if (RING) return v; var m = ((N - 1) / 2 + 1.6) * U(); return Math.max(-m, Math.min(m, v)); }
+    function snap() { if (RING) return; target = clampScroll(Math.round(target / U()) * U()); kick(); }
     var snapT = 0; function snapSoon() { clearTimeout(snapT); snapT = setTimeout(snap, 280); }
 
     // At rest the records stand packed, spines out, like a real shelf. While you scroll or drag they
@@ -492,6 +494,8 @@
       var prev = scroll, active = performance.now() - lastIn < HOLD;
       openTo = Math.max(pin, active ? 1 : REST);
       open += (openTo - open) * (RM ? 1 : openTo > open ? .14 : .06);
+      if (RING && !active && !pts.size && !RM) target += .45;
+      ringV += ((RING ? 1 : 0) - ringV) * (RM ? 1 : .055); if (Math.abs((RING ? 1 : 0) - ringV) < .002) ringV = RING ? 1 : 0;
       scroll += (target - scroll) * (RM ? 1 : .12);
       vel = vel * .8 + (scroll - prev) * .2;
       var tilt = RM ? 0 : Math.max(-5, Math.min(5, vel * .35));
@@ -504,20 +508,33 @@
         if (ax > A) x = Math.sign(x) * (A + (L - A) * Math.tanh((ax - A) / (L - A)));
         var z = -(x * x) / (2 * R) + open * 50 * (1 - Math.abs(th));
         var rot = 90 + open * 36 * th + tilt;
+        var zi = 1000 - Math.round(Math.abs(k) * 10);
+        if (ringV > 0) {
+          var th2 = ((k * 360 / N + 180) % 360 + 360) % 360 - 180, a = th2 * Math.PI / 180, Rr = Math.max(S * 1.3, N * S * 1.1 / (2 * Math.PI));
+          var xr = Rr * Math.sin(a) - (S / 2) * Math.cos(a), zr = Rr * Math.cos(a) - Rr + (S / 2) * Math.sin(a);
+          var e = ringV * ringV * (3 - 2 * ringV);
+          x = x + (xr - x) * e; z = z + (zr - z) * e; rot = rot + (th2 - rot) * e;
+          if (e > .5) zi = 2000 + Math.round(Rr * Math.cos(a) + (S / 2) * Math.sin(a));
+        }
         r.rot = rot; var cr = Math.abs(Math.cos(rot * Math.PI / 180));
         r.el.style.setProperty('--fs', ((1 - cr) * .22).toFixed(3));   // gentle, even: no dark band at the fold
         r.el.style.setProperty('--es', (cr * .22).toFixed(3));
-        r.el.style.zIndex = 1000 - Math.round(Math.abs(k) * 10);
+        r.el.style.zIndex = zi;
         r.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (-S / 2).toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateY(' + rot.toFixed(2) + 'deg)';
       });
-      var settled = !active && Math.abs(target - scroll) < .3 && Math.abs(openTo - open) < .002 && Math.abs(vel) < .05;
+      var settled = !RING && ringV === 0 && !active && Math.abs(target - scroll) < .3 && Math.abs(openTo - open) < .002 && Math.abs(vel) < .05;
       if (!settled) kick();
     }
     function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 
     function setOpen(v) {
-      pin = Math.max(0, Math.min(1, v));
-      document.querySelectorAll('.mu-view button').forEach(function (b) { b.setAttribute('aria-pressed', String((+b.dataset.open) === Math.round(pin))); });
+      var wantRing = v === 2;
+      if (wantRing) { RING = true; pin = 1; }
+      else {
+        if (RING) { var per = N * U(), off = Math.round(target / per) * per; target -= off; scroll -= off; RING = false; }
+        pin = Math.max(0, Math.min(1, v));
+      }
+      document.querySelectorAll('.mu-view button').forEach(function (b) { b.setAttribute('aria-pressed', String(RING ? (+b.dataset.open) === 2 : (+b.dataset.open) === Math.round(pin))); });
       target = clampScroll(target); kick();
     }
     document.querySelectorAll('.mu-view button').forEach(function (b) { b.addEventListener('click', function () { setOpen(+b.dataset.open); }); });
