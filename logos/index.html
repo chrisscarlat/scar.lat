@@ -317,6 +317,12 @@
     @keyframes liL { 0%,18% { opacity: .25; } 28%,42% { opacity: 1; } 52%,100% { opacity: .25; } }
     @keyframes liR { 0%,52% { opacity: .25; } 62%,72% { opacity: 1; } 82%,100% { opacity: .25; } }
     @media (prefers-reduced-motion: reduce) { .li-art .hg, .li-art .tg-l, .li-art .tg-r { animation: none; } }
+    /* like buttons only on hover, unless that logo is already liked or disliked */
+    @media (hover: hover) {
+      .lg-item[data-vote=""] .lg-vote, .lg-item:not([data-vote]) .lg-vote { opacity: 0; transition: opacity .25s; }
+      .lg-item[data-vote=""]:hover .lg-vote, .lg-item[data-vote=""] .lg-vote:focus-within,
+      .lg-item:not([data-vote]):hover .lg-vote { opacity: 1; }
+    }
   </style>
 
 	<link rel="canonical" href="https://scar.lat/logos/">
