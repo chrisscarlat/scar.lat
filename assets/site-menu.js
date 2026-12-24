@@ -110,7 +110,8 @@
       'opacity:0;pointer-events:none;transform:translateY(20px) scale(.95);transition:opacity .3s ease,transform .3s ease}' +
     '.sc-open .sc-panel{opacity:1;pointer-events:all;transform:none}' +
     '.sc-panel iframe{width:100%;height:100%;border:0;display:block;background:transparent}' +
-    '@media (max-width:768px){.sc-toggle{width:56px;height:56px}.sc-panel{top:68px}}';
+    '.sm-panel .sc-toggle{position:static;flex:none;width:64px;height:64px;margin:18px auto 6px;display:block}' +
+    '@media (max-width:768px){.sc-toggle{width:56px;height:56px}.sc-panel{top:68px}.sm-panel .sc-toggle{width:60px;height:60px}}';
   var chatBtn = document.createElement('button');
   chatBtn.type = 'button';
   chatBtn.className = 'sc-toggle';
@@ -121,7 +122,8 @@
   chatPanel.setAttribute('role', 'dialog');
   chatPanel.setAttribute('aria-label', 'Chat with Chris');
   document.body.appendChild(chatPanel);
-  document.body.appendChild(chatBtn);
+  // the chat face lives only inside the open menu, above the footer links
+  var foot = panel.querySelector('.sm-foot'); panel.insertBefore(chatBtn, foot);
   function setChat(open) {
     if (open && !chatPanel.firstChild) {
       var f = document.createElement('iframe');
