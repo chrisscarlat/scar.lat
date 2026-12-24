@@ -108,3 +108,10 @@
 /* home captions: two lines, brand and what I did on the first, city and year and industry on the second */
 .line:has(> .cap-r) { display: flex !important; justify-content: space-between; align-items: baseline; gap: 14px; }
 .cap-r { text-align: right; flex: 0 1 auto; }
+
+/* home logo wall: grey at rest; on hover a little bigger and black; leaving fades slowly back to grey over 2 s */
+html #hero #images .item-image.logo-item img { opacity: .34; transform: scale(.84) translateZ(0) !important; transition: opacity 2s ease-in-out, transform 2s ease-in-out !important; }
+html #hero #images .item-image.logo-item:hover img { opacity: 1; transform: scale(.98) translateZ(0) !important; transition: opacity .3s ease-out, transform .3s ease-out !important; }
+html #hero #images .item-image.logo-item img[src*="client-impact-hub"]:hover, html #hero #images .item-image.logo-item:hover img[src*="client-impact-hub"] { transform: scale(.56) translateZ(0) !important; }
+@media (prefers-reduced-motion: reduce) { html #hero #images .item-image.logo-item img { transition: none !important; } }
+html #hero #images .item-image.logo-item img[src*="client-impact-hub"] { transform: scale(.5) translateZ(0) !important; }
