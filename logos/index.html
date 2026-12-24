@@ -907,8 +907,10 @@
       castVote(LOGOS[order[pos]], v, false); showPoints(true); ask(LOGOS[order[pos]], v);
       var dir = v === 'like' ? 1 : -1;
       c.querySelector('.stamp.' + (v === 'like' ? 'like' : 'nope')).style.opacity = 1;
-      c.style.transition = 'transform .5s cubic-bezier(.22,1,.36,1), opacity .45s ease';
-      c.style.transform = 'translate(' + dir * window.innerWidth * 1.2 + 'px, -20px)';
+      c.style.transition = 'transform .55s cubic-bezier(.22,1,.36,1), opacity .5s ease';
+      var endRot = dragging || dragV ? Math.max(18, Math.abs(rotNow) + 10) * (rotNow ? Math.sign(rotNow) : dir) : dir * 18;
+      c.style.transform = 'translate(' + dir * window.innerWidth * 1.25 + 'px, ' + (dragVy * 1.4 - 24).toFixed(0) + 'px) rotate(' + endRot.toFixed(0) + 'deg)';
+      dragV = 0; dragVy = 0; rotNow = 0;
       c.style.opacity = 0;
       setTimeout(function () { pos++; renderDeck(); }, 380);
     }
@@ -916,16 +918,19 @@
     $('.deck-btns .vote-no').addEventListener('click', function () { fling('dislike'); });
 
     var sx = 0, sy = 0, dx = 0, dragging = false, locked = null;
-    var dragT = 0, dragV = 0, dragC = null, dragRaf = 0;
+    var dragT = 0, dragV = 0, dragTy = 0, dragVy = 0, dragC = null, dragRaf = 0, grab = 0, lastX = 0, lastT = 0, vx = 0, rotNow = 0;
+    // the card turns around where you hold it: grab it high and pull right, it leans right; grab it low, it swings the other way
+    function tiltFor(x) { return Math.max(-28, Math.min(28, x * .11)) * Math.max(-1, Math.min(1, .45 - grab * 1.7)); }
     function dragStep() {
       dragRaf = 0; if (!dragging || !dragC) return;
-      dragV += (dragT - dragV) * .28;
-      dragC.style.transform = 'translateX(' + dragV.toFixed(1) + 'px)';
-      if (Math.abs(dragT - dragV) > .3) dragRaf = requestAnimationFrame(dragStep);
+      dragV += (dragT - dragV) * .3; dragVy += (dragTy - dragVy) * .3;
+      rotNow = tiltFor(dragV);
+      dragC.style.transform = 'translate(' + dragV.toFixed(1) + 'px,' + dragVy.toFixed(1) + 'px) rotate(' + rotNow.toFixed(2) + 'deg)';
+      if (Math.abs(dragT - dragV) > .3 || Math.abs(dragTy - dragVy) > .3) dragRaf = requestAnimationFrame(dragStep);
     }
     stack.addEventListener('touchstart', function (e) {
       if (!topCard() || pos >= order.length) return;
-      var t = e.touches[0]; sx = t.clientX; sy = t.clientY; dx = 0; dragV = 0; dragT = 0; dragging = true; locked = null;
+      var t = e.touches[0]; sx = t.clientX; sy = t.clientY; dx = 0; dragV = 0; dragT = 0; dragVy = 0; dragTy = 0; vx = 0; lastT = 0; lastX = t.clientX; var cr = topCard().getBoundingClientRect(); grab = (t.clientY - (cr.top + cr.height / 2)) / cr.height; dragging = true; locked = null;
       topCard().style.transition = 'none';
     }, { passive: true });
     stack.addEventListener('touchmove', function (e) {
@@ -936,7 +941,7 @@
       e.preventDefault();
       dx = mx;
       var c = topCard();
-      dragT = dx; dragC = c; if (!dragRaf) dragRaf = requestAnimationFrame(dragStep);
+      dragT = dx; dragTy = my * .7; var nowT = performance.now(); if (lastT) vx = (t.clientX - lastX) / Math.max(1, nowT - lastT); lastX = t.clientX; lastT = nowT; dragC = c; if (!dragRaf) dragRaf = requestAnimationFrame(dragStep);
       var p = Math.min(1, Math.abs(dx) / 90);
       c.querySelector('.stamp.like').style.opacity = dx > 0 ? p : 0;
       c.querySelector('.stamp.nope').style.opacity = dx < 0 ? p : 0;
@@ -944,7 +949,8 @@
     function endDrag() {
       if (!dragging) return; dragging = false;
       var c = topCard(); if (!c) return;
-      if (locked === 'x' && Math.abs(dx) > 90) { fling(dx > 0 ? 'like' : 'dislike'); return; }
+      if (locked === 'x' && (Math.abs(dx) > 90 || (Math.abs(vx) > .6 && Math.abs(dx) > 28))) { fling(dx > 0 ? 'like' : 'dislike'); return; }
+      dragV = 0; dragVy = 0; rotNow = 0;
       c.style.transition = 'transform .6s cubic-bezier(.22,1,.36,1)';
       c.style.transform = '';
       c.querySelectorAll('.stamp').forEach(function (s) { s.style.opacity = 0; });
