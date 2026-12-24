@@ -351,6 +351,15 @@ window.CASE_STUDIES = {
     "text": "Drag the slider to compare. Next came a brand library. We chose purple, a noble colour that stands apart in finance, and aimed for a Rent with Grover button as recognisable as Pay with PayPal. Sign-in and registration got it first."
    },
    {
+    "title": "A louder take: Grover in pink",
+    "images": [
+     "./img/grover/mockup-boxes.webp",
+     "./img/grover/mockup-billboard.webp",
+     "./img/grover/mockup-app.webp"
+    ],
+    "text": "An exploration of the same ring and wordmark in a bolder, pink and fuchsia world: shipping boxes, an out-of-home poster and the app. Concept mockups made with AI from the final logo."
+   },
+   {
     "title": "Rebuilding the checkout",
     "images": [
      "compare:./img/grover/checkout-ordersummary-before.webp|./img/grover/checkout-ordersummary-after.webp",
@@ -1738,6 +1747,15 @@ window.CASE_STUDIES = {
      "./case-studies/aleph-alpha/brand-mockups.jpg"
     ],
     "text": "Keynote templates for talks and investor meetings, and the brand applied to merchandise, stationery and packaging."
+   },
+   {
+    "title": "A calmer palette: dark green and lemon",
+    "images": [
+     "./case-studies/aleph-alpha/mockup-server.webp",
+     "./case-studies/aleph-alpha/mockup-stationery.webp",
+     "./case-studies/aleph-alpha/mockup-stage.webp"
+    ],
+    "text": "An exploration for the same mark in a quieter, more sovereign palette: deep forest green, cool greys and a soft light lemon instead of electric lime. Concept mockups made with AI from the final logo: a data centre rack, stationery and a keynote stage."
    },
    {
     "title": "A new website",
