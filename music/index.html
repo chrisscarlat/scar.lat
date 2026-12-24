@@ -79,7 +79,8 @@
     .dt.on .dt-bg { opacity: 1; }
     .dt.closing .dt-bg { opacity: 0; }
     .dt.closing .dt-scan, .dt.closing .dt-body, .dt.closing .dt-close, .dt.closing .dt-esc, .dt.closing .dt-scrollhint, .dt.closing .dt-card { opacity: 0; transition: opacity .25s; pointer-events: none; }
-    .dt-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    .dt { overflow: hidden; touch-action: pan-y; }
+    .dt-scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; overscroll-behavior-x: none; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
     .dt-hero { position: sticky; top: 0; z-index: 4; height: 100vh; height: 100svh; display: flex; align-items: center; justify-content: center; perspective: 1600px; pointer-events: none; }
     .dt-pack { position: relative; width: calc(var(--D) * var(--ar, 1)); height: var(--D); transform-style: flat; perspective: 1600px; transform-origin: 50% 0; will-change: transform; }
     .dt-cover { position: absolute; inset: 0; z-index: 2; --s: var(--D); transform-origin: 0 50%; transform-style: preserve-3d;
@@ -279,7 +280,8 @@
     .dt-vinyl { opacity: 0; }
     .dt.out .dt-vinyl { opacity: 1; transition: transform 1.15s cubic-bezier(.22,.8,.24,1) .95s, opacity .01s linear .95s; }
     .dt-scrollhint { position: absolute; white-space: nowrap; left: 50%; bottom: 26px; transform: translateX(-50%); font-size: 12px; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .08em; transition: opacity .3s; }
-    body.dt-open { overflow: hidden; }
+    body.dt-open { overflow: hidden; touch-action: pan-y; }
+    html:has(body.dt-open) { overflow-x: hidden; overscroll-behavior-x: none; }
     body.dt-open .sm-frame { display: none !important; }
 
     @media (max-width: 720px) {
@@ -594,7 +596,7 @@
     // ---- detail ----
     var dt = document.querySelector('.dt'), sc = dt.querySelector('.dt-scroll'), pack = dt.querySelector('.dt-pack'),
         cov = dt.querySelector('.dt-cover'), vin = dt.querySelector('.dt-vinyl'), hint = dt.querySelector('.dt-scrollhint'), cur = -1, opener = null;
-    function D(a) { return Math.round(Math.max(160, Math.min(innerWidth * (a && a.gate ? (a.card ? .31 : .34) : a && a.card ? .5 : .56), innerHeight * .5, 460))); } // sleeve + rolled-out vinyl stay on screen
+    function D(a) { return Math.round(Math.max(170, Math.min(innerWidth * (a && a.gate ? (a.card ? .33 : .37) : a && a.card ? .55 : .6), innerHeight * .56, 540))); } // sleeve + rolled-out vinyl stay on screen
     function openRec(i) {
       var a = ALBUMS[i]; cur = i; opener = recs[i].el;
       var d = D(a); if (a.aspect) d = Math.round(d / Math.sqrt(a.aspect));
