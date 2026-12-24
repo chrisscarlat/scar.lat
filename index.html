@@ -716,6 +716,32 @@
         });
       }
 
+      // Logo points claim (sent from /logos/ through the chat panel): same send options as an inquiry
+      function showClaim(subject, text, label) {
+        state = 'done';
+        addMessage(label || ('I\u2019d like to claim: ' + subject), 'user');
+        const html = `
+          <p style="margin-bottom:10px;">Lovely, thank you! Check the message below, edit it if you like, and choose how to send it to me.</p>
+          <textarea id="claim-summary" style="width:100%;height:130px;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:12px;font-family:inherit;resize:none;margin-bottom:12px;"></textarea>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button id="cl-wa" style="flex:1;padding:12px;background:#25D366;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">\ud83d\udcf1 WhatsApp</button>
+            <button id="cl-em" style="flex:1;padding:12px;background:#333;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">\ud83d\udce7 Email</button>
+            <button id="cl-tg" style="flex:1;padding:12px;background:#0088cc;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">\u2708\ufe0f Telegram</button>
+            <button id="cl-sms" style="flex:1;padding:12px;background:#007bff;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">\ud83d\udcac SMS</button>
+          </div>`;
+        setTimeout(() => addMessageTyping(html, true, () => {
+          const ta = document.getElementById('claim-summary'); ta.value = text;
+          const val = () => ta.value;
+          document.getElementById('cl-wa').addEventListener('click', () => { window.open('https://wa.me/491705958989?text=' + encodeURIComponent(val()), '_blank'); });
+          document.getElementById('cl-em').addEventListener('click', () => { (window.top || window).location.href = 'mailto:chris@scar.lat?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(val()); });
+          document.getElementById('cl-tg').addEventListener('click', () => { window.open('https://t.me/share/url?url=https://scar.lat&text=' + encodeURIComponent(val()), '_blank'); });
+          document.getElementById('cl-sms').addEventListener('click', () => { window.location.href = 'sms:+491705958989?body=' + encodeURIComponent(val()); });
+        }), 350);
+      }
+      window.addEventListener('message', (e) => {
+        if (e.origin === location.origin && e.data && e.data.type === 'scar-chat-claim') showClaim(e.data.subject || 'Logo points reward', e.data.text || '', e.data.label);
+      });
+
       // "don't know", "no idea", "skip", "nothing", "no" … → reassure instead of "Love it!"
       function isUnsure(t) {
         const l = t.toLowerCase().replace(/[’']/g, '').trim();
