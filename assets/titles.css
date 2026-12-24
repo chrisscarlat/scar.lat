@@ -71,7 +71,7 @@
 .zoom-cursor .zc-count, .zoom-prog, .gravity-btn, .cmp .cmp-tag, .cs-cmp .cmp-tag, .why .w-claim, .mu-view, .mu-view button, .ar-tag, .dt-scan, .dt-arplay, .dt-close, .zoom-close, .wk-x, .cd-cta-btn { background: transparent !important; }
 .zoom-cursor .zc-count, .gravity-btn, .cmp .cmp-tag, .cs-cmp .cmp-tag, .why .w-claim, .ar-tag, .cd-cta-btn { color: #fff !important; mix-blend-mode: difference; }
 .gravity-btn, .cd-cta-btn { border: 1px solid #fff !important; }
-.zoom-prog { border-top: 1px solid currentColor; padding: 9px 0 0 !important; }
+.zoom-prog { border-top: 0 !important; padding: 0 !important; }
 .mu-view button.on, .mu-view button[aria-pressed="true"], .lg-switch button.on, .lg-switch button[aria-pressed="true"] { background: transparent !important; text-decoration: underline; text-underline-offset: 4px; }
 
 /* the name in the top-left is always just SCARLAT */
