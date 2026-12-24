@@ -56,8 +56,6 @@
       '.sc-lang button:hover,.sc-lang button.on{opacity:1}.sc-lang button.on{text-decoration:underline;text-underline-offset:4px}' +
       'footer .sc-lang{justify-content:center;margin-top:18px}.sm-foot .sc-lang{margin-top:6px}';
     document.head.appendChild(css);
-    var host = document.querySelector('.sm-foot') || document.querySelector('body > footer, footer');
-    if (host) host.appendChild(row());
     mark(saved);
     if (saved !== 'en') set(saved);
   }
