@@ -65,7 +65,7 @@
 <script src="/assets/case.js" defer></script>
   <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">
   <script src="/assets/reveal.js?v=20261223b" defer></script>
-<link rel="stylesheet" href="/assets/titles.css?v=20261223q">
+<link rel="stylesheet" href="/assets/titles.css?v=20261223r">
 <script src="/assets/aleph3d.js?v=3" defer></script>
 </head>
 <body>
@@ -1478,6 +1478,35 @@
     .why-th { display: block; width: 100%; height: 120px; margin-bottom: 10px; background: rgba(128,128,128,.12); overflow: hidden; }
     .why-th img, .why-th video { width: 100%; height: 100%; object-fit: contain; display: block; }
     .why-th:empty { display: none; }
+
+    /* like / dislike + scroll card: black, white content, top centre, first three case studies */
+    .vh-card { position: fixed; z-index: 100032; left: 50%; top: 12px; translate: -50% 0; width: min(360px, calc(100vw - 24px)); box-sizing: border-box; padding: 18px 20px 14px; background: #000; color: #fff; border-radius: 16px; font: 400 13px/1.45 Geist, Helvetica, Arial, sans-serif; box-shadow: 0 18px 50px rgba(0,0,0,.35); opacity: 0; transform: translateY(-14px); pointer-events: none; transition: opacity .4s ease, transform .4s ease; }
+    .vh-card.on { opacity: 1; transform: none; pointer-events: auto; }
+    .vh-card .vh-x { position: absolute; right: 10px; top: 6px; border: 0; background: none; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+    .vh-pg { display: none; } .vh-pg.on { display: block; }
+    .vh-pg b { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+    .vh-pg p { margin: 0 0 6px; opacity: .9; }
+    .vh-ill { display: block; width: 100%; height: auto; margin: 4px 0 8px; }
+    .vh-btns { display: flex; gap: 12px; }
+    .vh-btns button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; border: 0; border-radius: 999px; color: #fff; font: 700 14px/1 Geist, Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: transform .2s ease; }
+    .vh-btns button:hover { transform: scale(1.04); }
+    .vh-btns button svg { width: 24px; height: 24px; }
+    .vh-btns .vh-no { background: #e11d48; } .vh-btns .vh-yes { background: #15803d; }
+    .vh-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+    .vh-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.35); cursor: pointer; } .vh-dots i.on { background: #fff; }
+    .vh-move { animation: vhMove 4.2s ease-in-out infinite; transform-box: fill-box; }
+    @keyframes vhMove { 0%, 8% { transform: translateX(0); } 30% { transform: translateX(-70px); } 46% { transform: translateX(-70px); } 62% { transform: translateX(0); } 80% { transform: translateX(70px); } 92%, 100% { transform: translateX(0); } }
+    .vh-no circle, .vh-yes circle { transform-box: fill-box; transform-origin: center; }
+    .vh-ill .vh-no { animation: vhNo 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .vh-ill .vh-yes { animation: vhYes 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes vhNo { 0%, 20% { transform: scale(.7); opacity: .35; } 32%, 46% { transform: scale(1.25); opacity: 1; } 58%, 100% { transform: scale(.7); opacity: .35; } }
+    @keyframes vhYes { 0%, 66% { transform: scale(.7); opacity: .35; } 82%, 92% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(.7); opacity: .35; } }
+    .vh-sc { animation: vhSc 3.6s ease-in-out infinite; } @keyframes vhSc { 0%, 15% { transform: translateY(0); } 55%, 80% { transform: translateY(-62px); } 100% { transform: translateY(0); } }
+    .vh-hand2 { animation: vhHand 3.6s ease-in-out infinite; } @keyframes vhHand { 0%, 15% { transform: translate(284px, 50px) scale(.8); } 55%, 80% { transform: translate(284px, 98px) scale(.8); } 100% { transform: translate(284px, 50px) scale(.8); } }
+    body.zoom-mode .swipe-hint, body.cs-open .vh-card { display: none !important; }
+    body.zoom-mode .chat-widget, body.cs-open .chat-widget { opacity: 0 !important; pointer-events: none !important; visibility: hidden; }
+    .story-tip { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { .vh-move, .vh-sc, .vh-hand2, .vh-ill .vh-no, .vh-ill .vh-yes { animation: none; } }
     .vote-hint { position: fixed; z-index: 100031; left: 50%; top: 64px; translate: -50% 0; width: 280px; padding: 14px 16px 14px; background: #fff; color: #16161a; border: 1px solid #16161a; font: 400 13px/1.4 Geist, Helvetica, Arial, sans-serif; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
     .vote-hint.on { opacity: 1; pointer-events: auto; }
     .vote-hint b { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
@@ -1968,17 +1997,49 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
 
       // ---- a small closable note, once: you can like / dislike each design item and tell me why ----
       var hint = document.createElement('div');
-      hint.className = 'vote-hint notranslate'; hint.setAttribute('translate', 'no'); hint.setAttribute('role', 'note');
-      hint.innerHTML = '<button type="button" class="vh-x" aria-label="Close note">×</button><b>Like or dislike</b><p>Every design item can be liked or disliked with the two buttons on the right. Then tell me why, in one line. It helps me a lot.</p><div class="vh-ic">' + DOWN + UP + '</div>';
+      hint.className = 'vh-card notranslate'; hint.setAttribute('translate', 'no'); hint.setAttribute('role', 'note');
+      var ILL1 = '<svg class="vh-ill" viewBox="0 0 320 150" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<g class="vh-no"><circle cx="36" cy="75" r="26" fill="#e11d48" stroke="none"/>' + DOWN.replace('<svg ', '<svg x="20" y="59" width="32" height="32" style="color:#fff" ') + '</g>' +
+        '<g class="vh-yes"><circle cx="284" cy="75" r="26" fill="#15803d" stroke="none"/>' + UP.replace('<svg ', '<svg x="268" y="59" width="32" height="32" style="color:#fff" ') + '</g>' +
+        '<path d="M78 40h-16M62 40l6-5M62 40l6 5M242 40h16M258 40l-6-5M258 40l6 5" stroke-dasharray="3 4"/>' +
+        '<g class="vh-move"><rect x="110" y="30" width="100" height="76" rx="6" fill="#000"/><path d="M118 98l24-30 16 18 12-12 28 24z"/><circle cx="184" cy="52" r="7"/>' +
+        '<g transform="translate(160 96) scale(.9)"><g class="hd"><path d="M-9 14c-8-6-14-14-12-20 2-4 7-3 11 2l0-30c0-4 7-4 7 0l0 20 0-24c0-4 7-4 7 0l0 24 0-21c0-4 7-4 7 0l0 22 0-16c0-4 7-4 7 0l0 30c0 14-6 22-14 26l-14 0c-3-3-6-6-9-9z" fill="#000" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g></g></g></svg>';
+      var ILL2 = '<svg class="vh-ill" viewBox="0 0 320 150" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<g class="vh-sc"><rect x="70" y="10" width="180" height="56" rx="5"/><path d="M80 52l30-24 20 16 16-12 34 20z"/><rect x="70" y="80" width="180" height="60" rx="5" stroke-dasharray="4 4"/><path d="M84 96h100M84 108h140M84 120h80"/></g>' +
+        '<g class="vh-ar"><path d="M160 150v-0M284 40v70M284 110l-7-8M284 110l7-8"/></g>' +
+        '<g transform="translate(284 62) scale(.8)" class="vh-hand2"><g class="hd"><path d="M-9 14c-8-6-14-14-12-20 2-4 7-3 11 2l0-30c0-4 7-4 7 0l0 20 0-24c0-4 7-4 7 0l0 24 0-21c0-4 7-4 7 0l0 22 0-16c0-4 7-4 7 0l0 30c0 14-6 22-14 26l-14 0c-3-3-6-6-9-9z" fill="#000" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g></g></svg>';
+      hint.innerHTML = '<button type="button" class="vh-x" aria-label="Close note">×</button>' +
+        '<div class="vh-pg on" data-pg="1"><b>Like or dislike</b><p>Drag the image right to like it, left to dislike it. Or tap a button. Then tell me why in one line, it helps me a lot.</p>' + ILL1 +
+          '<div class="vh-btns"><button type="button" class="vh-no" data-v="dislike">' + DOWN + '<span>Dislike</span></button><button type="button" class="vh-yes" data-v="like">' + UP + '<span>Like</span></button></div></div>' +
+        '<div class="vh-pg" data-pg="2"><b>Want more?</b><p>Scroll down (swipe up on a phone) to open the case study, where each project is explained in more detail.</p>' + ILL2 + '</div>' +
+        '<div class="vh-dots"><i class="on"></i><i></i></div>';
       document.body.appendChild(hint);
-      function hintHide() { hint.classList.remove('on'); try { localStorage.setItem('scar-vote-hint', '1'); } catch (e) {} }
+      var hintPg = 1, hintTimer = 0;
+      function hintGo(n) {
+        hintPg = n;
+        [].forEach.call(hint.querySelectorAll('.vh-pg'), function (el) { el.classList.toggle('on', +el.dataset.pg === n); });
+        [].forEach.call(hint.querySelectorAll('.vh-dots i'), function (el, i) { el.classList.toggle('on', i === n - 1); });
+      }
+      function hintHide() { clearTimeout(hintTimer); hint.classList.remove('on'); }
+      function hintShow() {
+        var n = 0; try { n = +(localStorage.getItem('scar-hint-n') || 0); } catch (er) {}
+        if (n >= 3) return;
+        try { localStorage.setItem('scar-hint-n', String(n + 1)); } catch (er) {}
+        hintGo(1);
+        setTimeout(function () { if (!zoom.active) return; hint.classList.add('on');
+          hintTimer = setTimeout(function () { if (hint.classList.contains('on') && window.ScarSheet && window.ScarSheet.has()) hintGo(2); }, 6500);
+          hintTimer = setTimeout(hintHide, 14000); }, 1200);
+      }
       hint.querySelector('.vh-x').addEventListener('click', function (e) { e.stopPropagation(); hintHide(); });
-      document.addEventListener('scar:zoom', function (e) {
-        if (!(e.detail && e.detail.open)) { hint.classList.remove('on'); return; }
-        var seen = false; try { seen = localStorage.getItem('scar-vote-hint') === '1'; } catch (er) {}
-        if (!seen && window.innerWidth > 768) setTimeout(function () { if (zoom.active) hint.classList.add('on'); }, 1400);
+      [].forEach.call(hint.querySelectorAll('.vh-btns button'), function (b) {
+        b.addEventListener('click', function (e) { e.stopPropagation(); castVote(b.dataset.v, true); if (window.ScarSheet && window.ScarSheet.has()) hintGo(2); else hintHide(); });
       });
-      vbar.addEventListener('click', function () { if (hint.classList.contains('on')) hintHide(); });
+      [].forEach.call(hint.querySelectorAll('.vh-dots i'), function (d, i) { d.addEventListener('click', function () { hintGo(i + 1); }); });
+      document.addEventListener('scar:zoom', function (e) {
+        if (!(e.detail && e.detail.open)) { hintHide(); return; }
+        hintShow();
+      });
+      document.addEventListener('scar:sheet', hintHide);
 
       // Custom zoom-out cursor + info tooltip
       var cur = document.createElement('div');
@@ -2431,7 +2492,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         if (!sw.on) return false;
         var s = zoom.Z * zoom.userScale, L = zoom.layer.style;
         L.transition = 'none';
-        L.transform = 'translateX(' + (sw.dx / s) + 'px) rotate(' + (sw.dx * 0.05) + 'deg)';
+        L.transform = 'translateX(' + (sw.dx / s) + 'px)';
         showStamp(sw.dx > 0 ? 'like' : 'dislike', Math.min(1, Math.abs(sw.dx) / SWIPE_PX));
         return true;
       }
@@ -2446,14 +2507,14 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         zoom.swiped = performance.now();
         var L = zoom.layer.style, s = zoom.Z * zoom.userScale;
         if (Math.abs(s0.dx) < SWIPE_PX) { // not far enough: spring back
-          L.transition = 'transform .3s cubic-bezier(.34,1.56,.64,1)'; L.transform = ''; stamp.style.opacity = 0;
+          L.transition = 'transform .25s ease-out'; L.transform = ''; stamp.style.opacity = 0;
           return;
         }
         var dir = s0.dx > 0 ? 1 : -1;
         castVote(dir > 0 ? 'like' : 'dislike', false);
         showStamp(dir > 0 ? 'like' : 'dislike', 1);
         L.transition = 'transform .32s ease-in, opacity .32s ease-in';
-        L.transform = 'translateX(' + (dir * window.innerWidth / s) + 'px) rotate(' + (dir * 18) + 'deg)';
+        L.transform = 'translateX(' + (dir * window.innerWidth / s) + 'px)';
         L.opacity = '0';
         setTimeout(function () {
           stamp.style.opacity = 0;

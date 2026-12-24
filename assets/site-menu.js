@@ -162,3 +162,4 @@
     [panel, frame, overlay, chatBtn, chatPanel].forEach(function (el) { el.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
   });
 })();
+(function(){var s=document.createElement('script');s.src='/assets/translate.js?v=1';s.defer=true;document.head.appendChild(s);})();
