@@ -34,7 +34,7 @@
     '.ck-ok{border:0;border-radius:999px;background:#fff;color:#000;font:600 12px/1 Inter,Helvetica,Arial,sans-serif;padding:10px 18px;cursor:pointer}' +
     '.ck-ok:hover{background:#e8e8e8}' +
     '.ck-no{color:#fff;opacity:.75;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ck-no:hover{opacity:1}' +
-    '@media (max-width:600px){.ck-bar{left:12px;right:12px;bottom:98px;max-width:none;flex-wrap:wrap}.ck-txt{flex:1 1 calc(100% - 60px)}.ck-act{width:100%;justify-content:flex-end}}';
+    '@media (max-width:600px){.ck-bar{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:none;flex-wrap:wrap}.ck-txt{flex:1 1 calc(100% - 60px)}.ck-act{width:100%;justify-content:flex-end}}';
   document.head.appendChild(css);
 
   var R = 20, C = 2 * Math.PI * R;
