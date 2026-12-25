@@ -1476,6 +1476,16 @@ button:hover > .tg circle { transform: scale(1.35); }
     .header-lang:focus-within .header-lang-list button:not(.active) { opacity: .55; }
     .header-lang-list button:not(.active):hover { opacity: 1 !important; }
     .header-lang .header-lang-list button.active { opacity: 1 !important; font-weight: 700; }
+    /* phones: the language switch is a drop-down — tap the letter, pick a language by name */
+    @media (max-width: 768px) {
+      .frame.lang-open { mix-blend-mode: normal; color: #000; z-index: 100040; }
+      .header-lang:not(.open) .header-lang-list button:not(.active) { display: none !important; }
+      .header-lang.open .header-lang-list { top: calc(100% + 12px); right: -8px; transform: none; flex-direction: column; align-items: stretch; gap: 0; min-width: 150px; padding: 6px 0; background: #fff; color: #000; border: 1px solid rgba(0,0,0,.2); border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.28); mix-blend-mode: normal; }
+      html.dark .header-lang.open .header-lang-list { background: #1b1b20; color: #f0f0f2; border-color: rgba(255,255,255,.25); }
+      .header-lang.open .header-lang-list button { display: block !important; max-width: none !important; margin: 0 !important; padding: 12px 18px !important; opacity: .7 !important; text-align: left; font-size: 14px; color: inherit !important; }
+      .header-lang.open .header-lang-list button.active { opacity: 1 !important; font-weight: 700; }
+      .header-lang.open .header-lang-list .lang-lr { max-width: none !important; opacity: 1 !important; }
+    }
     .lang-l1, .lang-lr { display: inline-block; vertical-align: bottom; }
     .lang-lr {
       max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0;
@@ -2824,6 +2834,17 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       document.querySelectorAll('.header-lang-list button').forEach(function (btn) {
         btn.addEventListener('click', function (e) { applyLang(btn.dataset.lang, evPoint(e, btn)); });
       });
+      (function () {
+        var hl = document.getElementById('headerLang'); if (!hl) return;
+        var mq = window.matchMedia('(max-width: 768px)');
+        hl.addEventListener('click', function (e) {
+          if (!mq.matches) return;
+          if (!hl.classList.contains('open')) { e.stopPropagation(); e.preventDefault(); hl.classList.add('open'); document.querySelector('.frame').classList.add('lang-open'); }
+          else setTimeout(function () { hl.classList.remove('open'); document.querySelector('.frame').classList.remove('lang-open'); }, 0);
+        }, true);
+        document.addEventListener('click', function (e) { if (!e.target.closest('#headerLang')) { hl.classList.remove('open'); document.querySelector('.frame').classList.remove('lang-open'); } });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { hl.classList.remove('open'); document.querySelector('.frame').classList.remove('lang-open'); } });
+      })();
       document.querySelectorAll('.menu-lang button').forEach(function (btn) {
         btn.addEventListener('click', function (e) { applyLang(btn.dataset.lang, evPoint(e, btn)); });
       });

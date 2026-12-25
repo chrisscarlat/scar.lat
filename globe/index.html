@@ -39,8 +39,8 @@
     .g-cap sup { font-size: 8px; font-weight: 600; letter-spacing: 0; color: #c9c9c4; vertical-align: baseline; position: relative; top: -.7em; line-height: 1; margin-left: -2px; }
     .g-cap b .n { display: none; } .g-cap.near b .c { display: none; } .g-cap.near b .n { display: inline; letter-spacing: .06em; }
     .g-cap i { font-style: normal; font-size: 8.5px; font-weight: 700; color: #fff; background: #e8222b; border-radius: 6px; padding: 2px 5px; letter-spacing: 0; text-shadow: none; align-self: center; margin-left: 2px; }
-    .gl-view { position: fixed; z-index: 40; left: 50%; top: 66px; transform: translateX(-50%); display: flex; gap: 22px; }
-    .gl-view button { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 4px 0; border-bottom: 1px solid transparent; opacity: .55; }
+    .gl-view { position: fixed; z-index: 40; left: calc(50% + 44px); top: 10px; display: flex; gap: 6px; }
+    .gl-view button { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 4px 0; border-bottom: 1px solid transparent; opacity: .55; }
     .gl-view button.on { opacity: 1; border-bottom-color: currentColor; }
     body.v-list .gl-wrap { display: none; }
     body:not(.v-list) .gl-list { display: none; }
@@ -106,7 +106,7 @@
   <main>
     <section class="gl-wrap" aria-labelledby="gl-h">
       <div id="globe" aria-describedby="gl-d"></div>
-      <div class="gl-view" role="group" aria-label="View"><button type="button" class="on" data-v="globe">Globe</button><button type="button" data-v="list">List</button></div>
+      <div class="gl-view" role="group" aria-label="View"><button type="button" class="on" data-v="globe" aria-label="Globe view" title="Globe"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3 3.2-3 14.8 0 18M12 3c3 3.2 3 14.8 0 18"/></svg></button><button type="button" data-v="list" aria-label="List view" title="List"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.500" cy="6" r="1"/><circle cx="4.500" cy="12" r="1"/><circle cx="4.500" cy="18" r="1"/></svg></button></div>
       <div class="gl-top"><h1 id="gl-h">Projects on the globe</h1><p id="gl-d">Only cities where I have made a project. Drag to turn, tap a city to see what was made there.</p></div>
       <p class="gl-hint">Drag · scroll to zoom</p>
     </section>
