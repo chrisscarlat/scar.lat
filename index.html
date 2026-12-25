@@ -1519,7 +1519,7 @@ button:hover > .tg circle { transform: scale(1.35); }
     .why-th:empty { display: none; }
 
     /* like / dislike + scroll card: black, white content, top centre, first three case studies */
-    .vh-card { position: fixed; z-index: 100032; left: 50%; top: 12px; translate: -50% 0; width: min(360px, calc(100vw - 24px)); box-sizing: border-box; padding: 18px 20px 14px; background: #000; color: #fff; border-radius: 16px; font: 400 13px/1.45 Geist, Helvetica, Arial, sans-serif; box-shadow: 0 18px 50px rgba(0,0,0,.35); opacity: 0; transform: translateY(-14px); pointer-events: none; transition: opacity .4s ease, transform .4s ease; }
+    .vh-card { position: fixed; z-index: 100032; left: 50%; top: 12px; translate: -50% 0; width: min(300px, calc(100vw - 32px)); box-sizing: border-box; padding: 16px 18px 12px; text-align: center; background: #000; border: 1px solid rgba(255,255,255,.28); color: #fff; border-radius: 16px; font: 400 13px/1.45 Geist, Helvetica, Arial, sans-serif; box-shadow: 0 18px 50px rgba(0,0,0,.35); opacity: 0; transform: translateY(-14px); pointer-events: none; transition: opacity .4s ease, transform .4s ease; }
     .vh-card.on { opacity: 1; transform: none; pointer-events: auto; }
     .vh-card .vh-x { position: absolute; right: 10px; top: 6px; border: 0; background: none; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
     .vh-pg { display: none; } .vh-pg.on { display: block; }
@@ -1530,7 +1530,9 @@ button:hover > .tg circle { transform: scale(1.35); }
     .vh-btns button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; border: 0; border-radius: 999px; color: #fff; font: 700 14px/1 Geist, Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: transform .2s ease; }
     .vh-btns button:hover { transform: scale(1.04); }
     .vh-btns button svg { width: 24px; height: 24px; }
-    .vh-btns .vh-no { background: #e11d48; } .vh-btns .vh-yes { background: #15803d; }
+    .vh-btns .vh-no, .vh-btns .vh-yes { background: transparent; border: 1px solid rgba(255,255,255,.5) !important; }
+    .vh-card { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    @media (max-width: 768px) { .vh-card { padding: 14px 16px 10px; font-size: 12px; } .vh-ill { max-height: 84px; } .vh-btns button { height: 42px; font-size: 12px; } .vh-btns button svg { width: 20px; height: 20px; } .vh-pg p { margin-bottom: 4px; } }
     .vh-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
     .vh-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.35); cursor: pointer; } .vh-dots i.on { background: #fff; }
     .vh-move { animation: vhMove 4.2s ease-in-out infinite; transform-box: fill-box; }
@@ -1541,7 +1543,7 @@ button:hover > .tg circle { transform: scale(1.35); }
     @keyframes vhNo { 0%, 20% { transform: scale(.7); opacity: .35; } 32%, 46% { transform: scale(1.25); opacity: 1; } 58%, 100% { transform: scale(.7); opacity: .35; } }
     @keyframes vhYes { 0%, 66% { transform: scale(.7); opacity: .35; } 82%, 92% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(.7); opacity: .35; } }
     .vh-sc { animation: vhSc 3.6s ease-in-out infinite; } @keyframes vhSc { 0%, 15% { transform: translateY(0); } 55%, 80% { transform: translateY(-62px); } 100% { transform: translateY(0); } }
-    .vh-hand2 { animation: vhHand 3.6s ease-in-out infinite; } @keyframes vhHand { 0%, 15% { transform: translate(284px, 50px) scale(.8); } 55%, 80% { transform: translate(284px, 98px) scale(.8); } 100% { transform: translate(284px, 50px) scale(.8); } }
+    .vh-hand2 { animation: vhHand 3.6s ease-in-out infinite; } @keyframes vhHand { 0%, 15% { transform: translate(160px, 50px) scale(.8); } 55%, 80% { transform: translate(160px, 98px) scale(.8); } 100% { transform: translate(160px, 50px) scale(.8); } }
     body.zoom-mode .swipe-hint, body.cs-open .vh-card { display: none !important; }
     body.zoom-mode .chat-widget, body.cs-open .chat-widget { opacity: 0 !important; pointer-events: none !important; visibility: hidden; }
     .story-tip { display: none !important; }
@@ -2039,15 +2041,15 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       var hint = document.createElement('div');
       hint.className = 'vh-card notranslate'; hint.setAttribute('translate', 'no'); hint.setAttribute('role', 'note');
       var ILL1 = '<svg class="vh-ill" viewBox="0 0 320 150" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<g class="vh-no"><circle cx="36" cy="75" r="26" fill="#e11d48" stroke="none"/>' + DOWN.replace('<svg ', '<svg x="20" y="59" width="32" height="32" style="color:#fff" ') + '</g>' +
-        '<g class="vh-yes"><circle cx="284" cy="75" r="26" fill="#15803d" stroke="none"/>' + UP.replace('<svg ', '<svg x="268" y="59" width="32" height="32" style="color:#fff" ') + '</g>' +
+        '<g class="vh-no"><circle cx="36" cy="75" r="26"/>' + DOWN.replace('<svg ', '<svg x="20" y="59" width="32" height="32" style="color:#fff" ') + '</g>' +
+        '<g class="vh-yes"><circle cx="284" cy="75" r="26"/>' + UP.replace('<svg ', '<svg x="268" y="59" width="32" height="32" style="color:#fff" ') + '</g>' +
         '<path d="M78 40h-16M62 40l6-5M62 40l6 5M242 40h16M258 40l-6-5M258 40l6 5" stroke-dasharray="3 4"/>' +
         '<g class="vh-move"><rect x="110" y="30" width="100" height="76" rx="6" fill="#000"/><path d="M118 98l24-30 16 18 12-12 28 24z"/><circle cx="184" cy="52" r="7"/>' +
-        '<g transform="translate(160 96) scale(.9)"><g class="hd"><path d="M-9 14c-8-6-14-14-12-20 2-4 7-3 11 2l0-30c0-4 7-4 7 0l0 20 0-24c0-4 7-4 7 0l0 24 0-21c0-4 7-4 7 0l0 22 0-16c0-4 7-4 7 0l0 30c0 14-6 22-14 26l-14 0c-3-3-6-6-9-9z" fill="#000" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g></g></g></svg>';
+        '<g transform="translate(166 104) scale(1.25)"><g class="hd"><path d="M-3 -2V-24a3.2 3.2 0 0 1 6.4 0V-6 M3.4 -8.5a3.2 3.2 0 0 1 6.4 0V-3 M9.8 -6a3.2 3.2 0 0 1 6.4 0V0 M16.2 -2a3.2 3.2 0 0 1 6.2 .5V11c0 9.5-5.500 16-14 16h-3.500c-5 0-8.500-2.200-11.500-6.200L-14 12.500a3.200 3.200 0 0 1 5-3.800L-3 15.500" fill="#000" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></g></g></g></svg>';
       var ILL2 = '<svg class="vh-ill" viewBox="0 0 320 150" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         '<g class="vh-sc"><rect x="70" y="10" width="180" height="56" rx="5"/><path d="M80 52l30-24 20 16 16-12 34 20z"/><rect x="70" y="80" width="180" height="60" rx="5" stroke-dasharray="4 4"/><path d="M84 96h100M84 108h140M84 120h80"/></g>' +
-        '<g class="vh-ar"><path d="M160 150v-0M284 40v70M284 110l-7-8M284 110l7-8"/></g>' +
-        '<g transform="translate(284 62) scale(.8)" class="vh-hand2"><g class="hd"><path d="M-9 14c-8-6-14-14-12-20 2-4 7-3 11 2l0-30c0-4 7-4 7 0l0 20 0-24c0-4 7-4 7 0l0 24 0-21c0-4 7-4 7 0l0 22 0-16c0-4 7-4 7 0l0 30c0 14-6 22-14 26l-14 0c-3-3-6-6-9-9z" fill="#000" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g></g></svg>';
+        '<g class="vh-ar"><path d="M160 150v-0M250 40v70M250 110l-7-8M250 110l7-8" opacity="0"/></g>' +
+        '<g transform="translate(160 62) scale(.8)" class="vh-hand2"><g class="hd"><path d="M-3 -2V-24a3.2 3.2 0 0 1 6.4 0V-6 M3.4 -8.5a3.2 3.2 0 0 1 6.4 0V-3 M9.8 -6a3.2 3.2 0 0 1 6.4 0V0 M16.2 -2a3.2 3.2 0 0 1 6.2 .5V11c0 9.5-5.500 16-14 16h-3.500c-5 0-8.500-2.200-11.500-6.200L-14 12.500a3.200 3.200 0 0 1 5-3.800L-3 15.500" fill="#000" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></g></g></svg>';
       hint.innerHTML = '<button type="button" class="vh-x" aria-label="Close note">×</button>' +
         '<div class="vh-pg on" data-pg="1"><b>Like or dislike</b><p>Drag the image right to like it, left to dislike it. Or tap a button. Then tell me why in one line, it helps me a lot.</p>' + ILL1 +
           '<div class="vh-btns"><button type="button" class="vh-no" data-v="dislike">' + DOWN + '<span>Dislike</span></button><button type="button" class="vh-yes" data-v="like">' + UP + '<span>Like</span></button></div></div>' +
@@ -2071,6 +2073,8 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
           hintTimer = setTimeout(hintHide, 14000); }, 1200);
       }
       hint.querySelector('.vh-x').addEventListener('click', function (e) { e.stopPropagation(); hintHide(); });
+      ['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','touchmove','click','dblclick'].forEach(function (t) { hint.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+      hint.addEventListener('click', function (e) { if (e.target.closest('.vh-x,.vh-btns,.vh-dots')) return; clearTimeout(hintTimer); if (hintPg === 1 && window.ScarSheet && window.ScarSheet.has()) hintGo(2); else hintHide(); });
       [].forEach.call(hint.querySelectorAll('.vh-btns button'), function (b) {
         b.addEventListener('click', function (e) { e.stopPropagation(); castVote(b.dataset.v, true); if (window.ScarSheet && window.ScarSheet.has()) hintGo(2); else hintHide(); });
       });
