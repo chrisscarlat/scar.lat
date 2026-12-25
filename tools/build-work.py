@@ -200,7 +200,7 @@ def head(title, desc, canon, image, ld, extra=''):
   <meta name="twitter:description" content="%(d)s">
   <meta name="twitter:image" content="%(i)s">
   <style>%(css)s</style>
-<link rel="stylesheet" href="/assets/titles.css?v=20261223l">
+<link rel="stylesheet" href="/assets/titles.css?v=20261225a">
 %(x)s%(ld)s</head>
 ''' % {'t': e(title), 'd': e(desc), 'c': e(canon), 'i': e(image), 'css': CSS, 'ld': ld, 'x': extra}
 
@@ -467,7 +467,7 @@ def build_case(c, prev, nxt):
         extra += '  <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">\n  <script src="/assets/reveal.js?v=20261223b" defer></script>\n'
     page = head(title, desc or ('%s, a case study by Chris Scarlat.' % c['name']), url, og, ld_script(ld), extra)
     page += '<body class="wk-page">\n' + top(None, True)
-    page += '<a class="wk-x" href="/" aria-label="Home (Esc)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7.5L8 2.5l6 5M3.5 6.5V13.5h9V6.5M6.5 13.5v-4h3v4"/></svg></a>\n'
+    page += '<a class="wk-x" href="/" aria-label="Home (Esc)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7.5L8 2.5l6 5M3.5 6.5V13.5h9V6.5M6.5 13.5v-4h3v4"/></svg><kbd class="esc-hint always" aria-hidden="true">ESC</kbd></a>\n'
     page += ('<main id="main"><article class="cs">\n<div class="cs-hd"%s><header class="cs-head"><p class="cs-kicker">Case study</p>'
              '<h1 class="cs-title" data-chars data-rev>%s</h1><dl class="cs-facts" data-rev>%s</dl></header></div>\n') % (style, e(c['name']), dl)
     rv = ''
