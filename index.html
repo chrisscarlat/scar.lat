@@ -66,7 +66,7 @@
 <script src="/assets/case.js" defer></script>
   <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">
   <script src="/assets/reveal.js?v=20261223b" defer></script>
-<link rel="stylesheet" href="/assets/titles.css?v=20261224a">
+<link rel="stylesheet" href="/assets/titles.css?v=20261225a">
 <script src="/assets/aleph3d.js?v=3" defer></script>
 </head>
 <body>
@@ -1945,7 +1945,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       document.body.appendChild(vbar);
       var zclose = document.createElement('button');
       zclose.type = 'button'; zclose.className = 'zoom-close notranslate'; zclose.setAttribute('translate', 'no'); zclose.setAttribute('aria-label', 'Close (Esc)');
-      zclose.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+      zclose.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><kbd class="esc-hint always" aria-hidden="true">ESC</kbd>';
       zclose.addEventListener('click', function (e) { e.stopPropagation(); if (zoom.active) zoomOut(); });
       document.body.appendChild(zclose);
       var shint = document.createElement('div');
