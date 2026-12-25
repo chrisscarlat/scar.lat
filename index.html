@@ -76,6 +76,7 @@
 			</div>
 
 			<div class="frame-right">
+				<a class="globe-link" href="./globe/" aria-label="Globe view" title="Globe view"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3 3.2-3 14.8 0 18M12 3c3 3.2 3 14.8 0 18"/></svg></a>
 				<button class="book-toggle" type="button" aria-label="Open the portfolio as a book" data-duofy-show="landscape-and-foldables">
 					<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.2 5.1 7.6 4.5 4 4.5v13c3.6 0 6.2.6 8 2 1.8-1.4 4.4-2 8-2v-13c-3.6 0-6.2.6-8 2z"/><path d="M12 6.5v13"/></svg>
 				</button>
@@ -1102,6 +1103,14 @@
       .cd-close { top: 14px; right: 14px; }
     }
 
+    /* header icons: globe view and gravity sit left of the language switch */
+    .frame .frame-right .globe-link { order: -2; display: flex; align-items: center; color: inherit; opacity: .9; transition: opacity .2s ease, transform .3s cubic-bezier(.22,1,.36,1); }
+    .frame .frame-right .globe-link:hover { opacity: 1; transform: rotate(18deg) scale(1.08); }
+    .frame .frame-right .gravity-btn.in-header { order: -3; position: static !important; width: 24px; height: 24px; padding: 0 !important; gap: 0; border: 0 !important; background: none !important; box-shadow: none !important; color: inherit !important; border-radius: 0 !important; justify-content: center; mix-blend-mode: normal; opacity: .9; }
+    .frame .frame-right .gravity-btn.in-header .gv-label { display: none; }
+    .frame .frame-right .gravity-btn.in-header svg { width: 22px; height: 22px; }
+    .frame .frame-right .gravity-btn.in-header[aria-pressed="true"] { opacity: 1; box-shadow: none !important; color: #e11d48 !important; }
+    body.zoom-mode .globe-link, body.zoom-mode .gravity-btn.in-header { opacity: 0; pointer-events: none; }
     /* ==== Header right cluster: language switcher + two-dot menu ==== */
     .frame .frame-right { display: flex; align-items: center; gap: 14px; }
     .frame .frame-right .header-lang { order: -1; }
@@ -1664,7 +1673,7 @@ button:hover > .tg circle { transform: scale(1.35); }
 window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "Client-amazon.svg": "Amazon", "Client-amnesty-international.svg": "Amnesty International", "Client-bitdefender.svg": "Bitdefender", "Client-cn.svg": "Cartoon Network", "Client-coee.svg": "The College of Extraordinary Experiences", "Client-dso.svg": "Deutsches Symphonie-Orchester Berlin", "Client-grover.svg": "Grover", "Client-icr.svg": "ICR, Romanian Cultural Institute", "Client-knauf.svg": "KNAUF", "Client-lbb.svg": "LBB Bank", "Client-leica.svg": "Leica Geosystems", "Client-mensa.svg": "MENSA", "Client-roland-berger.svg": "Roland Berger", "Client-tedx.svg": "TEDx Amsterdam", "Client-verimi.svg": "Verimi", "Client-kulturstiftung-des-bundes.svg": "Kulturstiftung des Bundes", "Client-Heinemann.svg": "Heinemann", "client-bcgdv.svg": "BCG Digital Ventures", "client-biso.svg": "BISO", "client-neukoellner-oper.svg": "Neuköllner Oper", "client-credit-suisse.svg": "Credit Suisse", "client-mozilla.svg": "Mozilla", "client-novo-nordisk.svg": "Novo Nordisk", "client-senacor.svg": "Senacor", "client-tedx-amsterdam.svg": "TEDx Amsterdam", "client-impact-hub.svg": "Impact Hub", "client-liechtenstein-life.svg": "Liechtenstein Life", "client-metabolic.svg": "Metabolic", "client-vkko.svg": "VKKO", "client-dmn.svg": "Design Management Network", "client-octagon.svg": "Octagon", "client-seoul-blocks.svg": "Seoul Blocks", "client-udk-full.svg": "Universität der Künste Berlin", "client-bas-full.svg": "Berlin Centre for Advanced Studies in Arts and Sciences"};</script><!-- BUILD-WORK:DATA:END -->
   <script src="./assets/case-studies.js?v=20261223a"></script>
   <script src="./assets/consent.js?v=20261125b"></script>
-  <script src="./assets/gravity.js?v=20261215a" defer></script>
+  <script src="./assets/gravity.js?v=20261225a" defer></script>
   <script>
     (function () {
       var DATA = window.CASE_STUDIES || {};

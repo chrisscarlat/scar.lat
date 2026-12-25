@@ -19,7 +19,10 @@
   btn.className = 'gravity-btn';
   btn.setAttribute('aria-pressed', 'false');
   btn.innerHTML = PHONE + '<span class="gv-label">Gravity off</span>';
-  document.body.appendChild(btn);
+  // just the icon, in the header next to the language switch (not a pill at the bottom)
+  var fr = document.querySelector('.frame .frame-right');
+  btn.setAttribute('aria-label', 'Gravity mode'); btn.title = 'Gravity';
+  if (fr) { btn.classList.add('in-header'); fr.insertBefore(btn, fr.firstChild); } else document.body.appendChild(btn);
 
   var toastEl = document.createElement('div');
   toastEl.className = 'gravity-toast';
