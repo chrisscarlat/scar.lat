@@ -1048,6 +1048,7 @@
       transition: transform .35s cubic-bezier(.34,1.56,.64,1) !important;
     }
     #hero #images .item-image.logo-item:hover img { transform: scale(1) translateZ(0) !important; }
+    @media (max-width: 768px) { #hero #images .item-image.logo-item img:not([src*="client-impact-hub"]) { transform: scale(1.18) translateZ(0) !important; padding: 3% !important; } }
     /* Impact Hub is a tight square mark, so it filled the whole tile: show it smaller */
     #hero #images .item-image.logo-item img[src*="client-impact-hub"] { transform: scale(.48) translateZ(0) !important; }
     #hero #images .item-image.logo-item:hover img[src*="client-impact-hub"] { transform: scale(.62) translateZ(0) !important; }
@@ -1673,6 +1674,13 @@ button:hover > .tg circle { transform: scale(1.35); }
     .frame .cdawrap .menu-foot .vote-note { flex-basis: 100%; }
     .frame .cdawrap .menu-foot a { font-size: 13px !important; }
     @media (min-width: 1025px) { .frame .cdawrap { padding-top: 64px; } }
+    /* phones and tablets: the links sit centred in the space between the header and the footer; the footer lines up with the index */
+    @media (max-width: 1024px) {
+      .frame .cdawrap > a.nav-work { margin-top: auto; }
+      .frame .cdawrap > a.nav-globe { margin-bottom: auto; }
+      .frame .cdawrap .menu-foot { align-self: stretch; padding: 0 24px; justify-content: flex-start; }
+      .frame .cdawrap .vote-note { max-width: none; }
+    }
     .frame .cdawrap .vote-note { color: #16161a; }
     html.dark .frame .cdawrap .vote-note { color: #f0f0f2; }
     .frame .cdawrap .vote-note { font-size: 11px; line-height: 1.4; opacity: .55; max-width: 260px; margin-top: 18px; text-transform: none; letter-spacing: 0; font-weight: 400; }
@@ -3304,6 +3312,14 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
     window.addEventListener('resize', function () { if (innerWidth !== w) { w = innerWidth; setTimeout(sync, 0); } });
   })();
 })();
+</script>
+<script>
+  /* changing the theme, gravity or language must not close the open menu */
+  window.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.theme-toggle, .gravity-btn, #headerLang');
+    var f = document.querySelector('.frame');
+    if (t && f && f.classList.contains('menu-open')) setTimeout(function () { f.classList.add('menu-open'); }, 0);
+  }, true);
 </script>
 </body>
 

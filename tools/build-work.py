@@ -218,14 +218,9 @@ GLOBE_ICON = ('<svg class="wk-grid wk-globe" viewBox="0 0 18 18" width="18" heig
 
 
 def top(current, fancy=False):
-    nav = [('/', 'Home'), ('/work/', GRID_ICON), ('/logos/', 'Logo design'), ('/gallery/', 'Gallery'), ('/music/', 'Music'), ('/globe/', GLOBE_ICON)]
-    if fancy:
-        links = ''.join(lk(h, t, (' aria-current="page"' if h == current else '') + (' aria-label="All case studies" title="All case studies"' if h == '/work/' else (' aria-label="Projects on the globe" title="Projects on the globe"' if h == '/globe/' else ''))) for h, t in nav)
-        return ('<a class="skip" href="#main">Skip to content</a>\n<header class="wk-top">%s'
-                '<nav aria-label="Site">%s</nav></header>\n' % ('<a class="wk-bk" href="/" aria-label="Back" onclick="if(history.length>1&&document.referrer.indexOf(location.host)>-1){history.back();return false}">&#8249;</a>', links))
-    links = ''.join('<a href="%s"%s%s>%s</a>' % (h, ' aria-current="page"' if h == current else '', ' aria-label="All case studies" title="All case studies"' if h == '/work/' else (' aria-label="Projects on the globe" title="Projects on the globe"' if h == '/globe/' else ''), t) for h, t in nav)
-    return ('<a class="skip" href="#main">Skip to content</a>\n<header class="wk-top"><a class="wk-bk" href="/" aria-label="Back" onclick="if(history.length>1&&document.referrer.indexOf(location.host)>-1){history.back();return false}">&#8249;</a>'
-            '<nav aria-label="Site">%s</nav></header>\n' % links)
+    """The same header as the rest of the site (name or back arrow, theme, menu): site-menu.js builds it."""
+    return ('<a class="skip" href="#main">Skip to content</a>\n'
+            '<script src="/assets/site-menu.js?v=20261226a" defer></script>\n')
 
 
 FOOT = ('<footer><a href="mailto:chris@scar.lat">chris@scar.lat</a><a href="https://calendar.scar.lat">Book a call</a>'
