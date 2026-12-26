@@ -85,6 +85,7 @@
     .gcard li:last-child a { border-bottom: 0; }
     .gcard li a:hover b { text-decoration: underline; }
     .gcard li a.nolink { cursor: default; } .gcard li img.lgi { background: none; object-fit: contain; padding: 6px; filter: brightness(0) invert(1); }
+    @media (max-width: 768px) { .gl-view { left: 56px; top: 20px; gap: 2px; } }
     .gl-list .nl { font-weight: 400; }
     .gcard li img { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: #222; }
     .gcard li span { display: block; color: #8c8c96; font-size: 11px; font-weight: 400; }
@@ -113,7 +114,7 @@
     <section class="gl-list" aria-label="Cities and projects"><h2>Cities</h2><ul id="gl-ul"></ul></section>
   </main>
   <div class="gcard" id="gcard" role="dialog" aria-label="Projects in this city"></div>
-  <script src="/assets/site-menu.js?v=20261226a" defer></script>
+  <script src="/assets/site-menu.js?v=20261227a" defer></script>
   <script type="module">
     import { createGlobe } from './globe.js?v=20261223v';
     import { CITIES } from './data.js?v=20261223t';

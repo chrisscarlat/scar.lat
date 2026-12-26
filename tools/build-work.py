@@ -220,7 +220,7 @@ GLOBE_ICON = ('<svg class="wk-grid wk-globe" viewBox="0 0 18 18" width="18" heig
 def top(current, fancy=False):
     """The same header as the rest of the site (name or back arrow, theme, menu): site-menu.js builds it."""
     return ('<a class="skip" href="#main">Skip to content</a>\n'
-            '<script src="/assets/site-menu.js?v=20261226a" defer></script>\n')
+            '<script src="/assets/site-menu.js?v=20261227a" defer></script>\n')
 
 
 FOOT = ('<footer><a href="mailto:chris@scar.lat">chris@scar.lat</a><a href="https://calendar.scar.lat">Book a call</a>'
@@ -454,7 +454,7 @@ def build_case(c, prev, nxt):
     ld["isPartOf"] = {"@type": "CollectionPage", "@id": SITE + "/work/#page", "url": SITE + "/work/"}
 
     title = '%s case study · Chris Scarlat' % c['name']
-    extra = '  <script>try{var a=JSON.parse(sessionStorage.getItem("scar-arrive")||"null");if(a&&a.p===location.pathname){var h=document.documentElement;h.classList.add("fx-arrive");h.style.background=a.c;setTimeout(function(){h.classList.remove("fx-arrive")},4000)}}catch(e){}</script>\n  <link rel="stylesheet" href="/assets/case.css?v=20261226a">\n  <link rel="stylesheet" href="/assets/case-fx.css?v=20261226a">\n  <script src="/assets/case.js?v=20261226a" defer></script>\n  <script src="/assets/vendor/gsap.min.js" defer></script>\n  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>\n  <script src="/assets/case-fx.js?v=20261226a" defer></script>\n  <script src="/assets/translate.js?v=2" defer></script>\n'
+    extra = '  <script>try{var a=JSON.parse(sessionStorage.getItem("scar-arrive")||"null");if(a&&a.p===location.pathname){var h=document.documentElement;h.classList.add("fx-arrive");h.style.background=a.c;setTimeout(function(){h.classList.remove("fx-arrive")},4000)}}catch(e){}</script>\n  <link rel="stylesheet" href="/assets/case.css?v=20261227a">\n  <link rel="stylesheet" href="/assets/case-fx.css?v=20261226a">\n  <script src="/assets/case.js?v=20261226a" defer></script>\n  <script src="/assets/vendor/gsap.min.js" defer></script>\n  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>\n  <script src="/assets/case-fx.js?v=20261226a" defer></script>\n  <script src="/assets/translate.js?v=2" defer></script>\n'
     has_rv = os.path.exists(os.path.join(ROOT, 'assets/brands/%s.json' % c['slug']))
     if has_rv:
         extra += '  <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">\n  <script src="/assets/reveal.js?v=20261223b" defer></script>\n'
