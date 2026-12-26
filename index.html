@@ -1583,17 +1583,18 @@ button:hover > .tg circle { transform: scale(1.35); }
     .why-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
     .why-mid { flex: 1; min-width: 0; }
     .why .why-l { margin-bottom: 7px; }
-    .why-ch { display: flex; gap: 8px; }
-    .why-ch button { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; font: 600 11px/1 Geist, Helvetica, Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; opacity: .6; }
-    .why-ch button svg { width: 15px; height: 15px; }
-    .why-ch button.on { background: #fff; color: #000; border-color: #fff; opacity: 1; }
+    .why-ch { display: flex; flex: 0 0 auto; border: 1px solid rgba(255,255,255,.4); border-radius: 8px; overflow: hidden; }
+    .why-ch button { display: flex; align-items: center; justify-content: center; width: 44px; height: 38px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #fff; cursor: pointer; opacity: .55; }
+    .why-ch button + button { border-left: 1px solid rgba(255,255,255,.4); }
+    .why-ch button svg { width: 18px; height: 18px; }
+    .why-ch button.on { background: #fff; color: #000; opacity: 1; }
     .why .why-t { color: #fff; border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.06); user-select: text; -webkit-user-select: text; }
     .why .why-t::placeholder { color: rgba(255,255,255,.5); }
     .why .why-t:focus { outline-color: #fff; }
     .why .why-r { margin-top: 10px; gap: 10px; }
     .why .why-r button { flex: 1; height: 52px; padding: 0; font-size: 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.4); color: #fff; }
     .why .why-r .why-send, html.dark .why .why-r .why-send { background: #fff; color: #000; border-color: #fff; }
-    .why .why-n { position: absolute; right: 22px; margin: 0; top: 76px; pointer-events: none; opacity: .45; }
+    .why .why-n { position: absolute; right: 22px; margin: 0; top: 70px; pointer-events: none; opacity: .45; }
     .why-sw { display: none; margin: 10px 0 0; text-align: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
     .why .why-p { opacity: .45; margin-top: 8px; }
     @media (hover: none) { .why-r { display: none !important; } .why-sw { display: block; } .why .why-n { top: 74px; } }
@@ -2028,7 +2029,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       var SID = Math.random().toString(36).slice(2) + Date.now().toString(36); // this page visit only, kept in memory (rate limit on the server)
       var why = document.createElement('div');
       why.className = 'why notranslate'; why.setAttribute('translate', 'no'); why.setAttribute('role', 'group'); why.setAttribute('aria-label', 'Optional comment');
-      why.innerHTML = '<div class="why-top"><div class="why-th" aria-hidden="true"></div><div class="why-mid"><label class="why-l" for="why-t">Why? (optional)</label><div class="why-ch" role="group" aria-label="Your vote"><button type="button" data-v="like">' + UP + 'Like</button><button type="button" data-v="dislike">' + DOWN + 'Dislike</button></div></div></div>' +
+      why.innerHTML = '<div class="why-top"><div class="why-th" aria-hidden="true"></div><div class="why-mid"><label class="why-l" for="why-t">Why? (optional)</label></div><div class="why-ch" role="group" aria-label="Your vote"><button type="button" data-v="like" aria-label="Like">' + UP + '</button><button type="button" data-v="dislike" aria-label="Dislike">' + DOWN + '</button></div></div>' +
         '<textarea id="why-t" class="why-t" rows="2" maxlength="280" placeholder="One line is plenty" autocomplete="off"></textarea>' +
         '<input class="why-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
         '<span class="why-n" aria-hidden="true">0/280</span><p class="why-sw" aria-hidden="true">\u2190 Skip &nbsp;\u00b7&nbsp; Send \u2192</p><div class="why-r"><button type="button" class="why-skip">Skip comment</button><button type="button" class="why-send">Send</button></div>' +
