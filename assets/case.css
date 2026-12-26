@@ -180,3 +180,6 @@ html.dark .cs-curs { background: #f0f0f2; } html.dark .cs-curs.l, html.dark .cs-
 .wk-page .cs-car.on::before { left: calc(50% - 50vw); right: calc(50% - 50vw); }
 .cs-car.on.dk .cs-bar { color: #fff; }
 .cs-car.on.dk .cs-segs { color: #fff; }
+
+.cs-prog { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; z-index: 6; pointer-events: none; background: color-mix(in srgb, currentColor 16%, transparent); }
+.cs-prog i { display: block; height: 100%; width: 0; background: currentColor; }

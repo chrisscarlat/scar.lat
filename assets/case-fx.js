@@ -25,7 +25,7 @@
 
   /* ---------- 1. cards ---------- */
   var sec = document.querySelector('[data-cards]');
-  if (sec) (function () {
+  if (false && sec) (function () { /* replaced by the swipe carousel in case.js */
     var front = sec.querySelector('.cs3-front'), list = sec.querySelector('.cs3-list'), cards = [].slice.call(list.children);
     var n = cards.length; if (n < 2) return;
     sec.classList.add('on');
