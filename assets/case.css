@@ -186,3 +186,8 @@ html.dark .cs-curs { background: #f0f0f2; } html.dark .cs-curs.l, html.dark .cs-
 
 .wk-page .wk-x { display: none !important; }
 .wk-page .cs-head { padding-top: 84px; }
+
+.cs-next-pull { position: fixed; left: 0; right: 0; bottom: 0; height: 100%; z-index: 5; pointer-events: none; transform: translateY(100%); padding: 26px 20px; box-sizing: border-box; border-radius: 50% 50% 0 0 / 28px 28px 0 0; }
+.cs-next-pull b { display: block; font-size: clamp(34px, 9vw, 84px); line-height: .95; letter-spacing: -.03em; text-transform: uppercase; }
+.cs-sheet { overflow-x: hidden; }
+.cs-sheet:focus, .cs-sheet:focus-visible { outline: none !important; }

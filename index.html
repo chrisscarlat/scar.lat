@@ -36,7 +36,7 @@
 	    opacity: 1 !important; pointer-events: all !important; transform: none !important; }
 	</style>
 
-  <script type="module" crossorigin src="./assets/index-v2.js?v=20261223g"></script>
+  <script type="module" crossorigin src="./assets/index-v2.js?v=20261227b"></script>
   <script src="./assets/glare.js?v=2" defer></script>
   <link rel="stylesheet" href="./assets/index-89f78340.css">
   <!-- Duofy (git submodule vendor/duofy, tag v1.0.0): the portfolio as a book, opened by the book icon. Same content as text on /book/. -->
@@ -62,7 +62,7 @@
 	<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://scar.lat/#person", "name": "Chris Scarlat", "alternateName": "Cristian-Alin Scarlat", "url": "https://scar.lat/", "image": "https://scar.lat/img/og.jpg", "email": "mailto:chris@scar.lat", "telephone": "+49 170 595 8989", "jobTitle": "Brand & Digital Product Consultant", "description": "Designing brands since 1996. Brand and digital product consulting from Berlin.", "address": {"@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE"}, "sameAs": ["https://linkedin.com/in/scarlat"], "knowsAbout": ["Brand consulting", "Digital product consulting", "Product design", "Brand identity", "Logo design", "UX design", "Creative direction", "Experience design"], "worksFor": {"@id": "https://scar.lat/#org"}}, {"@type": "Organization", "@id": "https://scar.lat/#org", "name": "Simplifium UG (haftungsbeschränkt)", "url": "https://www.simplifium.com", "email": "mailto:cs@simplifium.com", "telephone": "+49 170 595 8989", "address": {"@type": "PostalAddress", "streetAddress": "Köpenicker Ch 3a", "postalCode": "10317", "addressLocality": "Berlin", "addressCountry": "DE"}, "founder": {"@id": "https://scar.lat/#person"}}, {"@type": "WebSite", "@id": "https://scar.lat/#website", "url": "https://scar.lat/", "name": "Chris Scarlat", "inLanguage": "en", "publisher": {"@id": "https://scar.lat/#person"}}, {"@type": "ProfilePage", "@id": "https://scar.lat/#page", "url": "https://scar.lat/", "name": "Chris Scarlat — Product, Brand, Designer", "isPartOf": {"@id": "https://scar.lat/#website"}, "mainEntity": {"@id": "https://scar.lat/#person"}}]}</script>
   <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/geist.css">
-<link rel="stylesheet" href="/assets/case.css?v=20261226a">
+<link rel="stylesheet" href="/assets/case.css?v=20261227a">
 <link rel="stylesheet" href="/assets/case-fx.css?v=20261226a">
 <script src="/assets/case.js?v=20261226a" defer></script>
   <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">
@@ -916,6 +916,7 @@
       .frame { font-size: 19.2px !important; }
     }
     #hero #images .item small { font-size: 8rem !important; line-height: 1.2 !important; margin-top: 8rem !important; }
+    @media (max-width: 768px) { #hero #images .item small .line { display: block !important; } #hero #images .item small .cap-r { display: block !important; float: none !important; position: static !important; text-align: left !important; max-width: 100% !important; width: auto !important; margin: 0 !important; padding: 0 !important; white-space: normal !important; } } /* tiles are about 90 px wide on phones: the right-hand column went over the edge */
     #hero #images .item small .brand-name { font-size: 122% !important; font-weight: 600 !important; display: block; margin-bottom: 2rem; }
     .typing-indicator .message-content p {
       display: flex;
@@ -1048,7 +1049,7 @@
       transition: transform .35s cubic-bezier(.34,1.56,.64,1) !important;
     }
     #hero #images .item-image.logo-item:hover img { transform: scale(1) translateZ(0) !important; }
-    @media (max-width: 768px) { #hero #images .item-image.logo-item img:not([src*="client-impact-hub"]) { transform: scale(1.18) translateZ(0) !important; padding: 3% !important; } }
+    @media (max-width: 768px) { #hero #images .item-image.logo-item img:not([src*="client-impact-hub"]) { transform: scale(1) translateZ(0) !important; padding: 3% !important; } }
     /* Impact Hub is a tight square mark, so it filled the whole tile: show it smaller */
     #hero #images .item-image.logo-item img[src*="client-impact-hub"] { transform: scale(.48) translateZ(0) !important; }
     #hero #images .item-image.logo-item:hover img[src*="client-impact-hub"] { transform: scale(.62) translateZ(0) !important; }
@@ -1119,14 +1120,8 @@
     .frame .menu-toggle { color: inherit; }
 .tg { overflow: visible; transition: transform .8s cubic-bezier(.65,0,.25,1); }
 .tg circle { transform-box: fill-box; transform-origin: center; transition: transform .8s cubic-bezier(.65,0,.25,1); }
-button:hover > .tg { transform: rotate(90deg); }
-button:hover > .tg circle { transform: scale(1.35); }
-.menu-open .tg, .sm-open .tg { transform: rotate(180deg); }
-.menu-open button:hover > .tg, .sm-open button:hover > .tg { transform: rotate(270deg); }
-.menu-open .tg .d1, .sm-open .tg .d1 { transform: translate(-6px,-2px); } .menu-open .tg .d2, .sm-open .tg .d2 { transform: translate(6px,-2px); }
-.menu-open .tg .d3, .sm-open .tg .d3 { transform: translate(-6px,2px); } .menu-open .tg .d4, .sm-open .tg .d4 { transform: translate(6px,2px); }
-.menu-open button:hover > .tg .d1, .sm-open button:hover > .tg .d1 { transform: translate(-7.5px,-3.5px) scale(1.2); } .menu-open button:hover > .tg .d2, .sm-open button:hover > .tg .d2 { transform: translate(7.5px,-3.5px) scale(1.2); }
-.menu-open button:hover > .tg .d3, .sm-open button:hover > .tg .d3 { transform: translate(-7.5px,3.5px) scale(1.2); } .menu-open button:hover > .tg .d4, .sm-open button:hover > .tg .d4 { transform: translate(7.5px,3.5px) scale(1.2); }
+.menu-open .tg, .sm-open .tg { transform: rotate(180deg); } .menu-open .tg .d1, .sm-open .tg .d1 { transform: translate(-6px,-2px); } .menu-open .tg .d2, .sm-open .tg .d2 { transform: translate(6px,-2px); } .menu-open .tg .d3, .sm-open .tg .d3 { transform: translate(-6px,2px); } .menu-open .tg .d4, .sm-open .tg .d4 { transform: translate(6px,2px); }
+@media (hover: hover) and (pointer: fine) { button:hover > .tg { transform: rotate(90deg); } button:hover > .tg circle { transform: scale(1.35); } .menu-open button:hover > .tg, .sm-open button:hover > .tg { transform: rotate(270deg); } .menu-open button:hover > .tg .d1, .sm-open button:hover > .tg .d1 { transform: translate(-7.5px,-3.5px) scale(1.2); } .menu-open button:hover > .tg .d2, .sm-open button:hover > .tg .d2 { transform: translate(7.5px,-3.5px) scale(1.2); } .menu-open button:hover > .tg .d3, .sm-open button:hover > .tg .d3 { transform: translate(-7.5px,3.5px) scale(1.2); } .menu-open button:hover > .tg .d4, .sm-open button:hover > .tg .d4 { transform: translate(7.5px,3.5px) scale(1.2); } }
 @media (prefers-reduced-motion: reduce) { .tg, .tg circle { transition: none; } }
 
     .frame .book-toggle { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 10px; margin: -10px; border: 0; background: none; color: inherit; cursor: pointer; }
@@ -2592,7 +2587,8 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       window.addEventListener('touchstart', function (e) {
         sw = null; zoom.cmpTouch = null;
         if (!zoom.active || zoom.settling || e.touches.length !== 1 || zoom.userScale > 1.02) return;
-        if (e.target && e.target.closest && e.target.closest('.frame, .vote-bar, .theme-toggle, .chat-widget, .story-tip, .zoom-close, .zoom-cap, .cs-sheet, .cs-cue, .why')) return;
+        if (e.target && e.target.closest && e.target.closest('.frame, .vote-bar, .theme-toggle, .chat-widget, .story-tip, .zoom-close, .cs-sheet, .cs-cue, .why')) return;
+        var capEl = e.target && e.target.closest && e.target.closest('.zoom-cap'); if (capEl && capEl.scrollHeight > capEl.clientHeight + 2) return; // a long caption scrolls; a short one lets the swipe through
         var t = e.touches[0];
         if (curCmp() && overImage(t.clientX, t.clientY)) { zoom.cmpTouch = { moved: false }; return; } // slider, not a swipe vote
         sw = { x: t.clientX, y: t.clientY, dx: 0, on: false };
@@ -3161,10 +3157,46 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       var ty = 0;
       sheet.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
       sheet.addEventListener('touchmove', function (e) { if (sheet.scrollTop <= 0 && e.touches[0].clientY - ty > 110 && performance.now() - openedAt > 800) closeSheet(); }, { passive: true });
+      pullToNext(sheet, art);
       document.body.appendChild(sheet);
       fragment(slug).then(function (h) {
         if (sheet && sheetSlug === slug) { art.innerHTML = h; if (window.ScarCase) window.ScarCase.enhance(art, sheet); }
       });
+    }
+    // At the end of a case, keep pulling: the page stretches over the next case's colour; far enough and it opens, otherwise it springs back
+    function pullToNext(sh, art) {
+      var pn = document.createElement('div'); pn.className = 'cs-next-pull'; pn.setAttribute('aria-hidden', 'true'); pn.innerHTML = '<b></b>'; sh.appendChild(pn);
+      var pull = 0, y0 = null, going = false, timer = 0, NEED = 120;
+      function end() { return art.querySelector('[data-end]'); }
+      function atEnd() { return sh.scrollTop > 0 && sh.scrollTop + sh.clientHeight >= sh.scrollHeight - 2; }
+      function set(v, ease) {
+        pull = v; var t = ease ? 'transform .6s cubic-bezier(.34,1.4,.5,1)' : 'none';
+        art.style.transition = pn.style.transition = t;
+        art.style.transform = v ? 'translateY(' + -v + 'px)' : ''; pn.style.transform = v ? 'translateY(calc(100% - ' + v + 'px))' : '';
+      }
+      function paint() { var d = end(); if (!d) return false; pn.style.background = d.style.getPropertyValue('--nc') || '#16161a'; pn.style.color = d.style.getPropertyValue('--nt') || '#fff'; var n = d.querySelector('.cs-panel-body b'); pn.firstChild.textContent = n ? n.textContent : ''; return true; }
+      function go() {
+        var d = end(), url = d && d.getAttribute('data-next'); if (!url || going) return; going = true;
+        pn.style.transition = art.style.transition = 'transform .45s cubic-bezier(.22,1,.36,1)'; pn.style.transform = 'none'; art.style.transform = 'translateY(-100vh)';
+        try { sessionStorage.setItem('scar-arrive', JSON.stringify({ p: url, c: d.getAttribute('data-next-c') || '#fff' })); } catch (x) {}
+        setTimeout(function () { location.href = url; }, 430);
+      }
+      function release() { if (going || !pull) return; if (pull >= NEED) go(); else set(0, true); }
+      sh.addEventListener('touchstart', function () { y0 = null; }, { passive: true });
+      sh.addEventListener('touchmove', function (e) {
+        if (going || e.touches.length !== 1) return; var y = e.touches[0].clientY;
+        if (y0 === null) { if (!atEnd() || !paint()) return; y0 = y; return; }
+        var d = y0 - y; if (d <= 0) { if (pull) set(0, false); return; }
+        if (e.cancelable) e.preventDefault(); set(260 * (1 - Math.exp(-d / 260)), false);
+      }, { passive: false });
+      sh.addEventListener('touchend', release); sh.addEventListener('touchcancel', function () { if (!going && pull) set(0, true); });
+      sh.addEventListener('wheel', function (e) {
+        if (going) { e.preventDefault(); return; }
+        if (e.deltaY <= 0 || !atEnd() || !paint()) return;
+        e.preventDefault(); set(Math.min(260, pull + e.deltaY * .35 * (1 - pull / 300)), false);
+        clearTimeout(timer); if (pull >= 200) go(); else timer = setTimeout(function () { if (!going) set(0, true); }, 180);
+      }, { passive: false });
+      window.addEventListener('pageshow', function (e) { if (e.persisted) { going = false; set(0, false); } });
     }
     function closeSheet() { if (sheet) sheet.classList.remove('open'); document.body.classList.remove('cs-open'); }
     function openSheet() {
@@ -3294,7 +3326,11 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
     var y0 = H * 200, base = g.scroll.target.y;
     window.scrollTo(0, y0);
     function sync() { y0 = window.scrollY; base = g.scroll.target.y; }
+    var last = y0;
     window.addEventListener('scroll', function () {
+      // a reload lets the browser restore the old position: that jump of many screens must not move the grid (it left the page blank for seconds)
+      var step = window.scrollY - last; last = window.scrollY;
+      if (Math.abs(step) > H * 4) { if (last < H * 20) { last = H * 200; window.scrollTo(0, last); } y0 = last; base = g.scroll.target.y; return; }
       if (de.classList.contains('ny-lock')) return;
       g.scroll.target.y = base - (window.scrollY - y0);
     }, { passive: true });

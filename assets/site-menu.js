@@ -20,8 +20,13 @@
     '.sm-frame>*{pointer-events:auto}' +
     '.sm-name{font-size:14.4px;font-weight:600;color:inherit;text-decoration:none;letter-spacing:normal}' +
     '.sm-toggle{display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:8px;margin:-8px;border:0;background:none;color:inherit;cursor:pointer}' +
-    '.tg { overflow: visible; transition: transform .8s cubic-bezier(.65,0,.25,1); } .tg circle { transform-box: fill-box; transform-origin: center; transition: transform .8s cubic-bezier(.65,0,.25,1); } button:hover > .tg { transform: rotate(90deg); } button:hover > .tg circle { transform: scale(1.35); } .menu-open .tg, .sm-open .tg { transform: rotate(180deg); } .menu-open button:hover > .tg, .sm-open button:hover > .tg { transform: rotate(270deg); } .menu-open .tg .d1, .sm-open .tg .d1 { transform: translate(-6px,-2px); } .menu-open .tg .d2, .sm-open .tg .d2 { transform: translate(6px,-2px); } .menu-open .tg .d3, .sm-open .tg .d3 { transform: translate(-6px,2px); } .menu-open .tg .d4, .sm-open .tg .d4 { transform: translate(6px,2px); } .menu-open button:hover > .tg .d1, .sm-open button:hover > .tg .d1 { transform: translate(-7.5px,-3.5px) scale(1.2); } .menu-open button:hover > .tg .d2, .sm-open button:hover > .tg .d2 { transform: translate(7.5px,-3.5px) scale(1.2); } .menu-open button:hover > .tg .d3, .sm-open button:hover > .tg .d3 { transform: translate(-7.5px,3.5px) scale(1.2); } .menu-open button:hover > .tg .d4, .sm-open button:hover > .tg .d4 { transform: translate(7.5px,3.5px) scale(1.2); } @media (prefers-reduced-motion: reduce) { .tg, .tg circle { transition: none; } } ' +
+    '.tg { overflow: visible; transition: transform .8s cubic-bezier(.65,0,.25,1); } .tg circle { transform-box: fill-box; transform-origin: center; transition: transform .8s cubic-bezier(.65,0,.25,1); } .menu-open .tg, .sm-open .tg { transform: rotate(180deg); } .menu-open .tg .d1, .sm-open .tg .d1 { transform: translate(-6px,-2px); } .menu-open .tg .d2, .sm-open .tg .d2 { transform: translate(6px,-2px); } .menu-open .tg .d3, .sm-open .tg .d3 { transform: translate(-6px,2px); } .menu-open .tg .d4, .sm-open .tg .d4 { transform: translate(6px,2px); } @media (hover:hover) and (pointer:fine) { button:hover > .tg { transform: rotate(90deg); } button:hover > .tg circle { transform: scale(1.35); } .menu-open button:hover > .tg, .sm-open button:hover > .tg { transform: rotate(270deg); } .menu-open button:hover > .tg .d1, .sm-open button:hover > .tg .d1 { transform: translate(-7.5px,-3.5px) scale(1.2); } .menu-open button:hover > .tg .d2, .sm-open button:hover > .tg .d2 { transform: translate(7.5px,-3.5px) scale(1.2); } .menu-open button:hover > .tg .d3, .sm-open button:hover > .tg .d3 { transform: translate(-7.5px,3.5px) scale(1.2); } .menu-open button:hover > .tg .d4, .sm-open button:hover > .tg .d4 { transform: translate(7.5px,3.5px) scale(1.2); } } @media (prefers-reduced-motion: reduce) { .tg, .tg circle { transition: none; } } ' +
     '.sm-right{display:flex;align-items:center;gap:18px}' +
+    '.sm-globe{display:flex;align-items:center;color:inherit;transition:transform .3s cubic-bezier(.22,1,.36,1)}@media (hover:hover){.sm-globe:hover{transform:rotate(18deg) scale(1.08)}}' +
+    '.sm-lang{position:relative}.sm-lang>button{min-width:24px;height:32px;padding:0 4px;border:0;background:none;color:inherit;font:700 13px/1 Geist,Helvetica,Arial,sans-serif;cursor:pointer}' +
+    '.sm-lang ul{position:absolute;right:-8px;top:calc(100% + 10px);min-width:150px;margin:0;padding:6px 0;list-style:none;background:#fff;color:#000;border:1px solid rgba(0,0,0,.2);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.28)}.sm-lang ul[hidden]{display:none}' +
+    '.sm-lang li button{display:block;width:100%;padding:12px 18px;border:0;background:none;color:inherit;font:500 14px/1.2 Geist,Helvetica,Arial,sans-serif;text-align:left;cursor:pointer;opacity:.7}.sm-lang li button.on,.sm-lang li button:hover{opacity:1}.sm-lang li button.on{font-weight:700}' +
+    'html.dark .sm-lang ul{background:#1b1b20;color:#f0f0f2;border-color:rgba(255,255,255,.25)}.sm-langs .sm-frame{mix-blend-mode:normal;color:#16161a}html.dark.sm-langs .sm-frame{color:#f0f0f2}' +
     // book icon: only where Duofy's showOn "landscape-and-foldables" holds (same rule as Duofy, so no flash before it runs)
     '.sm-book{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:10px;margin:-10px;border:0;background:none;color:inherit;cursor:pointer}' +
     '@media (pointer:coarse) and (orientation:landscape),(pointer:coarse) and (max-width:767.98px) and (min-aspect-ratio:74/100){.sm-book{display:flex}}' +
@@ -62,6 +67,8 @@
     '<div class="sm-right"><button class="sm-book book-toggle" type="button" aria-label="Open the portfolio as a book" data-duofy-show="landscape-and-foldables">' +
       '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.2 5.1 7.6 4.5 4 4.5v13c3.6 0 6.2.6 8 2 1.8-1.4 4.4-2 8-2v-13c-3.6 0-6.2.6-8 2z"/><path d="M12 6.5v13"/></svg>' +
     '</button>' +
+    (here === '/globe/' ? '' : '<a class="sm-globe" href="/globe/" aria-label="Globe view" title="Globe view"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3 3.2-3 14.8 0 18M12 3c3 3.2 3 14.8 0 18"/></svg></a>') +
+    '<div class="sm-lang"><button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language"></button><ul hidden></ul></div>' +
     '<button class="sm-toggle" type="button" aria-label="Open menu" aria-expanded="false">' +
       '<svg class="tg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle class="d1" cx="12" cy="8" r="2" fill="currentColor"/><circle class="d2" cx="12" cy="8" r="2" fill="currentColor"/><circle class="d3" cx="12" cy="16" r="2" fill="currentColor"/><circle class="d4" cx="12" cy="16" r="2" fill="currentColor"/></svg>' +
     '</button></div>';
@@ -88,6 +95,21 @@
   document.body.appendChild(overlay);
   document.body.appendChild(panel);
   document.body.appendChild(frame);
+
+  // language: the letter opens a list with the full names (translate.js does the switching)
+  (function () {
+    var NAMES = [['en', 'English'], ['de', 'Deutsch'], ['es', 'Espa\u00f1ol'], ['kr', '\ud55c\uad6d\uc5b4'], ['jp', '\u65e5\u672c\u8a9e']];
+    var box = frame.querySelector('.sm-lang'), b = box.querySelector('button'), ul = box.querySelector('ul'), cur = 'en';
+    try { cur = localStorage.getItem('scarlat-lang') || 'en'; } catch (e) {}
+    function paint() { var n = NAMES.filter(function (x) { return x[0] === cur; })[0] || NAMES[0]; b.textContent = n[1].charAt(0); ul.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.lang === n[0]); }); }
+    function show(on) { ul.hidden = !on; b.setAttribute('aria-expanded', String(on)); document.documentElement.classList.toggle('sm-langs', on); }
+    ul.innerHTML = NAMES.map(function (n) { return '<li><button type="button" data-lang="' + n[0] + '">' + n[1] + '</button></li>'; }).join('');
+    b.addEventListener('click', function () { show(ul.hidden); });
+    ul.addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) return; cur = x.dataset.lang; paint(); show(false); if (window.ScarLang) window.ScarLang.set(cur); else { try { localStorage.setItem('scarlat-lang', cur); } catch (er) {} location.reload(); } });
+    document.addEventListener('click', function (e) { if (!ul.hidden && !box.contains(e.target)) show(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ul.hidden) { e.preventDefault(); e.stopImmediatePropagation(); show(false); } }, true);
+    paint();
+  })();
 
   var btn = frame.querySelector('.sm-toggle');
   function set(open) {
