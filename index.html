@@ -62,8 +62,9 @@
 	<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://scar.lat/#person", "name": "Chris Scarlat", "alternateName": "Cristian-Alin Scarlat", "url": "https://scar.lat/", "image": "https://scar.lat/img/og.jpg", "email": "mailto:chris@scar.lat", "telephone": "+49 170 595 8989", "jobTitle": "Brand & Digital Product Consultant", "description": "Designing brands since 1996. Brand and digital product consulting from Berlin.", "address": {"@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE"}, "sameAs": ["https://linkedin.com/in/scarlat"], "knowsAbout": ["Brand consulting", "Digital product consulting", "Product design", "Brand identity", "Logo design", "UX design", "Creative direction", "Experience design"], "worksFor": {"@id": "https://scar.lat/#org"}}, {"@type": "Organization", "@id": "https://scar.lat/#org", "name": "Simplifium UG (haftungsbeschränkt)", "url": "https://www.simplifium.com", "email": "mailto:cs@simplifium.com", "telephone": "+49 170 595 8989", "address": {"@type": "PostalAddress", "streetAddress": "Köpenicker Ch 3a", "postalCode": "10317", "addressLocality": "Berlin", "addressCountry": "DE"}, "founder": {"@id": "https://scar.lat/#person"}}, {"@type": "WebSite", "@id": "https://scar.lat/#website", "url": "https://scar.lat/", "name": "Chris Scarlat", "inLanguage": "en", "publisher": {"@id": "https://scar.lat/#person"}}, {"@type": "ProfilePage", "@id": "https://scar.lat/#page", "url": "https://scar.lat/", "name": "Chris Scarlat — Product, Brand, Designer", "isPartOf": {"@id": "https://scar.lat/#website"}, "mainEntity": {"@id": "https://scar.lat/#person"}}]}</script>
   <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/geist.css">
-<link rel="stylesheet" href="/assets/case.css">
-<script src="/assets/case.js" defer></script>
+<link rel="stylesheet" href="/assets/case.css?v=20261226a">
+<link rel="stylesheet" href="/assets/case-fx.css?v=20261226a">
+<script src="/assets/case.js?v=20261226a" defer></script>
   <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">
   <script src="/assets/reveal.js?v=20261223b" defer></script>
 <link rel="stylesheet" href="/assets/titles.css?v=20261225a">
@@ -2601,6 +2602,8 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       // the drag itself: the card follows the finger or mouse and shows LIKE or NOPE
       function swipeDrag(t) {
         var dy = t.clientY - sw.y; sw.dx = t.clientX - sw.x; sw.dy = dy;
+        if (!sw.on && !sw.vert && dy < -10 && Math.abs(dy) > Math.abs(sw.dx) && window.ScarSheet && window.ScarSheet.has()) sw.vert = true; // up: the case study rises with the finger
+        if (sw.vert) { window.ScarSheet.drag(dy); return true; }
         if (!sw.on && Math.abs(sw.dx) > 10 && Math.abs(sw.dx) > Math.abs(dy)) sw.on = true;
         if (!sw.on) return false;
         var s = zoom.Z * zoom.userScale, L = zoom.layer.style;
@@ -2615,6 +2618,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       }, true);
       function swipeRelease() {
         var s0 = sw; sw = null;
+        if (s0 && s0.vert) { window.ScarSheet.release(s0.dy); return; }
         if (s0 && !s0.on && !s0.mouse && s0.dy < -80 && Math.abs(s0.dx) < 60 && window.ScarSheet && window.ScarSheet.has()) { window.ScarSheet.open(); return; } // swipe up: the case study
         if (!s0 || !s0.on || !zoom.layer) return;
         zoom.swiped = performance.now();
@@ -3140,6 +3144,8 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       sheet.appendChild(closeBtn());
       var art = document.createElement('article'); art.className = 'cs'; sheet.appendChild(art);
       var foot = document.createElement('div'); foot.className = 'cs-foot'; sheet.appendChild(foot);
+      var pr = document.createElement('div'); pr.className = 'cs-prog'; pr.setAttribute('aria-hidden', 'true'); pr.innerHTML = '<i></i>'; sheet.appendChild(pr);
+      sheet.addEventListener('scroll', function () { var m = sheet.scrollHeight - sheet.clientHeight; pr.firstChild.style.width = (m > 0 ? Math.min(100, sheet.scrollTop / m * 100) : 0) + '%'; }, { passive: true });
       sheet.addEventListener('wheel', function (e) {
         e.stopPropagation();
         if (sheet.scrollTop <= 0 && e.deltaY < -20 && performance.now() - openedAt > 800) { e.preventDefault(); closeSheet(); }
@@ -3161,7 +3167,18 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       setTimeout(function () { try { sheet.focus({ preventScroll: true }); } catch (x) {} }, 60);
     }
     var cur = null, ov = null, RV = { 'Aleph Alpha AI': '/assets/brands/aleph-alpha.json', 'Grover': '/assets/brands/grover.json' };
-    window.ScarSheet = { open: openSheet, close: closeSheet, has: function () { return !!(cur && W[cur]) && document.body.classList.contains('zoom-mode'); } };
+    function dragSheet(dy) {
+      var w = cur && W[cur]; if (!w) return;
+      if (!sheet || sheetSlug !== w.slug) buildSheet(w.slug, w.name);
+      sheet.scrollTop = 0; sheet.style.transition = 'none'; sheet.style.visibility = 'visible';
+      sheet.style.transform = 'translateY(' + Math.max(0, innerHeight + dy) + 'px)';
+    }
+    function releaseSheet(dy) {
+      if (!sheet) return;
+      sheet.style.transition = ''; sheet.style.transform = ''; sheet.style.visibility = '';
+      if (-dy > innerHeight * .28) openSheet(); // pulled far enough: it comes all the way up, otherwise it sinks back
+    }
+    window.ScarSheet = { drag: dragSheet, release: releaseSheet, open: openSheet, close: closeSheet, has: function () { return !!(cur && W[cur]) && document.body.classList.contains('zoom-mode'); } };
     function showCue(on) {
       if (!cue) {
         cue = document.createElement('button'); cue.type = 'button'; cue.className = 'cs-cue';

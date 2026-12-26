@@ -49,9 +49,34 @@
     });
   }
 
+  // key facts: a swipe carousel of big cards; tap a card to turn it and see the front (name and the topics)
+  function factCards(sec) {
+    if (sec.dataset.carousel) return; sec.dataset.carousel = '1';
+    var list = sec.querySelector('.cs3-list'), fr = sec.querySelector('.cs3-front span');
+    if (!list) return;
+    var name = fr ? fr.textContent : '';
+    var items = [].slice.call(list.children);
+    var topics = items.map(function (li) { var s = li.querySelector('small'); return s ? s.textContent : (li.querySelector('blockquote') ? 'Quote' : ''); }).filter(Boolean);
+    items.forEach(function (li, i) {
+      var back = li.firstElementChild; if (!back) return;
+      var fl = document.createElement('div'); fl.className = 'cs3-fl';
+      var face = document.createElement('div'); face.className = 'cs3-face';
+      face.innerHTML = '<b></b><ul>' + topics.map(function (t, k) { return '<li' + (k === i ? ' class="here"' : '') + '></li>'; }).join('') + '</ul>';
+      face.querySelector('b').textContent = name;
+      [].forEach.call(face.querySelectorAll('li'), function (el, k) { el.textContent = topics[k]; });
+      li.insertBefore(fl, back); fl.appendChild(back); fl.appendChild(face);
+      li.tabIndex = 0; li.setAttribute('role', 'button'); li.setAttribute('aria-label', 'Turn the card');
+      var flip = function () { fl.classList.toggle('flipped'); };
+      li.addEventListener('click', flip);
+      li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+    });
+    var hint = document.createElement('p'); hint.className = 'cs3-hint'; hint.textContent = 'Swipe the cards \u00b7 tap to turn';
+    sec.querySelector('.cs3-stage').insertAdjacentElement('afterend', hint);
+  }
   function enhance(root, scroller) {
     if (!root || root.dataset.enhanced) return;
     root.dataset.enhanced = '1';
+    var kf = root.querySelector('[data-cards]'); if (kf) factCards(kf);
     [].forEach.call(root.querySelectorAll('.cs-cmp'), compare);
     [].forEach.call(root.querySelectorAll('[data-car]'), carousel);
     var holder = root.closest('.cs-sheet') || document.documentElement;
