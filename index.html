@@ -1517,14 +1517,14 @@ button:hover > .tg circle { transform: scale(1.35); }
     body.zoom-mode .vote-bar { opacity: 1; pointer-events: auto; }
     @media (max-width: 768px) { .vote-bar { display: none; } }
     /* optional "Why?" field after a vote */
-    .why { position: fixed; left: 50%; bottom: 64px; transform: translate(-50%, 10px); z-index: 100030; width: min(360px, calc(100vw - 24px));
-      background: #fff; color: #16161a; border-radius: 16px; padding: 12px 14px 10px; box-shadow: 0 14px 40px rgba(0,0,0,.28);
+    .why { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 10px); z-index: 100030; width: min(440px, calc(100vw - 20px)); touch-action: pan-y; user-select: none; -webkit-user-select: none;
+      background: #000; color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 18px; padding: 12px 12px 12px; box-shadow: 0 14px 40px rgba(0,0,0,.45);
       opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease;
       font: 400 12px/1.4 Geist, Helvetica, Arial, sans-serif; text-transform: none; letter-spacing: 0; }
     body.zoom-mode .why.on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
     body:not(.zoom-mode) .why { display: none; }
-    html.dark .why { background: #1b1b20; color: #f0f0f2; }
-    .why-th { display: block; width: 100%; height: 120px; margin-bottom: 10px; background: rgba(128,128,128,.12); overflow: hidden; }
+    html.dark .why { background: #000; color: #fff; }
+    .why-th { display: block; flex: 0 0 46px; width: 46px; height: 46px; border-radius: 8px; background: rgba(255,255,255,.1); overflow: hidden; }
     .why-th img, .why-th video { width: 100%; height: 100%; object-fit: contain; display: block; }
     .why-th:empty { display: none; }
 
@@ -1580,6 +1580,23 @@ button:hover > .tg circle { transform: scale(1.35); }
     .why.sent .why-t, .why.sent .why-r, .why.sent .why-p { display: none; }
     .why.sent .why-l::after { content: " Thank you."; font-weight: 400; }
     @media (hover: none) { .why-t { font-size: 16px; } }
+    .why-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .why-mid { flex: 1; min-width: 0; }
+    .why .why-l { margin-bottom: 7px; }
+    .why-ch { display: flex; gap: 8px; }
+    .why-ch button { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; font: 600 11px/1 Geist, Helvetica, Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; opacity: .6; }
+    .why-ch button svg { width: 15px; height: 15px; }
+    .why-ch button.on { background: #fff; color: #000; border-color: #fff; opacity: 1; }
+    .why .why-t { color: #fff; border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.06); user-select: text; -webkit-user-select: text; }
+    .why .why-t::placeholder { color: rgba(255,255,255,.5); }
+    .why .why-t:focus { outline-color: #fff; }
+    .why .why-r { margin-top: 10px; gap: 10px; }
+    .why .why-r button { flex: 1; height: 52px; padding: 0; font-size: 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.4); color: #fff; }
+    .why .why-r .why-send, html.dark .why .why-r .why-send { background: #fff; color: #000; border-color: #fff; }
+    .why .why-n { position: absolute; right: 22px; margin: 0; top: 76px; pointer-events: none; opacity: .45; }
+    .why-sw { display: none; margin: 10px 0 0; text-align: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+    .why .why-p { opacity: .45; margin-top: 8px; }
+    @media (hover: none) { .why-r { display: none !important; } .why-sw { display: block; } .why .why-n { top: 74px; } }
     /* labels under the round buttons, so it is clear they are Like and Dislike */
     .vote-btn { position: relative; }
     .vote-btn .vlab { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); font: 600 9px/1 Geist, Helvetica, Arial, sans-serif;
@@ -2011,36 +2028,56 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       var SID = Math.random().toString(36).slice(2) + Date.now().toString(36); // this page visit only, kept in memory (rate limit on the server)
       var why = document.createElement('div');
       why.className = 'why notranslate'; why.setAttribute('translate', 'no'); why.setAttribute('role', 'group'); why.setAttribute('aria-label', 'Optional comment');
-      why.innerHTML = '<div class="why-th" aria-hidden="true"></div><label class="why-l" for="why-t">Why? (optional)</label>' +
+      why.innerHTML = '<div class="why-top"><div class="why-th" aria-hidden="true"></div><div class="why-mid"><label class="why-l" for="why-t">Why? (optional)</label><div class="why-ch" role="group" aria-label="Your vote"><button type="button" data-v="like">' + UP + 'Like</button><button type="button" data-v="dislike">' + DOWN + 'Dislike</button></div></div></div>' +
         '<textarea id="why-t" class="why-t" rows="2" maxlength="280" placeholder="One line is plenty" autocomplete="off"></textarea>' +
         '<input class="why-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-        '<div class="why-r"><button type="button" class="why-send">Send</button><button type="button" class="why-skip">Skip</button><span class="why-n" aria-hidden="true">0/280</span></div>' +
+        '<span class="why-n" aria-hidden="true">0/280</span><p class="why-sw" aria-hidden="true">\u2190 Skip &nbsp;\u00b7&nbsp; Send \u2192</p><div class="why-r"><button type="button" class="why-skip">Skip comment</button><button type="button" class="why-send">Send</button></div>' +
         '<p class="why-p">Comments may be read by me and shown, anonymously, in my stats.</p>';
       document.body.appendChild(why);
-      var whyTa = why.querySelector('.why-t'), whyN = why.querySelector('.why-n'), whyRec = null, whyTimer = 0;
-      function whyHide() { clearTimeout(whyTimer); why.classList.remove('on'); whyRec = null; if (why.contains(document.activeElement)) document.activeElement.blur(); }
+      var whyTa = why.querySelector('.why-t'), whyN = why.querySelector('.why-n'), whyRec = null, whyTimer = 0, whyDraft = {};
+      try { whyDraft = JSON.parse(localStorage.getItem('scar-why-draft') || '{}') || {}; } catch (er) {}
+      function saveDraft() { if (!whyRec) return; var t = whyTa.value; if (t.trim()) whyDraft[whyRec.image] = t; else delete whyDraft[whyRec.image]; try { localStorage.setItem('scar-why-draft', JSON.stringify(whyDraft)); } catch (er) {} }
+      function whyHide(discard) { clearTimeout(whyTimer); if (whyRec) { if (discard === true) { delete whyDraft[whyRec.image]; try { localStorage.setItem('scar-why-draft', JSON.stringify(whyDraft)); } catch (er) {} } else saveDraft(); } why.classList.remove('on'); whyRec = null; if (why.contains(document.activeElement)) document.activeElement.blur(); }
       function whyIdle() { clearTimeout(whyTimer); whyTimer = setTimeout(function () { if (!whyTa.value.trim() && !why.contains(document.activeElement) && !why.matches(':hover')) whyHide(); }, 9000); }
       function askWhy(id, project, v) {
         if (window.scarConsent && window.scarConsent() === 'no') return; // nothing is kept or sent, so do not ask
         whyRec = { image: id, project: project, vote: v };
         var th = why.querySelector('.why-th'), isV = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(id);
         th.innerHTML = isV ? '<video muted playsinline preload="metadata" src="' + id + '#t=0.5"></video>' : '<img alt="" src="' + id + '">';
-        whyTa.value = ''; whyN.textContent = '0/280'; why.classList.remove('sent');
+        whyTa.value = whyDraft[id] || ''; whyN.textContent = whyTa.value.length + '/280'; why.classList.remove('sent'); why.style.transform = ''; why.style.opacity = ''; why.style.transition = '';
+        why.querySelectorAll('.why-ch button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
         why.querySelector('.why-l').textContent = (v === 'like' ? 'Why do you like it? ' : 'Why not? ') + '(optional)';
         why.classList.add('on'); whyIdle();
       }
       function whySend() {
         var t = whyTa.value.replace(/\s+/g, ' ').trim().slice(0, 280);
-        if (!whyRec || !t) { whyHide(); return; }
+        if (!whyRec || !t) { whyHide(true); return; }
         var r = whyRec;
         sendVote({ image: r.image, project: r.project, vote: 'none', reason: t, reason_vote: r.vote, hp: why.querySelector('.why-hp').value, sid: SID,
           ts: new Date().toISOString(), secs: caseSecs(), lang: document.documentElement.lang || 'en', device: MOBILE() ? 'mobile' : 'desktop' });
+        delete whyDraft[r.image]; try { localStorage.setItem('scar-why-draft', JSON.stringify(whyDraft)); } catch (er) {}
         why.classList.add('sent'); whyTa.value = ''; clearTimeout(whyTimer);
         whyTimer = setTimeout(whyHide, 1400);
       }
       why.querySelector('.why-send').addEventListener('click', whySend);
-      why.querySelector('.why-skip').addEventListener('click', whyHide);
-      whyTa.addEventListener('input', function () { whyN.textContent = whyTa.value.length + '/280'; clearTimeout(whyTimer); });
+      why.querySelector('.why-skip').addEventListener('click', function () { whyHide(true); });
+      why.querySelectorAll('.why-ch button').forEach(function (b) { b.addEventListener('click', function () { if (whyRec && whyRec.vote !== b.dataset.v) { saveDraft(); castVote(b.dataset.v, false); } }); });
+      // drag the card: right sends, left skips (the buttons are hidden on touch screens)
+      (function () {
+        var st = null;
+        why.addEventListener('pointerdown', function (e) { if (e.target.closest('textarea, button, input') || (e.pointerType === 'mouse' && e.button !== 0)) return; st = { x: e.clientX, dx: 0, id: e.pointerId }; why.style.transition = 'none'; try { why.setPointerCapture(e.pointerId); } catch (er) {} });
+        why.addEventListener('pointermove', function (e) { if (!st || e.pointerId !== st.id) return; st.dx = e.clientX - st.x; why.style.transform = 'translate(calc(-50% + ' + st.dx + 'px), 0) rotate(' + (st.dx * .03) + 'deg)'; });
+        function end(e) {
+          if (!st || e.pointerId !== st.id) return; var dx = st.dx; st = null;
+          why.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .28s ease';
+          if (Math.abs(dx) > 80) {
+            why.style.transform = 'translate(calc(-50% + ' + (dx > 0 ? 130 : -130) + 'vw), 0) rotate(' + (dx > 0 ? 12 : -12) + 'deg)'; why.style.opacity = '0';
+            setTimeout(function () { if (dx > 0) whySend(); else whyHide(true); setTimeout(function () { why.style.transform = ''; why.style.opacity = ''; why.style.transition = ''; }, 1500); }, 260);
+          } else { why.style.transform = ''; setTimeout(function () { why.style.transition = ''; }, 300); }
+        }
+        why.addEventListener('pointerup', end); why.addEventListener('pointercancel', end);
+      })();
+      whyTa.addEventListener('input', function () { whyN.textContent = whyTa.value.length + '/280'; clearTimeout(whyTimer); saveDraft(); });
       whyTa.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); whySend(); }
         else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); whyHide(); }
