@@ -1609,6 +1609,27 @@ button:hover > .tg circle { transform: scale(1.35); }
     .zoom-close { position: fixed; z-index: 100012; right: 20px; top: calc(32px + var(--sat, 0px)); translate: 0 -50%; width: 38px; height: 38px; padding: 0; border-radius: 50%;
       border: 1px solid rgba(22,22,26,.2); background: rgba(255,255,255,.92); color: #16161a; display: flex; align-items: center; justify-content: center;
       opacity: 0; pointer-events: none; transition: opacity .3s ease; cursor: pointer; }
+    /* viewer chrome: one colour for title, close, count, arrows, timeline and caption (dark = light text, light = dark text, brand mode = the brand's text colour) */
+    body.zoom-mode { --zc: #16161a; }
+    html.dark body.zoom-mode { --zc: #f0f0f2; }
+    html.zb body.zoom-mode { --zc: var(--zfg, #16161a); }
+    body.zoom-mode .zoom-close { top: 16px !important; right: 20px !important; height: 32px !important; width: 36px !important; color: var(--zc) !important; border-color: color-mix(in srgb, var(--zc) 45%, transparent) !important; background: transparent !important; }
+    body.zoom-mode .zoom-cap, body.zoom-mode .zoom-cap .zc-inner, body.zoom-mode .zoom-cap .brand-name, body.zoom-mode .zp-n, body.zoom-mode .zp-next { color: var(--zc) !important; }
+    body.zoom-mode .zp-line i { background: var(--zc) !important; }
+    body.zoom-mode .zp-line::before { background: color-mix(in srgb, var(--zc) 22%, transparent) !important; }
+    @media (hover: none), (max-width: 700px) {
+      body.zoom-mode .zoom-cap { bottom: calc(46px + env(safe-area-inset-bottom, 0px)); max-height: 130px; padding-bottom: 8px; padding-right: 16px !important; }
+    }
+    /* intro note: full screen, tap right for next, left for back, after the last one it goes away */
+    .vh-card { inset: 0; left: 0; top: 0; translate: none; width: 100%; height: 100%; max-width: none; border: 0; border-radius: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px 28px; background: rgba(0,0,0,.94); text-align: center; font-size: 15px; }
+    .vh-card .vh-pg { width: 100%; max-width: 380px; }
+    .vh-card .vh-ill { max-height: 190px; margin: 14px auto; }
+    .vh-card .vh-pg b { font-size: 12px; margin-bottom: 10px; }
+    .vh-card .vh-btns { max-width: 380px; margin: 0 auto; }
+    .vh-card .vh-x { top: calc(12px + env(safe-area-inset-top, 0px)); right: 14px; font-size: 28px; }
+    .vh-card .vh-dots { margin-top: 18px; }
+    .vh-card::after { content: "Tap to continue"; position: absolute; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .55; }
+    @media (max-width: 768px) { .vh-card .vh-ill { max-height: 150px; } .vh-card .vh-btns button { height: 48px; } }
     .zoom-close svg { width: 16px; height: 16px; }
     body.zoom-mode .zoom-close { opacity: 1; pointer-events: auto; }
     html.dark .zoom-close { background: rgba(24,24,28,.92); color: #f0f0f2; border-color: rgba(255,255,255,.22); }
@@ -2122,7 +2143,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       }
       hint.querySelector('.vh-x').addEventListener('click', function (e) { e.stopPropagation(); hintHide(); });
       ['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','touchmove','click','dblclick'].forEach(function (t) { hint.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
-      hint.addEventListener('click', function (e) { if (e.target.closest('.vh-x,.vh-btns,.vh-dots')) return; clearTimeout(hintTimer); if (hintPg === 1 && window.ScarSheet && window.ScarSheet.has()) hintGo(2); else hintHide(); });
+      hint.addEventListener('click', function (e) { if (e.target.closest('.vh-x,.vh-btns,.vh-dots')) return; clearTimeout(hintTimer); var back = e.clientX < innerWidth * .35; if (back) { if (hintPg > 1) hintGo(hintPg - 1); } else if (hintPg === 1 && window.ScarSheet && window.ScarSheet.has()) hintGo(2); else hintHide(); });
       [].forEach.call(hint.querySelectorAll('.vh-btns button'), function (b) {
         b.addEventListener('click', function (e) { e.stopPropagation(); castVote(b.dataset.v, true); if (window.ScarSheet && window.ScarSheet.has()) hintGo(2); else hintHide(); });
       });
