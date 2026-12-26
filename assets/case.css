@@ -183,3 +183,6 @@ html.dark .cs-curs { background: #f0f0f2; } html.dark .cs-curs.l, html.dark .cs-
 
 .cs-prog { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; z-index: 6; pointer-events: none; background: color-mix(in srgb, currentColor 16%, transparent); }
 .cs-prog i { display: block; height: 100%; width: 0; background: currentColor; }
+
+.wk-page .wk-x { display: none !important; }
+.wk-page .cs-head { padding-top: 84px; }

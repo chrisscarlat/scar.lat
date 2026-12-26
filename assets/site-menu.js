@@ -125,7 +125,7 @@
   // the chat face lives only inside the open menu, above the footer links
   var foot = panel.querySelector('.sm-foot'); panel.insertBefore(chatBtn, foot);
   function setChat(open) {
-    if (open && !chatPanel.firstChild) {
+    if (open && !chatPanel.querySelector('iframe')) {
       var f = document.createElement('iframe');
       f.src = '/?chat';
       f.title = 'Chat with Chris';

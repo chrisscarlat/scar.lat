@@ -112,7 +112,11 @@
     .lg-tier a:hover { background: #fff; color: #000; }
     .lg-tier.got a { background: #fff; color: #000; }
     .lg-bar i { display: block; height: 100%; width: 0; background: #fff; transition: width .6s cubic-bezier(.2,.8,.2,1); }
-    .deck-pts { flex: none; margin-top: 10px; text-align: center; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+    .deck-pts { display: none !important; }
+    .deck-stack .card.back, .deck-stack .card.back2 { opacity: 0; transition: opacity .25s ease; }
+    .deck-stack.flinging .card.back { opacity: 1; }
+    body.mode-cards .deck-stack { margin-top: 22px; }
+    .deck-pts-old { flex: none; margin-top: 10px; text-align: center; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
     .deck-pts .lg-bar { max-width: 220px; margin: 0 auto 6px; }
     .why .w-unlock { display: none; grid-column: 2 / span 2; gap: 14px; align-items: center; margin-top: 6px; }
     .why.unlock form, .why.unlock .w-more { display: none; }
@@ -404,7 +408,7 @@
 <link rel="stylesheet" href="/assets/titles.css?v=20261225a">
 </head>
 <body class="mode-cards">
-  <script src="/assets/site-menu.js?v=20261224d" defer></script>
+  <script src="/assets/site-menu.js?v=20261226a" defer></script>
   <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">
   <script src="/assets/reveal.js?v=20261223b" defer></script>
 
@@ -958,12 +962,13 @@
       castVote(LOGOS[order[pos]], v, false); showPoints(true); ask(LOGOS[order[pos]], v);
       var dir = v === 'like' ? 1 : -1;
       c.querySelector('.stamp.' + (v === 'like' ? 'like' : 'nope')).style.opacity = 1;
-      c.style.transition = 'transform .55s cubic-bezier(.22,1,.36,1), opacity .5s ease';
+      stack.classList.add('flinging');
+      c.style.transition = 'transform .7s cubic-bezier(.22,1,.36,1), opacity .5s ease .28s';
       var endRot = dragging || dragV ? Math.max(18, Math.abs(rotNow) + 10) * (rotNow ? Math.sign(rotNow) : dir) : dir * 18;
       c.style.transform = 'translate(' + dir * window.innerWidth * 1.25 + 'px, ' + (dragVy * 1.4 - 24).toFixed(0) + 'px) rotate(' + endRot.toFixed(0) + 'deg)';
       dragV = 0; dragVy = 0; rotNow = 0;
       c.style.opacity = 0;
-      setTimeout(function () { pos++; renderDeck(); }, 380);
+      setTimeout(function () { pos++; stack.classList.remove('flinging'); renderDeck(); }, 760);
     }
     $('.deck-btns .vote-yes').addEventListener('click', function () { fling('like'); });
     $('.deck-btns .vote-no').addEventListener('click', function () { fling('dislike'); });
