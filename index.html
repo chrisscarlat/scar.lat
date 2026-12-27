@@ -71,6 +71,22 @@
 <script src="/assets/aleph3d.js?v=3" defer></script>
 </head>
 <body>
+	<script>
+	// While the info window of a project is open it gets every click, key and scroll; the page behind gets none.
+	(function () {
+		var H = window.ScarInfo = { open: false };
+		['pointerdown','pointermove','pointerup','mousedown','mousemove','mouseup','touchstart','touchmove','touchend','dblclick','wheel','click','keydown','keyup'].forEach(function (type) {
+			window.addEventListener(type, function (e) {
+				if (!H.open) return;
+				if (type === 'mousemove') H.at = [e.clientX, e.clientY];
+				e.stopImmediatePropagation();
+				if (type === 'wheel') e.preventDefault();
+				else if (type === 'click') { e.preventDefault(); H.click(e); }
+				else if (type === 'keydown') H.key(e);
+			}, { capture: true, passive: false });
+		});
+	})();
+	</script>
 	<header class="frame">
 			<div class="frame-left">
 				<h1><a href="https://scar.lat"><span class="nm-first">CHRIS </span>SCARLAT</a></h1>
@@ -1533,13 +1549,8 @@
     .vh-pg b { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
     .vh-pg p { margin: 0 0 6px; opacity: .9; }
     .vh-ill { display: block; width: 100%; height: auto; margin: 4px 0 8px; }
-    .vh-btns { display: flex; gap: 12px; }
-    .vh-btns button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; border: 0; border-radius: 999px; color: #fff; font: 700 14px/1 Geist, Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: transform .2s ease; }
-    .vh-btns button:hover { transform: scale(1.04); }
-    .vh-btns button svg { width: 24px; height: 24px; }
-    .vh-btns .vh-no, .vh-btns .vh-yes { background: transparent; border: 1px solid rgba(255,255,255,.5) !important; }
     .vh-card { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    @media (max-width: 768px) { .vh-card { padding: 14px 16px 10px; font-size: 12px; } .vh-ill { max-height: 84px; } .vh-btns button { height: 42px; font-size: 12px; } .vh-btns button svg { width: 20px; height: 20px; } .vh-pg p { margin-bottom: 4px; } }
+    @media (max-width: 768px) { .vh-card { padding: 14px 16px 10px; font-size: 12px; } .vh-ill { max-height: 84px; } .vh-pg p { margin-bottom: 4px; } }
     .vh-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
     .vh-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.35); cursor: pointer; } .vh-dots i.on { background: #fff; }
     .vh-move { animation: vhMove 4.2s ease-in-out infinite; transform-box: fill-box; }
@@ -1622,11 +1633,33 @@
     .vh-card .vh-pg { width: 100%; max-width: 380px; }
     .vh-card .vh-ill { max-height: 190px; margin: 14px auto; }
     .vh-card .vh-pg b { font-size: 12px; margin-bottom: 10px; }
-    .vh-card .vh-btns { max-width: 380px; margin: 0 auto; }
     .vh-card .vh-x { top: calc(12px + env(safe-area-inset-top, 0px)); right: 14px; font-size: 28px; }
     .vh-card .vh-dots { margin-top: 18px; }
-    .vh-card::after { content: "Tap to continue"; position: absolute; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .55; }
-    @media (max-width: 768px) { .vh-card .vh-ill { max-height: 150px; } .vh-card .vh-btns button { height: 48px; } }
+    .vh-card { opacity: 1; transform: none; transition: none; visibility: hidden; background: #0a0a0a; outline: none; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); touch-action: none; }
+    .vh-card.on { visibility: visible; }
+    body.vh-open .vh-card, body.vh-open .vh-card * { cursor: pointer !important; }
+    body.vh-open .zoom-cursor { opacity: 0 !important; animation: none !important; }
+    .vh-card .vh-x { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px; }
+    .vh-card .vh-x kbd { font: 600 10px/1 Geist, Helvetica, Arial, sans-serif; letter-spacing: .06em; padding: 4px 6px; border: 1px solid rgba(255,255,255,.45); border-radius: 4px; }
+    @media (hover: none), (max-width: 768px) { .vh-card .vh-x kbd { display: none; } .vh-card .vh-ill { max-height: 150px; } }
+    /* one bar across the bottom: left goes back, right goes on and closes on the last page */
+    .vh-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; border-top: 1px solid rgba(255,255,255,.28); }
+    .vh-bar button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 12px; height: calc(72px + env(safe-area-inset-bottom, 0px)); padding: 0 0 env(safe-area-inset-bottom, 0px); border: 0; border-radius: 0; background: transparent; color: #fff; font: 700 14px/1 Geist, Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; transition: background .2s ease, color .2s ease; }
+    .vh-bar button + button { border-left: 1px solid rgba(255,255,255,.28); }
+    .vh-bar button[hidden] { display: none; }
+    .vh-bar button:focus-visible, .vh-card .vh-x:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+    @media (hover: hover) { .vh-bar button:hover { background: #fff; color: #000; } }
+    .vh-bar svg { width: 18px; height: 18px; }
+    /* the note shrinks into this icon; it opens the note again */
+    .vh-info { position: fixed; z-index: 100012; right: 72px; top: 16px; width: 32px; height: 32px; padding: 0; border: 1px solid color-mix(in srgb, var(--zc, #16161a) 45%, transparent); border-radius: 50%; background: transparent; color: var(--zc, #16161a); display: none; align-items: center; justify-content: center; }
+    @media (hover: hover) and (min-width: 769px) { body.zoom-mode .zoom-close { width: 78px !important; gap: 8px; } .vh-info { right: 108px; } }
+    .vh-info::after { content: ""; position: absolute; inset: -6px; }
+    body.zoom-mode .vh-info { display: flex; } body.cs-open .vh-info { display: none !important; }
+    .vh-info svg { width: 18px; height: 18px; }
+    @media (hover: hover) { .vh-info:hover { background: var(--zc, #16161a); } .vh-info:hover svg { filter: invert(1); } }
+    .vh-info.pop { animation: vhPop .9s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes vhPop { 0% { transform: scale(.6); } 35% { transform: scale(1.35); } 60% { transform: scale(.92) rotate(-10deg); } 80% { transform: scale(1.06) rotate(8deg); } 100% { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .vh-info.pop { animation: none; } }
     .zoom-close svg { width: 16px; height: 16px; }
     body.zoom-mode .zoom-close { opacity: 1; pointer-events: auto; }
     html.dark .zoom-close { background: rgba(24,24,28,.92); color: #f0f0f2; border-color: rgba(255,255,255,.22); }
@@ -1649,7 +1682,7 @@
     .vote-yes[aria-pressed="true"] { background: #16a34a; border-color: #16a34a; color: #fff; }
     .vote-no[aria-pressed="true"] { background: #e11d48; border-color: #e11d48; color: #fff; }
     html.dark .vote-btn { background: rgba(24,24,28,.92); color: #f0f0f2; border-color: rgba(255,255,255,.22); }
-    body.zoom-mode.zoom-ui .vote-bar button, body.zoom-mode.zoom-ui .theme-toggle,
+    body.zoom-mode.zoom-ui .zoom-close, body.zoom-mode.zoom-ui .vh-info, body.zoom-mode.zoom-ui .vh-info *, body.zoom-mode.zoom-ui .vote-bar button, body.zoom-mode.zoom-ui .theme-toggle,
     body.zoom-mode.zoom-ui .frame a, body.zoom-mode.zoom-ui .frame button { cursor: pointer !important; }
     body.zoom-ui .zoom-cursor { opacity: 0 !important; }
     .swipe-stamp {
@@ -2112,7 +2145,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
 
       // ---- a small closable note, once: you can like / dislike each design item and tell me why ----
       var hint = document.createElement('div');
-      hint.className = 'vh-card notranslate'; hint.setAttribute('translate', 'no'); hint.setAttribute('role', 'note');
+      hint.className = 'vh-card notranslate'; hint.setAttribute('translate', 'no'); hint.setAttribute('role', 'dialog'); hint.setAttribute('aria-modal', 'true'); hint.tabIndex = -1; hint.setAttribute('aria-label', 'How this works');
       var ILL1 = '<svg class="vh-ill" viewBox="0 0 320 150" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         '<g class="vh-no"><circle cx="36" cy="75" r="26"/>' + DOWN.replace('<svg ', '<svg x="20" y="59" width="32" height="32" style="color:#fff" ') + '</g>' +
         '<g class="vh-yes"><circle cx="284" cy="75" r="26"/>' + UP.replace('<svg ', '<svg x="268" y="59" width="32" height="32" style="color:#fff" ') + '</g>' +
@@ -2123,40 +2156,87 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         '<g class="vh-sc"><rect x="70" y="10" width="180" height="56" rx="5"/><path d="M80 52l30-24 20 16 16-12 34 20z"/><rect x="70" y="80" width="180" height="60" rx="5" stroke-dasharray="4 4"/><path d="M84 96h100M84 108h140M84 120h80"/></g>' +
         '<g class="vh-ar"><path d="M160 150v-0M250 40v70M250 110l-7-8M250 110l7-8" opacity="0"/></g>' +
         '<g transform="translate(160 62) scale(.8)" class="vh-hand2"><g class="hd"><path d="M-3 -2V-24a3.2 3.2 0 0 1 6.4 0V-6 M3.4 -8.5a3.2 3.2 0 0 1 6.4 0V-3 M9.8 -6a3.2 3.2 0 0 1 6.4 0V0 M16.2 -2a3.2 3.2 0 0 1 6.2 .5V11c0 9.5-5.500 16-14 16h-3.500c-5 0-8.500-2.200-11.500-6.200L-14 12.500a3.200 3.200 0 0 1 5-3.800L-3 15.500" fill="#000" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></g></g></svg>';
-      hint.innerHTML = '<button type="button" class="vh-x" aria-label="Close note">×</button>' +
-        '<div class="vh-pg on" data-pg="1"><b>Like or dislike</b><p>Drag the image right to like it, left to dislike it. Or tap a button. Then tell me why in one line, it helps me a lot.</p>' + ILL1 +
-          '<div class="vh-btns"><button type="button" class="vh-no" data-v="dislike">' + DOWN + '<span>Dislike</span></button><button type="button" class="vh-yes" data-v="like">' + UP + '<span>Like</span></button></div></div>' +
+      hint.innerHTML = '<button type="button" class="vh-x" aria-label="Close info">×<kbd aria-hidden="true">ESC</kbd></button>' +
+        '<div class="vh-pg on" data-pg="1"><b>Like or dislike</b><p>Drag the image right to like it, left to dislike it. Then tell me why in one line, it helps me a lot.</p>' + ILL1 + '</div>' +
         '<div class="vh-pg" data-pg="2"><b>Want more?</b><p>Scroll down (swipe up on a phone) to open the case study, where each project is explained in more detail.</p>' + ILL2 + '</div>' +
-        '<div class="vh-dots"><i class="on"></i><i></i></div>';
+        '<div class="vh-dots"><i class="on"></i><i></i></div>' +
+        '<div class="vh-bar"><button type="button" class="vh-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><button type="button" class="vh-next"></button></div>';
       document.body.appendChild(hint);
-      var hintPg = 1, hintTimer = 0;
+      var info = document.createElement('button');
+      info.type = 'button'; info.className = 'vh-info notranslate'; info.setAttribute('translate', 'no'); info.setAttribute('aria-label', 'How this works'); info.title = 'How this works';
+      info.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19v.01"/></svg>';
+      document.body.appendChild(info);
+      var hintPg = 1, hintTimer = 0, hintAnim = null, hintX = hint.querySelector('.vh-x'), hintBack = hint.querySelector('.vh-back'), hintNext = hint.querySelector('.vh-next');
+      function hintPages() { return window.ScarSheet && window.ScarSheet.has() ? 2 : 1; }
       function hintGo(n) {
-        hintPg = n;
+        var last = n >= hintPages(); hintPg = n;
         [].forEach.call(hint.querySelectorAll('.vh-pg'), function (el) { el.classList.toggle('on', +el.dataset.pg === n); });
         [].forEach.call(hint.querySelectorAll('.vh-dots i'), function (el, i) { el.classList.toggle('on', i === n - 1); });
+        hint.querySelector('.vh-dots').style.display = hintPages() > 1 ? '' : 'none';
+        hintBack.hidden = n < 2;
+        hintNext.innerHTML = (last ? 'Close' : 'Next') + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (last ? 'M6 6l12 12M18 6L6 18' : 'M9 5l7 7-7 7') + '"/></svg>';
       }
-      function hintHide() { clearTimeout(hintTimer); hint.classList.remove('on'); }
+      // grows out of the "!" icon and shrinks back into it
+      function hintMorph(open, done) {
+        if (hintAnim) { hintAnim.onfinish = null; hintAnim.cancel(); hintAnim = null; }
+        if (!hint.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { if (done) done(); return; }
+        var b = info.getBoundingClientRect(), at = ' at ' + (b.left + b.width / 2) + 'px ' + (b.top + b.height / 2) + 'px)';
+        var small = { clipPath: 'circle(16px' + at }, big = { clipPath: 'circle(' + Math.ceil(Math.hypot(innerWidth, innerHeight)) + 'px' + at };
+        hintAnim = hint.animate(open ? [small, big] : [big, small], { duration: open ? 480 : 420, easing: open ? 'cubic-bezier(.22,1,.36,1)' : 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
+        hintAnim.onfinish = function () { hintAnim.cancel(); hintAnim = null; if (done) done(); };
+      }
+      function hintOff() { hint.classList.remove('on'); document.body.classList.remove('vh-open'); window.ScarInfo.open = false;
+        // the viewer missed the mouse while the note was open: tell it where the mouse is now
+        var at = window.ScarInfo.at; if (at && zoom.active) (document.elementFromPoint(at[0], at[1]) || document.body).dispatchEvent(new MouseEvent('mousemove', { clientX: at[0], clientY: at[1], bubbles: true })); window.ScarInfo.at = null; }
+      // now: the project was closed or its case opened, so the note goes without the animation
+      function hintHide(now) {
+        clearTimeout(hintTimer);
+        if (!window.ScarInfo.open) return;
+        if (now === true) { if (hintAnim) { hintAnim.onfinish = null; hintAnim.cancel(); hintAnim = null; } hintOff(); return; }
+        if (hint.dataset.closing) return; hint.dataset.closing = '1';
+        hintMorph(false, function () { delete hint.dataset.closing; hintOff(); info.classList.remove('pop'); void info.offsetWidth; info.classList.add('pop'); });
+      }
+      function hintOpen() {
+        if (!zoom.active || window.ScarInfo.open || document.body.classList.contains('cs-open')) return;
+        delete hint.dataset.closing; hintGo(1); hint.classList.add('on'); document.body.classList.add('vh-open'); window.ScarInfo.open = true;
+        hintMorph(true); try { hint.focus({ preventScroll: true }); } catch (er) {}
+      }
+      // by itself only once per browser; after that the "!" icon opens it
       function hintShow() {
         var n = 0; try { n = +(localStorage.getItem('scar-hint-n') || 0); } catch (er) {}
-        if (n >= 3) return;
-        try { localStorage.setItem('scar-hint-n', String(n + 1)); } catch (er) {}
-        hintGo(1);
-        setTimeout(function () { if (!zoom.active) return; hint.classList.add('on');
-          hintTimer = setTimeout(function () { if (hint.classList.contains('on') && window.ScarSheet && window.ScarSheet.has()) hintGo(2); }, 6500);
-          hintTimer = setTimeout(hintHide, 14000); }, 1200);
+        clearTimeout(hintTimer); if (n >= 1) return;
+        hintTimer = setTimeout(function () {
+          if (!zoom.active || document.body.classList.contains('cs-open') || why.classList.contains('on')) return;
+          try { localStorage.setItem('scar-hint-n', '1'); } catch (er) {}
+          hintOpen();
+        }, 1200);
       }
-      hint.querySelector('.vh-x').addEventListener('click', function (e) { e.stopPropagation(); hintHide(); });
-      ['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','touchmove','click','dblclick'].forEach(function (t) { hint.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
-      hint.addEventListener('click', function (e) { if (e.target.closest('.vh-x,.vh-btns,.vh-dots')) return; clearTimeout(hintTimer); var back = e.clientX < innerWidth * .35; if (back) { if (hintPg > 1) hintGo(hintPg - 1); } else if (hintPg === 1 && window.ScarSheet && window.ScarSheet.has()) hintGo(2); else hintHide(); });
-      [].forEach.call(hint.querySelectorAll('.vh-btns button'), function (b) {
-        b.addEventListener('click', function (e) { e.stopPropagation(); castVote(b.dataset.v, true); if (window.ScarSheet && window.ScarSheet.has()) hintGo(2); else hintHide(); });
-      });
-      [].forEach.call(hint.querySelectorAll('.vh-dots i'), function (d, i) { d.addEventListener('click', function () { hintGo(i + 1); }); });
+      function hintStep(d) { if (hint.dataset.closing) return; if (d < 0) { if (hintPg > 1) hintGo(hintPg - 1); } else if (hintPg < hintPages()) hintGo(hintPg + 1); else hintHide(); }
+      window.ScarInfo.click = function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('.vh-x, .vh-back, .vh-next, .vh-dots i') : null;
+        if (b === hintX) hintHide();
+        else if (b === hintBack) { hintStep(-1); hint.focus({ preventScroll: true }); }
+        else if (b === hintNext) hintStep(1);
+        else if (b) hintGo([].indexOf.call(b.parentNode.children, b) + 1);
+        else hintStep(hintPg > 1 && e.clientX < innerWidth * .5 ? -1 : 1); // anywhere else: left half back, otherwise on
+      };
+      window.ScarInfo.key = function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); hintHide(); }
+        else if (e.key === 'ArrowRight' || (document.activeElement === hint && (e.key === 'Enter' || e.key === ' '))) { e.preventDefault(); hintStep(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); hintStep(-1); }
+        else if (e.key === 'Tab') {
+          e.preventDefault();
+          var f = [hintNext, hintX, hintBack].filter(function (x) { return !x.hidden; }), i = f.indexOf(document.activeElement); if (i < 0 && e.shiftKey) i = 0;
+          f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+        }
+      };
+      ['pointerdown','mousedown','touchstart'].forEach(function (k) { info.addEventListener(k, function (e) { e.stopPropagation(); }, { passive: true }); });
+      info.addEventListener('click', function (e) { e.stopPropagation(); hintOpen(); });
       document.addEventListener('scar:zoom', function (e) {
-        if (!(e.detail && e.detail.open)) { hintHide(); return; }
+        if (!(e.detail && e.detail.open)) { hintHide(true); return; }
         hintShow();
       });
-      document.addEventListener('scar:sheet', hintHide);
+      document.addEventListener('scar:sheet', function () { hintHide(true); });
 
       // Custom zoom-out cursor + info tooltip
       var cur = document.createElement('div');
@@ -2506,7 +2586,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
           return;
         }
         // over the like/dislike buttons or the top bar: normal pointer, no close countdown
-        var onUI = !!(e.target && e.target.closest && e.target.closest('.vote-bar, .theme-toggle, .frame-left, .frame-right, .zoom-prog, .zoom-close'));
+        var onUI = !!(e.target && e.target.closest && e.target.closest('.vote-bar, .theme-toggle, .frame-left, .frame-right, .zoom-prog, .vh-info, .zoom-close'));
         document.body.classList.toggle('zoom-ui', onUI);
         if (onUI) { exitClosing(); cur.classList.remove('next'); return; }
         if (zoom.settling) return;
@@ -2564,7 +2644,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       // Click while zoomed: on the image -> next image; outside -> zoom out now.
       window.addEventListener('click', function (e) {
         if (!zoom.active) return;
-        if (e.target && e.target.closest && e.target.closest('.vote-bar, .story-tip.docked, .zoom-prog, .zoom-close, .zoom-cap, .cs-sheet, .cs-cue, .why')) return; // like / dislike, text panel, steps, close, caption
+        if (e.target && e.target.closest && e.target.closest('.vote-bar, .story-tip.docked, .zoom-prog, .vh-info, .zoom-close, .zoom-cap, .cs-sheet, .cs-cue, .why')) return; // like / dislike, text panel, steps, close, caption
         e.stopImmediatePropagation(); e.preventDefault();
         if (zoom.swiped && performance.now() - zoom.swiped < 600) return; // end of a swipe, not a tap
         if (zoom.cmpHold && performance.now() - zoom.cmpHold < 500) { zoom.cmpHold = 0; return; } // slider drag
@@ -2587,7 +2667,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       window.addEventListener('touchstart', function (e) {
         sw = null; zoom.cmpTouch = null;
         if (!zoom.active || zoom.settling || e.touches.length !== 1 || zoom.userScale > 1.02) return;
-        if (e.target && e.target.closest && e.target.closest('.frame, .vote-bar, .theme-toggle, .chat-widget, .story-tip, .zoom-close, .cs-sheet, .cs-cue, .why')) return;
+        if (e.target && e.target.closest && e.target.closest('.frame, .vote-bar, .theme-toggle, .chat-widget, .story-tip, .vh-info, .zoom-close, .cs-sheet, .cs-cue, .why')) return;
         var capEl = e.target && e.target.closest && e.target.closest('.zoom-cap'); if (capEl && capEl.scrollHeight > capEl.clientHeight + 2) return; // a long caption scrolls; a short one lets the swipe through
         var t = e.touches[0];
         if (curCmp() && overImage(t.clientX, t.clientY)) { zoom.cmpTouch = { moved: false }; return; } // slider, not a swipe vote
@@ -2652,7 +2732,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       function startMouseSwipe(e) { // called from the mousedown handler above (it stops the event for everyone else)
         sw = null;
         if (e.button !== 0 || !zoom.active || zoom.settling || zoom.userScale > 1.02) return;
-        if (e.target && e.target.closest && e.target.closest('.frame, .vote-bar, .theme-toggle, .chat-widget, .story-tip, .zoom-close, .zoom-cap, .zoom-prog, .why')) return;
+        if (e.target && e.target.closest && e.target.closest('.frame, .vote-bar, .theme-toggle, .chat-widget, .story-tip, .vh-info, .zoom-close, .zoom-cap, .zoom-prog, .why')) return;
         if (curCmp() && overImage(e.clientX, e.clientY)) return; // before/after slider keeps its own drag
         sw = { x: e.clientX, y: e.clientY, dx: 0, on: false, mouse: true };
       }
