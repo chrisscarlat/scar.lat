@@ -1561,7 +1561,7 @@
     @keyframes vhNo { 0%, 20% { transform: scale(.7); opacity: .35; } 32%, 46% { transform: scale(1.25); opacity: 1; } 58%, 100% { transform: scale(.7); opacity: .35; } }
     @keyframes vhYes { 0%, 66% { transform: scale(.7); opacity: .35; } 82%, 92% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(.7); opacity: .35; } }
     .vh-sc { animation: vhSc 3.6s ease-in-out infinite; } @keyframes vhSc { 0%, 15% { transform: translateY(0); } 55%, 80% { transform: translateY(-62px); } 100% { transform: translateY(0); } }
-    .vh-hand2 { animation: vhHand 3.6s ease-in-out infinite; } @keyframes vhHand { 0%, 15% { transform: translate(160px, 50px) scale(.8); } 55%, 80% { transform: translate(160px, 98px) scale(.8); } 100% { transform: translate(160px, 50px) scale(.8); } }
+    .vh-hand2 { animation: vhHand 3.6s ease-in-out infinite; } @keyframes vhHand { 0%, 15% { transform: translate(160px, 112px) scale(.8); } 55%, 80% { transform: translate(160px, 50px) scale(.8); } 100% { transform: translate(160px, 112px) scale(.8); } }
     body.zoom-mode .swipe-hint, body.cs-open .vh-card { display: none !important; }
     body.zoom-mode .chat-widget, body.cs-open .chat-widget { opacity: 0 !important; pointer-events: none !important; visibility: hidden; }
     .story-tip { display: none !important; }
@@ -1585,8 +1585,22 @@
     html.dark .why-r .why-send { background: #f0f0f2; color: #16161a; border-color: #f0f0f2; }
     .why-n { margin-left: auto; opacity: .5; font-size: 11px; }
     .why-p { margin-top: 8px; font-size: 10.5px; opacity: .6; }
-    .why.sent .why-t, .why.sent .why-r, .why.sent .why-p { display: none; }
-    .why.sent .why-l::after { content: " Thank you."; font-weight: 400; }
+    .why.sent > :not(.why-ok) { display: none !important; }
+    .why-ok { display: none; position: relative; padding: 14px 8px 10px; text-align: center; } .why.sent .why-ok { display: block; cursor: pointer; }
+    .ok-pts { font-size: 52px; font-weight: 800; line-height: 1; letter-spacing: -.03em; } .ok-pts svg { width: 48px; height: 48px; display: inline-block; }
+    .why-ok p { margin: 0; } .why-ok .ok-t { margin-top: 10px; font-size: 18px; font-weight: 700; } .why-ok .ok-s { margin-top: 3px; font-size: 13px; opacity: .75; min-height: 18px; }
+    .ok-bar { height: 6px; margin: 14px auto 8px; max-width: 300px; border-radius: 3px; background: rgba(255,255,255,.2); overflow: hidden; } .ok-bar i { display: block; height: 100%; width: 0; border-radius: 3px; background: #fff; transition: width .9s cubic-bezier(.22,1,.36,1); }
+    .why-ok .ok-n { font-size: 12px; opacity: .85; } .ok-n b { font-size: 14px; font-variant-numeric: tabular-nums; }
+    .ok-spark { position: absolute; left: 50%; top: 40px; width: 7px; height: 7px; margin: -3px; border-radius: 50%; background: #fff; pointer-events: none; }
+    .cs-cue .cu-m { display: none; }
+    @media (max-width: 700px) { .cs-cue { display: flex !important; bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important; flex-direction: column-reverse !important; gap: 5px !important; letter-spacing: .1em !important; } .cs-cue .cu-d { display: none; } .cs-cue .cu-m { display: block; } .cs-cue svg { transform: rotate(180deg); height: 16px !important; } }
+    .cs-peek { position: fixed; z-index: 100009; left: 0; right: 0; bottom: 0; width: 100%; height: calc(88px + env(safe-area-inset-bottom, 0px)); padding: 12px 16px calc(20px + env(safe-area-inset-bottom, 0px)); border: 0; border-radius: 22px 22px 0 0; background: #000; color: #fff; box-shadow: 0 -14px 40px rgba(0,0,0,.28); display: flex; flex-direction: column; align-items: center; gap: 14px; font: 700 14px/1 Geist, Helvetica, Arial, sans-serif; transform: translateY(110%); visibility: hidden; transition: transform .7s cubic-bezier(.22,1,.36,1), visibility 0s linear .7s; }
+    html.dark .cs-peek { background: #fff; color: #000; }
+    body.zoom-mode .cs-peek.on { transform: none; visibility: visible; transition: transform .7s cubic-bezier(.34,1.4,.64,1), visibility 0s; } body.cs-open .cs-peek { visibility: hidden !important; }
+    .cs-peek i { width: 44px; height: 5px; border-radius: 3px; background: currentColor; opacity: .5; } .cs-peek.on i { animation: csGrab 1.1s ease-in-out infinite; } @keyframes csGrab { 50% { transform: translateY(-5px); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .cs-peek, .cs-peek.on, .cs-peek.on i { transition: none !important; animation: none; } }
+    .ok-ask { margin-top: 14px; } .ok-ask[hidden] { display: none; } .ok-ask p { font-size: 11.5px; opacity: .75; }
+    .ok-ask button { width: 100%; height: 48px; margin-top: 10px; border: 0; border-radius: 14px; background: #fff; color: #000; font: 700 14px/1 Geist, Helvetica, Arial, sans-serif; cursor: pointer; }
     @media (hover: none) { .why-t { font-size: 16px; } }
     .why-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
     .why-mid { flex: 1; min-width: 0; }
@@ -1605,7 +1619,7 @@
     .why .why-n { position: absolute; right: 22px; margin: 0; top: 70px; pointer-events: none; opacity: .45; }
     .why-sw { display: none; margin: 10px 0 0; text-align: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
     .why .why-p { opacity: .45; margin-top: 8px; }
-    @media (hover: none) { .why-r { display: none !important; } .why-sw { display: block; } .why .why-n { top: 74px; } }
+    @media (hover: none) { .why-sw { display: block; } .why .why-n { top: 74px; } }
     /* labels under the round buttons, so it is clear they are Like and Dislike */
     .vote-btn { position: relative; }
     .vote-btn .vlab { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); font: 600 9px/1 Geist, Helvetica, Arial, sans-serif;
@@ -1682,6 +1696,8 @@
     .vote-yes[aria-pressed="true"] { background: #16a34a; border-color: #16a34a; color: #fff; }
     .vote-no[aria-pressed="true"] { background: #e11d48; border-color: #e11d48; color: #fff; }
     html.dark .vote-btn { background: rgba(24,24,28,.92); color: #f0f0f2; border-color: rgba(255,255,255,.22); }
+    body.zoom-mode .why.on, body.zoom-mode .why.on * { cursor: default !important; } body.zoom-mode .why.on textarea { cursor: text !important; } body.zoom-mode .why.on button, body.zoom-mode .why.sent.on * { cursor: pointer !important; }
+    body.zoom-mode.zoom-ui .cs-cue, body.zoom-mode.zoom-ui .cs-cue *, body.zoom-mode.zoom-ui .cs-peek, body.zoom-mode.zoom-ui .cs-peek *,
     body.zoom-mode.zoom-ui .zoom-close, body.zoom-mode.zoom-ui .vh-info, body.zoom-mode.zoom-ui .vh-info *, body.zoom-mode.zoom-ui .vote-bar button, body.zoom-mode.zoom-ui .theme-toggle,
     body.zoom-mode.zoom-ui .frame a, body.zoom-mode.zoom-ui .frame button { cursor: pointer !important; }
     body.zoom-ui .zoom-cursor { opacity: 0 !important; }
@@ -1999,9 +2015,11 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         if (!u) return '';
         try { var x = new URL(u, document.baseURI); return x.origin === location.origin ? x.pathname : x.href; } catch (e) { return u; }
       }
-      function sendVote(rec) {
+      // done (comments only) hears 'sent' once the server has it, or 'kept' while it is only in this browser
+      function sendVote(rec, done) {
         var consent = window.scarConsent ? window.scarConsent() : null;
         if (consent === 'no') return; // visitor said no: nothing is kept or sent
+        if (done) { keepVotes([rec]); if (consent === 'yes') flushVotes(done); else done('kept'); return; }
         var q; try { q = JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch (e) { q = []; }
         q.push(rec);
         var url = window.SCARLAT_VOTES_URL || 'https://dcfuliyfkbeyqmumfagp.supabase.co/functions/v1/scarlat-vote';
@@ -2009,6 +2027,15 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
           try { if (navigator.sendBeacon(url, new Blob([JSON.stringify(q)], { type: 'text/plain' }))) q = []; } catch (e) {}
         }
         try { localStorage.setItem(QKEY, JSON.stringify(q.slice(-500))); } catch (e) {}
+      }
+      function readQueue() { try { return JSON.parse(localStorage.getItem(QKEY) || '[]') || []; } catch (e) { return []; } }
+      function keepVotes(list) { try { localStorage.setItem(QKEY, JSON.stringify(readQueue().concat(list).slice(-500))); } catch (e) {} }
+      function flushVotes(done) {
+        var q = readQueue(), url = window.SCARLAT_VOTES_URL || 'https://dcfuliyfkbeyqmumfagp.supabase.co/functions/v1/scarlat-vote', over = false;
+        try { localStorage.setItem(QKEY, '[]'); } catch (e) {}
+        function end(ok) { if (over) return; over = true; if (!ok) keepVotes(q); done(ok ? 'sent' : 'kept'); }
+        fetch(url, { method: 'POST', body: new Blob([JSON.stringify(q)], { type: 'text/plain' }), keepalive: true, signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(9000) : undefined })
+          .then(function (x) { end(x.ok); }, function () { end(false); });
       }
       // Time a case stays open: kept in memory only (no cookie, nothing stored in the browser),
       // paused while the tab is hidden, capped at 30 minutes, sent along with each vote.
@@ -2091,7 +2118,8 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         '<textarea id="why-t" class="why-t" rows="2" maxlength="280" placeholder="One line is plenty" autocomplete="off"></textarea>' +
         '<input class="why-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
         '<span class="why-n" aria-hidden="true">0/280</span><p class="why-sw" aria-hidden="true">\u2190 Skip &nbsp;\u00b7&nbsp; Send \u2192</p><div class="why-r"><button type="button" class="why-skip">Skip comment</button><button type="button" class="why-send">Send</button></div>' +
-        '<p class="why-p">Comments may be read by me and shown, anonymously, in my stats.</p>';
+        '<p class="why-p">Comments may be read by me and shown, anonymously, in my stats.</p>' +
+        '<div class="why-ok" role="status" aria-live="polite"><div class="ok-pts" aria-hidden="true"></div><p class="ok-t"></p><p class="ok-s"></p><div class="ok-bar" aria-hidden="true"><i></i></div><p class="ok-n"></p><div class="ok-ask"><p>Sends your likes and comments with country, city, language, device type and how long the project was open. Your IP address is not stored.</p><button type="button" class="ok-allow">Allow and send</button></div></div>';
       document.body.appendChild(why);
       var whyTa = why.querySelector('.why-t'), whyN = why.querySelector('.why-n'), whyRec = null, whyTimer = 0, whyDraft = {};
       try { whyDraft = JSON.parse(localStorage.getItem('scar-why-draft') || '{}') || {}; } catch (er) {}
@@ -2103,32 +2131,84 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         whyRec = { image: id, project: project, vote: v };
         var th = why.querySelector('.why-th'), isV = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(id);
         th.innerHTML = isV ? '<video muted playsinline preload="metadata" src="' + id + '#t=0.5"></video>' : '<img alt="" src="' + id + '">';
-        whyTa.value = whyDraft[id] || ''; whyN.textContent = whyTa.value.length + '/280'; why.classList.remove('sent'); why.style.transform = ''; why.style.opacity = ''; why.style.transition = '';
+        whyTa.value = whyDraft[id] || ''; whyN.textContent = whyTa.value.length + '/280'; why.classList.remove('sent', 'done'); why.style.transform = ''; why.style.opacity = ''; why.style.transition = '';
         why.querySelectorAll('.why-ch button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
         why.querySelector('.why-l').textContent = (v === 'like' ? 'Why do you like it? ' : 'Why not? ') + '(optional)';
         why.classList.add('on'); whyIdle();
       }
+      // Points: the same ones as on /logos/ (10 per vote, 5 for a first comment of three words or more, first reward at 100)
+      var RKEY = 'scarlat-vote-reasons', TIER = [[100, 'sketches for your project'], [250, 'a free 15-min call'], [400, 'a logo critique + \u20ac1,500 off']];
+      function readReasons() { try { return JSON.parse(localStorage.getItem(RKEY) || '{}') || {}; } catch (e) { return {}; } }
+      function goodReason(x) { return !!x && String(x).trim().split(/\s+/).length >= 3; }
+      function points() {
+        var n = 0, rs = readReasons(), vs = {}; try { vs = JSON.parse(localStorage.getItem(VKEY) || '{}') || {}; } catch (e) {}
+        Object.keys(vs).forEach(function (k) { if (vs[k] && (vs[k].v === 'like' || vs[k].v === 'dislike')) n += 10; });
+        Object.keys(rs).forEach(function (k) { if (rs[k] && goodReason(rs[k].r)) n += 5; });
+        return n;
+      }
+      function whyReward(rec, text) {
+        var from = points(), rs = readReasons();
+        if (!(rs[rec.image] && goodReason(rs[rec.image].r) && !goodReason(text))) rs[rec.image] = { r: text, v: rec.vote, t: Date.now() };
+        try { localStorage.setItem(RKEY, JSON.stringify(rs)); } catch (e) {}
+        var to = points(), plus = to - from, q = function (s) { return why.querySelector(s); }, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var next = TIER.filter(function (x) { return to < x[0]; })[0], prev = TIER.filter(function (x) { return to >= x[0]; }).pop(), base = prev ? prev[0] : 0;
+        function pct(n) { return next ? Math.max(0, Math.min(100, (n - base) / (next[0] - base) * 100)) : 100; }
+        q('.ok-pts').innerHTML = plus > 0 ? '+' + plus : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
+        q('.ok-t').textContent = 'Saving your comment\u2026'; q('.ok-s').textContent = '';
+        q('.ok-n').innerHTML = '<b>' + from + '</b> points' + (next ? ' \u00b7 ' + (next[0] - to) + ' more for ' + next[1] : ' \u00b7 all rewards unlocked');
+        q('.ok-ask').hidden = true; q('.ok-bar i').style.transition = 'none'; q('.ok-bar i').style.width = pct(from) + '%';
+        clearTimeout(whyTimer); whyRec = null; if (why.contains(document.activeElement)) document.activeElement.blur();
+        why.style.transition = ''; why.style.transform = ''; why.style.opacity = ''; why.classList.add('sent', 'on');
+        // count up, fill the bar, a few sparks
+        var num = q('.ok-n b'), t0 = 0;
+        requestAnimationFrame(function () { q('.ok-bar i').style.transition = ''; q('.ok-bar i').style.width = pct(to) + '%'; });
+        if (still || !plus) num.textContent = to;
+        else {
+          (function tick(now) { t0 = t0 || now; var k = Math.min(1, (now - t0) / 700); num.textContent = Math.round(from + (to - from) * k); if (k < 1) requestAnimationFrame(tick); })(performance.now());
+          q('.ok-pts').animate([{ transform: 'scale(.2) rotate(-14deg)', opacity: 0 }, { transform: 'scale(1.25) rotate(4deg)', opacity: 1, offset: .55 }, { transform: 'none', opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+          for (var i = 0; i < 14; i++) (function (a, d) {
+            var s = document.createElement('i'); s.className = 'ok-spark'; q('.why-ok').appendChild(s);
+            s.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: 'translate(' + Math.cos(a) * d + 'px,' + Math.sin(a) * d + 'px) scale(0)', opacity: 0 }], { duration: 760, delay: 120, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' }).onfinish = function () { s.remove(); };
+          })(i / 14 * 6.283, 46 + (i % 3) * 22);
+        }
+        var tip = plus > 0 ? '' : goodReason(text) ? '' : ' Three words or more earn 5 points.';
+        var mine = why.dataset.n = String(+(why.dataset.n || 0) + 1);
+        function show(state) {
+          if (why.dataset.n !== mine || !why.classList.contains('sent')) return; // the next card is already open
+          var ask = state === 'kept' && window.scarConsent && window.scarConsent() !== 'yes';
+          q('.ok-t').textContent = state === 'sent' ? 'Saved. Thank you!' : 'Saved on your device';
+          q('.ok-s').textContent = (state === 'sent' ? 'I got your comment.' : ask ? 'It has not been sent to me yet.' : 'No connection. It goes out with your next comment.') + tip;
+          q('.ok-ask').hidden = !ask; why.classList.toggle('done', state === 'sent');
+          clearTimeout(whyTimer); whyTimer = setTimeout(whyHide, ask ? 12000 : 3600);
+        }
+        q('.ok-allow').onclick = function (e) {
+          e.stopPropagation(); try { localStorage.setItem('scar-consent', 'yes'); } catch (er) {}
+          var bar = document.querySelector('.ck-bar'); if (bar) bar.remove();
+          q('.ok-ask').hidden = true; q('.ok-t').textContent = 'Sending\u2026'; q('.ok-s').textContent = ''; clearTimeout(whyTimer); flushVotes(show);
+        };
+        sendVote({ image: rec.image, project: rec.project, vote: 'none', reason: text, reason_vote: rec.vote, hp: q('.why-hp').value, sid: SID,
+          ts: new Date().toISOString(), secs: caseSecs(), lang: document.documentElement.lang || 'en', device: MOBILE() ? 'mobile' : 'desktop' }, show);
+      }
+      why.addEventListener('click', function (e) { if (why.classList.contains('sent') && e.target.closest('.why-ok') && !e.target.closest('.ok-ask')) whyHide(); });
       function whySend() {
         var t = whyTa.value.replace(/\s+/g, ' ').trim().slice(0, 280);
         if (!whyRec || !t) { whyHide(true); return; }
         var r = whyRec;
-        sendVote({ image: r.image, project: r.project, vote: 'none', reason: t, reason_vote: r.vote, hp: why.querySelector('.why-hp').value, sid: SID,
-          ts: new Date().toISOString(), secs: caseSecs(), lang: document.documentElement.lang || 'en', device: MOBILE() ? 'mobile' : 'desktop' });
         delete whyDraft[r.image]; try { localStorage.setItem('scar-why-draft', JSON.stringify(whyDraft)); } catch (er) {}
-        why.classList.add('sent'); whyTa.value = ''; clearTimeout(whyTimer);
-        whyTimer = setTimeout(whyHide, 1400);
+        whyTa.value = ''; whyReward(r, t);
       }
       why.querySelector('.why-send').addEventListener('click', whySend);
       why.querySelector('.why-skip').addEventListener('click', function () { whyHide(true); });
       why.querySelectorAll('.why-ch button').forEach(function (b) { b.addEventListener('click', function () { if (whyRec && whyRec.vote !== b.dataset.v) { saveDraft(); castVote(b.dataset.v, false); } }); });
-      // drag the card: right sends, left skips (the buttons are hidden on touch screens)
+      // drag the card: right sends, left skips (the buttons do the same)
       (function () {
         var st = null;
-        why.addEventListener('pointerdown', function (e) { if (e.target.closest('textarea, button, input') || (e.pointerType === 'mouse' && e.button !== 0)) return; st = { x: e.clientX, dx: 0, id: e.pointerId }; why.style.transition = 'none'; try { why.setPointerCapture(e.pointerId); } catch (er) {} });
+        why.addEventListener('pointerdown', function (e) { if (why.classList.contains('sent') || e.target.closest('textarea, button, input') || (e.pointerType === 'mouse' && e.button !== 0)) return; st = { x: e.clientX, dx: 0, id: e.pointerId }; why.style.transition = 'none'; try { why.setPointerCapture(e.pointerId); } catch (er) {} });
         why.addEventListener('pointermove', function (e) { if (!st || e.pointerId !== st.id) return; st.dx = e.clientX - st.x; why.style.transform = 'translate(calc(-50% + ' + st.dx + 'px), 0) rotate(' + (st.dx * .03) + 'deg)'; });
         function end(e) {
           if (!st || e.pointerId !== st.id) return; var dx = st.dx; st = null;
           why.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .28s ease';
+          if (dx > 80 && whyTa.value.trim()) { whySend(); return; }
           if (Math.abs(dx) > 80) {
             why.style.transform = 'translate(calc(-50% + ' + (dx > 0 ? 130 : -130) + 'vw), 0) rotate(' + (dx > 0 ? 12 : -12) + 'deg)'; why.style.opacity = '0';
             setTimeout(function () { if (dx > 0) whySend(); else whyHide(true); setTimeout(function () { why.style.transform = ''; why.style.opacity = ''; why.style.transition = ''; }, 1500); }, 260);
@@ -2158,7 +2238,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         '<g transform="translate(160 62) scale(.8)" class="vh-hand2"><g class="hd"><path d="M-3 -2V-24a3.2 3.2 0 0 1 6.4 0V-6 M3.4 -8.5a3.2 3.2 0 0 1 6.4 0V-3 M9.8 -6a3.2 3.2 0 0 1 6.4 0V0 M16.2 -2a3.2 3.2 0 0 1 6.2 .5V11c0 9.5-5.500 16-14 16h-3.500c-5 0-8.500-2.200-11.500-6.200L-14 12.500a3.200 3.200 0 0 1 5-3.800L-3 15.500" fill="#000" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></g></g></svg>';
       hint.innerHTML = '<button type="button" class="vh-x" aria-label="Close info">×<kbd aria-hidden="true">ESC</kbd></button>' +
         '<div class="vh-pg on" data-pg="1"><b>Like or dislike</b><p>Drag the image right to like it, left to dislike it. Then tell me why in one line, it helps me a lot.</p>' + ILL1 + '</div>' +
-        '<div class="vh-pg" data-pg="2"><b>Want more?</b><p>Scroll down (swipe up on a phone) to open the case study, where each project is explained in more detail.</p>' + ILL2 + '</div>' +
+        '<div class="vh-pg" data-pg="2"><b>Want more?</b><p>Drag the project up, or scroll, to open the case study, where each project is explained in more detail.</p>' + ILL2 + '</div>' +
         '<div class="vh-dots"><i class="on"></i><i></i></div>' +
         '<div class="vh-bar"><button type="button" class="vh-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><button type="button" class="vh-next"></button></div>';
       document.body.appendChild(hint);
@@ -2586,7 +2666,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
           return;
         }
         // over the like/dislike buttons or the top bar: normal pointer, no close countdown
-        var onUI = !!(e.target && e.target.closest && e.target.closest('.vote-bar, .theme-toggle, .frame-left, .frame-right, .zoom-prog, .vh-info, .zoom-close'));
+        var onUI = !!(e.target && e.target.closest && e.target.closest('.vote-bar, .theme-toggle, .frame-left, .frame-right, .zoom-prog, .vh-info, .zoom-close, .why, .cs-cue, .cs-peek'));
         document.body.classList.toggle('zoom-ui', onUI);
         if (onUI) { exitClosing(); cur.classList.remove('next'); return; }
         if (zoom.settling) return;
@@ -2601,7 +2681,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
           else stip.classList.remove('show');
         }
         if (zoom.userScale <= 1.02) {
-          if (over) { exitClosing(); }
+          if (over || why.classList.contains('on')) { exitClosing(); } // an open comment card never counts down to closing
           else { enterClosing(); return; }
         }
       }, true);
@@ -2626,7 +2706,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         zoom.userScale = Math.min(4, Math.max(1, zoom.userScale * factor));
         applyHero(true);
       }, { capture: true, passive: false });
-      window.addEventListener('pointermove', function (e) { if (zoom.active && !(e.target.closest && e.target.closest('.cs-sheet'))) e.stopImmediatePropagation(); }, true);
+      window.addEventListener('pointermove', function (e) { if (zoom.active && !(e.target.closest && e.target.closest('.cs-sheet, .why'))) e.stopImmediatePropagation(); }, true);
       window.addEventListener('mousedown', function (e) {
         if (!zoom.active || (e.target.closest && e.target.closest('.cs-sheet, .cs-cue, .why'))) return;
         e.stopImmediatePropagation();
@@ -2644,7 +2724,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       // Click while zoomed: on the image -> next image; outside -> zoom out now.
       window.addEventListener('click', function (e) {
         if (!zoom.active) return;
-        if (e.target && e.target.closest && e.target.closest('.vote-bar, .story-tip.docked, .zoom-prog, .vh-info, .zoom-close, .zoom-cap, .cs-sheet, .cs-cue, .why')) return; // like / dislike, text panel, steps, close, caption
+        if (e.target && e.target.closest && e.target.closest('.vote-bar, .story-tip.docked, .zoom-prog, .vh-info, .zoom-close, .zoom-cap, .cs-sheet, .cs-cue, .cs-peek, .why')) return; // like / dislike, text panel, steps, close, caption
         e.stopImmediatePropagation(); e.preventDefault();
         if (zoom.swiped && performance.now() - zoom.swiped < 600) return; // end of a swipe, not a tap
         if (zoom.cmpHold && performance.now() - zoom.cmpHold < 500) { zoom.cmpHold = 0; return; } // slider drag
@@ -2667,7 +2747,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       window.addEventListener('touchstart', function (e) {
         sw = null; zoom.cmpTouch = null;
         if (!zoom.active || zoom.settling || e.touches.length !== 1 || zoom.userScale > 1.02) return;
-        if (e.target && e.target.closest && e.target.closest('.frame, .vote-bar, .theme-toggle, .chat-widget, .story-tip, .vh-info, .zoom-close, .cs-sheet, .cs-cue, .why')) return;
+        if (e.target && e.target.closest && e.target.closest('.frame, .vote-bar, .theme-toggle, .chat-widget, .story-tip, .vh-info, .zoom-close, .cs-sheet, .why')) return;
         var capEl = e.target && e.target.closest && e.target.closest('.zoom-cap'); if (capEl && capEl.scrollHeight > capEl.clientHeight + 2) return; // a long caption scrolls; a short one lets the swipe through
         var t = e.touches[0];
         if (curCmp() && overImage(t.clientX, t.clientY)) { zoom.cmpTouch = { moved: false }; return; } // slider, not a swipe vote
@@ -3282,7 +3362,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
     function openSheet() {
       var w = cur && W[cur]; if (!w || !document.body.classList.contains('zoom-mode')) return;
       if (!sheet || sheetSlug !== w.slug) buildSheet(w.slug, w.name);
-      sheet.scrollTop = 0; openedAt = performance.now();
+      sheet.scrollTop = 0; openedAt = performance.now(); peekHide(); try { localStorage.setItem('scar-up-n', '3'); } catch (e) {} // they know how now
       document.body.classList.add('cs-open'); sheet.classList.add('open');
       setTimeout(function () { try { sheet.focus({ preventScroll: true }); } catch (x) {} }, 60);
     }
@@ -3299,17 +3379,36 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       if (-dy > innerHeight * .28) openSheet(); // pulled far enough: it comes all the way up, otherwise it sinks back
     }
     window.ScarSheet = { drag: dragSheet, release: releaseSheet, open: openSheet, close: closeSheet, has: function () { return !!(cur && W[cur]) && document.body.classList.contains('zoom-mode'); } };
+    // the first times a project opens, the case study lifts its edge at the bottom: it can be pulled up from there
+    var peek = null, peekT = 0;
+    function peekHide() { clearTimeout(peekT); if (peek) peek.classList.remove('on'); }
+    function peekSoon(wait) {
+      var n = 0; try { n = +(localStorage.getItem('scar-up-n') || 0); } catch (e) {}
+      clearTimeout(peekT); if (n >= 3) return;
+      peekT = setTimeout(function () {
+        if (!cur || document.body.classList.contains('cs-open') || !document.body.classList.contains('zoom-mode')) return;
+        if ((window.ScarInfo && window.ScarInfo.open) || document.querySelector('.why.on, .rv-ov')) { peekSoon(1200); return; } // wait until nothing else is on screen
+        try { localStorage.setItem('scar-up-n', String(n + 1)); } catch (e) {}
+        if (!peek) {
+          peek = document.createElement('button'); peek.type = 'button'; peek.className = 'cs-peek notranslate'; peek.setAttribute('translate', 'no');
+          peek.innerHTML = '<i aria-hidden="true"></i><span>Drag up for the case study</span>';
+          peek.addEventListener('click', function () { openSheet(); }); document.body.appendChild(peek); void peek.offsetWidth;
+        }
+        peek.classList.add('on'); peekT = setTimeout(peekHide, 3400);
+      }, wait);
+    }
+    document.addEventListener('scar:sheet', function () { peekHide(); });
     function showCue(on) {
       if (!cue) {
         cue = document.createElement('button'); cue.type = 'button'; cue.className = 'cs-cue';
-        cue.setAttribute('aria-label', 'Scroll to open the case study'); cue.innerHTML = '<span>Scroll</span><svg viewBox="0 0 12 22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path class="c1" d="M1.5 2l4.5 4 4.5-4"/><path class="c2" d="M1.5 8l4.5 4 4.5-4"/><path class="c3" d="M1.5 14l4.5 4 4.5-4"/></svg>';
+        cue.setAttribute('aria-label', 'Open the case study'); cue.innerHTML = '<span class="cu-d">Scroll or drag up</span><span class="cu-m">Drag up: case study</span><svg viewBox="0 0 12 22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path class="c1" d="M1.5 2l4.5 4 4.5-4"/><path class="c2" d="M1.5 8l4.5 4 4.5-4"/><path class="c3" d="M1.5 14l4.5 4 4.5-4"/></svg>';
         cue.addEventListener('click', openSheet); document.body.appendChild(cue);
       }
       cue.classList.toggle('on', !!on);
     }
     document.addEventListener('scar:zoom', function (ev) {
       var d = ev.detail || {}, w = W[d.key], cs = DATA[d.key];
-      cur = d.open && w ? d.key : null; showCue(!!cur);
+      cur = d.open && w ? d.key : null; showCue(!!cur); if (cur) peekSoon(2400); else peekHide();
       if (d.open && w) { fragment(w.slug); } // warm the case text so the sheet opens at once
       if (!d.open) { closeSheet(); if (sheet) { var s0 = sheet; sheet = null; sheetSlug = null; setTimeout(function () { s0.remove(); }, 1100); } }
       // the brand's short reveal (about 4 s) plays first when its project opens, then the project shows
