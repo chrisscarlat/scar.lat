@@ -220,11 +220,11 @@ GLOBE_ICON = ('<svg class="wk-grid wk-globe" viewBox="0 0 18 18" width="18" heig
 def top(current, fancy=False):
     """The same header as the rest of the site (name or back arrow, theme, menu): site-menu.js builds it."""
     return ('<a class="skip" href="#main">Skip to content</a>\n'
-            '<script src="/assets/site-menu.js?v=20261229a" defer></script>\n')
+            '<script src="/assets/site-menu.js?v=20261229b" defer></script>\n')
 
 
 FOOT = ('<footer><a href="/work/">All work</a><a href="mailto:chris@scar.lat">chris@scar.lat</a><a href="https://calendar.scar.lat">Book a call</a>'
-        '<a href="https://linkedin.com/in/scarlat">LinkedIn</a><a href="/imprint/">Imprint</a></footer>\n')
+        '<a href="https://linkedin.com/in/scarlat">LinkedIn</a><a href="/imprint/">Imprint</a><a href="/privacy/">Privacy</a></footer>\n')
 
 
 def ld_script(obj):

@@ -408,7 +408,7 @@
 <link rel="stylesheet" href="/assets/titles.css?v=20261225a">
 </head>
 <body class="mode-cards">
-  <script src="/assets/site-menu.js?v=20261229a" defer></script>
+  <script src="/assets/site-menu.js?v=20261229b" defer></script>
   <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">
   <script src="/assets/reveal.js?v=20261223b" defer></script>
 
@@ -595,7 +595,7 @@
     var votes = (function () { try { return JSON.parse(localStorage.getItem(VKEY) || '{}') || {}; } catch (e) { return {}; } })();
     function sendVote(rec) {
       var consent = window.scarConsent ? window.scarConsent() : null;
-      if (consent === 'no') return; // visitor said no: nothing is kept or sent
+      if (consent === 'no') { if (window.scarNoNote) window.scarNoNote(); return; } // visitor said no: nothing is kept or sent
       var q; try { q = JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch (e) { q = []; }
       q.push(rec);
       var url = window.SCARLAT_VOTES_URL || 'https://dcfuliyfkbeyqmumfagp.supabase.co/functions/v1/scarlat-vote';
@@ -604,12 +604,13 @@
       }
       try { localStorage.setItem(QKEY, JSON.stringify(q.slice(-500))); } catch (e) {}
     }
+    function saidNo() { return !!(window.scarConsent && window.scarConsent() === 'no'); }
     function voteOf(l) { var v = votes[id(l)]; return v && v.v; }
     function castVote(l, v, toggle) {
       var k = id(l);
       if (toggle && votes[k] && votes[k].v === v) { delete votes[k]; v = 'none'; }
       else votes[k] = { v: v, c: 'Logo: ' + l.name, t: Date.now() };
-      try { localStorage.setItem(VKEY, JSON.stringify(votes)); } catch (e) {}
+      if (!saidNo()) try { localStorage.setItem(VKEY, JSON.stringify(votes)); } catch (e) {}
       sendVote({ image: k, project: 'Logo: ' + l.name, vote: v, ts: new Date().toISOString(),
         lang: document.documentElement.lang || 'en', device: MOBILE() ? 'mobile' : 'desktop' });
       var li = document.querySelector('.lg-item[data-slug="' + l.slug + '"]');
@@ -784,6 +785,7 @@
       document.querySelectorAll('.lg-next em, .deck-pts em').forEach(function (e) { e.textContent = pr.label; });
     }
     function showPoints(bump) {
+      if (saidNo()) return; // no points for likes that are not saved
       var n = points();
       paintProgress(n);
       var hit = TIERS.filter(function (t) { return n >= t.p && !(rew[t.p] && rew[t.p].seen); }).pop();
@@ -813,7 +815,7 @@
       li.querySelector('.v-yes').setAttribute('aria-pressed', want === 'like');
       li.querySelector('.v-no').setAttribute('aria-pressed', want === 'dislike');
       showPoints(!before);
-      celebrate(b, before ? 'Changed' : '+10 pts');
+      if (!saidNo()) celebrate(b, before ? 'Changed' : '+10 pts');
       ask(l, want);
     });
     // ---- "why?" panel: asks about the latest vote, then any earlier unanswered ones; never blocks ----
@@ -846,7 +848,7 @@
     $('form', dw).addEventListener('submit', function (e) { e.preventDefault(); var t = $('input', dw).value.trim().slice(0, 140); if (!t || !dwAsk) return; saveReason(dwAsk.l, dwAsk.v, t); hideChips(); });
     $('input', dw).addEventListener('focus', function () { clearTimeout(dwT); });
     function ask(l, v) {
-      if (!l || !v || v === 'none') return;
+      if (!l || !v || v === 'none' || saidNo()) return; // after a No: no question, nothing would be kept
       if (why.classList.contains('unlock') && why.classList.contains('show')) return; // let the reward be seen first
       if (chipsOn()) { showChips(l, v); return; }
       why.classList.remove('unlock');

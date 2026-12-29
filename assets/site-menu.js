@@ -6,7 +6,7 @@
   var LINKS = [
     ['/', 'HOME'], ['/logos/', 'LOGO DESIGN'], ['/gallery/', 'GALLERY'], ['/music/', 'MUSIC'], ['/globe/', 'GLOBE']
   ];
-  var FOOT = [['https://calendar.scar.lat', 'CALENDAR'], ['tel:+491705958989', 'CALL +49'], ['https://linkedin.com/in/scarlat', 'LINKEDIN', true], ['/imprint/', 'IMPRINT']];
+  var FOOT = [['https://calendar.scar.lat', 'CALENDAR'], ['tel:+491705958989', 'CALL +49'], ['https://linkedin.com/in/scarlat', 'LINKEDIN', true], ['/imprint/', 'IMPRINT'], ['/privacy/', 'PRIVACY']];
   function link(l) {
     var cur = l[0] === here ? ' aria-current="page"' : '';
     var ext = l[2] ? ' target="_blank" rel="noopener"' : '';
@@ -184,7 +184,7 @@
 
   // first-visit privacy bar (shared)
   if (!document.querySelector('script[src*="consent.js"]')) {
-    var ck = document.createElement('script'); ck.src = '/assets/consent.js?v=20261229a'; document.head.appendChild(ck);
+    var ck = document.createElement('script'); ck.src = '/assets/consent.js?v=20261229b'; document.head.appendChild(ck);
   }
 
   // keep clicks / wheel / touches inside the menu from reaching page handlers (gallery canvas, logo deck)

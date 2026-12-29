@@ -8,24 +8,44 @@
 (function () {
   var KEY = 'scar-consent', SKEY = 'scar-consent-hidden', SECONDS = 20, V = '2';
   function get() { try { var v = localStorage.getItem(KEY); return v === 'yes' && localStorage.getItem(KEY + '-v') !== V ? null : v; } catch (e) { return null; } }
-  function put(v) { try { localStorage.setItem(KEY, v); localStorage.setItem(KEY + '-v', V); if (v === 'no') localStorage.removeItem('scarlat-vote-queue'); } catch (e) {} }
+  function put(v) { try { localStorage.setItem(KEY, v); localStorage.setItem(KEY + '-v', V); if (v === 'no') MINE.forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {} }
+  // No: likes, comments and drafts are not kept on this device either
+  var MINE = ['scarlat-vote-queue', 'scarlat-votes', 'scarlat-vote-reasons', 'scar-why-draft'];
+  // a small message at the bottom; the button asks the question again
+  function note(text) {
+    var old = document.querySelector('.ck-note'); if (old) old.remove();
+    var n = document.createElement('div'); n.className = 'ck-note notranslate'; n.setAttribute('role', 'status'); n.setAttribute('translate', 'no');
+    n.innerHTML = '<span></span><button type="button" class="ck-again">Change</button>'; n.firstChild.textContent = text;
+    ['pointerdown', 'mousedown', 'touchstart', 'wheel'].forEach(function (t) { n.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+    document.body.appendChild(n); requestAnimationFrame(function () { requestAnimationFrame(function () { n.classList.add('show'); }); });
+    setTimeout(function () { n.classList.remove('show'); setTimeout(function () { n.remove(); }, 400); }, 5000);
+  }
+  var told = 0;
+  window.scarNoNote = function () { if (Date.now() - told < 20000) return; told = Date.now(); note('Not saved: you chose No.'); };
   window.scarConsent = get;
   window.scarConsentSet = put;
   // "Change my choice": forget the answer and ask again
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !e.target.closest('.ck-again')) return;
-    e.preventDefault();
+    e.preventDefault(); e.stopPropagation();
     try { localStorage.removeItem(KEY); sessionStorage.removeItem(SKEY); } catch (er) {}
     location.reload();
-  });
+  }, true);
   var st = document.createElement('style');
   st.textContent = '.ck-again,.vote-note a,.lg-note a{display:inline!important;border:0;background:none;padding:0!important;margin:0;color:inherit;font:inherit!important;letter-spacing:inherit;text-transform:none;text-decoration:underline!important;text-underline-offset:3px;cursor:pointer}';
+  st.textContent += '@media (max-width:768px){.menu-foot .vote-note{flex:0 0 100%!important;max-width:none!important}}.ck-note{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:100030;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:13px 18px;border-radius:999px;background:#000;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 12px 40px rgba(0,0,0,.28);font:500 13px/1.3 Geist,Inter,Helvetica,Arial,sans-serif;opacity:0;transform:translate(-50%,16px);transition:opacity .3s ease,transform .3s ease}.ck-note.show{opacity:1;transform:translate(-50%,0)}.ck-note .ck-again{flex:0 0 auto;font-weight:600!important}';
   document.head.appendChild(st);
+  // after the answer the page reloads: say what it means
+  try {
+    var said = sessionStorage.getItem('scar-consent-said'); sessionStorage.removeItem('scar-consent-said');
+    if (said) { var tell = function () { setTimeout(function () { note(said === 'yes' ? 'Thank you. Your likes will be sent, without your name.' : 'OK. Your likes will not be saved or sent.'); }, 700); }; if (document.body) tell(); else document.addEventListener('DOMContentLoaded', tell); }
+  } catch (e) {}
   if (get() || /[?&]chat\b/.test(location.search)) return;
   try { if (sessionStorage.getItem(SKEY)) return; } catch (e) {}
 
   function set(v) {
     put(v);
+    try { sessionStorage.setItem('scar-consent-said', v); } catch (e) {}
     location.reload();
   }
 
@@ -39,7 +59,7 @@
     '.ck-ico svg{position:absolute;inset:0;width:44px;height:44px}' +
     '.ck-ico .ck-ring{transform:rotate(-90deg)}' +
     '.ck-ico .ck-sec{position:absolute;right:-4px;bottom:-4px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#fff;color:#000;font-size:10px;font-weight:700;line-height:18px;text-align:center}' +
-    '.ck-txt{flex:1;margin:0}.ck-txt b{font-weight:600}' +
+    '.ck-txt{flex:1;margin:0}.ck-txt b{font-weight:600}.ck-txt a{color:inherit;text-decoration:underline!important;text-underline-offset:3px}' +
     '.ck-act{display:flex;align-items:center;gap:12px;flex:0 0 auto}' +
     '.ck-ok,.ck-no{border:0;border-radius:999px;background:#fff;color:#000;font:600 12px/1 Inter,Helvetica,Arial,sans-serif;padding:10px 18px;cursor:pointer}' +
     '.ck-ok:hover,.ck-no:hover{background:#e8e8e8}' +
@@ -62,7 +82,7 @@
       '</g></svg>' +
       '<span class="ck-sec">' + SECONDS + '</span>' +
     '</div>' +
-    '<p class="ck-txt"><b>Your likes:</b> With OK we save your likes and comments with city, country, language, device and time. We use your IP once to find the city and never save it.</p>' +
+    '<p class="ck-txt"><b>Your likes:</b> With OK we save your likes and comments with city, country, language, device and time. We use your IP once to find the city and never save it. <a href="/privacy/">Privacy</a></p>' +
     '<div class="ck-act"><button type="button" class="ck-no">No</button><button type="button" class="ck-ok">OK</button></div>';
 
   function mount() {
