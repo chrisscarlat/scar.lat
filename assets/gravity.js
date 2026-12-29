@@ -169,8 +169,6 @@
       window.addEventListener('deviceorientation', onOrient);
       clearTimeout(sensorT);
       sensorT = setTimeout(function () { if (on && !gotSensor) toast('No tilt sensor found: things just fall. Drag them around.'); }, 1500);
-    } else {
-      toast('Motion access is off, so things just fall. Allow it in your browser settings to tilt.');
     }
 
     var last = performance.now();
@@ -218,6 +216,15 @@
     btn.querySelector('.gv-label').textContent = 'Gravity off';
   }
 
+  function firstReading() {
+    return new Promise(function (res) {
+      var t = setTimeout(function () { end(false); }, 1200);
+      function end(ok) { clearTimeout(t); window.removeEventListener('deviceorientation', hear); res(ok); }
+      function hear(e) { if (e.beta != null && e.gamma != null) end(true); }
+      window.addEventListener('deviceorientation', hear);
+    });
+  }
+
   btn.addEventListener('click', function (e) {
     e.stopPropagation();
     if (on) { stop(); return; }
@@ -227,13 +234,15 @@
       if (DOE && typeof DOE.requestPermission === 'function') ask = DOE.requestPermission();
       else if (DME && typeof DME.requestPermission === 'function') ask = DME.requestPermission();
     } catch (err) { ask = Promise.resolve('denied'); }
+    // a No is a No: without motion access gravity stays off. Android has no question of its own,
+    // so there we wait for a first reading (none = blocked in the browser, or no sensor).
     var perm = ask ? ask.then(function (r) { return r === 'granted'; }, function () { return false; })
-                   : Promise.resolve(!!DOE); // Android / others: no prompt needed
+                   : coarse ? firstReading() : Promise.resolve(!!DOE);
     btn.disabled = true;
-    Promise.all([perm, loadMatter()]).then(function (r) {
-      btn.disabled = false;
-      start(r[0]);
-    }, function () {
+    perm.then(function (ok) {
+      if (!ok) { btn.disabled = false; toast(ask ? 'Motion access is off, so gravity stays off. If you change your mind, close the browser, open the page again and tap Allow.' : 'No motion access, so gravity stays off. You can allow motion sensors in the browser settings for this page.'); return; }
+      return loadMatter().then(function () { btn.disabled = false; start(true); });
+    }).then(null, function () {
       btn.disabled = false;
       toast('Could not load the physics engine. Check the connection and try again.');
     });

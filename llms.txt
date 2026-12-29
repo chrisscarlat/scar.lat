@@ -16,6 +16,7 @@
 - [Logo design](https://scar.lat/logos/): Logos and brand marks designed by Chris Scarlat, with industry and year
 - [Gallery](https://scar.lat/gallery/): Years of work laid out as an explorable 3D scroll
 - [Imprint](https://scar.lat/imprint/): Legal disclosure (Simplifium UG, Berlin)
+- [Privacy](https://scar.lat/privacy/): Privacy policy (German and English)
 
 ## Selected projects
 
