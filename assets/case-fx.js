@@ -129,6 +129,8 @@
     draw();
   }
 
+  /* tapping the next case is the same step as scrolling into it */
+  document.addEventListener('click', function (e) { var k = e.target.closest && e.target.closest('.cs-keep a'); if (!k || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); location.replace(k.href); });
   if (end) {
     var panel = end.querySelector('.cs-panel'), next = end.getAttribute('data-next');
     end.classList.add('on'); document.body.classList.add('fx-end');
@@ -137,7 +139,7 @@
         sessionStorage.setItem('scar-from', JSON.stringify({ u: location.pathname, next: next, n: end.dataset.curName, c: end.dataset.curC, t: end.dataset.curT, f: end.dataset.curF }));
         sessionStorage.setItem('scar-arrive', JSON.stringify({ p: next, c: end.dataset.nextC }));
       } catch (e) {}
-      location.assign(next);
+      location.replace(next); /* not a new step in the history: Back leaves the cases, not one by one */
     });
   }
   if (FROM) {
@@ -150,7 +152,7 @@
     document.body.classList.add('fx-end');
     makePull(top, -1, atTop, function () {
       try { sessionStorage.removeItem('scar-from'); sessionStorage.setItem('scar-arrive', JSON.stringify({ p: FROM.u, c: FROM.c })); } catch (e) {}
-      location.assign(FROM.u);
+      location.replace(FROM.u);
     });
   }
 })();

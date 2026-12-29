@@ -66,7 +66,7 @@
     .g-rail button:hover, .g-rail button.on { color: #fff; border-right-color: #fff; padding-right: 18px; }
     .g-rail button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
     @media (max-width: 640px) { .g-rail button { padding: 6px 10px 6px 8px; font-size: 10px; } }
-    .gl-hint { position: absolute; left: 28px; bottom: 22px; z-index: 5; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #8c8c96; pointer-events: none; }
+    .gl-hint { position: absolute; left: 28px; bottom: calc(22px + var(--bn, 0px)); z-index: 5; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #8c8c96; pointer-events: none; }
     .gcard { position: fixed; z-index: 30; width: min(300px, calc(100vw - 24px)); max-height: min(430px, calc(100vh - 24px)); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
       background: #000; color: #f0f0f2; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; padding: 18px 20px 8px; box-shadow: 0 18px 50px rgba(0,0,0,.6);
       opacity: 0; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease; pointer-events: none;
@@ -87,7 +87,7 @@
     .gcard li:last-child a { border-bottom: 0; }
     .gcard li a:hover b { text-decoration: underline; }
     .gcard li a.nolink { cursor: default; } .gcard li img.lgi { background: none; object-fit: contain; padding: 6px; filter: brightness(0) invert(1); }
-    @media (max-width: 768px) { .gl-view { left: 56px; top: 20px; gap: 2px; } body.v-list::before { height: 72px; } }
+    @media (max-width: 768px) { .gl-view { left: auto; right: 14px; top: 64px; gap: 6px; } body.v-list::before { height: 106px; } body.v-list .gl-list { padding-bottom: calc(40px + var(--bn, 0px)); } }
     .gl-list .nl { font-weight: 400; }
     .gcard li img { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: #222; }
     .gcard li span { display: block; color: #8c8c96; font-size: 11px; font-weight: 400; }
@@ -117,7 +117,7 @@
     <section class="gl-list" aria-label="Cities and projects"><h2>Cities</h2><ul id="gl-ul"></ul></section>
   </main>
   <div class="gcard" id="gcard" role="dialog" aria-label="Projects in this city"></div>
-  <script src="/assets/site-menu.js?v=20261229b" defer></script>
+  <script src="/assets/site-menu.js?v=20261229c" defer></script>
   <script type="module">
     import { createGlobe } from './globe.js?v=20261223v';
     import { CITIES } from './data.js?v=20261223t';

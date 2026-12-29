@@ -209,7 +209,7 @@
       .lg-cap { margin-top: 12px; font-size: 13px; }
       body.mode-cards .lg-grid, body.mode-cards .lg-note { display: none; }
       body.mode-cards .deck { display: flex; }
-      body.mode-cards { height: 100vh; height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+      body.mode-cards { height: calc(100vh - var(--bn, 0px)); height: calc(100svh - var(--bn, 0px)); min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
       body.mode-cards .lg-head { padding: 66px 16px 12px; }
       body.mode-cards .lg-head h1 { font-size: 34px; letter-spacing: -.035em; }
       body.mode-cards .lg-head h1 br { display: none; }
@@ -408,7 +408,7 @@
 <link rel="stylesheet" href="/assets/titles.css?v=20261225a">
 </head>
 <body class="mode-cards">
-  <script src="/assets/site-menu.js?v=20261229b" defer></script>
+  <script src="/assets/site-menu.js?v=20261229c" defer></script>
   <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">
   <script src="/assets/reveal.js?v=20261223b" defer></script>
 

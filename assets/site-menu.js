@@ -61,7 +61,20 @@
   var frame = document.createElement('header');
   frame.className = 'sm-frame notranslate';
   frame.setAttribute('translate', 'no');
-  var deep = here !== '/';
+  // Only a case study has a Back arrow: it returns to the page the case was opened from. Everywhere else the name leads home.
+  var CASE = /^\/work\/[^\/]+\//, deep = CASE.test(here), ORIGIN = 'scar-origin';
+  if (deep) try {
+    var ref = document.referrer ? new URL(document.referrer) : null, nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+    if (nav === 'navigate') {
+      if (ref && ref.host === location.host && !CASE.test(ref.pathname)) sessionStorage.setItem(ORIGIN, JSON.stringify({ u: ref.pathname + ref.search, n: history.length }));
+      else if (!ref || ref.host !== location.host) sessionStorage.removeItem(ORIGIN); // came from outside
+    }
+  } catch (e) {}
+  window.scarBack = function () {
+    var o = null; try { o = JSON.parse(sessionStorage.getItem(ORIGIN) || 'null'); } catch (e) {}
+    if (o && o.n === history.length && o.n > 1) history.back(); // the page before is the one it was opened from: keeps its scroll position
+    else location.href = o ? o.u : '/';
+  };
   frame.innerHTML = (deep ? '<a class="sm-name sm-back" href="/" aria-label="Back">&#8249;</a>' : '<a class="sm-name" href="/"><span class="sm-first">CHRIS </span>SCARLAT</a>') +
     '<button type="button" class="sm-theme" aria-label="Toggle light / dark theme"></button>' +
     '<div class="sm-right"><button class="sm-book book-toggle" type="button" aria-label="Open the portfolio as a book" data-duofy-show="landscape-and-foldables">' +
@@ -73,7 +86,7 @@
       '<svg class="tg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle class="d1" cx="12" cy="8" r="2" fill="currentColor"/><circle class="d2" cx="12" cy="8" r="2" fill="currentColor"/><circle class="d3" cx="12" cy="16" r="2" fill="currentColor"/><circle class="d4" cx="12" cy="16" r="2" fill="currentColor"/></svg>' +
     '</button></div>';
   var bk = frame.querySelector('.sm-back');
-  if (bk) bk.addEventListener('click', function (e) { if (history.length > 1 && document.referrer.indexOf(location.host) > -1) { e.preventDefault(); history.back(); } });
+  if (bk) bk.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); window.scarBack(); });
   var overlay = document.createElement('div');
   overlay.className = 'sm-overlay';
   var panel = document.createElement('nav');
@@ -192,5 +205,6 @@
     [panel, frame, overlay, chatBtn, chatPanel].forEach(function (el) { el.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
   });
 })();
+(function(){var s=document.createElement('script');s.src='/assets/bottom-nav.js?v=20261229a';s.defer=true;document.head.appendChild(s);})();
 (function(){var s=document.createElement('script');s.src='/assets/translate.js?v=3';s.defer=true;document.head.appendChild(s);})();
 (function(){var s=document.createElement('script');s.src='/assets/glare.js?v=2';s.defer=true;document.head.appendChild(s);})();
