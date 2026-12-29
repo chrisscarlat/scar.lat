@@ -78,6 +78,7 @@
     root.dataset.enhanced = '1';
     var kf = root.querySelector('[data-cards]'); if (kf) factCards(kf);
     [].forEach.call(root.querySelectorAll('.cs-cmp'), compare);
+    [].forEach.call(root.querySelectorAll('figure'), figCard);
     [].forEach.call(root.querySelectorAll('[data-car]'), carousel);
     var holder = root.closest('.cs-sheet') || document.documentElement;
     holder.classList.add('cs-js');
@@ -125,44 +126,94 @@
     if (e.key === 'Escape' && document.body.classList.contains('wk-page') && !e.defaultPrevented) window.location.href = '/';
   });
 
-  // before / after: the line follows the cursor with a springy lag, springs back to the middle when you leave;
-  // touch and pen drag it, arrow keys move it
+  // ---- cards: a card continues the colours at the edges of its image ----
+  var EDGE = {}, cv = document.createElement('canvas'); cv.width = cv.height = 48;
+  function mid(a) { a.sort(function (x, y) { return x - y; }); return a[a.length >> 1]; }
+  function strip(x, m, sx, sy, sw, sh) { // the typical colour of one edge, how lively it is, how much of it is see-through
+    var w = sw > sh ? 48 : 1, h = 49 - w; // along the edge: 48 samples
+    x.clearRect(0, 0, 48, 48); x.drawImage(m, sx, sy, sw, sh, 0, 0, w, h);
+    var d = x.getImageData(0, 0, w, h).data, c = [[], [], []], clear = 0, dev = 0, i;
+    for (i = 0; i < d.length; i += 4) { if (d[i + 3] < 200) clear++; else { c[0].push(d[i]); c[1].push(d[i + 1]); c[2].push(d[i + 2]); } }
+    if (clear > 9) return { clear: true };
+    var all = c.map(function (k) { return k.slice(); }), rgb = c.map(mid);
+    all.forEach(function (k, n) { k.forEach(function (v) { dev += Math.abs(v - rgb[n]); }); });
+    return { rgb: rgb, busy: dev / (all[0].length * 3) > 7 };
+  }
+  function lum(c) { return (c[0] * .299 + c[1] * .587 + c[2] * .114) / 255; }
+  function edges(m) {
+    var key = m.currentSrc || m.src; if (EDGE[key]) return EDGE[key];
+    var w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight, o = null; if (!w || !h || m.readyState < 2) return null;
+    try {
+      var x = cv.getContext('2d', { willReadFrequently: true }), q = Math.min(2, w, h);
+      o = { t: strip(x, m, 0, 0, w, q), b: strip(x, m, 0, h - q, w, q), l: strip(x, m, 0, 0, q, h), r: strip(x, m, w - q, 0, q, h) };
+      if (o.t.clear || o.b.clear || o.l.clear || o.r.clear) { // cut-out image: a white card, or a dark one when the image itself is light
+        x.clearRect(0, 0, 48, 48); x.drawImage(m, 0, 0, 48, 48);
+        var d = x.getImageData(0, 0, 48, 48).data, s = 0, n = 0;
+        for (var i = 0; i < d.length; i += 4) if (d[i + 3] > 128) { s += lum([d[i], d[i + 1], d[i + 2]]); n++; }
+        o.flat = n && s / n > .72 ? [22, 22, 26] : [255, 255, 255];
+      }
+    } catch (e) { o = null; } // an image from another site: no colour to read
+    if (o) EDGE[key] = o;
+    return o;
+  }
+  function css(c) { return 'rgb(' + c.join(',') + ')'; }
+  // gx, gy: free space in px beside / above and below the image; at: where the middle of the image is (0 to 1)
+  function paint(card, m, gx, gy, at) {
+    var o = edges(m), side = gx > gy, a, b, fade;
+    if (!o) { card._c = [243, 242, 239]; card.style.background = css(card._c); return; }
+    if (o.flat) { a = b = o.flat; }
+    else { a = (side ? o.l : o.t).rgb; b = (side ? o.r : o.b).rgb; fade = [(side ? o.l : o.t).busy, (side ? o.r : o.b).busy]; }
+    card._c = a.map(function (v, i) { return Math.round((v + b[i]) / 2); });
+    var p = (side ? .5 : at || .5) * 100;
+    card.style.background = 'linear-gradient(to ' + (side ? 'right' : 'bottom') + ',' + css(a) + ' ' + p + '%,' + css(b) + ' ' + p + '%)';
+    // photos have no single edge colour: their edge melts into the card
+    var on = fade && (fade[0] || fade[1]) && Math.max(gx, gy) > 6;
+    var mask = on ? 'linear-gradient(to ' + (side ? 'right' : 'bottom') + ',' + (fade[0] ? 'transparent,#000 7%' : '#000') + ',' + (fade[1] ? '#000 93%,transparent' : '#000') + ')' : '';
+    m.style.webkitMaskImage = mask; m.style.maskImage = mask;
+  }
+  // Before and After never share a background: when they are close, the whole Before card is shaded
+  function contrast(root) {
+    var b = root.querySelector('.ba-card.b'), a = root.querySelector('.ba-card.a'); if (!a || !b || !a._c || !b._c) return;
+    var d = Math.hypot(a._c[0] - b._c[0], a._c[1] - b._c[1], a._c[2] - b._c[2]);
+    b.classList.toggle('dim', d < 60 && lum(b._c) > .4); b.classList.toggle('lift', d < 60 && lum(b._c) <= .4);
+  }
+  function front(root, v) {
+    root.setAttribute('data-front', v);
+    [].forEach.call(root.querySelectorAll('.ba-sw button'), function (x) { x.setAttribute('aria-pressed', String(x.dataset.v === v)); });
+  }
+  function toggle(root) {
+    var s = document.createElement('div'); s.className = 'ba-sw notranslate'; s.setAttribute('translate', 'no'); s.setAttribute('role', 'group'); s.setAttribute('aria-label', 'Compare');
+    s.innerHTML = '<button type="button" data-v="b">Before</button><button type="button" data-v="a">After</button>'; return s;
+  }
+  window.ScarCard = { paint: paint, contrast: contrast, front: front, toggle: toggle };
+  function whenLoaded(img, fn) { if (img.complete && img.naturalWidth) fn(); else img.addEventListener('load', fn); }
+
+  // case study images: the frame takes the edge colour of its image
+  function figCard(fig) {
+    var img = fig.querySelector('img'); if (!img || fig.closest('.cs-cmp, .cs-phones')) return;
+    fig.classList.add('ba-fig');
+    var fit = function () { if (img.naturalWidth && fig.clientWidth) paint(fig, img, fig.clientWidth - img.offsetWidth, fig.clientHeight - img.offsetHeight); };
+    whenLoaded(img, fit); window.addEventListener('resize', fit);
+  }
+
+  // before / after: two stacked cards, the switch (or a tap on the cards) brings the other one to the front
   function compare(fig) {
     if (fig.dataset.cmpOn) return; fig.dataset.cmpOn = '1';
-    var imgs = fig.querySelectorAll('img'); if (imgs.length < 2) return;
+    var imgs = [].slice.call(fig.querySelectorAll('img')); if (imgs.length < 2) return;
     fig.classList.add('on');
-    fig.setAttribute('role', 'slider'); fig.tabIndex = 0;
-    fig.setAttribute('aria-label', 'Before and after: move the line to compare');
-    fig.setAttribute('aria-valuemin', '0'); fig.setAttribute('aria-valuemax', '100');
-    var ui = document.createElement('span'); ui.className = 'cmp-ui'; ui.setAttribute('aria-hidden', 'true');
-    ui.innerHTML = '<i class="cmp-tag b">Before</i><i class="cmp-tag a">After</i><i class="cmp-line"></i><i class="cmp-knob"><b>\u2039</b><b>\u203a</b></i>';
-    fig.appendChild(ui);
-    var p = 50, t = 50, v = 0, raf = 0, down = false;
-    function paint() {
-      fig.style.setProperty('--p', p.toFixed(2) + '%');
-      fig.classList.toggle('lo', p < 14); fig.classList.toggle('hi', p > 86);
-      fig.setAttribute('aria-valuenow', String(Math.round(p)));
-    }
-    function tick() {
-      raf = 0;
-      v += (t - p) * 0.085; v *= 0.78; p += v;
-      if (p < 0) { p = 0; v = 0; } else if (p > 100) { p = 100; v = 0; }
-      paint();
-      if (Math.abs(t - p) > 0.05 || Math.abs(v) > 0.05) raf = requestAnimationFrame(tick); else { p = t; paint(); }
-    }
-    function go(x) { t = Math.max(0, Math.min(100, x)); if (reduce) { p = t; paint(); } else if (!raf) raf = requestAnimationFrame(tick); }
-    function at(e) { var b = fig.getBoundingClientRect(); return (e.clientX - b.left) / b.width * 100; }
-    fig.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { fig.classList.add('hot'); go(at(e)); } });
-    fig.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || down) go(at(e)); });
-    fig.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { fig.classList.remove('hot'); go(50); } });
-    fig.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') return; down = true; try { fig.setPointerCapture(e.pointerId); } catch (_) {} go(at(e)); });
-    var up = function () { down = false; };
-    fig.addEventListener('pointerup', up); fig.addEventListener('pointercancel', up);
-    fig.addEventListener('keydown', function (e) {
-      var k = e.key === 'ArrowLeft' ? -8 : e.key === 'ArrowRight' ? 8 : e.key === 'Home' ? -100 : e.key === 'End' ? 100 : 0;
-      if (k) { e.preventDefault(); go(t + k); }
+    var cards = imgs.slice(0, 2).map(function (img, i) {
+      var c = document.createElement('div'); c.className = 'ba-card ' + (i ? 'a' : 'b'); fig.appendChild(c); c.appendChild(img); return c;
     });
-    paint();
+    fig.appendChild(toggle(fig)); front(fig, 'a');
+    function fit() {
+      cards.forEach(function (c) { var m = c.firstChild; if (m.naturalWidth && c.clientWidth) paint(c, m, c.clientWidth - m.offsetWidth, c.clientHeight - m.offsetHeight); });
+      contrast(fig);
+    }
+    imgs.forEach(function (m) { m.loading = 'eager'; whenLoaded(m, fit); }); window.addEventListener('resize', fit);
+    fig.addEventListener('click', function (e) {
+      var b = e.target.closest('.ba-sw button');
+      if (b) front(fig, b.dataset.v); else if (e.target.closest('.ba-card')) front(fig, fig.getAttribute('data-front') === 'a' ? 'b' : 'a');
+    });
   }
 
   // screens carousel: drag it, or just move the cursor to the left / right side and it scrolls that way;
