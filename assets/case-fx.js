@@ -123,6 +123,8 @@
       if (d > 0 || E.pull > 0) { if (e.cancelable) e.preventDefault(); add(d * 1.1); }
     }, { passive: false });
     addEventListener('touchend', function () { if (touchY !== null || E.pull > 0) { clearTimeout(timer); release(); } touchY = null; });
+    /* at the end, the arrow-down key goes on as well (a fresh press, not one that is still held from scrolling) */
+    if (dir === 1) addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' && !e.repeat && !busy && atEdge() && !(e.target.closest && e.target.closest('input, textarea, select, [role="menu"]'))) { e.preventDefault(); commit(); } });
     addEventListener('pageshow', function (e) { if (e.persisted) { busy = false; E.pull = 0; E.s = 0; draw(); } });
     draw();
   }

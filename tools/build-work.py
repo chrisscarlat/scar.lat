@@ -223,7 +223,7 @@ def top(current, fancy=False):
             '<script src="/assets/site-menu.js?v=20261227a" defer></script>\n')
 
 
-FOOT = ('<footer><a href="mailto:chris@scar.lat">chris@scar.lat</a><a href="https://calendar.scar.lat">Book a call</a>'
+FOOT = ('<footer><a href="/work/">All work</a><a href="mailto:chris@scar.lat">chris@scar.lat</a><a href="https://calendar.scar.lat">Book a call</a>'
         '<a href="https://linkedin.com/in/scarlat">LinkedIn</a><a href="/imprint/">Imprint</a></footer>\n')
 
 
@@ -420,11 +420,11 @@ def build_case(c, prev, nxt):
     if any(u.startswith('http') for u in seen):
         TODO.append((c['slug'], 'Some images load from cultural.design. Copy them into the repo so the page does not depend on that site.'))
 
-    more = ('<nav class="cs-more" aria-label="More case studies"><span class="cs-ln top"></span>%s%s</nav>' % (
-        case_card(prev, 'Previous').replace('class="cs-card"', 'class="cs-card prev"'),
-        '<a class="cs-all" href="/work/" aria-label="All case studies" title="All case studies">%s</a>%s' % (
-            GRID_ICON.replace('wk-grid', 'wk-grid cs-grid').replace('width="18" height="18"', 'width="26" height="26"'),
-            case_card(nxt, 'Next').replace('class="cs-card"', 'class="cs-card next"'))))
+    # the end of a case: no buttons, just keep scrolling into the next one (the whole block is a link too)
+    more = ('<nav class="cs-keep" aria-label="Next case study"><span class="cs-ln top"></span><a href="/work/%s/">'
+            '<small><span class="k-s">Keep scrolling</span><span class="k-r">Next case study</span></small><b>%s</b>'
+            '<svg viewBox="0 0 24 48" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v41M3 35l9 9 9-9"/></svg></a></nav>'
+            % (nxt['slug'], e(nxt['name'])))
     more += end_html(c, prev, nxt)
     cards = cards_html(c, d, fs)
 
@@ -454,7 +454,7 @@ def build_case(c, prev, nxt):
     ld["isPartOf"] = {"@type": "CollectionPage", "@id": SITE + "/work/#page", "url": SITE + "/work/"}
 
     title = '%s case study · Chris Scarlat' % c['name']
-    extra = '  <script>try{var a=JSON.parse(sessionStorage.getItem("scar-arrive")||"null");if(a&&a.p===location.pathname){var h=document.documentElement;h.classList.add("fx-arrive");h.style.background=a.c;setTimeout(function(){h.classList.remove("fx-arrive")},4000)}}catch(e){}</script>\n  <link rel="stylesheet" href="/assets/case.css?v=20261229a">\n  <link rel="stylesheet" href="/assets/case-fx.css?v=20261226a">\n  <script src="/assets/case.js?v=20261229a" defer></script>\n  <script src="/assets/vendor/gsap.min.js" defer></script>\n  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>\n  <script src="/assets/case-fx.js?v=20261226a" defer></script>\n  <script src="/assets/translate.js?v=2" defer></script>\n'
+    extra = '  <script>try{var a=JSON.parse(sessionStorage.getItem("scar-arrive")||"null");if(a&&a.p===location.pathname){var h=document.documentElement;h.classList.add("fx-arrive");h.style.background=a.c;setTimeout(function(){h.classList.remove("fx-arrive")},4000)}}catch(e){}</script>\n  <link rel="stylesheet" href="/assets/case.css?v=20261229b">\n  <link rel="stylesheet" href="/assets/case-fx.css?v=20261226a">\n  <script src="/assets/case.js?v=20261229a" defer></script>\n  <script src="/assets/vendor/gsap.min.js" defer></script>\n  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>\n  <script src="/assets/case-fx.js?v=20261229a" defer></script>\n  <script src="/assets/translate.js?v=2" defer></script>\n'
     has_rv = os.path.exists(os.path.join(ROOT, 'assets/brands/%s.json' % c['slug']))
     if has_rv:
         extra += '  <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">\n  <script src="/assets/reveal.js?v=20261223b" defer></script>\n'

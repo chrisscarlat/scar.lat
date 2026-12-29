@@ -62,7 +62,7 @@
 	<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://scar.lat/#person", "name": "Chris Scarlat", "alternateName": "Cristian-Alin Scarlat", "url": "https://scar.lat/", "image": "https://scar.lat/img/og.jpg", "email": "mailto:chris@scar.lat", "telephone": "+49 170 595 8989", "jobTitle": "Brand & Digital Product Consultant", "description": "Designing brands since 1996. Brand and digital product consulting from Berlin.", "address": {"@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE"}, "sameAs": ["https://linkedin.com/in/scarlat"], "knowsAbout": ["Brand consulting", "Digital product consulting", "Product design", "Brand identity", "Logo design", "UX design", "Creative direction", "Experience design"], "worksFor": {"@id": "https://scar.lat/#org"}}, {"@type": "Organization", "@id": "https://scar.lat/#org", "name": "Simplifium UG (haftungsbeschränkt)", "url": "https://www.simplifium.com", "email": "mailto:cs@simplifium.com", "telephone": "+49 170 595 8989", "address": {"@type": "PostalAddress", "streetAddress": "Köpenicker Chaussee 3a", "postalCode": "10317", "addressLocality": "Berlin", "addressCountry": "DE"}, "founder": {"@id": "https://scar.lat/#person"}}, {"@type": "WebSite", "@id": "https://scar.lat/#website", "url": "https://scar.lat/", "name": "Chris Scarlat", "inLanguage": "en", "publisher": {"@id": "https://scar.lat/#person"}}, {"@type": "ProfilePage", "@id": "https://scar.lat/#page", "url": "https://scar.lat/", "name": "Chris Scarlat — Product, Brand, Designer", "isPartOf": {"@id": "https://scar.lat/#website"}, "mainEntity": {"@id": "https://scar.lat/#person"}}]}</script>
   <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/geist.css">
-<link rel="stylesheet" href="/assets/case.css?v=20261229a">
+<link rel="stylesheet" href="/assets/case.css?v=20261229b">
 <link rel="stylesheet" href="/assets/case-fx.css?v=20261226a">
 <script src="/assets/case.js?v=20261229a" defer></script>
   <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">
@@ -3315,6 +3315,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         e.preventDefault(); set(Math.min(260, pull + e.deltaY * .35 * (1 - pull / 300)), false);
         clearTimeout(timer); if (pull >= 200) go(); else timer = setTimeout(function () { if (!going) set(0, true); }, 180);
       }, { passive: false });
+      sh.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' && !e.repeat && !going && atEnd() && paint()) { e.preventDefault(); go(); } }); // arrow down goes on too
       window.addEventListener('pageshow', function (e) { if (e.persisted) { going = false; set(0, false); } });
     }
     function closeSheet() { if (sheet) sheet.classList.remove('open'); document.body.classList.remove('cs-open'); }
