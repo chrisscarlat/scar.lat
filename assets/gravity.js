@@ -2,9 +2,9 @@
 // become physical objects in a box the size of the screen. Tilting the device
 // sets gravity — a small tilt is gentle, a bigger tilt makes things slide faster.
 // Drag or throw any block with a finger. Normal grid panning is untouched while
-// the mode is off. Physics: matter.js 0.20.0 (cdnjs), loaded on the first tap.
+// the mode is off. Physics: matter.js 0.20.0 (own copy), loaded on the first tap.
 (function () {
-  var MATTER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js';
+  var MATTER_URL = '/assets/vendor/matter.min.js';
   var MATTER_SRI = 'sha512-6+7rTBmR6pRFe9fa0vCFjFaHZj/XYa7774bEBzRtxgdpIJOS++R3cKd6Prg/eJmxtsJotd8KAg4g57uuVQsZKA==';
   var TOP = 64;            // the box starts under the top bar
   var DEAD = 0.05;         // ignore tiny tilts (~3°) so things settle when the phone lies flat

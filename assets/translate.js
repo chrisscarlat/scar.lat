@@ -27,16 +27,26 @@
     st.textContent = '.goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}body{top:0!important}';
     document.head.appendChild(st);
   }
+  var want;
   function drive(code) {
     var tries = 0, t = setInterval(function () {
       var sel = document.querySelector('select.goog-te-combo');
-      if (sel) { clearInterval(t); keep(); sel.value = code; sel.dispatchEvent(new Event('change')); }
+      if (sel && (sel.options.length || ++tries > 40)) {
+        clearInterval(t); keep(); want = code; var n = 0;
+        (function push() { /* the widget ignores a change that comes too early: repeat until the page is translated */
+          if (code !== want || (n && (code === 'en' || /translated/.test(document.documentElement.className) && document.documentElement.lang.slice(0, 2) === code)) || n > 6) return;
+          sel = document.querySelector('select.goog-te-combo') || sel;
+          n++; sel.value = code; sel.dispatchEvent(new Event('change')); setTimeout(push, 900);
+        })();
+      }
       else if (++tries > 40) clearInterval(t);
     }, 200);
   }
   function set(code) {
     try { localStorage.setItem('scarlat-lang', code); } catch (e) {}
     mark(code);
+    if (code === 'en') ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(function (d) { document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d; });
+    if (code === 'en' && !loaded) return; /* Google loads only for another language */
     load(function () { drive(LANG[code]); });
     if (loaded && window.google && google.translate) drive(LANG[code]);
   }
