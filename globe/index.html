@@ -11,7 +11,7 @@
   <link rel="icon" href="../fav/fav.svg">
   <link rel="canonical" href="https://scar.lat/globe/">
   <link rel="stylesheet" href="/assets/geist.css">
-  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+  <script type="importmap">{ "imports": { "three": "/assets/vendor/three-0.160/three.module.min.js", "three/addons/controls/OrbitControls.js": "/assets/vendor/three-0.160/OrbitControls.js" } }</script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { background: #030304; color: #f0f0f2; font-family: 'Geist', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -117,7 +117,7 @@
     <section class="gl-list" aria-label="Cities and projects"><h2>Cities</h2><ul id="gl-ul"></ul></section>
   </main>
   <div class="gcard" id="gcard" role="dialog" aria-label="Projects in this city"></div>
-  <script src="/assets/site-menu.js?v=20261227a" defer></script>
+  <script src="/assets/site-menu.js?v=20261229a" defer></script>
   <script type="module">
     import { createGlobe } from './globe.js?v=20261223v';
     import { CITIES } from './data.js?v=20261223t';

@@ -1,21 +1,31 @@
 // First-visit privacy bar (all pages).
-// Likes are the only thing we send anywhere: the server derives country + city from the request,
+// Likes and comments are the only thing we send: the server works out country + city from the request (own list, no outside service),
 // no IP address is stored, no other tracking. Choice is kept in localStorage 'scar-consent' = yes | no.
+// 'scar-consent-v' is the version of the text people agreed to: raise V when the text changes, then an old yes is asked again.
 // OK  → allow sending likes, reload.   No → never send, drop any queued likes, reload.
 // The ring around the cookie counts down; when it runs out the bar just hides for this visit
 // (nothing is sent until the visitor says OK).
 (function () {
-  var KEY = 'scar-consent', SKEY = 'scar-consent-hidden', SECONDS = 20;
-  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  var KEY = 'scar-consent', SKEY = 'scar-consent-hidden', SECONDS = 20, V = '2';
+  function get() { try { var v = localStorage.getItem(KEY); return v === 'yes' && localStorage.getItem(KEY + '-v') !== V ? null : v; } catch (e) { return null; } }
+  function put(v) { try { localStorage.setItem(KEY, v); localStorage.setItem(KEY + '-v', V); if (v === 'no') localStorage.removeItem('scarlat-vote-queue'); } catch (e) {} }
   window.scarConsent = get;
+  window.scarConsentSet = put;
+  // "Change my choice": forget the answer and ask again
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.ck-again')) return;
+    e.preventDefault();
+    try { localStorage.removeItem(KEY); sessionStorage.removeItem(SKEY); } catch (er) {}
+    location.reload();
+  });
+  var st = document.createElement('style');
+  st.textContent = '.ck-again,.vote-note a,.lg-note a{display:inline!important;border:0;background:none;padding:0!important;margin:0;color:inherit;font:inherit!important;letter-spacing:inherit;text-transform:none;text-decoration:underline!important;text-underline-offset:3px;cursor:pointer}';
+  document.head.appendChild(st);
   if (get() || /[?&]chat\b/.test(location.search)) return;
   try { if (sessionStorage.getItem(SKEY)) return; } catch (e) {}
 
   function set(v) {
-    try {
-      localStorage.setItem(KEY, v);
-      if (v === 'no') localStorage.removeItem('scarlat-vote-queue');
-    } catch (e) {}
+    put(v);
     location.reload();
   }
 
@@ -31,9 +41,8 @@
     '.ck-ico .ck-sec{position:absolute;right:-4px;bottom:-4px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#fff;color:#000;font-size:10px;font-weight:700;line-height:18px;text-align:center}' +
     '.ck-txt{flex:1;margin:0}.ck-txt b{font-weight:600}' +
     '.ck-act{display:flex;align-items:center;gap:12px;flex:0 0 auto}' +
-    '.ck-ok{border:0;border-radius:999px;background:#fff;color:#000;font:600 12px/1 Inter,Helvetica,Arial,sans-serif;padding:10px 18px;cursor:pointer}' +
-    '.ck-ok:hover{background:#e8e8e8}' +
-    '.ck-no{color:#fff;opacity:.75;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ck-no:hover{opacity:1}' +
+    '.ck-ok,.ck-no{border:0;border-radius:999px;background:#fff;color:#000;font:600 12px/1 Inter,Helvetica,Arial,sans-serif;padding:10px 18px;cursor:pointer}' +
+    '.ck-ok:hover,.ck-no:hover{background:#e8e8e8}' +
     '@media (max-width:600px){.ck-bar{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:none;flex-wrap:wrap}.ck-txt{flex:1 1 calc(100% - 60px)}.ck-act{width:100%;justify-content:flex-end}}';
   document.head.appendChild(css);
 
@@ -53,8 +62,8 @@
       '</g></svg>' +
       '<span class="ck-sec">' + SECONDS + '</span>' +
     '</div>' +
-    '<p class="ck-txt"><b>Cookie:</b> When you like an image, we use your IP once to find your country and city, keep only those, and don\'t store the IP.</p>' +
-    '<div class="ck-act"><a class="ck-no" role="button" tabindex="0">No</a><button type="button" class="ck-ok">OK</button></div>';
+    '<p class="ck-txt"><b>Your likes:</b> With OK we save your likes and comments with city, country, language, device and time. We use your IP once to find the city and never save it.</p>' +
+    '<div class="ck-act"><button type="button" class="ck-no">No</button><button type="button" class="ck-ok">OK</button></div>';
 
   function mount() {
     document.body.appendChild(bar);
@@ -78,7 +87,6 @@
     bar.querySelector('.ck-ok').addEventListener('click', function () { stopped = true; set('yes'); });
     var no = bar.querySelector('.ck-no');
     no.addEventListener('click', function () { stopped = true; set('no'); });
-    no.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stopped = true; set('no'); } });
     // keep clicks inside the bar away from page handlers (grid zoom, gallery canvas)
     ['pointerdown', 'mousedown', 'touchstart', 'click', 'wheel'].forEach(function (t) { bar.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
   }

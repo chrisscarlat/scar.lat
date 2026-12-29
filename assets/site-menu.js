@@ -103,7 +103,7 @@
     try { cur = localStorage.getItem('scarlat-lang') || 'en'; } catch (e) {}
     function paint() { var n = NAMES.filter(function (x) { return x[0] === cur; })[0] || NAMES[0]; b.textContent = n[1].charAt(0); ul.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.lang === n[0]); }); }
     function show(on) { ul.hidden = !on; b.setAttribute('aria-expanded', String(on)); document.documentElement.classList.toggle('sm-langs', on); }
-    ul.innerHTML = NAMES.map(function (n) { return '<li><button type="button" data-lang="' + n[0] + '">' + n[1] + '</button></li>'; }).join('');
+    ul.innerHTML = NAMES.map(function (n) { return '<li><button type="button" data-lang="' + n[0] + '">' + n[1] + '</button></li>'; }).join('') + '<li style="padding:8px 18px 10px;font-size:11px;line-height:1.35;opacity:.65;text-transform:none;letter-spacing:0">Translated by Google, which receives your IP address</li>';
     b.addEventListener('click', function () { show(ul.hidden); });
     ul.addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) return; cur = x.dataset.lang; paint(); show(false); if (window.ScarLang) window.ScarLang.set(cur); else { try { localStorage.setItem('scarlat-lang', cur); } catch (er) {} location.reload(); } });
     document.addEventListener('click', function (e) { if (!ul.hidden && !box.contains(e.target)) show(false); });
@@ -184,7 +184,7 @@
 
   // first-visit privacy bar (shared)
   if (!document.querySelector('script[src*="consent.js"]')) {
-    var ck = document.createElement('script'); ck.src = '/assets/consent.js?v=20261225a'; document.head.appendChild(ck);
+    var ck = document.createElement('script'); ck.src = '/assets/consent.js?v=20261229a'; document.head.appendChild(ck);
   }
 
   // keep clicks / wheel / touches inside the menu from reaching page handlers (gallery canvas, logo deck)
@@ -192,5 +192,5 @@
     [panel, frame, overlay, chatBtn, chatPanel].forEach(function (el) { el.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
   });
 })();
-(function(){var s=document.createElement('script');s.src='/assets/translate.js?v=2';s.defer=true;document.head.appendChild(s);})();
+(function(){var s=document.createElement('script');s.src='/assets/translate.js?v=3';s.defer=true;document.head.appendChild(s);})();
 (function(){var s=document.createElement('script');s.src='/assets/glare.js?v=2';s.defer=true;document.head.appendChild(s);})();
