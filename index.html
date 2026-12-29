@@ -62,9 +62,9 @@
 	<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://scar.lat/#person", "name": "Chris Scarlat", "alternateName": "Cristian-Alin Scarlat", "url": "https://scar.lat/", "image": "https://scar.lat/img/og.jpg", "email": "mailto:chris@scar.lat", "telephone": "+49 170 595 8989", "jobTitle": "Brand & Digital Product Consultant", "description": "Designing brands since 1996. Brand and digital product consulting from Berlin.", "address": {"@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE"}, "sameAs": ["https://linkedin.com/in/scarlat"], "knowsAbout": ["Brand consulting", "Digital product consulting", "Product design", "Brand identity", "Logo design", "UX design", "Creative direction", "Experience design"], "worksFor": {"@id": "https://scar.lat/#org"}}, {"@type": "Organization", "@id": "https://scar.lat/#org", "name": "Simplifium UG (haftungsbeschränkt)", "url": "https://www.simplifium.com", "email": "mailto:cs@simplifium.com", "telephone": "+49 170 595 8989", "address": {"@type": "PostalAddress", "streetAddress": "Köpenicker Chaussee 3a", "postalCode": "10317", "addressLocality": "Berlin", "addressCountry": "DE"}, "founder": {"@id": "https://scar.lat/#person"}}, {"@type": "WebSite", "@id": "https://scar.lat/#website", "url": "https://scar.lat/", "name": "Chris Scarlat", "inLanguage": "en", "publisher": {"@id": "https://scar.lat/#person"}}, {"@type": "ProfilePage", "@id": "https://scar.lat/#page", "url": "https://scar.lat/", "name": "Chris Scarlat — Product, Brand, Designer", "isPartOf": {"@id": "https://scar.lat/#website"}, "mainEntity": {"@id": "https://scar.lat/#person"}}]}</script>
   <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/geist.css">
-<link rel="stylesheet" href="/assets/case.css?v=20261227a">
+<link rel="stylesheet" href="/assets/case.css?v=20261229a">
 <link rel="stylesheet" href="/assets/case-fx.css?v=20261226a">
-<script src="/assets/case.js?v=20261226a" defer></script>
+<script src="/assets/case.js?v=20261229a" defer></script>
   <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">
   <script src="/assets/reveal.js?v=20261223b" defer></script>
 <link rel="stylesheet" href="/assets/titles.css?v=20261225a">
@@ -75,7 +75,7 @@
 	// While the info window of a project is open it gets every click, key and scroll; the page behind gets none.
 	(function () {
 		var H = window.ScarInfo = { open: false };
-		['pointerdown','pointermove','pointerup','mousedown','mousemove','mouseup','touchstart','touchmove','touchend','dblclick','wheel','click','keydown','keyup'].forEach(function (type) {
+		['pointerdown','pointermove','pointerup','mousedown','mousemove','mouseup','touchstart','touchmove','touchend','dblclick','wheel','click','keydown','keyup','pointercancel'].forEach(function (type) {
 			window.addEventListener(type, function (e) {
 				if (!H.open) return;
 				if (type === 'mousemove') H.at = [e.clientX, e.clientY];
@@ -83,6 +83,7 @@
 				if (type === 'wheel') e.preventDefault();
 				else if (type === 'click') { e.preventDefault(); H.click(e); }
 				else if (type === 'keydown') H.key(e);
+				else if (type.indexOf('pointer') === 0) H.drag(type, e);
 			}, { capture: true, passive: false });
 		});
 	})();
@@ -1294,20 +1295,10 @@
        (The ID selector beats the bundle's "item-image img { object-fit: cover }".) */
     #hero #images .item .item-image .carousel-layer .cs-img { object-fit: contain; transform: none; }
     body.zoom-mode #hero #images .zoomed-item .item-image { overflow: visible; }
-    /* Before / after slider (case-study slides written as "compare:before|after").
-       The layer is scaled with the camera, so UI sizes use --s (= 1 / zoom). */
-    .carousel-layer .cmp { position: absolute; inset: 0; display: none; cursor: ew-resize; touch-action: none; }
-    .carousel-layer.is-cmp .cmp { display: block; }
-    #hero #images .item .item-image .carousel-layer .cmp-before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: none;
-      clip-path: inset(0 calc(100% - var(--p)) 0 0); pointer-events: none; user-select: none; -webkit-user-drag: none; }
-    .cmp .cmp-line { position: absolute; top: 0; bottom: 0; left: var(--p); width: calc(2px * var(--s, 1)); transform: translateX(-50%); background: #fff; box-shadow: 0 0 calc(6px * var(--s, 1)) rgba(0,0,0,.35); pointer-events: none; }
-    .cmp .cmp-knob { position: absolute; top: 50%; left: var(--p); width: calc(46px * var(--s, 1)); height: calc(46px * var(--s, 1)); transform: translate(-50%, -50%);
-      border-radius: 50%; background: #fff; color: #111; display: flex; align-items: center; justify-content: center; gap: calc(6px * var(--s, 1));
-      font: 600 calc(18px * var(--s, 1))/1 Geist, Helvetica, Arial, sans-serif; box-shadow: 0 calc(2px * var(--s, 1)) calc(12px * var(--s, 1)) rgba(0,0,0,.3); pointer-events: none; }
-    .cmp .cmp-tag { position: absolute; top: calc(10px * var(--s, 1)); padding: calc(4px * var(--s, 1)) calc(9px * var(--s, 1)); border-radius: 999px;
-      background: rgba(17,17,17,.7); color: #fff; font: 600 calc(10px * var(--s, 1))/1.2 Geist, Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
-    .cmp .cmp-tag.b { left: calc(10px * var(--s, 1)); }
-    .cmp .cmp-tag.a { right: calc(10px * var(--s, 1)); }
+    /* Every image sits on a card that takes the colour of the image's own edges (assets/case.js, ScarCard).
+       The layer is scaled with the camera, so sizes use --s (= 1 / zoom). */
+    #hero #images .item .item-image .carousel-layer { overflow: visible; }
+    #hero #images .item .item-image .carousel-layer .ba-card img, #hero #images .item .item-image .carousel-layer .ba-card video { position: absolute; inset: auto; max-width: none; max-height: none; user-select: none; -webkit-user-drag: none; }
 
     /* Hide the native cursor while zoomed; a zoom-out cursor follows the pointer. */
     body.zoom-mode, body.zoom-mode * { cursor: none !important; }
@@ -1542,17 +1533,10 @@
     .why-th:empty { display: none; }
 
     /* like / dislike + scroll card: black, white content, top centre, first three case studies */
-    .vh-card { position: fixed; z-index: 100032; left: 50%; top: 12px; translate: -50% 0; width: min(300px, calc(100vw - 32px)); box-sizing: border-box; padding: 16px 18px 12px; text-align: center; background: #000; border: 1px solid rgba(255,255,255,.28); color: #fff; border-radius: 16px; font: 400 13px/1.45 Geist, Helvetica, Arial, sans-serif; box-shadow: 0 18px 50px rgba(0,0,0,.35); opacity: 0; transform: translateY(-14px); pointer-events: none; transition: opacity .4s ease, transform .4s ease; }
-    .vh-card.on { opacity: 1; transform: none; pointer-events: auto; }
-    .vh-card .vh-x { position: absolute; right: 10px; top: 6px; border: 0; background: none; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
     .vh-pg { display: none; } .vh-pg.on { display: block; }
     .vh-pg b { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
     .vh-pg p { margin: 0 0 6px; opacity: .9; }
     .vh-ill { display: block; width: 100%; height: auto; margin: 4px 0 8px; }
-    .vh-card { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    @media (max-width: 768px) { .vh-card { padding: 14px 16px 10px; font-size: 12px; } .vh-ill { max-height: 84px; } .vh-pg p { margin-bottom: 4px; } }
-    .vh-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
-    .vh-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.35); cursor: pointer; } .vh-dots i.on { background: #fff; }
     .vh-move { animation: vhMove 4.2s ease-in-out infinite; transform-box: fill-box; }
     @keyframes vhMove { 0%, 8% { transform: translateX(0); } 30% { transform: translateX(-70px); } 46% { transform: translateX(-70px); } 62% { transform: translateX(0); } 80% { transform: translateX(70px); } 92%, 100% { transform: translateX(0); } }
     .vh-no circle, .vh-yes circle { transform-box: fill-box; transform-origin: center; }
@@ -1642,28 +1626,19 @@
     @media (hover: none), (max-width: 700px) {
       body.zoom-mode .zoom-cap { bottom: calc(46px + env(safe-area-inset-bottom, 0px)); max-height: 130px; padding-bottom: 8px; padding-right: 16px !important; }
     }
-    /* intro note: full screen, tap right for next, left for back, after the last one it goes away */
-    .vh-card { inset: 0; left: 0; top: 0; translate: none; width: 100%; height: 100%; max-width: none; border: 0; border-radius: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px 28px; background: rgba(0,0,0,.94); text-align: center; font-size: 15px; }
-    .vh-card .vh-pg { width: 100%; max-width: 380px; }
-    .vh-card .vh-ill { max-height: 190px; margin: 14px auto; }
-    .vh-card .vh-pg b { font-size: 12px; margin-bottom: 10px; }
-    .vh-card .vh-x { top: calc(12px + env(safe-area-inset-top, 0px)); right: 14px; font-size: 28px; }
-    .vh-card .vh-dots { margin-top: 18px; }
-    .vh-card { opacity: 1; transform: none; transition: none; visibility: hidden; background: #0a0a0a; outline: none; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); touch-action: none; }
-    .vh-card.on { visibility: visible; }
+    /* intro note: one card over the dimmed project. Tap anywhere: page 2, tap again: closed. Dragging the card away closes it too. */
+    .vh-card { position: fixed; inset: 0; z-index: 100032; display: flex; align-items: center; justify-content: center; visibility: hidden; background: rgba(0,0,0,0); transition: background .35s ease; outline: none; touch-action: none; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    .vh-card.on { visibility: visible; } .vh-card.lit { background: rgba(0,0,0,.55); }
+    .vh-box { box-sizing: border-box; width: min(360px, calc(100vw - 40px)); padding: 18px 22px 20px; border-radius: 24px; background: #0a0a0a; color: #fff; text-align: center; font: 400 16px/1.45 Geist, Helvetica, Arial, sans-serif; box-shadow: 0 24px 70px rgba(0,0,0,.45); will-change: transform; }
+    .vh-seg { display: flex; gap: 6px; margin-bottom: 24px; } .vh-seg i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25); overflow: hidden; } .vh-seg i::after { content: ""; display: block; height: 100%; border-radius: 2px; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.22,1,.36,1); } .vh-seg i.on::after { transform: none; }
+    .vh-box .vh-pages { display: grid; } .vh-box .vh-pg { display: block; grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateX(24px); transition: opacity .3s ease, transform .4s cubic-bezier(.22,1,.36,1), visibility 0s .3s; }
+    .vh-box .vh-pg.on { visibility: inherit; opacity: 1; transform: none; transition: opacity .3s ease, transform .4s cubic-bezier(.22,1,.36,1), visibility 0s; } .vh-box .vh-pg.gone { transform: translateX(-24px); }
+    .vh-box .vh-pg b { font-size: 20px; line-height: 1.2; letter-spacing: 0; text-transform: none; margin-bottom: 8px; } .vh-box .vh-ill { margin: 18px 0 14px; max-height: 170px; }
+    .vh-tap { margin: 6px 0 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.2); font-size: 14px; } .vh-tap b { font-weight: 700; } .vh-tap span { opacity: .7; }
     body.vh-open .vh-card, body.vh-open .vh-card * { cursor: pointer !important; }
     body.vh-open .zoom-cursor { opacity: 0 !important; animation: none !important; }
-    .vh-card .vh-x { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px; }
-    .vh-card .vh-x kbd { font: 600 10px/1 Geist, Helvetica, Arial, sans-serif; letter-spacing: .06em; padding: 4px 6px; border: 1px solid rgba(255,255,255,.45); border-radius: 4px; }
-    @media (hover: none), (max-width: 768px) { .vh-card .vh-x kbd { display: none; } .vh-card .vh-ill { max-height: 150px; } }
-    /* one bar across the bottom: left goes back, right goes on and closes on the last page */
-    .vh-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; border-top: 1px solid rgba(255,255,255,.28); }
-    .vh-bar button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 12px; height: calc(72px + env(safe-area-inset-bottom, 0px)); padding: 0 0 env(safe-area-inset-bottom, 0px); border: 0; border-radius: 0; background: transparent; color: #fff; font: 700 14px/1 Geist, Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; transition: background .2s ease, color .2s ease; }
-    .vh-bar button + button { border-left: 1px solid rgba(255,255,255,.28); }
-    .vh-bar button[hidden] { display: none; }
-    .vh-bar button:focus-visible, .vh-card .vh-x:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
-    @media (hover: hover) { .vh-bar button:hover { background: #fff; color: #000; } }
-    .vh-bar svg { width: 18px; height: 18px; }
+    @media (max-height: 620px) { .vh-box .vh-ill { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .vh-card, .vh-box .vh-pg, .vh-box .vh-pg.on, .vh-seg i::after { transition: none; } }
     /* the note shrinks into this icon; it opens the note again */
     .vh-info { position: fixed; z-index: 100012; right: 72px; top: 16px; width: 32px; height: 32px; padding: 0; border: 1px solid color-mix(in srgb, var(--zc, #16161a) 45%, transparent); border-radius: 50%; background: transparent; color: var(--zc, #16161a); display: none; align-items: center; justify-content: center; }
     @media (hover: hover) and (min-width: 769px) { body.zoom-mode .zoom-close { width: 78px !important; gap: 8px; } .vh-info { right: 108px; } }
@@ -1697,7 +1672,7 @@
     .vote-no[aria-pressed="true"] { background: #e11d48; border-color: #e11d48; color: #fff; }
     html.dark .vote-btn { background: rgba(24,24,28,.92); color: #f0f0f2; border-color: rgba(255,255,255,.22); }
     body.zoom-mode .why.on, body.zoom-mode .why.on * { cursor: default !important; } body.zoom-mode .why.on textarea { cursor: text !important; } body.zoom-mode .why.on button, body.zoom-mode .why.sent.on * { cursor: pointer !important; }
-    body.zoom-mode.zoom-ui .cs-cue, body.zoom-mode.zoom-ui .cs-cue *, body.zoom-mode.zoom-ui .cs-peek, body.zoom-mode.zoom-ui .cs-peek *,
+    body.zoom-mode.zoom-ui .ba-sw button, body.zoom-mode.zoom-ui .carousel-layer, body.zoom-mode.zoom-ui .item-link, body.zoom-mode.zoom-ui .cs-cue, body.zoom-mode.zoom-ui .cs-cue *, body.zoom-mode.zoom-ui .cs-peek, body.zoom-mode.zoom-ui .cs-peek *,
     body.zoom-mode.zoom-ui .zoom-close, body.zoom-mode.zoom-ui .vh-info, body.zoom-mode.zoom-ui .vh-info *, body.zoom-mode.zoom-ui .vote-bar button, body.zoom-mode.zoom-ui .theme-toggle,
     body.zoom-mode.zoom-ui .frame a, body.zoom-mode.zoom-ui .frame button { cursor: pointer !important; }
     body.zoom-ui .zoom-cursor { opacity: 0 !important; }
@@ -1775,7 +1750,7 @@
 
   <!-- BUILD-WORK:DATA:START --><script>window.WORK_PAGES = {"Aleph Alpha AI": {"slug": "aleph-alpha", "name": "Aleph Alpha AI"}, "ADAC Credit Card App": {"slug": "adac-credit-card-app", "name": "ADAC Credit Card App"}, "Amazon Germany Credit Card App": {"slug": "amazon-credit-card-app", "name": "Amazon Germany Credit Card App"}, "amorf band": {"slug": "amorf", "name": "amorf"}, "The College of Extraordinary Experiences": {"slug": "college-of-extraordinary-experiences", "name": "The College of Extraordinary Experiences"}, "DETECT CLASSIC FESTIVAL 2019": {"slug": "detect-classic-festival", "name": "Detect Classic Festival"}, "DISTRICT BERLIN": {"slug": "district-berlin", "name": "DISTRICT BERLIN"}, "DSTOQ": {"slug": "dstoq", "name": "DSTOQ"}, "FinanceFox (wefox)": {"slug": "financefox", "name": "FinanceFox (wefox)"}, "Giv.rs": {"slug": "givrs", "name": "Giv.rs"}, "Grover": {"slug": "grover", "name": "Grover"}, "Iehana Cosmetics": {"slug": "iehana", "name": "Iehana Cosmetics"}, "1618™JEWELRY": {"slug": "1618-jewelry", "name": "1618™JEWELRY"}, "Liechtenstein Life": {"slug": "liechtenstein-life", "name": "Liechtenstein Life"}, "Metabolic": {"slug": "metabolic", "name": "Metabolic"}, "Moonbase Social": {"slug": "moonbase-social", "name": "Moonbase Social"}, "Mozilla": {"slug": "mozilla", "name": "Mozilla"}, "Real Farm Game": {"slug": "real-farm-game", "name": "Real Farm Game"}, "ROA": {"slug": "roa", "name": "ROA"}, "Stegreif Orchestra": {"slug": "stegreif-orchestra", "name": "Stegreif Orchestra"}, "TEDx Amsterdam": {"slug": "tedx-amsterdam", "name": "TEDx Amsterdam"}, "TipTrace": {"slug": "tiptrace", "name": "TipTrace"}, "Transsylvania Phoenix Rock Band": {"slug": "transsylvania-phoenix", "name": "Transsylvania Phoenix"}, "Hamburg Stream": {"slug": "hamburg-stream", "name": "Hamburg Stream"}};
 window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "Client-amazon.svg": "Amazon", "Client-amnesty-international.svg": "Amnesty International", "Client-bitdefender.svg": "Bitdefender", "Client-cn.svg": "Cartoon Network", "Client-coee.svg": "The College of Extraordinary Experiences", "Client-dso.svg": "Deutsches Symphonie-Orchester Berlin", "Client-grover.svg": "Grover", "Client-icr.svg": "ICR, Romanian Cultural Institute", "Client-knauf.svg": "KNAUF", "Client-lbb.svg": "LBB Bank", "Client-leica.svg": "Leica Geosystems", "Client-mensa.svg": "MENSA", "Client-roland-berger.svg": "Roland Berger", "Client-tedx.svg": "TEDx Amsterdam", "Client-verimi.svg": "Verimi", "Client-kulturstiftung-des-bundes.svg": "Kulturstiftung des Bundes", "Client-Heinemann.svg": "Heinemann", "client-bcgdv.svg": "BCG Digital Ventures", "client-biso.svg": "BISO", "client-neukoellner-oper.svg": "Neuköllner Oper", "client-credit-suisse.svg": "Credit Suisse", "client-mozilla.svg": "Mozilla", "client-novo-nordisk.svg": "Novo Nordisk", "client-senacor.svg": "Senacor", "client-tedx-amsterdam.svg": "TEDx Amsterdam", "client-impact-hub.svg": "Impact Hub", "client-liechtenstein-life.svg": "Liechtenstein Life", "client-metabolic.svg": "Metabolic", "client-vkko.svg": "VKKO", "client-dmn.svg": "Design Management Network", "client-octagon.svg": "Octagon", "client-seoul-blocks.svg": "Seoul Blocks", "client-udk-full.svg": "Universität der Künste Berlin", "client-bas-full.svg": "Berlin Centre for Advanced Studies in Arts and Sciences"};</script><!-- BUILD-WORK:DATA:END -->
-  <script src="./assets/case-studies.js?v=20261223a"></script>
+  <script src="./assets/case-studies.js?v=20261229a"></script>
   <script src="./assets/consent.js?v=20261225a"></script>
   <script src="./assets/gravity.js?v=20261225a" defer></script>
   <script>
@@ -1861,45 +1836,30 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       function isCmp(u) { return typeof u === 'string' && u.indexOf('compare:') === 0; }
       function cmpParts(u) { var p = u.slice(8).split('|'); return { b: absUrl(p[0]), a: absUrl(p[1] || p[0]) }; }
       function curCmp() { return zoom.active && !zoom.isVideo && !!zoom.layer && isCmp(zoom.slides[zoom.i]); }
-      // The line follows the pointer with a springy lag (the case pages do the same).
-      var cmpS = { p: 50, t: 50, v: 0, raf: 0 };
-      function cmpTick() {
-        cmpS.raf = 0;
-        if (!zoom.layer) return;
-        cmpS.v += (cmpS.t - cmpS.p) * 0.085; cmpS.v *= 0.78; cmpS.p += cmpS.v;
-        cmpS.p = Math.max(0, Math.min(100, cmpS.p));
-        zoom.layer.style.setProperty('--p', cmpS.p.toFixed(2) + '%');
-        if (Math.abs(cmpS.t - cmpS.p) > 0.05 || Math.abs(cmpS.v) > 0.05) cmpS.raf = requestAnimationFrame(cmpTick);
-      }
-      function setCmpX(x) {
-        if (!zoom.layer) return;
-        var b = zoom.layer.getBoundingClientRect(); if (!b.width) return;
-        cmpS.t = Math.max(0, Math.min(100, (x - b.left) / b.width * 100));
-        if (!cmpS.raf) cmpS.raf = requestAnimationFrame(cmpTick);
-      }
-      function nearCmpLine(x) {
-        if (!zoom.layer) return false;
-        var b = zoom.layer.getBoundingClientRect(), p = parseFloat(zoom.layer.style.getPropertyValue('--p')) || 50;
-        return Math.abs(x - (b.left + b.width * p / 100)) < 32;
+      // tapping "Before" or "After" brings that card to the front
+      function baHit(e) {
+        if (!curCmp()) return null;
+        var b = e.target && e.target.closest && e.target.closest('.ba-sw button'); if (b) return b;
+        return [].filter.call(zoom.layer.querySelectorAll('.ba-sw button'), function (x) { var q = x.getBoundingClientRect(); return e.clientX >= q.left && e.clientX <= q.right && e.clientY >= q.top && e.clientY <= q.bottom; })[0] || null;
       }
       function applySlide(u) {
         var L = zoom.layer;
         if (isCmp(u) && L) {
-          var p = cmpParts(u), c = L.querySelector('.cmp');
+          var p = cmpParts(u), c = L.querySelector('.ba-card.b');
           if (!c) {
-            c = document.createElement('div'); c.className = 'cmp';
-            c.innerHTML = '<img class="cmp-before" alt="Before" draggable="false"><span class="cmp-line"></span>' +
-              '<span class="cmp-knob" aria-hidden="true">\u2039 \u203a</span><span class="cmp-tag b">Before</span><span class="cmp-tag a">After</span>';
-            L.appendChild(c);
+            c = document.createElement('div'); c.className = 'ba-card b';
+            c.innerHTML = '<img class="cmp-before" alt="Before" draggable="false">';
+            c.firstChild.addEventListener('load', fitLayer);
+            L.insertBefore(c, L.firstChild); L.appendChild(window.ScarCard.toggle(L));
           }
-          c.querySelector('.cmp-before').src = p.b;
+          c.firstChild.src = p.b;
           zoom.img.src = p.a;
-          L.style.setProperty('--p', '50%'); cmpS.p = cmpS.t = 50; cmpS.v = 0;
-          L.classList.add('is-cmp');
+          L.classList.add('is-cmp'); window.ScarCard.front(L, 'a');
         } else {
           if (L) L.classList.remove('is-cmp');
           zoom.img.src = u;
         }
+        fitLayer();
       }
 
       function carouselSlides(item, key, thumb) {
@@ -2236,50 +2196,55 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         '<g class="vh-sc"><rect x="70" y="10" width="180" height="56" rx="5"/><path d="M80 52l30-24 20 16 16-12 34 20z"/><rect x="70" y="80" width="180" height="60" rx="5" stroke-dasharray="4 4"/><path d="M84 96h100M84 108h140M84 120h80"/></g>' +
         '<g class="vh-ar"><path d="M160 150v-0M250 40v70M250 110l-7-8M250 110l7-8" opacity="0"/></g>' +
         '<g transform="translate(160 62) scale(.8)" class="vh-hand2"><g class="hd"><path d="M-3 -2V-24a3.2 3.2 0 0 1 6.4 0V-6 M3.4 -8.5a3.2 3.2 0 0 1 6.4 0V-3 M9.8 -6a3.2 3.2 0 0 1 6.4 0V0 M16.2 -2a3.2 3.2 0 0 1 6.2 .5V11c0 9.5-5.500 16-14 16h-3.500c-5 0-8.500-2.200-11.500-6.200L-14 12.500a3.200 3.200 0 0 1 5-3.800L-3 15.500" fill="#000" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></g></g></svg>';
-      hint.innerHTML = '<button type="button" class="vh-x" aria-label="Close info">×<kbd aria-hidden="true">ESC</kbd></button>' +
+      hint.innerHTML = '<div class="vh-box"><div class="vh-seg" aria-hidden="true"><i class="on"></i><i></i></div><div class="vh-pages" aria-live="polite">' +
         '<div class="vh-pg on" data-pg="1"><b>Like or dislike</b><p>Drag the image right to like it, left to dislike it. Then tell me why in one line, it helps me a lot.</p>' + ILL1 + '</div>' +
         '<div class="vh-pg" data-pg="2"><b>Want more?</b><p>Drag the project up, or scroll, to open the case study, where each project is explained in more detail.</p>' + ILL2 + '</div>' +
-        '<div class="vh-dots"><i class="on"></i><i></i></div>' +
-        '<div class="vh-bar"><button type="button" class="vh-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><button type="button" class="vh-next"></button></div>';
+        '</div><p class="vh-tap"></p></div>';
       document.body.appendChild(hint);
       var info = document.createElement('button');
       info.type = 'button'; info.className = 'vh-info notranslate'; info.setAttribute('translate', 'no'); info.setAttribute('aria-label', 'How this works'); info.title = 'How this works';
       info.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19v.01"/></svg>';
       document.body.appendChild(info);
-      var hintPg = 1, hintTimer = 0, hintAnim = null, hintX = hint.querySelector('.vh-x'), hintBack = hint.querySelector('.vh-back'), hintNext = hint.querySelector('.vh-next');
+      var hintPg = 1, hintTimer = 0, hintAnim = null, hintAt = 0, hintDrag = null, hintMoved = 0, box = hint.querySelector('.vh-box');
       function hintPages() { return window.ScarSheet && window.ScarSheet.has() ? 2 : 1; }
       function hintGo(n) {
-        var last = n >= hintPages(); hintPg = n;
-        [].forEach.call(hint.querySelectorAll('.vh-pg'), function (el) { el.classList.toggle('on', +el.dataset.pg === n); });
-        [].forEach.call(hint.querySelectorAll('.vh-dots i'), function (el, i) { el.classList.toggle('on', i === n - 1); });
-        hint.querySelector('.vh-dots').style.display = hintPages() > 1 ? '' : 'none';
-        hintBack.hidden = n < 2;
-        hintNext.innerHTML = (last ? 'Close' : 'Next') + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (last ? 'M6 6l12 12M18 6L6 18' : 'M9 5l7 7-7 7') + '"/></svg>';
+        var all = hintPages(); hintPg = n;
+        [].forEach.call(hint.querySelectorAll('.vh-pg'), function (el) { el.classList.toggle('on', +el.dataset.pg === n); el.classList.toggle('gone', +el.dataset.pg < n); });
+        [].forEach.call(hint.querySelectorAll('.vh-seg i'), function (el, i) { el.classList.toggle('on', i < n); el.style.display = i < all ? '' : 'none'; });
+        hint.querySelector('.vh-tap').innerHTML = n < all ? '<b>Tap for the next tip</b> <span>\u00b7 ' + n + ' of ' + all + '</span>' : '<b>Tap to close</b> <span>\u00b7 or drag the card away</span>';
       }
-      // grows out of the "!" icon and shrinks back into it
-      function hintMorph(open, done) {
+      function hintStill() { return !box.animate || matchMedia('(prefers-reduced-motion: reduce)').matches; }
+      function hintPlay(frames, opt, done) {
         if (hintAnim) { hintAnim.onfinish = null; hintAnim.cancel(); hintAnim = null; }
-        if (!hint.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { if (done) done(); return; }
-        var b = info.getBoundingClientRect(), at = ' at ' + (b.left + b.width / 2) + 'px ' + (b.top + b.height / 2) + 'px)';
-        var small = { clipPath: 'circle(16px' + at }, big = { clipPath: 'circle(' + Math.ceil(Math.hypot(innerWidth, innerHeight)) + 'px' + at };
-        hintAnim = hint.animate(open ? [small, big] : [big, small], { duration: open ? 480 : 420, easing: open ? 'cubic-bezier(.22,1,.36,1)' : 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
-        hintAnim.onfinish = function () { hintAnim.cancel(); hintAnim = null; if (done) done(); };
+        if (hintStill()) { if (done) done(); return; }
+        opt.fill = 'forwards'; hintAnim = box.animate(frames, opt);
+        hintAnim.onfinish = function () { if (done) done(); if (hintAnim) { hintAnim.cancel(); hintAnim = null; } };
       }
-      function hintOff() { hint.classList.remove('on'); document.body.classList.remove('vh-open'); window.ScarInfo.open = false;
+      // the card grows out of the "!" icon and shrinks back into it
+      function hintIcon() {
+        var a = info.getBoundingClientRect(), b = hint.getBoundingClientRect();
+        return 'translate(' + (a.left + a.width / 2 - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.height / 2) + 'px) scale(.06)';
+      }
+      function hintOff() { hint.classList.remove('on', 'lit'); document.body.classList.remove('vh-open'); window.ScarInfo.open = false; hintDrag = null; box.style.transform = box.style.transition = ''; delete hint.dataset.closing;
         // the viewer missed the mouse while the note was open: tell it where the mouse is now
         var at = window.ScarInfo.at; if (at && zoom.active) (document.elementFromPoint(at[0], at[1]) || document.body).dispatchEvent(new MouseEvent('mousemove', { clientX: at[0], clientY: at[1], bubbles: true })); window.ScarInfo.at = null; }
-      // now: the project was closed or its case opened, so the note goes without the animation
-      function hintHide(now) {
+      // now: the project was closed or its case opened, so the note goes without the animation; fling: dragged away to that side
+      function hintHide(now, fling) {
         clearTimeout(hintTimer);
         if (!window.ScarInfo.open) return;
         if (now === true) { if (hintAnim) { hintAnim.onfinish = null; hintAnim.cancel(); hintAnim = null; } hintOff(); return; }
-        if (hint.dataset.closing) return; hint.dataset.closing = '1';
-        hintMorph(false, function () { delete hint.dataset.closing; hintOff(); info.classList.remove('pop'); void info.offsetWidth; info.classList.add('pop'); });
+        if (hint.dataset.closing) return; hint.dataset.closing = '1'; hint.classList.remove('lit');
+        var from = box.style.transform || 'none';
+        hintPlay(fling ? [{ transform: from, opacity: 1 }, { transform: 'translateX(' + fling * (innerWidth / 2 + 260) + 'px) rotate(' + fling * 14 + 'deg)', opacity: 1 }] : [{ transform: from, opacity: 1 }, { opacity: 1, offset: .75 }, { transform: hintIcon(), opacity: 0 }],
+          { duration: fling ? 300 : 380, easing: fling ? 'cubic-bezier(.3,.2,.6,1)' : 'cubic-bezier(.5,0,.3,1)' },
+          function () { hintOff(); info.classList.remove('pop'); void info.offsetWidth; info.classList.add('pop'); });
       }
       function hintOpen() {
         if (!zoom.active || window.ScarInfo.open || document.body.classList.contains('cs-open')) return;
-        delete hint.dataset.closing; hintGo(1); hint.classList.add('on'); document.body.classList.add('vh-open'); window.ScarInfo.open = true;
-        hintMorph(true); try { hint.focus({ preventScroll: true }); } catch (er) {}
+        hintGo(1); hint.classList.add('on'); document.body.classList.add('vh-open'); window.ScarInfo.open = true; hintAt = performance.now();
+        void hint.offsetWidth; hint.classList.add('lit');
+        hintPlay([{ transform: hintIcon(), opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: 'cubic-bezier(.22,1,.36,1)' });
+        try { hint.focus({ preventScroll: true }); } catch (er) {}
       }
       // by itself only once per browser; after that the "!" icon opens it
       function hintShow() {
@@ -2292,23 +2257,29 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         }, 1200);
       }
       function hintStep(d) { if (hint.dataset.closing) return; if (d < 0) { if (hintPg > 1) hintGo(hintPg - 1); } else if (hintPg < hintPages()) hintGo(hintPg + 1); else hintHide(); }
-      window.ScarInfo.click = function (e) {
-        var b = e.target && e.target.closest ? e.target.closest('.vh-x, .vh-back, .vh-next, .vh-dots i') : null;
-        if (b === hintX) hintHide();
-        else if (b === hintBack) { hintStep(-1); hint.focus({ preventScroll: true }); }
-        else if (b === hintNext) hintStep(1);
-        else if (b) hintGo([].indexOf.call(b.parentNode.children, b) + 1);
-        else hintStep(hintPg > 1 && e.clientX < innerWidth * .5 ? -1 : 1); // anywhere else: left half back, otherwise on
+      window.ScarInfo.click = function () {
+        var now = performance.now(); if (now - hintMoved < 400 || now - hintAt < 300) return; // the end of a drag, or a tap meant for the project
+        hintStep(1);
+      };
+      window.ScarInfo.drag = function (type, e) {
+        if (type === 'pointerdown') { if (!hint.dataset.closing && !e.button) { hintDrag = { x: e.clientX, y: e.clientY, id: e.pointerId, dx: 0, on: false }; } return; }
+        if (!hintDrag || e.pointerId !== hintDrag.id) return;
+        if (type === 'pointermove') {
+          hintDrag.dx = e.clientX - hintDrag.x;
+          if (!hintDrag.on && Math.abs(hintDrag.dx) > 8) { hintDrag.on = true; if (hintAnim) { hintAnim.onfinish = null; hintAnim.cancel(); hintAnim = null; } box.style.transition = 'none'; }
+          if (hintDrag.on) box.style.transform = 'translateX(' + hintDrag.dx + 'px) rotate(' + (hintDrag.dx * .04) + 'deg)';
+          return;
+        }
+        var d = hintDrag; hintDrag = null; if (!d.on) return;
+        hintMoved = performance.now();
+        if (type === 'pointerup' && Math.abs(d.dx) > 70) hintHide(false, d.dx > 0 ? 1 : -1);
+        else { box.style.transition = 'transform .45s cubic-bezier(.34,1.56,.64,1)'; box.style.transform = ''; }
       };
       window.ScarInfo.key = function (e) {
         if (e.key === 'Escape') { e.preventDefault(); hintHide(); }
-        else if (e.key === 'ArrowRight' || (document.activeElement === hint && (e.key === 'Enter' || e.key === ' '))) { e.preventDefault(); hintStep(1); }
+        else if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hintStep(1); }
         else if (e.key === 'ArrowLeft') { e.preventDefault(); hintStep(-1); }
-        else if (e.key === 'Tab') {
-          e.preventDefault();
-          var f = [hintNext, hintX, hintBack].filter(function (x) { return !x.hidden; }), i = f.indexOf(document.activeElement); if (i < 0 && e.shiftKey) i = 0;
-          f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
-        }
+        else if (e.key === 'Tab') e.preventDefault(); // nothing else to reach while the card is open
       };
       ['pointerdown','mousedown','touchstart'].forEach(function (k) { info.addEventListener(k, function (e) { e.stopPropagation(); }, { passive: true }); });
       info.addEventListener('click', function (e) { e.stopPropagation(); hintOpen(); });
@@ -2358,19 +2329,24 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
           { transform: 'translateY(-50%) translateX(0) scale(1)' }
         ], { duration: 220, easing: 'ease-out' });
       }
-      // Size the carousel frame to the current slide's own aspect ratio, centred on
-      // the card and as large as the screen allows (in the card's local units).
+      // One card per slide, as large as the free part of the screen; the image sits whole inside it
+      // and the card continues the image's edge colours (all in the card's local units).
       function fitLayer() {
         if (!zoom.layer || !zoom.img || !zoom.box) return;
-        var m = zoom.img, nw = m.naturalWidth || m.videoWidth, nh = m.naturalHeight || m.videoHeight;
-        if (!nw || !nh) return;
-        var a = nw / nh, bw = zoom.box.offsetWidth, bh = zoom.box.offsetHeight, Z = zoom.Z || 1;
-        var aw = (zoom.vw * (MOBILE() ? 1 : 0.9)) / Z, ah = Math.min(zoom.vh - zoom.topRes - zoom.botRes, zoom.vh - 32) / Z;
-        var w = Math.min(aw, ah * a), h = w / a;
-        var L = zoom.layer.style;
+        var bw = zoom.box.offsetWidth, bh = zoom.box.offsetHeight, s = 1 / (zoom.Z || 1), ph = MOBILE();
+        var w = (ph ? zoom.vw - 24 : zoom.vw * .86) * s, h = Math.min(zoom.vh - zoom.topRes - zoom.botRes, zoom.vh - 32) * s;
+        var L = zoom.layer.style, cmp = zoom.layer.classList.contains('is-cmp');
         L.inset = 'auto'; L.width = w + 'px'; L.height = h + 'px';
         L.left = ((bw - w) / 2) + 'px'; L.top = ((bh - h) / 2) + 'px';
-        zoom.layer.style.setProperty('--s', (1 / (Z * (zoom.userScale || 1))).toFixed(4));
+        L.setProperty('--s', (1 / ((zoom.Z || 1) * (zoom.userScale || 1))).toFixed(4));
+        var top = cmp ? 16 * s : 0, foot = cmp ? 76 * s : 0;
+        [].forEach.call(zoom.layer.querySelectorAll('.ba-card'), function (c) {
+          var m = c.firstElementChild, nw = m.naturalWidth || m.videoWidth, nh = m.naturalHeight || m.videoHeight; if (!nw || !nh) return;
+          var ah = h - top - foot, k = Math.min(w / nw, ah / nh), iw = nw * k, ih = nh * k, S = m.style;
+          S.width = iw + 'px'; S.height = ih + 'px'; S.left = ((w - iw) / 2) + 'px'; S.top = ((ah - ih) / 2) + 'px';
+          window.ScarCard.paint(c, m, (w - iw) / s, (h - top - ih) / s, ah / 2 / (h - top));
+        });
+        if (cmp) window.ScarCard.contrast(zoom.layer);
       }
       function canNext() { return !zoom.isVideo && zoom.slides.length > 1; }
       var zprog = document.createElement('div');
@@ -2520,18 +2496,19 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
           cvid.muted = true; cvid.playsInline = true; cvid.loop = true; cvid.autoplay = true;
           cvid.preload = 'auto'; cvid.controls = false;
           cvid.addEventListener('loadedmetadata', fitLayer);
-          layer.appendChild(cvid);
-          cvid.play().catch(function () {});
+          cvid.addEventListener('loadeddata', fitLayer);
           zoom.video = cvid; cimg = cvid;
         } else {
           cimg = document.createElement('img');
           cimg.className = 'cs-img';
           cimg.addEventListener('load', fitLayer);
           cimg.src = zoom.slides[0] || thumb;
-          layer.appendChild(cimg);
           zoom.video = null;
         }
+        var card = document.createElement('div'); card.className = 'ba-card a'; card.appendChild(cimg); layer.appendChild(card);
+        if (zoom.isVideo) cimg.play().catch(function () {});
         box.appendChild(layer);
+        if (layer.animate) layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
 
         zoom.active = true; zoom.item = item; zoom.box = box; zoom.layer = layer;
         zoom.img = cimg; zoom.i = 0; zoom.locked = false; zoom.acc = 0; zoom.key = key;
@@ -2549,9 +2526,11 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         zoom.vw = window.innerWidth; zoom.vh = window.innerHeight;
         // Room kept clear above/below the image. On phones a story case gets a
         // sticky brand-coloured text panel at the top, so the image sits below it.
-        zoom.topRes = CAP_RESERVE; zoom.botRes = MOBILE() ? 100 : CAP_RESERVE;
+        // phones: the card fills the space between the top bar and the caption
+        var ph = MOBILE();
+        zoom.topRes = ph ? 72 : CAP_RESERVE; zoom.botRes = ph ? Math.max(70, zoom.vh - zcap.offsetTop + 4) : CAP_RESERVE;
         var sd = storyFor(key);
-        if (sd && (!zoom.isVideo || sd.pseudo) && MOBILE()) zoom.topRes = Math.max(CAP_RESERVE, measureStoryPanel(sd) + 12);
+        if (sd && (!zoom.isVideo || sd.pseudo) && MOBILE()) zoom.topRes = Math.max(72, measureStoryPanel(sd) + 12);
         zoom.cy = (zoom.topRes + zoom.vh - zoom.botRes) / 2;
         // Height budget is symmetric around the centre so a centred image still
         // clears the caption band at the bottom.
@@ -2618,7 +2597,8 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         document.dispatchEvent(new CustomEvent('scar:zoom', { detail: { open: false, item: zoom.item, key: zoom.key } }));
         var item = zoom.item, layer = zoom.layer;
         zoom.session = (zoom.session || 0) + 1; // ignore late image checks
-        zoom.active = false; zoom.item = null; zoom.box = null; zoom.locked = false; zoom.cmpDrag = null; zoom.cmpTouch = null;
+        zoom.active = false; zoom.item = null; zoom.box = null; zoom.locked = false;
+        if (layer) { layer.style.transition = 'opacity .35s ease'; layer.style.opacity = '0'; }
         zoom.layer = null; zoom.img = null; zoom.slides = []; zoom.isVideo = false; zoom.video = null;
         setTimeout(function () {
           if (zoom.active) { if (layer && layer.parentNode) layer.remove(); if (item && item !== zoom.item) item.classList.remove('zoomed-item'); return; }
@@ -2660,20 +2640,14 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
           if (!(e.buttons & 1)) sw = null;
           else if (zoom.layer && swipeDrag(e)) { e.preventDefault(); exitClosing(); return; }
         }
-        if (zoom.cmpDrag) { // dragging the before / after slider
-          if (Math.abs(e.clientX - zoom.cmpDrag.x) > 3) zoom.cmpDrag.moved = true;
-          if (zoom.cmpDrag.moved) { setCmpX(e.clientX); stip.classList.remove('show'); }
-          return;
-        }
         // over the like/dislike buttons or the top bar: normal pointer, no close countdown
-        var onUI = !!(e.target && e.target.closest && e.target.closest('.vote-bar, .theme-toggle, .frame-left, .frame-right, .zoom-prog, .vh-info, .zoom-close, .why, .cs-cue, .cs-peek'));
+        var onUI = !!(e.target && e.target.closest && e.target.closest('.vote-bar, .theme-toggle, .frame-left, .frame-right, .zoom-prog, .vh-info, .zoom-close, .why, .cs-cue, .cs-peek')) || !!baHit(e);
         document.body.classList.toggle('zoom-ui', onUI);
         if (onUI) { exitClosing(); cur.classList.remove('next'); return; }
         if (zoom.settling) return;
         // Off the card (and not locked / pinched-in): show the × + countdown ring
         // instead of closing straight away. Re-entering the card cancels it.
         var over = overImage(e.clientX, e.clientY);
-        if (over && curCmp()) setCmpX(e.clientX); // before / after: the line chases the cursor
         cur.classList.toggle('next', over && canNext());
         cur.classList.toggle('prev', over && canNext() && leftHalf(e.clientX));
         if (storyFor(zoom.key) && !zoom.isVideo && !MOBILE()) {
@@ -2711,13 +2685,6 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         if (!zoom.active || (e.target.closest && e.target.closest('.cs-sheet, .cs-cue, .why'))) return;
         e.stopImmediatePropagation();
         startMouseSwipe(e);
-        if (e.button === 0 && curCmp() && overImage(e.clientX, e.clientY)) { zoom.cmpDrag = { x: e.clientX, moved: false, grab: nearCmpLine(e.clientX) }; e.preventDefault(); }
-      }, true);
-      window.addEventListener('mouseup', function () {
-        if (!zoom.cmpDrag) return;
-        // a drag, or a click on the handle, belongs to the slider (no "next image")
-        zoom.cmpHold = (zoom.cmpDrag.moved || zoom.cmpDrag.grab) ? performance.now() : 0;
-        zoom.cmpDrag = null;
       }, true);
       window.addEventListener('pointerdown', function (e) { if (zoom.active && !(e.target.closest && e.target.closest('.cs-sheet, .cs-cue, .why'))) e.stopImmediatePropagation(); }, true);
 
@@ -2727,7 +2694,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         if (e.target && e.target.closest && e.target.closest('.vote-bar, .story-tip.docked, .zoom-prog, .vh-info, .zoom-close, .zoom-cap, .cs-sheet, .cs-cue, .cs-peek, .why')) return; // like / dislike, text panel, steps, close, caption
         e.stopImmediatePropagation(); e.preventDefault();
         if (zoom.swiped && performance.now() - zoom.swiped < 600) return; // end of a swipe, not a tap
-        if (zoom.cmpHold && performance.now() - zoom.cmpHold < 500) { zoom.cmpHold = 0; return; } // slider drag
+        var ba = baHit(e); if (ba) { window.ScarCard.front(zoom.layer, ba.dataset.v); return; }
         // If the user has pinched in, the first click steps back to base framing
         // (so there's always an "outside" to click for the full zoom-out).
         if (zoom.userScale > 1.02) {
@@ -2745,20 +2712,14 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
 
       var SWIPE_PX = 90, sw = null;
       window.addEventListener('touchstart', function (e) {
-        sw = null; zoom.cmpTouch = null;
+        sw = null;
         if (!zoom.active || zoom.settling || e.touches.length !== 1 || zoom.userScale > 1.02) return;
         if (e.target && e.target.closest && e.target.closest('.frame, .vote-bar, .theme-toggle, .chat-widget, .story-tip, .vh-info, .zoom-close, .cs-sheet, .why')) return;
         var capEl = e.target && e.target.closest && e.target.closest('.zoom-cap'); if (capEl && capEl.scrollHeight > capEl.clientHeight + 2) return; // a long caption scrolls; a short one lets the swipe through
         var t = e.touches[0];
-        if (curCmp() && overImage(t.clientX, t.clientY)) { zoom.cmpTouch = { moved: false }; return; } // slider, not a swipe vote
         sw = { x: t.clientX, y: t.clientY, dx: 0, on: false };
       }, { capture: true, passive: true });
       window.addEventListener('touchmove', function (e) {
-        if (zoom.cmpTouch && zoom.active && e.touches.length === 1) {
-          e.preventDefault(); e.stopImmediatePropagation();
-          zoom.cmpTouch.moved = true; setCmpX(e.touches[0].clientX);
-          return;
-        }
         if (!sw || !zoom.active || !zoom.layer) return;
         if (e.touches.length !== 1) { sw = null; return; }
         if (swipeDrag(e.touches[0])) { e.preventDefault(); e.stopImmediatePropagation(); }
@@ -2777,7 +2738,6 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         return true;
       }
       window.addEventListener('touchend', function () {
-        if (zoom.cmpTouch) { if (zoom.cmpTouch.moved) zoom.swiped = performance.now(); zoom.cmpTouch = null; return; }
         swipeRelease();
       }, true);
       function swipeRelease() {
@@ -2813,7 +2773,6 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         sw = null;
         if (e.button !== 0 || !zoom.active || zoom.settling || zoom.userScale > 1.02) return;
         if (e.target && e.target.closest && e.target.closest('.frame, .vote-bar, .theme-toggle, .chat-widget, .story-tip, .vh-info, .zoom-close, .zoom-cap, .zoom-prog, .why')) return;
-        if (curCmp() && overImage(e.clientX, e.clientY)) return; // before/after slider keeps its own drag
         sw = { x: e.clientX, y: e.clientY, dx: 0, on: false, mouse: true };
       }
       window.addEventListener('mousemove', function (e) {

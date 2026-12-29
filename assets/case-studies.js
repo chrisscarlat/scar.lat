@@ -323,7 +323,7 @@ window.CASE_STUDIES = {
      "compare:./img/grover/logo-before.webp|./img/grover/logo-after.webp",
      "./img/grover/logo-evolution.webp"
     ],
-    "text": "Drag the slider to compare. We started from a 2016 brand manual by a New York agency: a black wordmark with a glossy ball for the o. Year by year, from 2016 to 2019, it grew into the ring and wordmark."
+    "text": "Tap Before or After to compare. We started from a 2016 brand manual by a New York agency: a black wordmark with a glossy ball for the o. Year by year, from 2016 to 2019, it grew into the ring and wordmark."
    },
    {
     "title": "16,000 lines of CSS",
@@ -331,7 +331,7 @@ window.CASE_STUDIES = {
      "compare:./img/grover/home-before.webp|./img/grover/home-after.webp",
      "compare:./img/grover/categories-before.webp|./img/grover/categories-after.webp"
     ],
-    "text": "Drag the slider to compare. The shop and website were full of conflicts and bugs, with over 16,000 lines of CSS in the front end. A few hundred conversions a day meant it had to stay live while we fixed it. We began with quick fixes to the most sensitive pages: home and categories."
+    "text": "Tap Before or After to compare. The shop and website were full of conflicts and bugs, with over 16,000 lines of CSS in the front end. A few hundred conversions a day meant it had to stay live while we fixed it. We began with quick fixes to the most sensitive pages: home and categories."
    },
    {
     "title": "Swapped piece by piece",
@@ -348,7 +348,7 @@ window.CASE_STUDIES = {
      "compare:./img/grover/register-before.webp|./img/grover/register-after.webp",
      "./img/grover/login-animated.webp"
     ],
-    "text": "Drag the slider to compare. Next came a brand library. We chose purple, a noble colour that stands apart in finance, and aimed for a Rent with Grover button as recognisable as Pay with PayPal. Sign-in and registration got it first."
+    "text": "Tap Before or After to compare. Next came a brand library. We chose purple, a noble colour that stands apart in finance, and aimed for a Rent with Grover button as recognisable as Pay with PayPal. Sign-in and registration got it first."
    },
    {
     "title": "A louder take: Grover in pink",
@@ -366,7 +366,7 @@ window.CASE_STUDIES = {
      "compare:./img/grover/checkout-packages-before.webp|./img/grover/checkout-packages-after.webp",
      "compare:./img/grover/checkout-info-before.webp|./img/grover/checkout-info-after.webp"
     ],
-    "text": "Drag the slider to compare. The checkout came right after: order summary, rental plan options and personal information, each rebuilt in the new purple system."
+    "text": "Tap Before or After to compare. The checkout came right after: order summary, rental plan options and personal information, each rebuilt in the new purple system."
    },
    {
     "title": "From payment to overview",
@@ -375,7 +375,7 @@ window.CASE_STUDIES = {
      "compare:./img/grover/checkout-orderoverview-before.webp|./img/grover/checkout-orderoverview-after.webp",
      "./img/grover/checkout-steps.webp"
     ],
-    "text": "Drag the slider to compare. Payment and the final order overview followed. The steps now read as one calm flow, from choosing a plan to confirming the order."
+    "text": "Tap Before or After to compare. Payment and the final order overview followed. The steps now read as one calm flow, from choosing a plan to confirming the order."
    },
    {
     "title": "Mapping the service",
@@ -392,7 +392,7 @@ window.CASE_STUDIES = {
      "./img/grover/dashboard-profile.webp",
      "./img/grover/dashboard-payment.webp"
     ],
-    "text": "Drag the slider to compare. We simplified the brand colours to Extra Blue (#007eff) and Magenta Magma (#c62a41), steering clear of the best-known magenta owners. Then we rethought the customer dashboard, which began as plain white lists of profile, payment and notification settings."
+    "text": "Tap Before or After to compare. We simplified the brand colours to Extra Blue (#007eff) and Magenta Magma (#c62a41), steering clear of the best-known magenta owners. Then we rethought the customer dashboard, which began as plain white lists of profile, payment and notification settings."
    },
    {
     "title": "Every order, every state",
@@ -506,14 +506,14 @@ window.CASE_STUDIES = {
   ],
   "paras": [
    "Grover rents out tech by the month: 1, 3, 6 or 12 month plans, 1500+ products, no contract, no deposit, no full price payment and 90% insurance coverage. As Founding Designer, I led design and shaped both the brand and the product from 2016 to 2018.",
-   "Drag the slider to compare. We started from a 2016 brand manual by a New York agency: a black wordmark with a glossy ball for the o. Year by year, from 2016 to 2019, it grew into the ring and wordmark.",
-   "Drag the slider to compare. The shop and website were full of conflicts and bugs, with over 16,000 lines of CSS in the front end. A few hundred conversions a day meant it had to stay live while we fixed it. We began with quick fixes to the most sensitive pages: home and categories.",
+   "Tap Before or After to compare. We started from a 2016 brand manual by a New York agency: a black wordmark with a glossy ball for the o. Year by year, from 2016 to 2019, it grew into the ring and wordmark.",
+   "Tap Before or After to compare. The shop and website were full of conflicts and bugs, with over 16,000 lines of CSS in the front end. A few hundred conversions a day meant it had to stay live while we fixed it. We began with quick fixes to the most sensitive pages: home and categories.",
    "We built clean, coded libraries. They let us replace single elements, then parts of pages, then whole pages, until everything was reliable, secure and responsive on desktop and mobile.",
-   "Drag the slider to compare. Next came a brand library. We chose purple, a noble colour that stands apart in finance, and aimed for a Rent with Grover button as recognisable as Pay with PayPal. Sign-in and registration got it first.",
-   "Drag the slider to compare. The checkout came right after: order summary, rental plan options and personal information, each rebuilt in the new purple system.",
-   "Drag the slider to compare. Payment and the final order overview followed. The steps now read as one calm flow, from choosing a plan to confirming the order.",
+   "Tap Before or After to compare. Next came a brand library. We chose purple, a noble colour that stands apart in finance, and aimed for a Rent with Grover button as recognisable as Pay with PayPal. Sign-in and registration got it first.",
+   "Tap Before or After to compare. The checkout came right after: order summary, rental plan options and personal information, each rebuilt in the new purple system.",
+   "Tap Before or After to compare. Payment and the final order overview followed. The steps now read as one calm flow, from choosing a plan to confirming the order.",
    "Once the product was more stable, we ran a Grover service process: interviews and process updates, mapped as one customer journey. It showed where the opportunities were, including new business ones.",
-   "Drag the slider to compare. We simplified the brand colours to Extra Blue (#007eff) and Magenta Magma (#c62a41), steering clear of the best-known magenta owners. Then we rethought the customer dashboard, which began as plain white lists of profile, payment and notification settings.",
+   "Tap Before or After to compare. We simplified the brand colours to Extra Blue (#007eff) and Magenta Magma (#c62a41), steering clear of the best-known magenta owners. Then we rethought the customer dashboard, which began as plain white lists of profile, payment and notification settings.",
    "We mapped what a customer sees for each rental: products, orders and every status an order can pass through, drawn as flows of product rings.",
    "Each rented product sits in a ring that tracks its status, with notifications along the side. The dashboard came in two versions: dark, over a violet wireframe landscape, and light.",
    "Product detail shows the subscription at a glance: months rented, price and next payment date. Account and payment settings follow the same layout, and the whole dashboard folds down to mobile.",
@@ -561,7 +561,7 @@ window.CASE_STUDIES = {
      "./img/realfarm/env-new-farm.webp",
      "./img/realfarm/old-vs-new.webp"
     ],
-    "text": "Drag the slider to compare. The first quick change was the farm’s background, which had a weird angle and heavy parallax code. The new ground is a fenced field in a forest, seen from a cleaner angle."
+    "text": "Tap Before or After to compare. The first quick change was the farm’s background, which had a weird angle and heavy parallax code. The new ground is a fenced field in a forest, seen from a cleaner angle."
    },
    {
     "title": "Mood-board and sketches",
@@ -664,7 +664,7 @@ window.CASE_STUDIES = {
   "paras": [
    "Real Farm is a Korean farming game with a twist: the produce you grow in the game gets delivered to your door. NEOGAMES in Seoul challenged us to redesign it.",
    "The original had hand-painted 2D farms, busy menus and a cast of cute farmers. The team wanted a redesign for the European and US markets.",
-   "Drag the slider to compare. The first quick change was the farm’s background, which had a weird angle and heavy parallax code. The new ground is a fenced field in a forest, seen from a cleaner angle.",
+   "Tap Before or After to compare. The first quick change was the farm’s background, which had a weird angle and heavy parallax code. The new ground is a fenced field in a forest, seen from a cleaner angle.",
    "We made a mood-board to align with the Korean team on our vision for Real Farm 2. It set the direction for the characters, the buildings and everything else, with reference houses sketched in pencil.",
    "The game was digitally painted in 2D, so we tried redesigning everything in 3D while keeping the original feel. We all love Hayao Miyazaki’s art and saw a chance to go that way. The brief was clear: keep the Asian cuteness and make it modern.",
    "Characters went through rounds of notes with the Korean team, down to a panda’s mouth and jacket. Crops grow frame by frame from bare soil, broccoli and corn among them.",
@@ -699,7 +699,7 @@ window.CASE_STUDIES = {
     "images": [
      "compare:./img/stegreif/logo-2017.webp|./img/stegreif/logo-2018.webp"
     ],
-    "text": "Drag the slider to compare. Before: the 2017 logo, a red STEGREIF wordmark in a broken ring with “the improvising symphony orchestra”. After: the new 2018 logo we designed, a single S on a red square."
+    "text": "Tap Before or After to compare. Before: the 2017 logo, a red STEGREIF wordmark in a broken ring with “the improvising symphony orchestra”. After: the new 2018 logo we designed, a single S on a red square."
    },
    {
     "title": "Many sounds, one source",
@@ -791,7 +791,7 @@ window.CASE_STUDIES = {
   ],
   "paras": [
    "Stegreif is an improvising symphony orchestra from Berlin. Its concerts break the usual rules: musicians play in the middle of the audience, on the floor and in the aisles. The brief: a rebrand that sounds like that.",
-   "Drag the slider to compare. Before: the 2017 logo, a red STEGREIF wordmark in a broken ring with “the improvising symphony orchestra”. After: the new 2018 logo we designed, a single S on a red square.",
+   "Tap Before or After to compare. Before: the 2017 logo, a red STEGREIF wordmark in a broken ring with “the improvising symphony orchestra”. After: the new 2018 logo we designed, a single S on a red square.",
    "The idea, step by step: sound waves from one source, then from many sources, then waves on their own. Put together, the waves form the S of STEGREIF.",
    "The S sits in a solid square, in red or black. It works at every size: on polo shirts, a hanging sign, social avatars and a 3D sticker with STGRF.COM.",
    "Each programme gets a composer silhouette in white on red: Brahms for ’18, Schubert for ’17, with hashtags like #FREEBRAHMS and #FREESCHUBERT. Bold type carries the line “The Improvising Symphony Orchestra”.",
@@ -1044,7 +1044,7 @@ window.CASE_STUDIES = {
     "images": [
      "compare:./img/metabolic/logo-before.webp|./img/metabolic/logo-after.webp"
     ],
-    "text": "Drag the slider to compare. Out went the purple “metabolic lab” starburst. In came one faceted M: a network of connected points, like the systems Metabolic maps. It stands out among sustainability players."
+    "text": "Tap Before or After to compare. Out went the purple “metabolic lab” starburst. In came one faceted M: a network of connected points, like the systems Metabolic maps. It stands out among sustainability players."
    },
    {
     "title": "One mark, many materials",
@@ -1084,7 +1084,7 @@ window.CASE_STUDIES = {
   "paras": [
    "Metabolic is an Amsterdam consulting and venture-building company that uses systems thinking to take on global sustainability challenges. The brief: give that big-picture work a face as bold as its ambition.",
    "Houseboats, boardwalks and a hands-on workshop. The identity had to feel at home in a place where sustainability gets built, not just talked about.",
-   "Drag the slider to compare. Out went the purple “metabolic lab” starburst. In came one faceted M: a network of connected points, like the systems Metabolic maps. It stands out among sustainability players.",
+   "Tap Before or After to compare. Out went the purple “metabolic lab” starburst. In came one faceted M: a network of connected points, like the systems Metabolic maps. It stands out among sustainability players.",
    "A tight palette carries it: Night Sky (#333437), Pure White, Anakiwa blue (#96F0FC) and Amaranth red (#E73E51). The wireframe M stretches from a red-to-black gradient tee and field notebooks to laser-cut plywood wired up with electronics.",
    "Metabolic Ventures builds and backs new organisations that improve how the global metabolism works, increase resource security and empower people. The M now sits on the windows, right where that work happens."
   ]
@@ -1121,7 +1121,7 @@ window.CASE_STUDIES = {
      "compare:./img/iehana/logo-before.webp|./img/iehana/logo-after.webp",
      "./img/iehana/logo-old.webp"
     ],
-    "text": "Drag the slider to compare. Before: a boxed wordmark with “luxury organic cosmetics” in script. After: the seedling over a light, widely spaced IEHANA. A sign that works on its own, from a jar lid to a sticker."
+    "text": "Tap Before or After to compare. Before: a boxed wordmark with “luxury organic cosmetics” in script. After: the seedling over a light, widely spaced IEHANA. A sign that works on its own, from a jar lid to a sticker."
    },
    {
     "title": "A bottle dressed in black",
@@ -1169,7 +1169,7 @@ window.CASE_STUDIES = {
   "paras": [
    "Iehana makes luxury organic cosmetics in Bucharest, from make-up removers with Kangen water to shampoos with ceramides and Ayurvedic herbs. The products were good. The brand and the bottles didn’t look the part yet. The brief: a rebrand and a full packaging redesign.",
    "The mark started with 水, the character for water. Its strokes became a seedling: three leaves above, roots below. We tried a drop, a diamond and a dot as the base before settling on roots, the plant drawing up water.",
-   "Drag the slider to compare. Before: a boxed wordmark with “luxury organic cosmetics” in script. After: the seedling over a light, widely spaced IEHANA. A sign that works on its own, from a jar lid to a sticker.",
+   "Tap Before or After to compare. Before: a boxed wordmark with “luxury organic cosmetics” in script. After: the seedling over a light, widely spaced IEHANA. A sign that works on its own, from a jar lid to a sticker.",
    "Drag to compare. The clear bottle with a white label became glossy black glass, with the white seedling, a few quiet lines of type and “Made in Romania”. It finally looks like the luxury product it is.",
    "Bottles, jars and the gift box share one system: black surfaces, the white mark and generous space. The textures show what’s inside: oils, creams, clays and scrubs.",
    "The launch campaign went outdoors: models in white among the trees, filmed and photographed in soft daylight. The same calm carries over to the website and Instagram."
@@ -1461,7 +1461,7 @@ window.CASE_STUDIES = {
     "images": [
      "compare:./img/financefox/logo-before.webp|./img/financefox/logo-after.webp"
     ],
-    "text": "Drag the slider to compare. Before: a thin, widely spaced FINANCEFOX with a cyan fox face in the last O. After: a fox head cut into a navy shield, next to a heavy FinanceFox wordmark. Protection and a bit of cunning in one shape."
+    "text": "Tap Before or After to compare. Before: a thin, widely spaced FINANCEFOX with a cyan fox face in the last O. After: a fox head cut into a navy shield, next to a heavy FinanceFox wordmark. Protection and a bit of cunning in one shape."
    },
    {
     "title": "A fox in a shield",
@@ -1532,7 +1532,7 @@ window.CASE_STUDIES = {
   ],
   "paras": [
    "FinanceFox, the Zürich insurance start-up that became wefox, put all your insurances, tariffs and benefits into one app. We did the creative direction, the rebrand and the app redesign. In the TV spot, a fan’s living room opens up into a football stadium.",
-   "Drag the slider to compare. Before: a thin, widely spaced FINANCEFOX with a cyan fox face in the last O. After: a fox head cut into a navy shield, next to a heavy FinanceFox wordmark. Protection and a bit of cunning in one shape.",
+   "Tap Before or After to compare. Before: a thin, widely spaced FINANCEFOX with a cyan fox face in the last O. After: a fox head cut into a navy shield, next to a heavy FinanceFox wordmark. Protection and a bit of cunning in one shape.",
    "The shield works on its own, down to an app icon. The type around it is Roboto in regular, medium and bold, with the wordmark set heavy and tight.",
    "The mark got a character: a fox in a cape, with his phone in a shoulder bag marked with the shield. We took him from first line sketch to full colour, and the palette comes straight from him: Flamingo #F76A46, Muddy Waters #A48B6B and Vulcan #0F1420.",
    "The fox and the shield on app-store banners, office roll-ups, a laptop lid and in print: “new rules, new solutions for a digital age. Disruptive technology for modern life.”",
