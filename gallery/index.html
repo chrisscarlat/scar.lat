@@ -29,29 +29,24 @@
     .cg-top nav a:hover, .cg-top nav a[aria-current] { opacity: 1; }
     @media (max-width: 640px) { .cg-top { padding: 16px; font-size: 13px; } .cg-top nav { gap: 16px; } }
 
-    /* --- Auto/scroll toggle (bottom centre) --- */
-    .scroll-toggle {
-      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 3;
-      padding: .65rem 1.5rem; border: 1px solid rgba(0,0,0,.15); border-radius: 999px;
-      background: rgba(255,255,255,.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      color: #2a2a28; font-family: inherit; font-size: .82rem; letter-spacing: .04em;
-      text-transform: uppercase; cursor: pointer; transition: all .2s ease;
+    #canvas-container { touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
+    #canvas-container.drag { cursor: grabbing; }
+    /* --- one control, it always says what a tap does --- */
+    .g-play {
+      position: fixed; bottom: calc(24px + var(--bn, 0px)); left: 50%; transform: translateX(-50%); z-index: 3;
+      display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px;
+      background: #16161a; color: #fff; font: 500 14px/1 Geist, Helvetica, Arial, sans-serif; white-space: nowrap; cursor: pointer;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 8px 30px rgba(0,0,0,.18);
     }
-    .scroll-toggle:hover { background: rgba(255,255,255,.9); }
-    .scroll-toggle.active { background: #16161a; color: #f0ede8; border-color: #16161a; }
-
-    .cg-hint {
-      position: fixed; bottom: 24px; right: 28px; z-index: 3;
-      font-size: 12px; color: #8a8a85; letter-spacing: .02em; user-select: none;
-    }
-    @media (max-width: 640px) { .cg-hint { display: none; } }
+    .g-play svg { width: 12px; height: 12px; fill: currentColor; } .g-play .pa { display: none; }
+    .g-play.on .pa { display: block; } .g-play.on .pl { display: none; }
+    .g-play:focus-visible { outline: 2px solid #16161a; outline-offset: 3px; }
   </style>
 
   <script type="importmap">
   { "imports": { "three": "/assets/vendor/three-0.184/three.module.min.js" } }
   </script>
   <script src="/assets/vendor/gsap.min.js" defer></script>
-  <script src="/assets/vendor/Observer.min.js" defer></script>
 
 	<link rel="canonical" href="https://scar.lat/gallery/">
 	<link rel="sitemap" type="application/xml" href="https://scar.lat/sitemap.xml">
@@ -78,33 +73,24 @@
   <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Gallery: years of work by Chris Scarlat</h1>
   <div id="canvas-container"></div>
 
-  <script src="/assets/site-menu.js?v=20261229b" defer></script>
+  <script src="/assets/site-menu.js?v=20261229c" defer></script>
 
-  <button id="scroll-toggle" class="scroll-toggle" type="button">Scroll</button>
-
-  <div class="cg-hint">Scroll / drag to travel through the years</div>
+  <button id="g-play" class="g-play" type="button"><svg class="pl" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0l10 6-10 6z"/></svg><svg class="pa" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0h3.5v12H1zM7.5 0H11v12H7.5z"/></svg><span>Tap anywhere to start</span></button>
   </main>
 
   <script type="module">
     import * as THREE from 'three'
-    const gsap = window.gsap, Observer = window.Observer
+    const gsap = window.gsap
 
-    gsap.registerPlugin(Observer)
-
+    const box = document.getElementById('canvas-container')
     const renderer = new THREE.WebGLRenderer({ antialias: true })
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
     renderer.setSize(window.innerWidth, window.innerHeight)
-    document.getElementById('canvas-container').appendChild(renderer.domElement)
+    box.appendChild(renderer.domElement)
 
     const scene = new THREE.Scene()
     scene.background = new THREE.Color(0xffffff)
-
     const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 400)
-
-    const TEX_VARIANTS = 113  // ./img/1..113.webp — site grid + case-study images
-    const textureLoader = new THREE.TextureLoader()
-    const aspectListeners = Array.from({ length: TEX_VARIANTS }, () => [])
-    const textures = loadTextureVariants(TEX_VARIANTS, textureLoader)
 
     const CLOSE_Z = 9         // camera distance once zoomed into the letters
     const FOCUS_DIST = 3.2    // planes this close to the screen centre grow
@@ -113,20 +99,32 @@
     const JITTER = 0.05       // small, so the letter outlines stay smooth
     const DEPTH_RANGE = [-0.12, 0.12]
     const SIZE_RANGE = [0.56, 0.74]
-    const MAX_ASPECT = 2      // wider / taller images are centre-cropped to 2:1, never thin bars
+    const SPEED = 3.2         // travelling on its own, units a second
+    const GAP = 6             // the way from one letter to the next counts as this long, so it is crossed quickly
 
     function randomBetween(min, max) { return min + Math.random() * (max - min) }
 
-    function loadTextureVariants(count, loader) {
-      return Array.from({ length: count }, (_, i) => {
-        const tex = loader.load(`./img/${i + 1}.webp`, (t) => {
-          const a = t.image.width / t.image.height
-          tex.userData.aspect = a
-          aspectListeners[i].forEach(fn => fn(a))
-        })
+    // Every image of the site (tools/build-gallery.py): one sheet with all of them small,
+    // and the sharp file of a picture only while it is close. MAX_SHARP keeps phones light.
+    const loader = new THREE.TextureLoader(), MAX_SHARP = 48
+    const sharp = new Map()   // image number -> { mat, used, ready }
+    function sharpMat(i, now) {
+      let s = sharp.get(i)
+      if (!s) {
+        s = { mat: null, used: now, ready: false }; sharp.set(i, s)
+        const tex = loader.load(`./img/${i + 1}.webp`, () => { s.ready = true })
         tex.colorSpace = THREE.SRGBColorSpace
-        return tex
-      })
+        s.mat = new THREE.MeshBasicMaterial({ map: tex })
+      }
+      s.used = now
+      return s.ready ? s.mat : null
+    }
+    function dropSharp(now) {
+      if (sharp.size <= MAX_SHARP) return
+      for (const [i, s] of [...sharp].sort((a, b) => a[1].used - b[1].used)) {
+        if (sharp.size <= MAX_SHARP || now - s.used < 2000) break
+        s.mat.map.dispose(); s.mat.dispose(); sharp.delete(i)
+      }
     }
 
     // Language picked on scar.lat (saved by the site, or Google Translate's cookie)
@@ -148,16 +146,16 @@
       const word = data.points
       document.documentElement.lang = ({ kr: 'ko', jp: 'ja' })[lang] || lang
 
-      // the camera's route: the outline itself, parameterised by distance travelled
-      const cum = [0]
-      for (let i = 1; i < word.length; i++) cum.push(cum[i - 1] + Math.hypot(word[i][0] - word[i - 1][0], word[i][1] - word[i - 1][1]))
-      const total = cum[cum.length - 1] + Math.hypot(word[0][0] - word.at(-1)[0], word[0][1] - word.at(-1)[1])
-      function routePoint(t) {
-        const d = (((t % 1) + 1) % 1) * total
-        let lo = 0, hi = cum.length - 1
+      // the route: the outline itself, letter by letter. s = distance travelled; long jumps count as GAP
+      const N = word.length, cum = [0]
+      const step = (a, b) => Math.min(GAP, Math.hypot(b[0] - a[0], b[1] - a[1]))
+      for (let i = 1; i < N; i++) cum.push(cum[i - 1] + step(word[i - 1], word[i]))
+      const total = cum[N - 1] + step(word[N - 1], word[0])
+      function routePoint(s) {
+        const d = ((s % total) + total) % total
+        let lo = 0, hi = N - 1
         while (lo < hi) { const mid = (lo + hi + 1) >> 1; cum[mid] <= d ? (lo = mid) : (hi = mid - 1) }
-        const a = word[lo], b = word[(lo + 1) % word.length]
-        const seg = (lo + 1 < cum.length ? cum[lo + 1] : total) - cum[lo]
+        const a = word[lo], b = word[(lo + 1) % N], seg = (lo + 1 < N ? cum[lo + 1] : total) - cum[lo]
         const f = seg > 0 ? (d - cum[lo]) / seg : 0
         return { x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f }
       }
@@ -166,53 +164,33 @@
       // close-up distance: a bit further back on narrow (portrait) screens
       const closeZ = () => Math.max(CLOSE_Z, 7 / (VIEW_K() * camera.aspect))
 
-      const planes = []
-      const order = Array.from({ length: word.length }, (_, i) => i % TEX_VARIANTS)
-      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]] }
+      const list = await fetch('./images.json').then(r => r.json()), COUNT = list.a.length
+      const sheet = loader.load('./sheet.webp'); sheet.colorSpace = THREE.SRGBColorSpace; sheet.anisotropy = 4
+      const small = new THREE.MeshBasicMaterial({ map: sheet })
 
-      word.forEach(([px, py], i) => {
-        const size = randomBetween(...SIZE_RANGE)
-        const texIndex = order[i]
-        const mesh = new THREE.Mesh(
-          new THREE.PlaneGeometry(size, size),
-          new THREE.MeshBasicMaterial({ map: textures[texIndex], side: THREE.DoubleSide })
-        )
-        // keep each image's real proportions (same area as the square), never cropped
-        // (very wide/tall images are shrunk, not cropped, so no plane becomes a bar)
-        const fitAspect = (a0) => {
-          const a = Math.min(MAX_ASPECT, Math.max(1 / MAX_ASPECT, a0))
-          const w = size * Math.sqrt(a), h = size / Math.sqrt(a)
-          const g = new THREE.PlaneGeometry(w, h)
-          if (a !== a0) { // crop the middle of the image via UVs (texture is shared)
-            const uv = g.attributes.uv, kx = a0 > a ? a / a0 : 1, ky = a0 < a ? a0 / a : 1
-            for (let k = 0; k < uv.count; k++) uv.setXY(k, 0.5 + (uv.getX(k) - 0.5) * kx, 0.5 + (uv.getY(k) - 0.5) * ky)
-            uv.needsUpdate = true
-          }
-          mesh.geometry.dispose()
-          mesh.geometry = g
-        }
-        const known = textures[texIndex].userData.aspect
-        known ? fitAspect(known) : aspectListeners[texIndex].push(fitAspect)
+      // every image appears before any appears twice; shuffled, and the same one never close to itself
+      const shuffled = () => { const o = Array.from({ length: COUNT }, (_, i) => i); for (let i = COUNT - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]] } return o }
+      const order = []; while (order.length < N) order.push(...shuffled())
 
-        const baseZ = randomBetween(...DEPTH_RANGE)
+      const planes = word.map(([px, py], i) => {
+        const img = order[i], size = randomBetween(...SIZE_RANGE), a = list.a[img], w = size * Math.sqrt(a), h = size / Math.sqrt(a)
+        const geoSharp = new THREE.PlaneGeometry(w, h), geoSmall = geoSharp.clone(), uv = geoSmall.attributes.uv
+        const cx = img % list.cols, cy = Math.floor(img / list.cols), e = 1.5 / list.cell // stay inside the cell
+        for (let k = 0; k < 4; k++) uv.setXY(k, (cx + e + uv.getX(k) * (1 - 2 * e)) / list.cols, 1 - (cy + e + (1 - uv.getY(k)) * (1 - 2 * e)) / list.rows)
+        const mesh = new THREE.Mesh(geoSmall, small), baseZ = randomBetween(...DEPTH_RANGE)
         mesh.position.set(px + randomBetween(-JITTER, JITTER), py + randomBetween(-JITTER, JITTER), baseZ)
-        const proxy = { value: 1 }
-        const to = gsap.quickTo(proxy, 'value', {
-          duration: 0.45, ease: 'power3.out',
-          onUpdate: () => { mesh.scale.setScalar(proxy.value); mesh.position.z = baseZ + (proxy.value - 1) * FOCUS_LIFT },
-        })
-        let last = 1
-        mesh.userData.setScale = (v) => { if (Math.abs(v - last) > 0.01) { last = v; to(v) } }
-        planes.push(mesh)
+        Object.assign(mesh.userData, { i, img, w, h, geoSmall, geoSharp, baseZ, s: 1 })
         scene.add(mesh)
+        return mesh
       })
 
-      // centre image tops out at ~85% of the visible area (matters on phones)
-      function computeFocusScale(distance) {
-        const z = closeZ(), viewH = z * VIEW_K(), viewW = viewH * camera.aspect
-        const maxS = Math.min(MAX_SCALE, 0.85 * Math.min(viewW, viewH))
-        const f = 1 - distance / FOCUS_DIST
-        return 1 + f ** 2.2 * (maxS - 1)
+      const viewW = () => closeZ() * VIEW_K() * camera.aspect, viewH = () => closeZ() * VIEW_K()
+      // while travelling the centre image tops out at ~85% of the visible area (matters on phones)
+      function focusScale(d) { return d < FOCUS_DIST ? 1 + (1 - d / FOCUS_DIST) ** 2.2 * (Math.min(MAX_SCALE, 0.85 * Math.min(viewW(), viewH())) - 1) : 1 }
+      // a locked image fills the screen as far as it fits
+      function lockScale(p) {
+        const z = closeZ(), fit = (side, view) => { const k = view / z; return k * (z + FOCUS_LIFT - p.baseZ) / (side + k * FOCUS_LIFT) }
+        return Math.max(1, Math.min(fit(p.w, viewW() * 0.88), fit(p.h, viewH() * 0.66)))
       }
 
       // start with the whole phrase visible, then dive in to travel along it
@@ -221,53 +199,94 @@
       const dive = () => { if (dived) return; dived = true; gsap.to(zoomIn, { v: 1, duration: 2.2, ease: 'power3.inOut' }) }
       setTimeout(dive, 1400)
 
-      const camProxy = { t: 0 }
-      const setCamT = gsap.quickTo(camProxy, 't', { duration: 1, ease: 'power3.out' })
-      let targetT = 0
-      const SENSITIVITY = 0.35 / (window.innerHeight * 4)
-
-      Observer.create({
-        target: window,
-        type: 'wheel,touch,pointer',
-        onChange: (self) => {
-          dive()
-          if (autoScroll) return
-          targetT += (self.deltaY + self.deltaX) * SENSITIVITY
-          setCamT(targetT)
-        },
+      // ---- three states: 'rest' (you look around), 'go' (it travels), 'lock' (one image fills the screen) ----
+      let mode = 'rest', s = 0, locked = null, dragging = null
+      const cam = routePoint(0), aim = { ...cam }
+      const btn = document.getElementById('g-play'), label = btn.querySelector('span')
+      function setMode(m) {
+        mode = m
+        btn.classList.toggle('on', m === 'go')
+        label.textContent = m === 'go' ? 'Tap an image to stop' : m === 'lock' ? 'Tap to go on' : 'Tap anywhere to start'
+      }
+      function near(x, y) { let best = planes[0], b = 1e9; for (const p of planes) { const d = (p.position.x - x) ** 2 + (p.position.y - y) ** 2; if (d < b) { b = d; best = p } } return best }
+      function go() { dive(); if (mode === 'lock') s = cum[locked.userData.i]; else if (mode === 'rest') s = cum[near(aim.x, aim.y).userData.i]; locked = null; setMode('go') }
+      function lock(p) { dive(); locked = p; s = cum[p.userData.i]; aim.x = p.position.x; aim.y = p.position.y; setMode('lock') }
+      const ray = new THREE.Raycaster()
+      function planeAt(x, y) {
+        ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), camera)
+        const hit = ray.intersectObjects(planes, false)[0]; if (hit) return hit.object
+        const k = camera.position.z * VIEW_K() / innerHeight
+        return near(cam.x + (x - innerWidth / 2) * k, cam.y - (y - innerHeight / 2) * k)
+      }
+      function tap(x, y) { mode === 'go' ? lock(planeAt(x, y)) : go() }
+      btn.addEventListener('click', () => { mode === 'go' ? lock(near(cam.x, cam.y)) : go() })
+      document.addEventListener('keydown', (e) => {
+        const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]
+        if (!d || e.target.closest('.sm-frame, .sm-panel, .sc-panel, .bn')) return
+        e.preventDefault(); const at = mode === 'lock' ? locked : near(cam.x, cam.y); lock(planes[(at.userData.i + d + N) % N])
       })
 
-      const AUTO_T_PER_SEC = 1 / 90
-      let autoScroll = false
-      const scrollToggleBtn = document.getElementById('scroll-toggle')
-      scrollToggleBtn.addEventListener('click', () => {
+      // ---- drag: the wall follows the finger in every direction; a short press is a tap ----
+      box.addEventListener('pointerdown', (e) => {
+        if (dragging || e.button > 0) return
+        dragging = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), moved: false, vx: 0, vy: 0, last: performance.now() }
+        try { box.setPointerCapture(e.pointerId) } catch (er) {}
+      })
+      box.addEventListener('pointermove', (e) => {
+        const g = dragging; if (!g || g.id !== e.pointerId) return
+        if (!g.moved && Math.hypot(e.clientX - g.x0, e.clientY - g.y0) < 9) return
+        if (!g.moved) { g.moved = true; g.was = mode; dive(); locked = null; aim.x = cam.x; aim.y = cam.y; box.classList.add('drag'); if (mode === 'lock') setMode('rest') }
+        const k = camera.position.z * VIEW_K() / innerHeight, dx = (e.clientX - g.x) * k, dy = (e.clientY - g.y) * k, now = performance.now(), dt = Math.max(8, now - g.last)
+        aim.x -= dx; aim.y += dy; g.vx = g.vx * 0.6 - dx / dt * 0.4; g.vy = g.vy * 0.6 + dy / dt * 0.4
+        g.x = e.clientX; g.y = e.clientY; g.last = now
+      })
+      function release(e) {
+        const g = dragging; if (!g || g.id !== e.pointerId) return
+        dragging = null; box.classList.remove('drag')
+        if (!g.moved) { if (e.type === 'pointerup') tap(e.clientX, e.clientY); return }
+        const f = performance.now() - g.last < 80 ? 220 : 0 // a flick carries on a little
+        aim.x = Math.max(-data.width / 2 - 2, Math.min(data.width / 2 + 2, aim.x + g.vx * f)); aim.y = Math.max(-data.height / 2 - 2, Math.min(data.height / 2 + 2, aim.y + g.vy * f))
+        s = cum[near(aim.x, aim.y).userData.i]
+        if (g.was === 'go') setMode('go')
+      }
+      box.addEventListener('pointerup', release); box.addEventListener('pointercancel', release)
+
+      // ---- wheel / trackpad: forwards and backwards along the years, also while it travels ----
+      window.addEventListener('wheel', (e) => {
+        if (e.ctrlKey || e.target.closest('.sm-panel, .sc-panel')) return
         dive()
-        autoScroll = !autoScroll
-        scrollToggleBtn.classList.toggle('active', autoScroll)
-        scrollToggleBtn.textContent = autoScroll ? 'Auto' : 'Scroll'
-      })
+        const d = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * (e.deltaMode ? 18 : 1)
+        if (mode !== 'go') { if (mode === 'rest') s = wheelS ?? cum[near(aim.x, aim.y).userData.i]; locked = null; setMode('rest') }
+        s += Math.max(-160, Math.min(160, d)) * 0.03
+        if (mode === 'rest') { wheelS = s; Object.assign(aim, routePoint(s)); clearTimeout(wheelT); wheelT = setTimeout(() => { wheelS = null }, 600) }
+      }, { passive: true })
+      let wheelS = null, wheelT = 0
 
-      let lastTime = performance.now()
+      let last = performance.now()
       function animate() {
         requestAnimationFrame(animate)
-        const now = performance.now()
-        const delta = (now - lastTime) / 1000
-        lastTime = now
-        if (autoScroll) { targetT += AUTO_T_PER_SEC * delta; setCamT(targetT) }
-
-        const v = zoomIn.v, r = routePoint(camProxy.t)
-        const cx = r.x * v, cy = r.y * v
+        const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now
+        const v = zoomIn.v
+        if (mode === 'go' && !dragging?.moved) { s += SPEED * dt * v; Object.assign(aim, routePoint(s)) }
+        const ease = 1 - Math.exp(-dt * (dragging?.moved ? 30 : 4.5))
+        cam.x += (aim.x - cam.x) * ease; cam.y += (aim.y - cam.y) * ease
+        const cx = cam.x * v, cy = cam.y * v
         camera.position.set(cx, cy, overviewZ() + (closeZ() - overviewZ()) * v)
         camera.lookAt(cx, cy, 0)
 
-        for (const plane of planes) {
-          const d = Math.hypot(cx - plane.position.x, cy - plane.position.y)
-          const s = d < FOCUS_DIST ? computeFocusScale(d) : 1
-          plane.userData.setScale(1 + (s - 1) * v)
+        const grow = 1 - Math.exp(-dt * 9)
+        for (const m of planes) {
+          const p = m.userData, want = locked ? (m === locked ? lockScale(p) : 1) : 1 + (focusScale(Math.hypot(cx - m.position.x, cy - m.position.y)) - 1) * v
+          if (Math.abs(want - p.s) > 0.002) { p.s += (want - p.s) * grow; m.scale.setScalar(p.s); m.position.z = p.baseZ + (p.s - 1) * FOCUS_LIFT }
+          const mat = p.s > 1.7 ? sharpMat(p.img, now) : null
+          if (mat) { m.material = mat; m.geometry = p.geoSharp } else if (m.material !== small) { m.material = small; m.geometry = p.geoSmall }
         }
+        dropSharp(now)
         renderer.render(scene, camera)
       }
+      setMode('rest')
       animate()
+      window.scarGallery = { get mode() { return mode }, cam, count: COUNT, planes: N, get locked() { return locked && locked.userData }, sharp }
     }
 
     init()

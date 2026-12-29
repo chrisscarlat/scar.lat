@@ -64,7 +64,7 @@
   <link rel="stylesheet" href="/assets/geist.css">
 <link rel="stylesheet" href="/assets/case.css?v=20261229b">
 <link rel="stylesheet" href="/assets/case-fx.css?v=20261226a">
-<script src="/assets/case.js?v=20261229a" defer></script>
+<script src="/assets/case.js?v=20261229c" defer></script>
   <link rel="stylesheet" href="/assets/reveal.css?v=20261223b">
   <script src="/assets/reveal.js?v=20261223b" defer></script>
 <link rel="stylesheet" href="/assets/titles.css?v=20261225a">
@@ -114,7 +114,7 @@
 			</div>
 
 			<nav id="cdawrap" class="cdawrap" aria-label="Main">
-				<a href="./" class="nav-work">WORK</a>
+				<a href="./" class="nav-work">HOME</a>
 				<a href="./logos/" class="nav-logos">LOGO DESIGN</a>
 				<a href="./gallery/" class="nav-gallery">GALLERY</a>
 				<a href="./music/" class="nav-music">MUSIC</a>
@@ -1651,6 +1651,7 @@
 window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "Client-amazon.svg": "Amazon", "Client-amnesty-international.svg": "Amnesty International", "Client-bitdefender.svg": "Bitdefender", "Client-cn.svg": "Cartoon Network", "Client-coee.svg": "The College of Extraordinary Experiences", "Client-dso.svg": "Deutsches Symphonie-Orchester Berlin", "Client-grover.svg": "Grover", "Client-icr.svg": "ICR, Romanian Cultural Institute", "Client-knauf.svg": "KNAUF", "Client-lbb.svg": "LBB Bank", "Client-leica.svg": "Leica Geosystems", "Client-mensa.svg": "MENSA", "Client-roland-berger.svg": "Roland Berger", "Client-tedx.svg": "TEDx Amsterdam", "Client-verimi.svg": "Verimi", "Client-kulturstiftung-des-bundes.svg": "Kulturstiftung des Bundes", "Client-Heinemann.svg": "Heinemann", "client-bcgdv.svg": "BCG Digital Ventures", "client-biso.svg": "BISO", "client-neukoellner-oper.svg": "Neuköllner Oper", "client-credit-suisse.svg": "Credit Suisse", "client-mozilla.svg": "Mozilla", "client-novo-nordisk.svg": "Novo Nordisk", "client-senacor.svg": "Senacor", "client-tedx-amsterdam.svg": "TEDx Amsterdam", "client-impact-hub.svg": "Impact Hub", "client-liechtenstein-life.svg": "Liechtenstein Life", "client-metabolic.svg": "Metabolic", "client-vkko.svg": "VKKO", "client-dmn.svg": "Design Management Network", "client-octagon.svg": "Octagon", "client-seoul-blocks.svg": "Seoul Blocks", "client-udk-full.svg": "Universität der Künste Berlin", "client-bas-full.svg": "Berlin Centre for Advanced Studies in Arts and Sciences"};</script><!-- BUILD-WORK:DATA:END -->
   <script src="./assets/case-studies.js?v=20261229a"></script>
   <script src="./assets/consent.js?v=20261229b"></script>
+  <script src="/assets/bottom-nav.js?v=20261229a" defer></script>
   <script src="./assets/gravity.js?v=20261229b" defer></script>
   <script>
     (function () {
@@ -3203,6 +3204,12 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
       });
     }
     // At the end of a case, keep pulling: the page stretches over the next case's colour; far enough and it opens, otherwise it springs back
+    // the next case takes the place of this one in the history, so Back leads to the home page
+    function nextCase(url, wait) {
+      try { sessionStorage.setItem('scar-origin', JSON.stringify({ u: '/', n: history.length })); } catch (x) {}
+      setTimeout(function () { location.replace(url); }, wait || 0);
+    }
+    document.addEventListener('click', function (e) { var k = e.target.closest && e.target.closest('.cs-sheet .cs-keep a'); if (!k || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); nextCase(k.href); });
     function pullToNext(sh, art) {
       var pn = document.createElement('div'); pn.className = 'cs-next-pull'; pn.setAttribute('aria-hidden', 'true'); pn.innerHTML = '<b></b>'; sh.appendChild(pn);
       var pull = 0, y0 = null, going = false, timer = 0, NEED = 120;
@@ -3218,7 +3225,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
         var d = end(), url = d && d.getAttribute('data-next'); if (!url || going) return; going = true;
         pn.style.transition = art.style.transition = 'transform .45s cubic-bezier(.22,1,.36,1)'; pn.style.transform = 'none'; art.style.transform = 'translateY(-100vh)';
         try { sessionStorage.setItem('scar-arrive', JSON.stringify({ p: url, c: d.getAttribute('data-next-c') || '#fff' })); } catch (x) {}
-        setTimeout(function () { location.href = url; }, 430);
+        nextCase(url, 430);
       }
       function release() { if (going || !pull) return; if (pull >= NEED) go(); else set(0, true); }
       sh.addEventListener('touchstart', function () { y0 = null; }, { passive: true });
@@ -3315,7 +3322,7 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
           var path = '/work/' + w.slug + '/';
           if (location.pathname !== path) { history.pushState({ scarCase: w.slug }, '', path); pushed = true; }
           document.title = w.name + ' case study · Chris Scarlat';
-        }
+        } else if (!pushed) { history.pushState({ scarCase: d.key || 'image' }, ''); pushed = true; } // Back closes the picture, it does not leave the page
         var L = d.layer;
         if (L) {
           L.setAttribute('tabindex', '-1'); L.setAttribute('role', 'dialog');
@@ -3333,7 +3340,11 @@ window.LOGO_NAMES = {"Client-adac.svg": "ADAC", "Client-adamos.svg": "ADAMOS", "
     window.addEventListener('popstate', function () {
       if (pushed && !(history.state && history.state.scarCase)) {
         pushed = false;
-        if (document.body.classList.contains('zoom-mode')) document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        // Back closes everything that is open (comment, case text, picture), not just the top layer
+        var n = 0; (function shut() {
+          if (!document.body.classList.contains('zoom-mode') || n++ > 4) return;
+          document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); setTimeout(shut, 60);
+        })();
       }
     });
   })();

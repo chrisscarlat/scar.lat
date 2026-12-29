@@ -123,7 +123,7 @@
 
   // a stand-alone case page: Esc goes home, like closing the viewer
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && document.body.classList.contains('wk-page') && !e.defaultPrevented) window.location.href = '/';
+    if (e.key === 'Escape' && document.body.classList.contains('wk-page') && !e.defaultPrevented) { if (window.scarBack) window.scarBack(); else window.location.href = '/'; }
   });
 
   // ---- cards: a card continues the colours at the edges of its image ----
