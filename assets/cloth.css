@@ -1,0 +1,21 @@
+/* Cloth view of the home page (assets/cloth.js). Only loaded for visitors who get it. */
+html.cloth, html.cloth body { overflow: hidden !important; height: 100%; }
+html.cloth #hero, html.cloth .gravity-btn { display: none !important; }
+.cl { --g: #e6e6e3; --i: #16161a; position: fixed; inset: 0; z-index: 5; overflow: hidden; background: var(--g); color: var(--i); font-family: Geist, Helvetica, Arial, sans-serif; transition: background .6s ease; }
+html.dark .cl { --g: #121214; --i: #f0f0f2; }
+.cl canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: 0; }
+.cl canvas.over { cursor: pointer; } .cl canvas.drag { cursor: grabbing; }
+.cl ol { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transition: opacity .35s ease; }
+.cl li { position: absolute; left: 50%; top: 50%; white-space: nowrap; font-size: var(--fs); line-height: 1; font-weight: 600; letter-spacing: -.045em; will-change: transform; }
+.cl li a { color: inherit; text-decoration: none; opacity: .13; transition: opacity .3s ease; }
+.cl li.on a { opacity: 1; }
+.cl li a:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; border-radius: 6px; opacity: 1; }
+.cl-cap { position: absolute; right: 120px; bottom: 34px; max-width: min(460px, 46vw); text-align: right; font-size: 14px; line-height: 1.4; pointer-events: none; transition: opacity .3s ease; }
+.cl-cap b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.cl-cap span { opacity: .68; }
+.cl.open ol, .cl.open .cl-cap { opacity: 0; }
+/* header in the opposite tone of whatever poster is under it */
+html.cl-blend .frame:not(.menu-open):not(:has(.header-lang:hover, .header-lang:focus-within)) { mix-blend-mode: difference; }
+html.cl-blend .frame:not(.menu-open):not(:has(.header-lang:hover, .header-lang:focus-within)) :is(a, button, h1, svg) { color: #fff !important; }
+html.cl-blend .frame:not(.menu-open):not(:has(.header-lang:hover, .header-lang:focus-within)) :is(.header-lang-list, .header-lang-list button) { background: none !important; box-shadow: none !important; }
+@media (max-width: 768px) { .cl-cap { left: 20px; right: 20px; max-width: none; text-align: left; bottom: calc(var(--bn, 60px) + 18px); } }
